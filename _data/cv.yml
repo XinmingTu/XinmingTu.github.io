@@ -9,7 +9,7 @@
   contents:
     - title: Doctor of Philosophy
       institution: University of Washington, US
-      year: 2021 - NOW
+      year: 2021 - 2026
       description:
         - Computer Science & Computational Molecular Biology
     - title: Bachelor of Science
@@ -22,7 +22,7 @@
 - title: Experience
   type: time_table
   contents:
-    - title: Member of Technical Staff
+    - title: Founding Member of Technical Staff
       institution: Phylo
       year: 2026.4 - NOW
     - title: Research Intern

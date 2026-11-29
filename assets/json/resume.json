@@ -24,7 +24,7 @@
       "institution": "University of Washington, Seattle, US",
       "area": "Computer Science & Computational Molecular Biology",
       "studyType": "Doctor of Philosophy",
-      "startDate": "2021-9",
+      "startDate": "2021-09",
       "endDate": "2026-11",
       "score": "",
       "courses": []
@@ -33,8 +33,8 @@
       "institution": "Peking University, Beijing, China",
       "area": "Biological Science & Computer Science",
       "studyType": "Bachelor of Science",
-      "startDate": "2016-9",
-      "endDate": "2021-6",
+      "startDate": "2016-09",
+      "endDate": "2021-06",
       "score": "",
       "courses": []
     }
@@ -43,7 +43,7 @@
     {
       "name": "Phylo",
       "position": "Founding Member of Technical Staff",
-      "startDate": "2026-4",
+      "startDate": "2026-04",
       "endDate": "Now",
       "summary": "Agent evaluation and agentic-science research",
       "highlights": []
@@ -51,8 +51,8 @@
     {
       "name": "Genentech, Research and Early Development",
       "position": "Research Intern",
-      "startDate": "2023-6",
-      "endDate": "2023-9",
+      "startDate": "2023-06",
+      "endDate": "2023-09",
       "summary": "Work with Romain Lopez at Aviv Regev's lab",
       "highlights": [
         "Perturbation modeling"
@@ -62,15 +62,15 @@
       "name": "Microsoft Research Asia Lab, China",
       "position": "Research Intern",
       "startDate": "2019-10",
-      "endDate": "2020-4",
+      "endDate": "2020-04",
       "summary": "Machine Learning & Computational Biology Group ",
       "highlights": []
     },
     {
       "name": "Yale University, US",
       "position": "Research Intern",
-      "startDate": "2019-6",
-      "endDate": "2019-9",
+      "startDate": "2019-06",
+      "endDate": "2019-09",
       "summary": "Center for Statistical Genomics and Proteomics, Hongyu Zhao's lab",
       "highlights": []
     }

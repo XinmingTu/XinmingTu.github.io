@@ -1,0 +1,8 @@
+<ul class="card-text font-weight-light list-group list-group-flush">
+  {% for content in data[1] %}
+  <li class="list-group-item">
+    <span class="font-weight-bold">{{ content.name }}:</span>
+    {{ content.keywords | join: ", " }}
+  </li>
+  {% endfor %}
+</ul>

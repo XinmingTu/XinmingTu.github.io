@@ -19,7 +19,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 ---
 
-I am a **Founding Member of Technical Staff** at [Phylo](https://phylo.bio/). I received my PhD from the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu) at the University of Washington in 2026, advised by [Sara Mostafavi](http://saramostafavi.github.io).
+I am a **Founding Member of Technical Staff** at [Phylo](https://phylo.bio/). I received my PhD from the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu) at the University of Washington in November 2026, advised by [Sara Mostafavi](http://saramostafavi.github.io).
 
 My research centers on **agentic science**. I build rigorous benchmarks to understand how AI contributes to the research process and develop agentic architectures that make AI a better scientific collaborator—in a sense, “research about research.” Recent work includes [DrugDiscoveryBench](https://labs.scale.com/leaderboard/drugdiscoverybench), [BenchGuard](https://arxiv.org/abs/2604.24955) (*COLM 2026*), and [BiomniBench](https://www.biorxiv.org/content/10.64898/2026.05.12.724604v1).
 

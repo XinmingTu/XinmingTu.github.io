@@ -19,15 +19,34 @@
       }
     ]
   },
+  "education": [
+    {
+      "institution": "University of Washington, Seattle, US",
+      "area": "Computer Science & Computational Molecular Biology",
+      "studyType": "Doctor of Philosophy",
+      "startDate": "2021-9",
+      "endDate": "2026-11",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "Peking University, Beijing, China",
+      "area": "Biological Science & Computer Science",
+      "studyType": "Bachelor of Science",
+      "startDate": "2016-9",
+      "endDate": "2021-6",
+      "score": "",
+      "courses": []
+    }
+  ],
   "work": [
     {
       "name": "Phylo",
-      "position": "Member of Technical Staff",
+      "position": "Founding Member of Technical Staff",
       "startDate": "2026-4",
       "endDate": "Now",
-      "summary": "",
-      "highlights": [
-      ]
+      "summary": "Agent evaluation and agentic-science research",
+      "highlights": []
     },
     {
       "name": "Genentech, Research and Early Development",
@@ -40,80 +59,93 @@
       ]
     },
     {
-        "name": "Microsoft Research Asia Lab, China",
-        "position": "Research Intern",
-        "startDate": "2019-10",
-        "endDate": "2020-4",
-        "summary": "Machine Learning & Computational Biology Group ",
-        "highlights": [
-        ]
+      "name": "Microsoft Research Asia Lab, China",
+      "position": "Research Intern",
+      "startDate": "2019-10",
+      "endDate": "2020-4",
+      "summary": "Machine Learning & Computational Biology Group ",
+      "highlights": []
     },
     {
-        "name": "Yale University, US",
-        "position": "Research Intern",
-        "startDate": "2019-6",
-        "endDate": "2019-9",
-        "summary": "Center for Statistical Genomics and Proteomics, Hongyu Zhao's lab",
-        "highlights": [
-        ]
-    }
-  ],
-  "Academic Service":[
-    {
-        "name": "Reviewer",
-        "conference": ["ISMB/ECCB(2023)", "NeurIPS(2023)", "KDD(2023)", "RECOMB(2021-2022)", "MLCB(2022)"]
-    }
-  ],
-  "volunteer": [],
-  "education": [
-    {
-      "institution": "University of Washington, Seattle, US",
-      "area": "Computer Science & Computational Molecular Biology",
-      "studyType": "Doctor of Philosophy ",
-      "startDate": "2021-9",
-      "endDate": "Now",
-      "score": "",
-      "courses": [
-      ]
-    },
-    {
-      "institution": "Peking University, Beijing, China",
-      "area": "Biological Science & Computer Science",
-      "studyType": "Bachelor of Science",
-      "startDate": "2016-9",
-      "endDate": "2021-6",
-      "score": "",
-      "courses": [
-      ]
+      "name": "Yale University, US",
+      "position": "Research Intern",
+      "startDate": "2019-6",
+      "endDate": "2019-9",
+      "summary": "Center for Statistical Genomics and Proteomics, Hongyu Zhao's lab",
+      "highlights": []
     }
   ],
   "awards": [
     {
-        "title": "Paul G. Allen First-Year Graduate Student Fellowship",
-        "date": "2021-9",
-        "summary": ""
+      "title": "Wissner-Slivka Endowed Fellowship",
+      "date": "2025-9",
+      "summary": "University of Washington"
     },
     {
-      "title": "Outstanding Graduates of Peking University",
+      "title": "Paul G. Allen First-Year Graduate Student Fellowship",
+      "date": "2021-9",
+      "summary": "University of Washington"
+    },
+    {
+      "title": "ShenTong Graduate",
+      "date": "2021-6",
+      "summary": "Highest graduate honor of the School of Life Sciences, Peking University"
+    },
+    {
+      "title": "Outstanding Graduate of Peking University",
       "date": "2021-6",
       "summary": ""
     },
     {
-        "title": "Outstanding Graduates of Beijing",
-        "date": "2021-6",
-        "summary": ""
+      "title": "Outstanding Graduate of Beijing",
+      "date": "2021-6",
+      "summary": ""
     },
     {
-        "title": "ShenTong Graduates ",
-        "date": "2021-6",
-        "summary": "Highest Graduate honor of School of Life Science at Peking University"
+      "title": "Merit Student, Peking University",
+      "date": "2019",
+      "summary": ""
+    },
+    {
+      "title": "May Fourth Scholarship, Peking University",
+      "date": "2018",
+      "summary": ""
+    },
+    {
+      "title": "Academic Excellence Award, Peking University",
+      "date": "2018",
+      "summary": ""
     }
   ],
+  "Academic Service": [
+    {
+      "name": "Journal reviewer",
+      "keywords": [
+        "Nature",
+        "PLOS Computational Biology",
+        "Journal of Statistics and Data Science Education"
+      ]
+    },
+    {
+      "name": "Conference reviewer",
+      "keywords": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "AISTATS",
+        "AAAI",
+        "KDD",
+        "RECOMB",
+        "ISMB/ECCB",
+        "MLCB"
+      ]
+    }
+  ],
+  "volunteer": [],
   "certificates": [],
   "publications": [],
   "skills": [],
-  "languages": [
-  ],
+  "languages": [],
   "interests": [],
   "references": [],
   "projects": []

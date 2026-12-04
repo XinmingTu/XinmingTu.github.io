@@ -86,7 +86,7 @@ _styles: |
   .ctw-rot2-head { display: flex; justify-content: space-between; align-items: baseline; }
   .ctw-rot2-head b { color: var(--ctw-ink); font-size: 0.95rem; }
   .ctw-rot2-err { color: var(--ctw-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .ctw-rot2-view { position: relative; height: 300px; border: 1px solid var(--ctw-line); border-radius: 8px; overflow: hidden; }
+  .ctw-rot2-view { position: relative; height: 240px; overflow: hidden; }
   .ctw-rot2-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
   .ctw-rot2-text { background: var(--ctw-panel); border-radius: 6px; padding: 8px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.65; color: var(--ctw-body); white-space: pre; overflow-x: auto; }
   .ctw-rot2-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-top: 2px; }

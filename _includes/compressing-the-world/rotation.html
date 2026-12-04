@@ -1,4 +1,4 @@
-<figure class="ctw-figure ctw-wide" markdown="0">
+<figure class="ctw-figure" markdown="0">
   <div class="ctw-rot2">
     <div class="ctw-rot2-panel" data-frame="orig">
       <div class="ctw-rot2-head"><b>As filed</b><span class="ctw-rot2-err">&nbsp;</span></div>
@@ -58,7 +58,7 @@
       paint();
       if (fr === "moved") viewer.rotate(D.angle_deg, { x: D.axis[0], y: D.axis[1], z: D.axis[2] }, 0);
       viewer.zoomTo();
-      viewer.zoom(1.05);
+      viewer.zoom(1.5);
       viewer.render();
       views.push({ viewer, paint, el: panel.querySelector(".ctw-rot2-mol") });
     });

@@ -50,7 +50,7 @@
     viewer.render();
 
     // One rotation, applied to both: yaw about the screen's vertical axis.
-    const turn = (dRad) => { yaw += dRad; drawKitchen(); viewer.rotate(dRad * 180 / Math.PI, "vy"); viewer.render(); };
+    const turn = (dRad) => { yaw += dRad; drawKitchen(); viewer.rotate(-dRad * 180 / Math.PI, "vy"); viewer.render(); };
     let dragging = false, lastX = 0, idle = true;
     root.querySelectorAll(".ctw-same-panel").forEach((panel) => {
       panel.addEventListener("pointerdown", (e) => { dragging = true; idle = false; lastX = e.clientX; panel.setPointerCapture(e.pointerId); });

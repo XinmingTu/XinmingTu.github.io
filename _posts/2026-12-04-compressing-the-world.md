@@ -168,39 +168,37 @@ Pretraining compresses whatever text it is given. On the left, it learns compres
 
 ## Pretraining moves right
 
-Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write, in the words they chose.
+Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. Code describes things precisely enough for a machine to run, and some of it describes space. From SVG, three.js and Blender scripts, models learned to place, turn and move objects in 3D.
+Code came next. Code describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has [begun to move robot arms](https://the-decoder.com/gpt-6-astra-appears-to-show-a-step-change-in-spatial-reasoning-based-on-early-benchmarks/).
 
-Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. It looks like a table, not a language. Yet Claude Fable 5.2 and Claude Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within 4–6°, with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment. The ability is new: Opus 4.7 to 5 sit at 11–15°.
+Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within 4–6°, with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
 {% include compressing-the-world/generations.html %}
 
-What they learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. To do that, the model has to discard the frame, which is arbitrary, and keep the shape, which is not. Put in the language of geometry, its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture. Fable was never told about it; it found it in the data. That is compression on the right of the spectrum, done by the model, with no person doing it first.
+So moving right depends on the domain. In space, GPT went first; in proteins, Claude.
+
+What Claude learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
 These experiments, with Xi Fu, will be written up in full separately.
 
-Some text was never written by people. A protein sequence was written by evolution. The latest Claude models learned that too: they predict the next amino acid of little-studied proteins about as well as protein language models do ([earlier post]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})).
-
-The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative, where copying the relative does as well; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
-
-Put together, the picture is uneven. Scene files and PDB files sit at the same point on the spectrum: both place objects in space with coordinates. Every frontier model reads scene files; only the latest Claude models read PDB. How far a model has moved right depends on the domain.
+The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
 ## Why compress more?
 
-So the latest Claude models can read a PDB file. Does that matter, when AlphaFold already predicts structures better than any language model?
+So the latest Claude models can read a PDB file. Does that matter, when AlphaFold predicts structures better?
 
-Think of a calculator. It multiplies without error, and models will keep using one. Still we want a model to understand multiplication: to know when a problem calls for it, roughly what the answer should be, and how it fits with everything else it knows. Calling a tool outsources the execution. Understanding keeps the principle.
+A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: to know when a problem calls for it, what the answer should roughly be, and how it fits with everything else it knows. A tool executes. Understanding holds the principle.
 
-Principles come from compression. Tycho Brahe had the best instruments of his time and decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, and the laws said where any planet would be on any night. A short description cannot list every case, so it has to find the rule, and the rule reaches cases no record held.
+Principles come from compression. Tycho Brahe recorded decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, which said where any planet would be on any night. A short description cannot list every case, so it has to find the rule.
 
-Principles also combine. Newton saw that a falling apple and the orbiting Moon follow one law: described apart they took two, together one, and shorter. A kitchen and a protein share their geometry in the same way.
+Principles also combine. A falling apple and the orbiting Moon follow one law, and Newton's one description is shorter than two. A kitchen and a protein share their geometry the same way.
 
 {% include compressing-the-world/one-grammar.html %}
 
-AlphaFold is to structure what a calculator is to arithmetic: it executes one step, precisely, and models will keep calling it. What a model should hold itself is the principle: why a chain folds as it does, what a mutation would change, how structure ties to function and evolution. As compression moves right, the line between what a model outsources and what it does itself moves with it. Earlier Claude models could not place the next residue of a protein at all; Fable does it alone, with no tool and no reasoning.
+As compression moves right, work moves from tools into the model. Fable places the next residue itself. On protein sequences it is already the better tool: it predicts the next amino acid of little-studied proteins better than any open protein language model ([earlier post]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})), because what it knows about evolution sits beside everything else it knows. A model that holds 3D geometry can act in space, where no robot could call a tool for every movement. On structure, AlphaFold is still ahead, for now.
 
 ## Where more comes from
 

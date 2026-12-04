@@ -117,14 +117,6 @@ _styles: |
   .ctw-same-panel span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 0.8rem; color: var(--ctw-muted); }
   @media (max-width: 600px) { .ctw-same-panel { height: 200px; } }
 
-  /* Figure: where each model has reached */
-  .ctw-wm { display: grid; grid-template-columns: 70px repeat(4, 1fr); gap: 6px; align-items: stretch; }
-  .ctw-wm-col { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); padding: 0 4px 4px; }
-  .ctw-wm-row { font-size: 0.8rem; font-weight: 600; color: var(--ctw-ink); display: flex; align-items: center; }
-  .ctw-wm-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px; border-radius: 8px; background: var(--ctw-panel); min-height: 92px; }
-  .ctw-wm-cell span { border: 1.5px solid var(--ctw-accent); color: var(--ctw-accent-text); border-radius: 999px; padding: 1px 9px; font-size: 0.74rem; background: var(--ctw-bg); white-space: nowrap; }
-  .ctw-wm-none { background: transparent; border: 1.5px dashed var(--ctw-line); align-items: center; justify-content: center; color: var(--ctw-muted); font-size: 0.78rem; font-style: italic; }
-  @media (max-width: 600px) { .ctw-wm { grid-template-columns: 56px repeat(4, minmax(0, 1fr)); } .ctw-wm-cell span { font-size: 0.62rem; padding: 1px 5px; } }
 ---
 
 <div class="ctw-lede" markdown="1">
@@ -162,8 +154,6 @@ Some text was never written by people. A protein sequence was written by evoluti
 The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative, where copying the relative does as well; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
 Put together, the picture is uneven. Scene files and PDB files sit at the same point on the spectrum: both place objects in space with coordinates. Every frontier model reads scene files; only the latest Claude models read PDB. How far a model has moved right depends on the domain.
-
-{% include compressing-the-world/where-models-are.html %}
 
 ## Why compress more?
 

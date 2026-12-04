@@ -290,13 +290,15 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 ## Where more comes from
 
-Everything so far was compressed from records: text, code and data that people wrote down over centuries. Records are a stock. They grew only as fast as people could measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure. That is off-policy data<d-cite key="sutton2018reinforcement"></d-cite>: the world's answers to other people's questions. Compress a stock and sooner or later you reach its edge. Pretraining was interaction all along, with an environment that could not answer back.
+Compression finds only the rules that are in the data, so what a model can understand is bounded by what it has seen. Fable learned local geometry, where structures are plentiful. For whole folds and complexes, where they are few, it remembers.
 
-Interaction turns the stock into a flow. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. The data keeps coming for as long as the agent keeps acting, and it is on-policy. It lands where the model chose to act, which is where it is least sure and most often wrong. Records rarely contain a model's own mistakes. Interaction shows them to it.
+What models have now is everything people have written down and measured: text, code, the PDB. It grows only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>. It holds what others chose to measure, for their own questions. And it records what happened, not what would have happened had someone done otherwise.
 
-So how much of the world a model can compress is no longer set by how much history has recorded. It is set by how much the model can interact. Each round runs the same way: act on what you understand, let the world answer, compress the answer, and act again with better understanding. Data becomes experience.
+There are three ways to get more. A model can generate its own data, but what it writes holds nothing it did not already know. Tools and simulators can generate data, AlphaFold's predictions or a physics engine's trajectories, but they carry only what the tool already captured. Only the world can say something no one has recorded.
 
-In biology the flow is slow: simulations answer in hours, labs in weeks or months.
+So the last step is interaction. An agent acts, and the world answers: a compiler returns an error, a proof checker accepts or rejects, an experiment returns a measurement. The answers are to the model's own questions, and they land where it is least sure and most often wrong<d-cite key="sutton2018reinforcement"></d-cite>. They show cause, not only correlation: change one thing and see what follows. And how many there are is set by how much the model can act, not by how much history recorded.
+
+In code and mathematics the world answers in seconds, and models have improved fastest there, trained on those answers. In biology it answers in weeks, an experiment for every question. A lab in the loop lets a model propose an experiment and learn from the result. Each answer is costly, so which question to ask matters most, and that choice comes from understanding, which is what compression builds.
 
 At the far end of the spectrum there are no records left. There the world has to answer.
 

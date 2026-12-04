@@ -1,0 +1,66 @@
+<figure class="ctw-figure ctw-wide" markdown="0">
+  <svg class="ctw-wa" viewBox="0 0 780 300" role="img" aria-label="The spectrum of descriptions again. Records thin out toward the right and stop before the world. A model acts on the world; the world answers; the answer becomes a new record, and the model compresses it.">
+    <defs>
+      <linearGradient id="ctw-wa-fade" x1="0" x2="1">
+        <stop offset="0" style="stop-color:var(--ctw-ink);stop-opacity:0.75"/>
+        <stop offset="1" style="stop-color:var(--ctw-ink);stop-opacity:0.08"/>
+      </linearGradient>
+      <radialGradient id="ctw-wa-world" cx="0.42" cy="0.38" r="0.7">
+        <stop offset="0" style="stop-color:var(--ctw-accent);stop-opacity:0.35"/>
+        <stop offset="1" style="stop-color:var(--ctw-accent);stop-opacity:0.05"/>
+      </radialGradient>
+      <marker id="ctw-wa-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" style="fill:none;stroke:var(--ctw-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></marker>
+      <marker id="ctw-wa-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" style="fill:none;stroke:var(--ctw-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></marker>
+    </defs>
+
+    <!-- model -->
+    <rect x="18" y="118" width="96" height="64" rx="10" style="fill:var(--ctw-ink)"/>
+    <text x="66" y="155" text-anchor="middle" style="fill:var(--ctw-bg);font-weight:600">model</text>
+
+    <!-- records along the spectrum: dense on the left, thinning to the right -->
+    <g style="fill:url(#ctw-wa-fade)">
+      <rect x="140" y="136" width="420" height="28" rx="5" style="fill:url(#ctw-wa-fade);opacity:0.12"/>
+    </g>
+    <g class="ctw-wa-records">
+      <rect x="146" y="140" width="18" height="20" rx="3"/><rect x="168" y="140" width="18" height="20" rx="3"/><rect x="190" y="140" width="18" height="20" rx="3"/>
+      <rect x="212" y="140" width="18" height="20" rx="3"/><rect x="234" y="140" width="18" height="20" rx="3"/><rect x="256" y="140" width="18" height="20" rx="3"/>
+      <rect x="280" y="140" width="18" height="20" rx="3" style="opacity:0.85"/><rect x="304" y="140" width="18" height="20" rx="3" style="opacity:0.8"/>
+      <rect x="330" y="140" width="18" height="20" rx="3" style="opacity:0.7"/><rect x="360" y="140" width="18" height="20" rx="3" style="opacity:0.6"/>
+      <rect x="394" y="140" width="18" height="20" rx="3" style="opacity:0.48"/><rect x="434" y="140" width="18" height="20" rx="3" style="opacity:0.36"/>
+      <rect x="482" y="140" width="18" height="20" rx="3" style="opacity:0.24"/>
+    </g>
+    <text x="150" y="188" class="ctw-wa-lab">words</text>
+    <text x="300" y="188" class="ctw-wa-lab">code</text>
+    <text x="440" y="188" class="ctw-wa-lab">data</text>
+    <line x1="530" y1="150" x2="610" y2="150" style="stroke:var(--ctw-line);stroke-width:1.5;stroke-dasharray:3 5"/>
+    <text x="572" y="128" text-anchor="middle" class="ctw-wa-lab">no records yet</text>
+
+    <!-- the world -->
+    <g>
+      <path d="M690,82 C740,78 772,112 766,152 C760,196 728,222 686,218 C640,214 612,186 616,146 C620,108 646,85 690,82 Z" style="fill:url(#ctw-wa-world);stroke:var(--ctw-accent);stroke-width:1.4"/>
+      <g style="fill:var(--ctw-accent);opacity:0.55">
+        <circle cx="660" cy="128" r="2"/><circle cx="702" cy="118" r="1.6"/><circle cx="728" cy="146" r="2.2"/><circle cx="676" cy="170" r="1.8"/>
+        <circle cx="712" cy="186" r="2"/><circle cx="742" cy="122" r="1.4"/><circle cx="646" cy="160" r="1.5"/><circle cx="694" cy="146" r="2.4"/>
+      </g>
+      <text x="692" y="246" text-anchor="middle" style="font-weight:600">the world</text>
+    </g>
+
+    <!-- act: model to world, over the top -->
+    <path id="ctw-wa-act" d="M80,114 C150,10 560,10 650,96" style="fill:none;stroke:var(--ctw-ink);stroke-width:1.6" marker-end="url(#ctw-wa-arr-ink)"/>
+    <text x="365" y="30" text-anchor="middle" class="ctw-wa-say"><tspan font-weight="600">act</tspan>: run a command, a simulation, an experiment</text>
+
+    <!-- answer: world back to the spectrum, under it, ending as a new record -->
+    <path id="ctw-wa-ans" d="M662,214 C640,266 600,262 600,170" style="fill:none;stroke:var(--ctw-accent);stroke-width:1.8" marker-end="url(#ctw-wa-arr)"/>
+    <text x="640" y="290" text-anchor="middle" class="ctw-wa-say" style="fill:var(--ctw-accent-text)"><tspan font-weight="600">the world answers</tspan>: a new record</text>
+    <rect class="ctw-wa-new" x="591" y="140" width="18" height="20" rx="3"/>
+
+    <!-- compress: records into the model -->
+    <path d="M140,150 L120,150" style="fill:none;stroke:var(--ctw-ink);stroke-width:1.6" marker-end="url(#ctw-wa-arr-ink)"/>
+    <text x="66" y="208" text-anchor="middle" class="ctw-wa-lab">compress</text>
+
+    <!-- moving pulses -->
+    <circle r="4.5" class="ctw-wa-pulse-ink"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.55;1" calcMode="linear"><mpath href="#ctw-wa-act"/></animateMotion></circle>
+    <circle r="4.5" class="ctw-wa-pulse-hot"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.6s" keyPoints="0;1;1" keyTimes="0;0.55;1" calcMode="linear"><mpath href="#ctw-wa-ans"/></animateMotion></circle>
+  </svg>
+  <figcaption>Past the last record there is nothing left to compress. An agent acts, the world answers, and the answer becomes a record that did not exist before.</figcaption>
+</figure>

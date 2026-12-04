@@ -107,6 +107,18 @@ _styles: |
   .ctw-kt-note span { color: var(--ctw-body); font-size: 0.9rem; line-height: 1.5; }
   @media (max-width: 700px) { .ctw-kt { grid-template-columns: 1fr; } }
 
+  /* Figure 5: the world answers */
+  .ctw-wa { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-wa text { font-size: 13px; fill: var(--ctw-ink); }
+  .ctw-wa .ctw-wa-lab { font-size: 12px; fill: var(--ctw-muted); }
+  .ctw-wa .ctw-wa-say { font-size: 12.5px; }
+  .ctw-wa-records rect { fill: var(--ctw-ink); }
+  .ctw-wa-new { fill: var(--ctw-accent); animation: ctw-wa-new 3.2s infinite; }
+  @keyframes ctw-wa-new { 0%, 70% { opacity: 0; } 82%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .ctw-wa-pulse-ink { fill: var(--ctw-ink); }
+  .ctw-wa-pulse-hot { fill: var(--ctw-accent); }
+  @media (prefers-reduced-motion: reduce) { .ctw-wa-pulse-ink, .ctw-wa-pulse-hot { display: none; } .ctw-wa-new { animation: none; opacity: 1; } }
+
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ctw-env { border: 1px solid var(--ctw-line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -174,20 +186,22 @@ So compressing more is not about getting answers. Tools give answers. It is abou
 
 This is not what "intrinsic" usually means. OpenAI calls GPT-6's protein design [intrinsic](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) because it needs no specialised biology model, only reasoning and general coding tools. By that measure it docks small molecules well, 93% on PoseBusters. Asked to predict a structure from its sequence, it reaches a TM-score of 0.26, against 0.93 for ESMFold2. The first is good use of a dictionary. The second is fluency.
 
-## Beyond records
+## Where more comes from
 
-A scan or a PDB file sits near the right end, but it is still a record. Someone measured once and wrote it down. Most of the world has never been measured, and compressing records cannot reach it.
+To compress more, a model needs more to compress. Records run out. The PDB holds a few hundred thousand structures, and only those someone took the trouble to solve. The experiments above show that edge: where the data is dense, as for local geometry, the model learned the rules; where it is thin, as for whole folds and complexes, it remembers.
 
-Records also differ from consequences. A record is fixed before the model arrives. Guess the next word of a document and the document does not change; whatever you predict, the same word comes next. Pretraining was interaction all along, with an environment that cannot answer back. Run a command in a terminal, or an experiment in a lab, and what comes back depends on what you did.
+Records are also passive. They say what happened, not what would happen if you did something else. Guess the next word of a document and, whatever you guess, the same word comes next. Pretraining was interaction all along, with an environment that cannot answer back. Run a command in a terminal, or an experiment in a lab, and what comes back depends on what you did.
 
 {% include compressing-the-world/answer-back.html %}
 
-Agents give models environments that answer. Their traces hold the world's replies to actions, and some of those replies were never recorded anywhere. Training on them compresses consequences, not only records. That is how what a model knows could move past what anyone wrote down.
+A compiler, a proof checker, a simulator and a lab all answer. What they return is the consequence of an action, and no existing record holds it. An agent acting in them leaves a new kind of text: the world's replies. Training on those replies compresses consequences, not only records.
 
-Mathematics shows where this leads. Models now prove theorems by reasoning alone, with a proof checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers: environments that say whether a proof is right.
+Mathematics has gone this way. Models now prove theorems by reasoning alone, with a checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers that say whether a proof is right. At inference, a tool is a dictionary. In training, it can be a teacher: what a model once had to look up becomes a language it speaks.
 
-Which description to train on is open. Train a model on a language built for structure: does it learn structure, or only the language?
+Protein structure has not gone this way yet. The teachers exist: physical simulation, and experiments that measure. Training on their answers could take a model from local geometry toward whole folds. One question is open: which language to train in. Train a model on a language built for structure, such as the scene format, and does it learn structure, or only the language?
 
 ## Coda
 
 Language models began by compressing what people had already compressed. They have moved right, through code, to data like PDB, and in places they now find the structure themselves. At the far end there are no records left. There the world has to answer.
+
+{% include compressing-the-world/world-answers.html %}

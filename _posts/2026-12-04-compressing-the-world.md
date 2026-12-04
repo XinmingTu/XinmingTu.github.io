@@ -145,26 +145,6 @@ _styles: |
   .ctw-gen-pick button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.76rem; cursor: pointer; }
   .ctw-gen-pick button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
 
-  /* Figure: Kepler compresses Tycho */
-  .ctw-kp svg { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-kp-earth { fill: none; stroke: var(--ctw-line); stroke-dasharray: 2 4; }
-  .ctw-kp-sun { fill: #e8b04a; }
-  .ctw-kp-obs { fill: var(--ctw-ink); opacity: 0.75; }
-  .ctw-kp-law { fill: none; stroke: var(--ctw-accent); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-in-out; }
-  .ctw-kp.on .ctw-kp-law { stroke-dashoffset: 0; }
-  .ctw-kp-lawkey { stroke: var(--ctw-accent); stroke-width: 2; }
-  .ctw-kp-obsg { transition: opacity 0.8s; }
-  .ctw-kp.on .ctw-kp-obsg { opacity: 0.35; }
-  .ctw-kp-now { opacity: 0; transition: opacity 0.6s 1.4s; }
-  .ctw-kp.on .ctw-kp-now { opacity: 1; }
-  .ctw-kp-tonight { fill: var(--ctw-accent); stroke: var(--ctw-bg); stroke-width: 2; }
-  .ctw-kp .ctw-kp-small { font-size: 11.5px; fill: var(--ctw-muted); }
-  .ctw-kp .ctw-kp-label { font-size: 12.5px; fill: var(--ctw-accent-text); font-weight: 600; }
-  .ctw-kp-key text { font-size: 12px; fill: var(--ctw-body); }
-  .ctw-kp-bar { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-  .ctw-kp-btn { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 3px 14px; font-size: 0.8rem; cursor: pointer; }
-  .ctw-kp.on .ctw-kp-btn { border-color: var(--ctw-accent); color: var(--ctw-accent-text); background: var(--ctw-accent-soft); }
-  .ctw-kp-note { font-size: 0.82rem; color: var(--ctw-body); }
 
   /* Figure: a general model against protein language models */
   .ctw-lm { display: block; width: 100%; height: auto; font-family: inherit; }
@@ -276,8 +256,6 @@ So the latest Claude models can read a PDB file. Does that matter, when AlphaFol
 A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties are not only about multiplication. Algebra, physics and every problem that scales are built on them. A tool executes. Understanding holds the principle, and the principle carries to everything built on it.
 
 Principles come from compression. Tycho Brahe recorded decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, which said where any planet would be on any night. A short description cannot list every case, so it has to find the rule.
-
-{% include compressing-the-world/kepler.html %}
 
 Principles also combine. A falling apple and the orbiting Moon follow one law, and Newton's one description is shorter than two. A kitchen and a protein share their geometry the same way.
 

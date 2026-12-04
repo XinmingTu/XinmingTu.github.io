@@ -183,6 +183,35 @@ _styles: |
   .ctw-lm-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .ctw-lm-key i.c1 { background: #d97757; } .ctw-lm-key i.p { background: #a3aab8; }
 
+  /* Figure: two kinds of tools */
+  .ctw-tools { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-tools .ctw-tl-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
+  .ctw-tools .ctw-tl-lab { font-size: 11px; fill: var(--ctw-muted); }
+  .ctw-tl-paper rect { fill: var(--ctw-bg); stroke: var(--ctw-line); }
+  .ctw-tl-paper line { stroke: var(--ctw-muted); stroke-width: 1.6; stroke-linecap: round; opacity: 0.6; }
+  .ctw-tl-thin { fill: none; stroke: #a3aab8; stroke-width: 1.6; }
+  .ctw-tl-in path { fill: none; stroke: url(#ctw-tl-gen); stroke-width: 2; opacity: 0.9; }
+  .ctw-tl-thick { fill: none; stroke: #9c3a1c; stroke-width: 3; }
+  .ctw-tl-pl { fill: var(--ctw-panel); stroke: var(--ctw-line); }
+  .ctw-tl-gm { fill: #9c3a1c; }
+  .ctw-tools .ctw-tl-node { font-size: 12.5px; fill: var(--ctw-ink); }
+  .ctw-tools .ctw-tl-node-gm { fill: #ffffff; font-weight: 600; }
+  .ctw-tools .ctw-tl-out { font-size: 12.5px; fill: var(--ctw-ink); }
+  .ctw-tools .ctw-tl-score { font-size: 13px; font-weight: 600; fill: #a3aab8; font-variant-numeric: tabular-nums; }
+  .ctw-tools .ctw-tl-score-gm { fill: #9c3a1c; font-size: 15px; }
+  html[data-theme='dark'] .ctw-tools .ctw-tl-score-gm { fill: #ffb08a; }
+
+  /* A link to the appendix shows its figure in place */
+  d-article a.ctw-xref { color: var(--ctw-accent-text); text-decoration: none; border-bottom: 1px dotted currentColor; }
+  .ctw-peek { position: fixed; z-index: 1000; width: min(640px, 92vw); max-height: 72vh; overflow: auto; padding: 14px 16px;
+    background: var(--global-bg-color, #fff); border: 1px solid var(--ctw-line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    opacity: 0; pointer-events: none; transition: opacity 0.12s;
+    --ctw-ink: #1d2433; --ctw-body: #3c4454; --ctw-muted: #6b7385; --ctw-line: #d9dde4; --ctw-panel: #f6f7f9; --ctw-bg: #ffffff; }
+  html[data-theme='dark'] .ctw-peek { --ctw-ink: #eef0f4; --ctw-body: #cdd2db; --ctw-muted: #9aa2b2; --ctw-line: #3a404c; --ctw-panel: #20242c; --ctw-bg: #1c1c1d; }
+  .ctw-peek.on { opacity: 1; pointer-events: auto; }
+  .ctw-peek figure { margin: 0; }
+  .ctw-peek figcaption { color: var(--ctw-muted); font-size: 0.8rem; margin-top: 6px; }
+
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }
@@ -238,11 +267,13 @@ A calculator multiplies without error, and models will keep using one. Still we 
 
 Principles come from compression. Tycho Brahe recorded decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, which said where any planet would be on any night. A short description cannot list every case, so it has to find the rule.
 
+{% include compressing-the-world/kepler.html %}
+
 Principles also combine. A falling apple and the orbiting Moon follow one law, and Newton's one description is shorter than two. A kitchen and a protein share their geometry the same way.
 
 {% include compressing-the-world/one-grammar.html %}
 
-Two kinds of tools differ here. A calculator runs exact rules, and a model will keep calling it, as people do. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model ([earlier post]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})). On structure, AlphaFold is still ahead, for now.
+Two kinds of tools differ here. A calculator runs exact rules, and a model will keep calling it, as people do. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
 
 The same holds for space. A model that holds 3D geometry itself can act in it, where no robot could call a tool for every movement.
 
@@ -257,3 +288,11 @@ So how much of the world a model can compress is no longer set by how much histo
 In biology the flow is slow: simulations answer in hours, labs in weeks or months. And which language to train in is open. Train a model on a language built for structure, and does it learn structure, or only the language?
 
 At the far end of the spectrum there are no records left. There the world has to answer.
+
+## Appendix
+
+### A general model against protein language models {#appendix-protein-lms}
+
+{% include compressing-the-world/general-vs-protein-lm.html %}
+
+{% include compressing-the-world/peek.html %}

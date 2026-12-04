@@ -60,7 +60,10 @@ _styles: |
   .ctw-axis-line { flex: 1; height: 6px; border-radius: 3px; font-size: 0; position: relative;
     background: linear-gradient(90deg, var(--ctw-ink), var(--ctw-accent)); opacity: 0.85; }
   .ctw-axis-line::after { content: ""; position: absolute; right: -9px; top: -5px; border-left: 11px solid var(--ctw-accent); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
-  .ctw-cards { display: grid; grid-template-columns: 0.45fr 0.95fr 1.8fr 1.5fr; gap: 26px; align-items: center; padding: 18px 0; }
+  .ctw-cards { display: grid; grid-template-columns: 0.45fr 0.95fr 1.8fr 1.5fr; column-gap: 26px; row-gap: 0; align-items: stretch; }
+  .ctw-card { padding: 18px 0; justify-content: center; }
+  .ctw-card.ctw-p { border-top: 1px solid var(--ctw-line); }
+  .ctw-axis-mobile { display: none; }
   .ctw-card { display: flex; flex-direction: column; min-width: 0; }
   .ctw-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); margin-bottom: 6px; }
   .ctw-card-body { display: flex; align-items: center; color: var(--ctw-ink); }
@@ -75,7 +78,6 @@ _styles: |
   .ctw-line.on b { color: var(--ctw-accent-text); }
   .ctw-scan canvas { width: 100%; height: 190px; cursor: grab; touch-action: none; }
   .ctw-scan canvas:active { cursor: grabbing; }
-  .ctw-cards-protein { border-top: 1px solid var(--ctw-line); }
   .ctw-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
   .ctw-pdb { background: var(--ctw-panel); border-radius: 6px; padding: 10px 10px !important; display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
   .ctw-pdb b { color: var(--ctw-ink); font-weight: 600; }
@@ -83,10 +85,14 @@ _styles: |
   .ctw-density-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
   .ctw-world { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 0.86rem; color: var(--ctw-muted); text-align: center; }
   @media (max-width: 760px) {
-    .ctw-cards { grid-template-columns: 1fr 1fr; }
-    .ctw-card:nth-child(3), .ctw-card:nth-child(4) { grid-column: span 2; }
-    .ctw-cards { gap: 16px; }
-    .ctw-axis-end small { display: none; }
+    .ctw-cards { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 16px; align-items: start; }
+    .ctw-card, .ctw-card.ctw-p { border-top: 1px solid var(--ctw-line); padding: 12px 0; }
+    .ctw-axis { display: none; }
+    .ctw-axis-mobile { display: block; font-size: 0.74rem; color: var(--ctw-muted); margin-bottom: 4px; }
+    .ctw-scan canvas { height: 150px; }
+    .ctw-density { height: 150px; }
+    .ctw-scene { font-size: 0.5rem; }
+    .ctw-pdb { font-size: 0.42rem; }
   }
 
   /* Figure 2: turn a protein, the prediction stays */

@@ -192,15 +192,16 @@ _styles: |
   .ctw-peek figure { margin: 0; }
   .ctw-peek figcaption { color: var(--ctw-muted); font-size: 0.8rem; margin-top: 6px; }
 
-  /* Figure: separate models, one general model */
-  .ctw-fd { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-fd .g-aa { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; fill: var(--ctw-ink); }
-  .ctw-fd .g-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; letter-spacing: 1px; fill: var(--ctw-ink); }
-  .ctw-fd .g-model { fill: var(--ctw-panel); stroke: var(--ctw-line); stroke-width: 1.2; }
-  .ctw-fd .g-model-gm { fill: var(--ctw-accent-soft); stroke: var(--ctw-accent); stroke-opacity: 0.6; }
-  .ctw-fd .g-mname { font-size: 12px; fill: var(--ctw-body); }
-  .ctw-fd .g-mname-gm { font-size: 13px; font-weight: 600; fill: var(--ctw-accent-text); }
-  .ctw-fd .g-shared { font-size: 12.5px; fill: var(--ctw-accent-text); font-weight: 600; font-style: italic; }
+  /* Figure: specialist models, one general model */
+  .ctw-sp { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-sp .sp-name { font-size: 10.5px; fill: var(--ctw-muted); letter-spacing: 0.01em; }
+  .ctw-sp .sp-own { stroke: var(--ctw-muted); stroke-width: 1; }
+  .ctw-sp .sp-hair { stroke: var(--ctw-line); stroke-width: 1; }
+  .ctw-sp .sp-shared { font-size: 10.5px; font-style: italic; fill: var(--ctw-accent-text); }
+  .ctw-sp .sp-desc { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 11.5px; fill: var(--ctw-ink); }
+  .ctw-sp .sp-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.6px; fill: var(--ctw-ink); }
+  .ctw-sp .sp-gm { stroke: var(--ctw-accent); stroke-width: 1.4; }
+  .ctw-sp .sp-gmname { font-size: 10.5px; fill: var(--ctw-accent-text); letter-spacing: 0.01em; }
 
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

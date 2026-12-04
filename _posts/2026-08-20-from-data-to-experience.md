@@ -182,7 +182,7 @@ Interaction removes both limits. An agent can act on the world and get the answe
 
 This is a loop. Every record came from a tool that ran earlier, where someone chose to look: the PDB from diffractometers and microscopes. Interaction is a tool that runs now, on a question the model chooses. What comes back can be compressed into the model, and the model can then aim the next tool.
 
-Biology is next, and slower. Simulations and labs answer too, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
+In biology the loop is slow. Simulations and labs answer, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
 
 ## Coda
 

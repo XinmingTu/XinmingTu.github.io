@@ -51,14 +51,14 @@ _styles: |
   .ctw-axis { display: flex; align-items: center; gap: 10px; color: var(--ctw-muted); font-size: 0.78rem; margin-bottom: 10px; }
   .ctw-axis-line { flex: 1; height: 1px; background: var(--ctw-line); position: relative; }
   .ctw-axis-line::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--ctw-line); border-right: 0; }
-  .ctw-cards { display: grid; grid-template-columns: 0.62fr 1fr 1.75fr 1.75fr; gap: 10px; }
-  .ctw-card { display: flex; flex-direction: column; border: 1px solid var(--ctw-line); border-radius: 8px; background: var(--ctw-bg); padding: 10px 11px 8px; min-width: 0; }
-  .ctw-card-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-bottom: 8px; }
-  .ctw-card-body { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 170px; color: var(--ctw-ink); }
-  .ctw-card-size { font-size: 0.76rem; color: var(--ctw-accent-text); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .ctw-cards { display: grid; grid-template-columns: 0.45fr 0.95fr 1.8fr 1.5fr; gap: 26px; align-items: center; padding: 18px 0; }
+  .ctw-card { display: flex; flex-direction: column; min-width: 0; }
+  .ctw-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); margin-bottom: 6px; }
+  .ctw-card-body { display: flex; align-items: center; color: var(--ctw-ink); }
+  .ctw-card-size { font-size: 0.74rem; color: var(--ctw-accent-text); margin-top: 6px; font-variant-numeric: tabular-nums; }
   .ctw-word { font-family: "Source Serif 4", Charter, Georgia, serif; font-size: 1.35rem; font-style: italic; }
   .ctw-sentence { font-family: "Source Serif 4", Charter, Georgia, serif; font-size: 0.86rem; line-height: 1.5; text-align: left; }
-  .ctw-scene { flex-direction: column; align-items: stretch; justify-content: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; line-height: 1.85; white-space: pre; overflow: hidden; }
+  .ctw-scene { background: var(--ctw-panel); border-radius: 6px; padding: 10px 8px; flex-direction: column; align-items: stretch; justify-content: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; line-height: 1.85; white-space: pre; overflow: hidden; }
   .ctw-line { cursor: default; border-radius: 3px; padding: 0 4px; color: var(--ctw-body); transition: background 0.12s; }
   .ctw-line b { color: var(--ctw-ink); font-weight: 600; }
   .ctw-line.ctw-child { padding-left: 16px; }
@@ -66,17 +66,17 @@ _styles: |
   .ctw-line.on b { color: var(--ctw-accent-text); }
   .ctw-scan canvas { width: 100%; height: 190px; cursor: grab; touch-action: none; }
   .ctw-scan canvas:active { cursor: grabbing; }
-  .ctw-cards-protein { margin-top: 10px; }
+  .ctw-cards-protein { border-top: 1px solid var(--ctw-line); }
   .ctw-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
-  .ctw-pdb { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
+  .ctw-pdb { background: var(--ctw-panel); border-radius: 6px; padding: 10px 10px !important; display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
   .ctw-pdb b { color: var(--ctw-ink); font-weight: 600; }
-  .ctw-density { position: relative; min-height: 190px; }
+  .ctw-density { position: relative; height: 190px; }
   .ctw-density-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
   .ctw-world { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 0.86rem; color: var(--ctw-muted); text-align: center; }
   @media (max-width: 760px) {
     .ctw-cards { grid-template-columns: 1fr 1fr; }
     .ctw-card:nth-child(3), .ctw-card:nth-child(4) { grid-column: span 2; }
-    .ctw-card-body { min-height: 90px; }
+    .ctw-cards { gap: 16px; }
     .ctw-axis { display: none; }
   }
 

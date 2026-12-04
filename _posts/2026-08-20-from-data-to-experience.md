@@ -126,7 +126,7 @@ _styles: |
 ---
 
 <div class="ctw-lede" markdown="1">
-Language models are said to learn language. But language is only one way to describe the world. Descriptions run from a single word to a raw measurement, and each step along that line keeps more of the world and compresses it less. Pretraining compresses whatever text it sees, and it has been moving along this line. How far it has got decides what a model knows.
+Language models are said to learn language. But language is only one way to describe the world. Descriptions run from a single word to a raw measurement, and each step along that line keeps more of the world and compresses it less. Pretraining compresses whatever text it sees, and it has been moving along this line, now as far as protein structure. This matters because compression is how a model comes to understand. And past what has been recorded, more has to come from acting on the world.
 </div>
 
 ## A spectrum of descriptions
@@ -163,7 +163,7 @@ Put together, the picture is uneven. Scene files and PDB files sit at the same p
 
 ## Why compress more?
 
-AlphaFold already predicts protein structures better than any language model. Models will keep using it, as they use calculators and code. So why should a model also compress structure itself?
+So the latest Claude models can read a PDB file. Does that matter? AlphaFold already predicts structures better than any language model, and models will keep using it, as they use calculators and code. Why should a model also compress structure itself?
 
 Because compression is how understanding is learned. Tycho Brahe had the best instruments of his time and decades of planetary positions. His tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, and the laws said where any planet would be on any night. They were shorter than the records and reached cases the records never held. That is what understanding is: rules that carry to cases you have not seen. Compression pushes toward such rules, because a short description cannot list every case.
 
@@ -184,6 +184,4 @@ This is a loop. Every record came from a tool that ran earlier, where someone ch
 
 In biology the loop is slow. Simulations and labs answer, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
 
-## Coda
-
-Language models began by compressing what people had already compressed. They have moved right, through code, to data like PDB, and in places they now find the structure themselves. At the far end there are no records left. There the world has to answer.
+At the far end of the spectrum there are no records left. There the world has to answer.

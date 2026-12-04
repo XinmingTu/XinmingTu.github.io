@@ -223,6 +223,14 @@ _styles: |
   .ctw-nogl { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .ctw-nogl img { max-width: 70%; max-height: 85%; }
 
+  /* Expandable notes */
+  d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
+  d-article details.ctw-note summary { cursor: pointer; color: var(--ctw-muted); font-size: 0.88rem; list-style: none; }
+  d-article details.ctw-note summary::-webkit-details-marker { display: none; }
+  d-article details.ctw-note summary::before { content: "+ "; color: var(--ctw-accent-text); font-weight: 600; }
+  d-article details.ctw-note[open] summary::before { content: "− "; }
+  d-article details.ctw-note p { font-size: 0.92rem; line-height: 1.6; margin: 0.5rem 0 0.2rem; }
+
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }
@@ -294,7 +302,21 @@ What a model can understand is bounded by what it has seen. Compression finds on
 
 So the first step is to use what already exists, and there is far more of it than language. UniProt holds about a billion distinct protein sequences<d-cite key="uniprot2026rel"></d-cite>. The Sequence Read Archive holds more than fifty petabases of raw sequencing<d-cite key="chikhi2024logan"></d-cite>. The PDB holds 264,000 measured structures, and AlphaFold has predicted 214 million more<d-cite key="varadi2024afdb"></d-cite>. Add genomes, 3D scenes, point clouds and the output of every instrument. All of it describes the world, all of it can be written as text, and most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 
+<details class="ctw-note" markdown="1">
+<summary>Note: the raw data is messier</summary>
+
+Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. It takes more data, and more care.
+
+</details>
+
 Records are still finite. They grow only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure, for their own questions. Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and they show cause, not only correlation. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to every other domain. The more a model understands, the better its next question.
+
+<details class="ctw-note" markdown="1">
+<summary>Note: why not generate more data?</summary>
+
+A model can write new examples, and tools such as AlphaFold or a simulator can produce many more. They help a model use what is already known: a predicted structure carries what AlphaFold learned. They add nothing the model or the tool did not already hold. Only the world can say something new.
+
+</details>
 
 In code and mathematics this loop already runs: the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, which question to ask matters most, and that comes from understanding.
 

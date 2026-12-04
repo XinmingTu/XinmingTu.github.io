@@ -100,18 +100,12 @@ _styles: |
   .ctw-rot-stats span { font-size: 0.74rem; color: var(--ctw-muted); }
   @media (max-width: 760px) { .ctw-rot { grid-template-columns: 1fr; } .ctw-rot-view { min-height: 260px; } }
 
-  /* Figure 3: where compression stops */
-  .ctw-reach { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-reach text { font-size: 13px; }
-  .ctw-reach .ctw-t-ink { fill: var(--ctw-ink); }
-  .ctw-reach .ctw-t-muted { fill: var(--ctw-muted); font-size: 12px; }
-  .ctw-reach .ctw-t-small { fill: var(--ctw-muted); font-size: 11.5px; }
-  .ctw-reach .ctw-t-accent { fill: var(--ctw-accent-text); font-size: 12px; }
-  .ctw-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
-  .ctw-stats div { background: var(--ctw-panel); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
-  .ctw-stats b { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); }
-  .ctw-stats span { font-size: 1.15rem; font-weight: 600; color: var(--ctw-ink); }
-  .ctw-stats small { font-size: 0.78rem; color: var(--ctw-muted); line-height: 1.35; }
+  /* Figure 3: through tools, or inside the model */
+  .ctw-inside { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-inside text { font-size: 13px; fill: var(--ctw-ink); }
+  .ctw-inside .ctw-t-head { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; fill: var(--ctw-muted); }
+  .ctw-inside .ctw-t-note { font-size: 12px; fill: var(--ctw-muted); }
+  .ctw-inside .ctw-t-small { font-size: 11px; fill: var(--ctw-muted); }
 
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -164,19 +158,19 @@ Some text was never written by people. A protein sequence was written by evoluti
 
 The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative, where copying the relative does as well; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
-## Where compression stops
+## Why compress more?
 
-A model can know an answer, work it out, or look it up. Which one it needs depends on where the problem sits and how far the model's compression reaches.
+A model can know an answer, work it out, or look it up. Fable places the next residue with no reasoning: it knows. Most models never learned PDB, but write a protein complex the way three.js writes a scene, as a hierarchy of frames, and they can reason their way to docking it. GPT-6.2 Sol goes from 30% to 82% correct, reading about a fifth of the tokens. With tools, agents fold proteins using their own code and search. On [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), Fable scores 57 and Gemini 55 (GDT on CASP16); AlphaFold 3 scores 85.
 
-**Knowing** means the compression already covers the problem. The answer comes with no reasoning, as the next residue does for Fable.
+The further from knowing, the more models get there. Two models know PDB. Most can dock a complex written as a scene. With tools, agents from every lab come out close. So why compress more, if a model can call a tool?
 
-**Reasoning** means moving the problem left, into a description the model already compresses well. Most models never learned PDB, but all of them learned 3D scenes from code. Write a protein complex the way three.js writes a scene, as a hierarchy of frames, and docking it becomes moving one object in a scene. GPT-6.2 Sol goes from 30% to 82% correct, reading about a fifth of the tokens. The rewrite makes the problem easier to reason about. It does not make the model know more.
+Because hard questions are not answered in one lookup. Take a mutation in a protein. Whether it matters depends on evolution (is this position conserved?), chemistry (what does the new side chain do?) and structure (what does it touch?). Working it out means going back and forth: the structure shows a contact, the chemistry says the mutation would break it, evolution says the position varies anyway, so back to the structure for what else holds it.
 
-**Tools** mean handing the problem to something else: code, a database, a solver. On [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), agents fold proteins with their own code and search. Fable scores 57 and Gemini 55 (GDT on CASP16); AlphaFold 3 scores 85.
+Through tools, each of those moves is a round trip. The model has to know which tool to call and what to ask, and each answer comes back as text holding only what was asked. When the knowledge is in the model, the moves happen in one space. Evolution, chemistry and structure sit side by side, and the reasoning can combine and revisit them as often as it needs.
 
-{% include compressing-the-world/reach.html %}
+{% include compressing-the-world/inside.html %}
 
-The further from knowing, the more models get there. Two models know PDB. Most can dock a complex once it is written as a scene. With tools, agents from every lab fold proteins about equally well. Tools and rewriting are open to every model. What sets models apart is how far their compression reaches.
+Knowing also makes the other two better. Reasoning works on what the model knows: the scene format makes docking easier to reason about, but gives the model nothing new to reason with. A tool is only as good as the questions put to it, and only a model that knows what a plausible answer looks like can tell when a tool is wrong. Tools are open to every model. How well a model uses them depends on what it knows. Our experiments do not test this directly; it is an argument, not a result.
 
 This is not what "intrinsic" usually means. OpenAI calls GPT-6's protein design [intrinsic](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) because it needs no specialised biology model, only reasoning and general coding tools. By that measure it docks small molecules well, 93% on PoseBusters. Asked to predict a structure from its sequence, it reaches a TM-score of 0.26, against 0.93 for ESMFold2. The first is a model using tools. The second is what it knows.
 

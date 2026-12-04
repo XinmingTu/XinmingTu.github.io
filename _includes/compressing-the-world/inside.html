@@ -1,0 +1,54 @@
+<figure class="ctw-figure ctw-wide" markdown="0">
+  <svg class="ctw-inside" viewBox="0 0 740 320" role="img" aria-label="Left: a model reaches evolution, chemistry and structure through three separate tools, each a round trip of a question out and text back. Right: the three kinds of knowledge overlap inside the model, and a reasoning path loops through all three.">
+    <defs>
+      <marker id="ctw-in-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5" style="fill:none;stroke:context-stroke;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></marker>
+      <marker id="ctw-in-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" style="fill:none;stroke:var(--ctw-muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></marker>
+      <marker id="ctw-in-arr-hot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" style="fill:none;stroke:var(--ctw-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></marker>
+    </defs>
+
+    <!-- Left: through tools -->
+    <text x="20" y="24" class="ctw-t-head">THROUGH TOOLS</text>
+    <rect x="20" y="124" width="92" height="56" rx="8" style="fill:var(--ctw-ink)"/>
+    <text x="66" y="157" text-anchor="middle" style="fill:var(--ctw-bg);font-weight:600">model</text>
+    <g>
+      <rect x="232" y="48" width="120" height="50" rx="8" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
+      <text x="292" y="70" text-anchor="middle">evolution</text><text x="292" y="87" text-anchor="middle" class="ctw-t-small">alignment search</text>
+      <rect x="232" y="127" width="120" height="50" rx="8" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
+      <text x="292" y="149" text-anchor="middle">chemistry</text><text x="292" y="166" text-anchor="middle" class="ctw-t-small">property lookup</text>
+      <rect x="232" y="206" width="120" height="50" rx="8" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
+      <text x="292" y="228" text-anchor="middle">structure</text><text x="292" y="245" text-anchor="middle" class="ctw-t-small">structure predictor</text>
+    </g>
+    <g style="fill:none;stroke-width:1.4">
+      <path d="M114,140 L228,68" style="stroke:var(--ctw-muted)" marker-end="url(#ctw-in-arr-ink)"/>
+      <path d="M228,82 L116,150" style="stroke:var(--ctw-accent)" marker-end="url(#ctw-in-arr-hot)"/>
+      <path d="M114,147 L228,147" style="stroke:var(--ctw-muted)" marker-end="url(#ctw-in-arr-ink)"/>
+      <path d="M228,158 L116,158" style="stroke:var(--ctw-accent)" marker-end="url(#ctw-in-arr-hot)"/>
+      <path d="M114,155 L228,222" style="stroke:var(--ctw-muted)" marker-end="url(#ctw-in-arr-ink)"/>
+      <path d="M228,236 L116,165" style="stroke:var(--ctw-accent)" marker-end="url(#ctw-in-arr-hot)"/>
+    </g>
+    <text x="150" y="88" class="ctw-t-small" transform="rotate(-32 150 88)">ask</text>
+    <text x="176" y="112" class="ctw-t-small" style="fill:var(--ctw-accent-text)" transform="rotate(-32 176 112)">text back</text>
+    <text x="20" y="288" class="ctw-t-note">Each move is a round trip,</text>
+    <text x="20" y="306" class="ctw-t-note">and each answer holds only what was asked.</text>
+
+    <line x1="384" y1="20" x2="384" y2="300" style="stroke:var(--ctw-line)"/>
+
+    <!-- Right: inside the model -->
+    <text x="408" y="24" class="ctw-t-head">INSIDE THE MODEL</text>
+    <rect x="408" y="40" width="312" height="226" rx="12" style="fill:none;stroke:var(--ctw-ink);stroke-width:1.5"/>
+    <text x="704" y="60" text-anchor="end" style="font-weight:600">model</text>
+    <g style="fill:var(--ctw-accent-soft);fill-opacity:0.55;stroke:var(--ctw-line);stroke-width:1.2">
+      <circle cx="516" cy="126" r="62"/>
+      <circle cx="616" cy="126" r="62"/>
+      <circle cx="566" cy="196" r="58"/>
+    </g>
+    <text x="490" y="104" text-anchor="middle">evolution</text>
+    <text x="644" y="104" text-anchor="middle">chemistry</text>
+    <text x="566" y="238" text-anchor="middle">structure</text>
+    <path d="M500,140 C520,90 600,80 630,128 C655,170 610,215 570,200 C530,186 540,140 585,150 C625,160 600,212 552,214 C510,216 488,182 520,160"
+          style="fill:none;stroke:var(--ctw-accent);stroke-width:2" marker-end="url(#ctw-in-arr-hot)"/>
+    <text x="408" y="288" class="ctw-t-note">Reasoning moves back and forth in one space,</text>
+    <text x="408" y="306" class="ctw-t-note">and knows what to ask a tool and when it is wrong.</text>
+  </svg>
+  <figcaption>The same question, answered two ways. Hard questions need several passes between kinds of knowledge.</figcaption>
+</figure>

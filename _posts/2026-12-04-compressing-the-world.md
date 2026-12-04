@@ -135,9 +135,53 @@ _styles: |
   .ctw-gen-marks line { stroke: var(--ctw-ink); stroke-width: 1.2; }
   .ctw-gen-marks text { font-size: 12px; fill: var(--ctw-ink); }
   .ctw-gen-marks g.now text { font-weight: 600; }
+  .ctw-gen-domain { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ctw-muted); margin: 2px 0 -6px 40px; }
+  .ctw-gen .ctw-gen-sent { font-family: "Source Serif 4", Charter, Georgia, serif; font-size: 12px; font-style: italic; fill: var(--ctw-ink); }
+  .ctw-gen-gpt.on circle { stroke: #33333b; }
+  html[data-theme='dark'] .ctw-gen-gpt.on circle { stroke: #d4d4dc; }
+  .ctw-gen-marks-static line { stroke: var(--ctw-ink); stroke-width: 1.2; }
+  .ctw-gen-marks-static text { font-size: 12px; font-weight: 600; fill: var(--ctw-ink); }
   .ctw-gen-pick { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
   .ctw-gen-pick button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.76rem; cursor: pointer; }
   .ctw-gen-pick button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
+
+  /* Figure: Kepler compresses Tycho */
+  .ctw-kp svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-kp-earth { fill: none; stroke: var(--ctw-line); stroke-dasharray: 2 4; }
+  .ctw-kp-sun { fill: #e8b04a; }
+  .ctw-kp-obs { fill: var(--ctw-ink); opacity: 0.75; }
+  .ctw-kp-law { fill: none; stroke: var(--ctw-accent); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-in-out; }
+  .ctw-kp.on .ctw-kp-law { stroke-dashoffset: 0; }
+  .ctw-kp-lawkey { stroke: var(--ctw-accent); stroke-width: 2; }
+  .ctw-kp-obsg { transition: opacity 0.8s; }
+  .ctw-kp.on .ctw-kp-obsg { opacity: 0.35; }
+  .ctw-kp-now { opacity: 0; transition: opacity 0.6s 1.4s; }
+  .ctw-kp.on .ctw-kp-now { opacity: 1; }
+  .ctw-kp-tonight { fill: var(--ctw-accent); stroke: var(--ctw-bg); stroke-width: 2; }
+  .ctw-kp .ctw-kp-small { font-size: 11.5px; fill: var(--ctw-muted); }
+  .ctw-kp .ctw-kp-label { font-size: 12.5px; fill: var(--ctw-accent-text); font-weight: 600; }
+  .ctw-kp-key text { font-size: 12px; fill: var(--ctw-body); }
+  .ctw-kp-bar { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .ctw-kp-btn { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 3px 14px; font-size: 0.8rem; cursor: pointer; }
+  .ctw-kp.on .ctw-kp-btn { border-color: var(--ctw-accent); color: var(--ctw-accent-text); background: var(--ctw-accent-soft); }
+  .ctw-kp-note { font-size: 0.82rem; color: var(--ctw-body); }
+
+  /* Figure: a general model against protein language models */
+  .ctw-lm { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-lm-grid { stroke: var(--ctw-line); stroke-width: 1; }
+  .ctw-lm .ctw-lm-tick, .ctw-lm .ctw-lm-axis { font-size: 11.5px; fill: var(--ctw-muted); }
+  .ctw-lm .ctw-lm-name { font-size: 12.5px; fill: var(--ctw-body); }
+  .ctw-lm .ctw-lm-name.c1, .ctw-lm .ctw-lm-name.c2 { fill: var(--ctw-ink); font-weight: 600; }
+  .ctw-lm-stem { stroke-width: 2.5; stroke-linecap: round; }
+  .ctw-lm-stem.p { stroke: var(--ctw-line); } .ctw-lm-stem.c1 { stroke: #9c3a1c; opacity: 0.35; } .ctw-lm-stem.c2 { stroke: #d97757; opacity: 0.35; }
+  .ctw-lm-dot.p { fill: #a3aab8; } .ctw-lm-dot.c1 { fill: #9c3a1c; } .ctw-lm-dot.c2 { fill: #d97757; }
+  .ctw-lm .ctw-lm-val { font-size: 12px; fill: var(--ctw-muted); font-variant-numeric: tabular-nums; }
+  .ctw-lm .ctw-lm-val.c1 { fill: #9c3a1c; font-weight: 700; } .ctw-lm .ctw-lm-val.c2 { fill: #d97757; font-weight: 600; }
+  html[data-theme='dark'] .ctw-lm .ctw-lm-val.c1 { fill: #ffb08a; } html[data-theme='dark'] .ctw-lm-dot.c1 { fill: #ffb08a; } html[data-theme='dark'] .ctw-lm-stem.c1 { stroke: #ffb08a; }
+  .ctw-lm-key { display: flex; justify-content: center; gap: 18px; font-size: 0.8rem; color: var(--ctw-muted); margin-top: 2px; }
+  .ctw-lm-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .ctw-lm-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .ctw-lm-key i.c1 { background: #d97757; } .ctw-lm-key i.p { background: #a3aab8; }
 
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -190,7 +234,7 @@ The compression has limits. It covers local geometry. Asked for a whole chain, F
 
 So the latest Claude models can read a PDB file. Does that matter, when AlphaFold predicts structures better?
 
-A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: to know when a problem calls for it, what the answer should roughly be, and how it fits with everything else it knows. A tool executes. Understanding holds the principle.
+A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties are not only about multiplication. Algebra, physics and every problem that scales are built on them. A tool executes. Understanding holds the principle, and the principle carries to everything built on it.
 
 Principles come from compression. Tycho Brahe recorded decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, which said where any planet would be on any night. A short description cannot list every case, so it has to find the rule.
 

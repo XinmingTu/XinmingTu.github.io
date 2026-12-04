@@ -175,13 +175,12 @@ AlphaFold is a Kepler for protein structure: excellent laws for one domain. A to
 
 ## Where more comes from
 
-Everything so far was compressed from records: text, code and data that someone chose to write down. Records have two limits. They cover what people chose to measure, so a model trained on them knows the world where people looked and guesses elsewhere. And they are fixed. They say what happened, never what would happen if you did something else. Pretraining was interaction all along, with an environment that cannot answer back.
+Everything so far was compressed from records: text, code and data that people wrote down over centuries. Records are a stock. They grew only as fast as people could measure, the PDB by about fifteen thousand structures a year, and they hold what others chose to measure. That is off-policy data: the world's answers to other people's questions. Compress a stock and sooner or later you reach its edge. Pretraining was interaction all along, with an environment that could not answer back.
 
-Interaction removes both limits. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. It can ask where it is least sure, and what comes back is the consequence of its own action, which no record holds.
+Interaction turns the stock into a flow. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. The data keeps coming for as long as the agent keeps acting, and it is on-policy. It lands where the model chose to act, which is where it is least sure and most often wrong. Records rarely contain a model's own mistakes. Interaction shows them to it.
 
+So how much of the world a model can compress is no longer set by how much history has recorded. It is set by how much the model can interact. Each round runs the same way: act on what you understand, let the world answer, compress the answer, and act again with better understanding. Data becomes experience.
 
-This is a loop. Every record came from a tool that ran earlier, where someone chose to look: the PDB from diffractometers and microscopes. Interaction is a tool that runs now, on a question the model chooses. What comes back can be compressed into the model, and the model can then aim the next tool.
-
-In biology the loop is slow. Simulations and labs answer, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
+In biology the flow is slow: simulations answer in hours, labs in weeks or months. And which language to train in is open. Train a model on a language built for structure, and does it learn structure, or only the language?
 
 At the far end of the spectrum there are no records left. There the world has to answer.

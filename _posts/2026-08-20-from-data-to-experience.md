@@ -89,7 +89,7 @@ _styles: |
   .ctw-rot-toggle button:hover { border-color: var(--ctw-accent); }
   .ctw-rot-toggle button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
   .ctw-rot-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-top: 4px; }
-  d-article pre.ctw-rot-text { margin: 0; background: var(--ctw-panel); border-radius: 6px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; line-height: 1.6; color: var(--ctw-body); overflow-x: auto; white-space: pre; }
+  d-article .ctw-rot-text { margin: 0; background: var(--ctw-panel); border-radius: 6px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; line-height: 1.6; color: var(--ctw-body); overflow-x: auto; white-space: pre; }
   .ctw-rot-reply { box-shadow: inset 3px 0 0 var(--ctw-accent); }
   .ctw-xyz { color: var(--ctw-ink); font-weight: 600; border-radius: 2px; }
   .ctw-xyz.flash { animation: ctw-flash 0.9s; }

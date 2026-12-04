@@ -10,12 +10,12 @@
         <button type="button" data-frame="moved">Turned at random</button>
       </div>
       <div class="ctw-rot-label">The end of the file Fable is given</div>
-      <pre class="ctw-rot-text" data-part="ctx"></pre>
+      <div class="ctw-rot-text" data-part="ctx">&nbsp;</div>
       <div class="ctw-rot-label">What Fable writes next</div>
-      <pre class="ctw-rot-text ctw-rot-reply" data-part="reply"></pre>
+      <div class="ctw-rot-text ctw-rot-reply" data-part="reply">&nbsp;</div>
       <div class="ctw-rot-stats">
-        <div><b data-part="err"></b><span>Fable's error</span></div>
-        <div><b data-part="knn"></b><span>closest known fragment</span></div>
+        <div><b data-part="err">&nbsp;</b><span>Fable's error</span></div>
+        <div><b data-part="knn">&nbsp;</b><span>closest known fragment</span></div>
         <div><b>0</b><span>reasoning tokens</span></div>
       </div>
     </div>
@@ -50,13 +50,14 @@
     const model = viewer.addModel(D.pdb_text, "pdb");
     const K = D.k;
     const v = (p) => ({ x: p[0], y: p[1], z: p[2] });
-    let shapes = [];
+    let shapes = [], labels = [];
     const paint = () => {
       viewer.setBackgroundColor(col("--ctw-bg", "#ffffff"), 1);
       const grey = col("--ctw-cartoon", "#c5cbd6"), ink = col("--ctw-ink", "#1d2433"), hot = col("--ctw-accent", "#d97757");
       viewer.setStyle({}, { cartoon: { color: grey, thickness: 0.4, opacity: 0.95 } });
       viewer.setStyle({ resi: [`${K - 6}-${K}`] }, { cartoon: { color: col("--ctw-cartoon-end", "#8b93a3") } });
       shapes.forEach((s) => viewer.removeShape(s)); shapes = [];
+      labels.forEach((l) => viewer.removeLabel(l)); labels = [];
       const lastC = model.selectedAtoms({ resi: K, atom: "C" })[0];
       const res = (atoms, color, alpha) => {
         let prev = lastC ? { x: lastC.x, y: lastC.y, z: lastC.z } : v(atoms[0]);
@@ -68,12 +69,14 @@
       };
       res(D.true_next, ink, 0.35);
       res(D.frames[frame].pred_next, hot, 1);
+      const ca = D.frames[frame].pred_next[1];
+      labels.push(viewer.addLabel("residue " + (K + 1), { position: v(ca), backgroundColor: hot, backgroundOpacity: 0.92, fontColor: "#ffffff", fontSize: 12, borderRadius: 4, inFront: true, alignment: "bottomLeft", screenOffset: { x: 10, y: -10 } }));
       viewer.render();
     };
     viewer.resize();
     paint();
-    viewer.zoomTo();
-    viewer.zoom(0.95);
+    viewer.zoomTo({ resi: [`${K - 10}-${K}`] });
+    viewer.zoom(0.55);
     viewer.render();
 
     const go = (fr) => {

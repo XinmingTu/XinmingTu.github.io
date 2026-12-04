@@ -114,6 +114,31 @@ _styles: |
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
   @media (max-width: 700px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
 
+  /* Figure: generations moving right */
+  .ctw-gen svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-gen-track { fill: var(--ctw-panel); }
+  .ctw-gen-st circle { fill: var(--ctw-bg); stroke: var(--ctw-line); stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
+  .ctw-gen-st.on circle { fill: #ffffff; stroke: #9c3a1c; }
+  .ctw-gen-st > text, .ctw-gen-st > g, .ctw-gen-st > image { transition: opacity 0.4s; opacity: 0.3; }
+  .ctw-gen-st.on > text, .ctw-gen-st.on > g, .ctw-gen-st.on > image { opacity: 1; }
+  .ctw-gen-st > text.ctw-gen-lab { opacity: 1; }
+  .ctw-gen-far circle { stroke-dasharray: 2 2; }
+  .ctw-gen .ctw-gen-lab { font-size: 11.5px; fill: var(--ctw-muted); letter-spacing: 0.02em; }
+  .ctw-gen .ctw-gen-name { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 18px; fill: var(--ctw-ink); }
+  .ctw-gen .ctw-gen-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
+  .ctw-gen .ctw-gen-halo { fill: none; stroke: var(--ctw-bg); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ctw-gen .ctw-gen-chain { fill: none; stroke: var(--ctw-cartoon-end, #6b7385); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ctw-gen .ctw-gen-d0 { fill: #4c7fd9; fill-opacity: 0.1; stroke: #4c7fd9; stroke-width: 1; stroke-opacity: 0.6; }
+  .ctw-gen .ctw-gen-d1 { fill: #4c7fd9; fill-opacity: 0.16; stroke: #4c7fd9; stroke-width: 0.8; stroke-opacity: 0.5; }
+  .ctw-gen-marks g { opacity: 0; transition: opacity 0.4s; }
+  .ctw-gen-marks g.on { opacity: 0.4; } .ctw-gen-marks g.now { opacity: 1; }
+  .ctw-gen-marks line { stroke: var(--ctw-ink); stroke-width: 1.2; }
+  .ctw-gen-marks text { font-size: 12px; fill: var(--ctw-ink); }
+  .ctw-gen-marks g.now text { font-weight: 600; }
+  .ctw-gen-pick { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+  .ctw-gen-pick button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.76rem; cursor: pointer; }
+  .ctw-gen-pick button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
+
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }
@@ -148,6 +173,8 @@ Language came first. From what people wrote, models learned a great deal about t
 Code came next. Code describes things precisely enough for a machine to run, and some of it describes space. From SVG, three.js and Blender scripts, models learned to place, turn and move objects in 3D.
 
 Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. It looks like a table, not a language. Yet Claude Fable 5.2 and Claude Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within 4–6°, with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment. The ability is new: Opus 4.7 to 5 sit at 11–15°.
+
+{% include compressing-the-world/generations.html %}
 
 What they learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. To do that, the model has to discard the frame, which is arbitrary, and keep the shape, which is not. That is compression on the right of the spectrum, done by the model, with no person doing it first.
 

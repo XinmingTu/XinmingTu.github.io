@@ -212,6 +212,16 @@ _styles: |
   .ctw-peek figure { margin: 0; }
   .ctw-peek figcaption { color: var(--ctw-muted); font-size: 0.8rem; margin-top: 6px; }
 
+  /* Figure: separate models, one general model */
+  .ctw-fd { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-fd .g-aa { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; fill: var(--ctw-ink); }
+  .ctw-fd .g-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; letter-spacing: 1px; fill: var(--ctw-ink); }
+  .ctw-fd .g-model { fill: var(--ctw-panel); stroke: var(--ctw-line); stroke-width: 1.2; }
+  .ctw-fd .g-model-gm { fill: var(--ctw-accent-soft); stroke: var(--ctw-accent); stroke-opacity: 0.6; }
+  .ctw-fd .g-mname { font-size: 12px; fill: var(--ctw-body); }
+  .ctw-fd .g-mname-gm { font-size: 13px; font-weight: 600; fill: var(--ctw-accent-text); }
+  .ctw-fd .g-shared { font-size: 12.5px; fill: var(--ctw-accent-text); font-weight: 600; font-style: italic; }
+
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }
@@ -274,6 +284,8 @@ Principles also combine. A falling apple and the orbiting Moon follow one law, a
 {% include compressing-the-world/one-grammar.html %}
 
 Two kinds of tools differ here. A calculator runs exact rules, and a model will keep calling it, as people do. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
+
+{% include compressing-the-world/foundation.html %}
 
 The same holds for space. A model that holds 3D geometry itself can act in it, where no robot could call a tool for every movement.
 

@@ -76,36 +76,34 @@ _styles: |
   }
 
   /* Figure 2: turn a protein, the prediction stays */
-  .ctw-rot { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: stretch; }
-  .ctw-rot-view { position: relative; border: 1px solid var(--ctw-line); border-radius: 8px; min-height: 340px; }
-  .ctw-rot-mol { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; cursor: grab; touch-action: none; }
-  .ctw-rot-legend { pointer-events: none; z-index: 1; position: absolute; left: 8px; bottom: 8px; background: var(--ctw-bg); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; color: var(--ctw-muted); display: flex; align-items: center; gap: 6px; }
-  .ctw-dot-pred, .ctw-dot-true { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .ctw-rot2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ctw-rot2-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ctw-rot2-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .ctw-rot2-head b { color: var(--ctw-ink); font-size: 0.95rem; }
+  .ctw-rot2-err { color: var(--ctw-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ctw-rot2-view { position: relative; height: 300px; border: 1px solid var(--ctw-line); border-radius: 8px; overflow: hidden; }
+  .ctw-rot2-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+  .ctw-rot2-text { background: var(--ctw-panel); border-radius: 6px; padding: 8px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.65; color: var(--ctw-body); white-space: pre; overflow-x: auto; }
+  .ctw-rot2-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-top: 2px; }
+  .ctw-xyz { color: var(--ctw-ink); font-weight: 600; }
+  .ctw-rot2-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.8rem; color: var(--ctw-muted); }
+  .ctw-dot-pred, .ctw-dot-true { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
   .ctw-dot-pred { background: var(--ctw-accent); }
-  .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; }
-  .ctw-rot-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .ctw-rot-toggle { display: flex; gap: 6px; margin-bottom: 4px; }
-  .ctw-rot-toggle button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 4px 14px; font-size: 0.82rem; cursor: pointer; }
-  .ctw-rot-toggle button:hover { border-color: var(--ctw-accent); }
-  .ctw-rot-toggle button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
-  .ctw-rot-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-top: 4px; }
-  d-article .ctw-rot-text { margin: 0; background: var(--ctw-panel); border-radius: 6px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; line-height: 1.6; color: var(--ctw-body); overflow-x: auto; white-space: pre; }
-  .ctw-rot-reply { box-shadow: inset 3px 0 0 var(--ctw-accent); }
-  .ctw-xyz { color: var(--ctw-ink); font-weight: 600; border-radius: 2px; }
-  .ctw-xyz.flash { animation: ctw-flash 0.9s; }
-  .ctw-rot-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-  .ctw-rot-stats div { background: var(--ctw-panel); border-radius: 6px; padding: 6px 10px; display: flex; flex-direction: column; }
-  .ctw-rot-stats b { font-size: 1.1rem; color: var(--ctw-ink); font-variant-numeric: tabular-nums; }
-  .ctw-rot-stats div:first-child b { color: var(--ctw-accent-text); }
-  .ctw-rot-stats span { font-size: 0.74rem; color: var(--ctw-muted); }
-  @media (max-width: 760px) { .ctw-rot { grid-template-columns: 1fr; } .ctw-rot-view { min-height: 260px; } }
+  .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
+  @media (max-width: 700px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
 
-  /* Figure 3: through tools, or inside the model */
-  .ctw-inside { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-inside text { font-size: 13px; fill: var(--ctw-ink); }
-  .ctw-inside .ctw-t-head { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; fill: var(--ctw-muted); }
-  .ctw-inside .ctw-t-note { font-size: 12px; fill: var(--ctw-muted); }
-  .ctw-inside .ctw-t-small { font-size: 11px; fill: var(--ctw-muted); }
+  /* Figure 3: knowing and thinking */
+  .ctw-kt { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+  .ctw-kt svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-kt svg text { font-size: 13px; fill: var(--ctw-ink); }
+  .ctw-kt .ctw-t-axis { font-size: 12px; fill: var(--ctw-muted); }
+  .ctw-kt .ctw-pt { cursor: pointer; }
+  .ctw-kt .ctw-pt circle { transition: r 0.15s; }
+  .ctw-kt .ctw-pt:hover circle, .ctw-kt .ctw-pt.on circle { r: 11; }
+  .ctw-kt-note { border-left: 3px solid var(--ctw-accent); padding: 4px 0 4px 14px; }
+  .ctw-kt-note b { display: block; color: var(--ctw-ink); font-size: 1rem; margin-bottom: 4px; }
+  .ctw-kt-note span { color: var(--ctw-body); font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 700px) { .ctw-kt { grid-template-columns: 1fr; } }
 
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -160,19 +158,19 @@ The compression has limits. It covers local geometry. Asked for a whole chain, F
 
 ## Why compress more?
 
-A model can know an answer, work it out, or look it up. Fable places the next residue with no reasoning: it knows. Most models never learned PDB, but write a protein complex the way three.js writes a scene, as a hierarchy of frames, and they can reason their way to docking it. GPT-6.2 Sol goes from 30% to 82% correct, reading about a fifth of the tokens. With tools, agents fold proteins using their own code and search. On [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), Fable scores 57 and Gemini 55 (GDT on CASP16); AlphaFold 3 scores 85.
+A model can know an answer, work it out, or look it up. Tools are open to every model, and with tools the differences shrink: on [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), agents fold proteins with their own code and search, and Fable scores 57 against Gemini's 55 (GDT on CASP16). So why compress more?
 
-The further from knowing, the more models get there. Two models know PDB. Most can dock a complex written as a scene. With tools, agents from every lab come out close. So why compress more, if a model can call a tool?
+Think of reading a language with a dictionary. You can look up any word. But you look up one word at a time, only the words you think to look up. Speaking the language is not faster lookup. It is a different thing: every word is at hand at once, and you notice what you never thought to ask.
 
-Because hard questions are not answered in one lookup. Take a mutation in a protein. Whether it matters depends on evolution (is this position conserved?), chemistry (what does the new side chain do?) and structure (what does it touch?). Working it out means going back and forth: the structure shows a contact, the chemistry says the mutation would break it, evolution says the position varies anyway, so back to the structure for what else holds it.
+A tool is a dictionary. For protein structure the best one is AlphaFold. It has compressed the PDB and evolution deeply and predicts structures far better than any language model: 85 on the same benchmark. But AlphaFold cannot think. It cannot weigh a structure against the protein's chemistry or history, or decide what to try next. A language model can think, but for most models structure is a foreign language.
 
-Through tools, each of those moves is a round trip. The model has to know which tool to call and what to ask, and each answer comes back as text holding only what was asked. When the knowledge is in the model, the moves happen in one space. Evolution, chemistry and structure sit side by side, and the reasoning can combine and revisit them as often as it needs.
+{% include compressing-the-world/know-think.html %}
 
-{% include compressing-the-world/inside.html %}
+A tool also does not translate. Ask AlphaFold for a structure and you get back a PDB file: data, from the right of the spectrum. Using it means reading it, and most models cannot. Given a complex as PDB, GPT-6.2 Sol docks 30% correctly; rewritten as a scene, in a language it already knows, 82%. Calling a tool does not get around compression. The tool computes; the model still has to understand what comes back.
 
-Knowing also makes the other two better. Reasoning works on what the model knows: the scene format makes docking easier to reason about, but gives the model nothing new to reason with. A tool is only as good as the questions put to it, and only a model that knows what a plausible answer looks like can tell when a tool is wrong. Tools are open to every model. How well a model uses them depends on what it knows. Our experiments do not test this directly; it is an argument, not a result.
+So compressing more is not about getting answers. Tools give answers. It is about how much of the world a model can think in. Our experiments show the reading problem; that a model fluent in structure would also reason better is an argument, not yet a result.
 
-This is not what "intrinsic" usually means. OpenAI calls GPT-6's protein design [intrinsic](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) because it needs no specialised biology model, only reasoning and general coding tools. By that measure it docks small molecules well, 93% on PoseBusters. Asked to predict a structure from its sequence, it reaches a TM-score of 0.26, against 0.93 for ESMFold2. The first is a model using tools. The second is what it knows.
+This is not what "intrinsic" usually means. OpenAI calls GPT-6's protein design [intrinsic](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) because it needs no specialised biology model, only reasoning and general coding tools. By that measure it docks small molecules well, 93% on PoseBusters. Asked to predict a structure from its sequence, it reaches a TM-score of 0.26, against 0.93 for ESMFold2. The first is good use of a dictionary. The second is fluency.
 
 ## Beyond records
 
@@ -183,6 +181,8 @@ Records also differ from consequences. A record is fixed before the model arrive
 {% include compressing-the-world/answer-back.html %}
 
 Agents give models environments that answer. Their traces hold the world's replies to actions, and some of those replies were never recorded anywhere. Training on them compresses consequences, not only records. That is how what a model knows could move past what anyone wrote down.
+
+Mathematics shows where this leads. Models now prove theorems by reasoning alone, with a proof checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers: environments that say whether a proof is right.
 
 Which description to train on is open. Train a model on a language built for structure: does it learn structure, or only the language?
 

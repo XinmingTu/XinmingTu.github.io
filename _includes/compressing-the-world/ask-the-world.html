@@ -1,0 +1,93 @@
+<figure class="ctw-figure" markdown="0">
+  <div class="ctw-ask">
+    <div class="ctw-ask-bar">
+      <span class="ctw-ask-key"><i class="ctw-ask-rec"></i>records: what others measured</span>
+      <span class="ctw-ask-key"><i class="ctw-ask-exp"></i>experiments: what the model chose to ask</span>
+      <button type="button" class="ctw-ask-reset">reset</button>
+    </div>
+    <svg viewBox="0 0 700 280" role="img" aria-label="A hidden curve, the world. Grey records cluster on the left. The model's fit is right there and wrong elsewhere, with a wide band of doubt. Click to run an experiment: the world answers with an orange point and the fit improves.">
+      <defs><clipPath id="ctw-ask-clip"><rect x="40" y="10" width="644" height="236"/></clipPath></defs>
+      <g class="ctw-ask-plot"><desc>chart</desc></g>
+    </svg>
+    <div class="ctw-ask-status">Click anywhere on the chart to run an experiment there.</div>
+  </div>
+  <figcaption>A model fitted to records knows the world where people looked. Run an experiment where it is unsure, and the world answers. The dashed line is the world, hidden from the model.</figcaption>
+</figure>
+
+<script>
+(() => {
+  const init = () => {
+    const root = document.querySelector(".ctw-ask");
+    if (!root) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = root.querySelector("svg"), g = root.querySelector(".ctw-ask-plot");
+    const W = 700, H = 280, L = 40, R = 16, T = 16, B = 34;
+    const X = (x) => L + x * (W - L - R), Y = (y) => T + (1 - (y + 1.6) / 3.2) * (H - T - B);
+
+    // The world: smooth, with a peak nobody has measured.
+    const world = (x) => 0.7 * Math.sin(5 * x) + 1.1 * Math.exp(-Math.pow((x - 0.78) / 0.06, 2)) - 0.3;
+    let seed = 11;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const noise = () => 0.05 * (rand() + rand() + rand() - 1.5);
+    const records0 = Array.from({ length: 14 }, (_, i) => { const x = 0.06 + 0.3 * (i / 13) + 0.01 * rand(); return { x, y: world(x) + noise(), kind: "rec" }; });
+    let pts = records0.slice();
+
+    // Gaussian process: RBF kernel, small noise.
+    const k = (a, b) => 0.6 * Math.exp(-Math.pow(a - b, 2) / (2 * 0.07 * 0.07));
+    const fit = () => {
+      const n = pts.length, K = [];
+      for (let i = 0; i < n; i++) { K.push([]); for (let j = 0; j < n; j++) K[i].push(k(pts[i].x, pts[j].x) + (i === j ? 0.004 : 0)); }
+      const Lc = K.map((r) => r.map(() => 0));          // Cholesky
+      for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+        let s = K[i][j]; for (let q = 0; q < j; q++) s -= Lc[i][q] * Lc[j][q];
+        Lc[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-12)) : s / Lc[j][j];
+      }
+      const solve = (b) => {                              // K^-1 b
+        const z = b.slice(); for (let i = 0; i < n; i++) { for (let q = 0; q < i; q++) z[i] -= Lc[i][q] * z[q]; z[i] /= Lc[i][i]; }
+        for (let i = n - 1; i >= 0; i--) { for (let q = i + 1; q < n; q++) z[i] -= Lc[q][i] * z[q]; z[i] /= Lc[i][i]; }
+        return z;
+      };
+      const alpha = solve(pts.map((p) => p.y));
+      const out = [];
+      for (let s = 0; s <= 140; s++) {
+        const x = s / 140, ks = pts.map((p) => k(x, p.x));
+        const mu = ks.reduce((a, v, i) => a + v * alpha[i], 0);
+        const v = solve(ks), sd = Math.sqrt(Math.max(1e-9, k(x, x) - ks.reduce((a, kv, i) => a + kv * v[i], 0)));
+        out.push({ x, mu, sd });
+      }
+      return out;
+    };
+    const el = (tag, attrs, parent = g) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); parent.appendChild(e); return e; };
+
+    const draw = (fresh) => {
+      g.replaceChildren();
+      el("line", { x1: L, y1: H - B, x2: W - R, y2: H - B, class: "ctw-ask-axis" });
+      el("text", { x: W - R, y: H - 10, "text-anchor": "end", class: "ctw-ask-lab" }).textContent = "what you try";
+      el("text", { x: 14, y: T + 4, class: "ctw-ask-lab", transform: `rotate(-90 14 ${T + 4})`, "text-anchor": "end" }).textContent = "what happens";
+      const f = fit();
+      el("path", { "clip-path": "url(#ctw-ask-clip)", class: "ctw-ask-band", d: "M" + f.map((p) => `${X(p.x)},${Y(p.mu + 2 * p.sd)}`).join("L") + "L" + f.slice().reverse().map((p) => `${X(p.x)},${Y(p.mu - 2 * p.sd)}`).join("L") + "Z" });
+      el("path", { class: "ctw-ask-world", d: "M" + Array.from({ length: 141 }, (_, s) => `${X(s / 140)},${Y(world(s / 140))}`).join("L") });
+      el("path", { "clip-path": "url(#ctw-ask-clip)", class: "ctw-ask-fit", d: "M" + f.map((p) => `${X(p.x)},${Y(p.mu)}`).join("L") });
+      pts.forEach((p) => {
+        const c = el("circle", { cx: X(p.x), cy: Y(p.y), r: p.kind === "rec" ? 4 : 5.5, class: p.kind === "rec" ? "ctw-ask-pt-rec" : "ctw-ask-pt-exp" });
+        if (p === fresh) c.classList.add("ctw-ask-new");
+      });
+      const n = pts.length - records0.length;
+      root.querySelector(".ctw-ask-status").textContent = n === 0
+        ? "Click anywhere on the chart to run an experiment there."
+        : `${n} experiment${n > 1 ? "s" : ""} run. The fit now follows the world where the model asked.`;
+    };
+
+    svg.addEventListener("click", (e) => {
+      const r = svg.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width * W - L) / (W - L - R);
+      if (x < 0 || x > 1) return;
+      const p = { x, y: world(x) + noise(), kind: "exp" };
+      pts.push(p); draw(p);
+    });
+    root.querySelector(".ctw-ask-reset").addEventListener("click", () => { pts = records0.slice(); draw(); });
+    draw();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();
+</script>

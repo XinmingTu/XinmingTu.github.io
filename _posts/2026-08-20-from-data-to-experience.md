@@ -112,21 +112,23 @@ _styles: |
   .ctw-same-panel span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 0.8rem; color: var(--ctw-muted); }
   @media (max-width: 600px) { .ctw-same-panel { height: 200px; } }
 
-  /* Figure 4: an environment that answers */
-  .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ctw-env { border: 1px solid var(--ctw-line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .ctw-env-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); }
-  .ctw-env-screen { background: var(--ctw-panel); border-radius: 6px; padding: 10px 12px; min-height: 64px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.6; color: var(--ctw-ink); }
-  .ctw-env-prompt { font-size: 0.8rem; color: var(--ctw-muted); }
-  .ctw-env-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ctw-env-actions button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 3px 11px; font-size: 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; }
-  .ctw-env-actions button:hover { border-color: var(--ctw-accent); }
-  .ctw-env-actions button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
-  .ctw-env-note { font-size: 0.8rem; color: var(--ctw-muted); line-height: 1.4; }
-  .ctw-good { color: var(--ctw-good); } .ctw-bad { color: var(--ctw-bad); }
-  .ctw-env-out.flash { animation: ctw-flash 0.5s; }
-  @keyframes ctw-flash { from { background: var(--ctw-accent-soft); } to { background: transparent; } }
-  @media (max-width: 600px) { .ctw-envs, .ctw-stats { grid-template-columns: 1fr; } }
+  /* Figure 4: ask the world */
+  .ctw-ask svg { display: block; width: 100%; height: auto; cursor: crosshair; font-family: inherit; }
+  .ctw-ask-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.8rem; color: var(--ctw-muted); margin-bottom: 6px; }
+  .ctw-ask-key { display: inline-flex; align-items: center; gap: 6px; }
+  .ctw-ask-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .ctw-ask-rec { background: var(--ctw-muted); } .ctw-ask-exp { background: var(--ctw-accent); }
+  .ctw-ask-reset { margin-left: auto; border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.78rem; cursor: pointer; }
+  .ctw-ask-axis { stroke: var(--ctw-line); stroke-width: 1.5; }
+  .ctw-ask-lab { font-size: 12px; fill: var(--ctw-muted); }
+  .ctw-ask-band { fill: #4c7fd9; fill-opacity: 0.13; }
+  .ctw-ask-fit { fill: none; stroke: #4c7fd9; stroke-width: 2.2; }
+  .ctw-ask-world { fill: none; stroke: var(--ctw-ink); stroke-width: 1.3; stroke-dasharray: 4 4; opacity: 0.55; }
+  .ctw-ask-pt-rec { fill: var(--ctw-muted); }
+  .ctw-ask-pt-exp { fill: var(--ctw-accent); stroke: var(--ctw-bg); stroke-width: 1.5; }
+  .ctw-ask-new { animation: ctw-ask-pop 0.5s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes ctw-ask-pop { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .ctw-ask-status { font-size: 0.82rem; color: var(--ctw-body); margin-top: 4px; }
 ---
 
 <div class="ctw-lede" markdown="1">
@@ -177,17 +179,15 @@ A tool keeps what it learned to itself. AlphaFold's geometry cannot help a model
 
 ## Where more comes from
 
-To compress more, a model needs more to compress. Records run out. The PDB holds a few hundred thousand structures, and only those someone took the trouble to solve. The experiments above show that edge: where the data is dense, as for local geometry, the model learned the rules; where it is thin, as for whole folds and complexes, it remembers.
+Everything so far was compressed from records: text, code and data that someone chose to write down. Records have two limits. They cover what people chose to measure, so a model trained on them knows the world where people looked and guesses elsewhere. And they are fixed. They say what happened, never what would happen if you did something else. Pretraining was interaction all along, with an environment that cannot answer back.
 
-Records are also passive. They say what happened, not what would happen if you did something else. Guess the next word of a document and, whatever you guess, the same word comes next. Pretraining was interaction all along, with an environment that cannot answer back. Run a command in a terminal, or an experiment in a lab, and what comes back depends on what you did.
+Interaction removes both limits. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. It can ask where it is least sure, and what comes back is the consequence of its own action, which no record holds.
 
-{% include compressing-the-world/answer-back.html %}
+{% include compressing-the-world/ask-the-world.html %}
 
-A compiler, a proof checker, a simulator and a lab all answer. What they return is the consequence of an action, and no existing record holds it. An agent acting in them leaves a new kind of text: the world's replies. Training on those replies compresses consequences, not only records.
+Mathematics has gone this way. Models now prove theorems by reasoning alone, with a checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers that say whether a proof is right: their answers were compressed into the model.
 
-Mathematics has gone this way. Models now prove theorems by reasoning alone, with a checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers that say whether a proof is right. At inference, a tool is a dictionary. In training, it can be a teacher: what a model once had to look up becomes a language it speaks.
-
-Protein structure has not gone this way yet. The teachers exist: physical simulation, and experiments that measure. Training on their answers could take a model from local geometry toward whole folds. One question is open: which language to train in. Train a model on a language built for structure, such as the scene format, and does it learn structure, or only the language?
+Biology is next, and slower. Simulations and labs answer too, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
 
 ## Coda
 

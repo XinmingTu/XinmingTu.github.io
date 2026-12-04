@@ -233,25 +233,25 @@ Pretraining compresses whatever text it is given. On the left, it learns compres
 
 Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. Code describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has [begun to move robot arms](https://the-decoder.com/gpt-6-astra-appears-to-show-a-step-change-in-spatial-reasoning-based-on-early-benchmarks/).
+Code came next. Code describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has begun to move robot arms<d-cite key="decoder2026gpt6"></d-cite>.
 
-Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
+Data is following. A protein structure reaches text as a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
 {% include compressing-the-world/generations.html %}
 
 So moving right depends on the domain. In space, GPT went first; in proteins, Claude.
 
-What Claude learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture. Fable found it in the data.
+What Claude learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
 The full experiments will be written up separately.
 
-The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
+The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
 ## Why compress more?
 
-The latest Claude models can read a PDB file. Does that matter, when AlphaFold predicts structures better?
+The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
 
 A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties are not only about multiplication. Algebra, physics and every problem that scales are built on them. A tool executes. Understanding holds the principle, and the principle carries to everything built on it.
 
@@ -261,7 +261,7 @@ Principles also combine. A falling apple and the orbiting Moon follow one law, a
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite> (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
 
 {% include compressing-the-world/foundation.html %}
 
@@ -269,13 +269,13 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 ## Where more comes from
 
-Everything so far was compressed from records: text, code and data that people wrote down over centuries. Records are a stock. They grew only as fast as people could measure, the PDB by about fifteen thousand structures a year, and they hold what others chose to measure. That is off-policy data: the world's answers to other people's questions. Compress a stock and sooner or later you reach its edge. Pretraining was interaction all along, with an environment that could not answer back.
+Everything so far was compressed from records: text, code and data that people wrote down over centuries. Records are a stock. They grew only as fast as people could measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure. That is off-policy data<d-cite key="sutton2018reinforcement"></d-cite>: the world's answers to other people's questions. Compress a stock and sooner or later you reach its edge. Pretraining was interaction all along, with an environment that could not answer back.
 
 Interaction turns the stock into a flow. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. The data keeps coming for as long as the agent keeps acting, and it is on-policy. It lands where the model chose to act, which is where it is least sure and most often wrong. Records rarely contain a model's own mistakes. Interaction shows them to it.
 
 So how much of the world a model can compress is no longer set by how much history has recorded. It is set by how much the model can interact. Each round runs the same way: act on what you understand, let the world answer, compress the answer, and act again with better understanding. Data becomes experience.
 
-In biology the flow is slow: simulations answer in hours, labs in weeks or months. Which language to train in is also open: train a model on a language built for structure, and does it learn structure, or only the language?
+In biology the flow is slow: simulations answer in hours, labs in weeks or months.
 
 At the far end of the spectrum there are no records left. There the world has to answer.
 

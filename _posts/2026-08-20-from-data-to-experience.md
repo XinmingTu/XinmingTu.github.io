@@ -157,15 +157,15 @@ Put together, the picture is uneven. Scene files and PDB files sit at the same p
 
 ## Why compress more?
 
-AlphaFold already predicts structures better than any language model: 85 on [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), against 57 for Fable working with code and search. So why should a language model compress structure itself? Two reasons.
+AlphaFold already predicts protein structures better than any language model. So why should a language model compress structure itself?
 
-The first is reading. AlphaFold takes a sequence from the left of the spectrum and returns coordinates from the right, and those coordinates still have to be understood. A model that has compressed PDB reads them directly. One that has not needs them translated into something it knows. Given a protein complex as a PDB file, GPT-6.2 Sol puts the second chain in place 30% of the time; translated into a scene, a form it learned from code, 82%. Fable and Opus 5.5 need no translation: they place the next residue straight from the raw file.
+Because understanding is compression. To describe data in fewer bits, you have to find what produced it. A model that compresses PDB files well has found the geometry behind the numbers.
 
-The second is that there is one world. A kitchen and a protein are different things, but placing a fridge in a room and placing one chain against another use the same geometry: positions, orientations, frames inside frames. A compressor that sees both does better to learn that geometry once. Compressing more kinds of data does not add separate skills; it pushes a model toward what they share. Our experiments show both sides. Fable learned PDB as geometry, the same in any orientation. And models that never learned PDB dock proteins once the structure is written as a scene, with 3D skill learned from code.
+And there is one world. A kitchen and a protein, a structure and its evolution, a molecule and the papers written about it share causes. Compressed separately, each description has to spell those causes out again. Compressed together, they are written once. The shortest description of the whole is shorter than the shortest descriptions of its parts, added up.
 
 {% include compressing-the-world/one-grammar.html %}
 
-A tool keeps what it learned to itself. AlphaFold's geometry cannot help a model think about a kitchen, or connect a structure to what papers say about it. A model that compresses structure, evolution and the literature together could find links that no single tool would. That is the strongest reason to compress more, and so far it is an argument, not a result.
+Many discoveries are exactly this: a shorter description that covers two things at once. Maxwell wrote electricity and magnetism as one set of equations. The double helix tied chemistry to heredity. A set of tools is a set of separate compressions, each covering its own part. No tool sees across them, so none can find what they share. Only a model that compresses them together is in a position to.
 
 ## Where more comes from
 

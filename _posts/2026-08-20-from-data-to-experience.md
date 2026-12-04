@@ -51,7 +51,7 @@ _styles: |
   .ctw-axis { display: flex; align-items: center; gap: 10px; color: var(--ctw-muted); font-size: 0.78rem; margin-bottom: 10px; }
   .ctw-axis-line { flex: 1; height: 1px; background: var(--ctw-line); position: relative; }
   .ctw-axis-line::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--ctw-line); border-right: 0; }
-  .ctw-cards { display: grid; grid-template-columns: 0.62fr 1fr 1.9fr 1.7fr 0.72fr; gap: 10px; }
+  .ctw-cards { display: grid; grid-template-columns: 0.62fr 1fr 1.75fr 1.75fr; gap: 10px; }
   .ctw-card { display: flex; flex-direction: column; border: 1px solid var(--ctw-line); border-radius: 8px; background: var(--ctw-bg); padding: 10px 11px 8px; min-width: 0; }
   .ctw-card-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-bottom: 8px; }
   .ctw-card-body { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 170px; color: var(--ctw-ink); }
@@ -66,7 +66,12 @@ _styles: |
   .ctw-line.on b { color: var(--ctw-accent-text); }
   .ctw-scan canvas { width: 100%; height: 190px; cursor: grab; touch-action: none; }
   .ctw-scan canvas:active { cursor: grabbing; }
-  .ctw-card-world { border-style: dashed; background: transparent; }
+  .ctw-cards-protein { margin-top: 10px; }
+  .ctw-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
+  .ctw-pdb { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
+  .ctw-pdb b { color: var(--ctw-ink); font-weight: 600; }
+  .ctw-density { position: relative; min-height: 190px; }
+  .ctw-density-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
   .ctw-world { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 0.86rem; color: var(--ctw-muted); text-align: center; }
   @media (max-width: 760px) {
     .ctw-cards { grid-template-columns: 1fr 1fr; }
@@ -130,11 +135,11 @@ Language models are said to learn language. But language is only one way to desc
 
 ## A spectrum of descriptions
 
-Take a kitchen. You can describe it with a word, a sentence, a scene file of the kind Blender or three.js reads, or a 3D scan. Or you can stand in it.
+Take a kitchen. You can describe it with a word, a sentence, a scene file of the kind Blender or three.js reads, or a 3D scan. A protein runs the same way: a name, a sequence, a PDB file, and the density map an experiment measures.
 
 {% include compressing-the-world/spectrum.html %}
 
-Read left to right, each description keeps more. The word keeps only what the room is for. The scene file keeps enough to draw it. The scan keeps every surface, along with what a description would drop: the angle it was scanned from, a cup on the counter, noise in every point.
+Read left to right, each description keeps more. The word keeps only what the room is for. The scene file keeps enough to draw it. The scan keeps every surface, along with what a description would drop: the angle it was scanned from, a cup on the counter, noise in every point. The same holds for the protein: the PDB file is itself a compression of the density map, a few hundred atoms fitted into a cloud of measured values.
 
 Read right to left, each step is compression. Someone decided what mattered and threw the rest away. A word is the end of that process: a whole room in one token, which works because every reader has seen kitchens.
 

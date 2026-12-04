@@ -6,10 +6,10 @@ date: 2026-12-04
 last_updated: 2026-12-04
 tags: ['AI', 'learning', 'LLM']
 categories: blog
-permalink: /blog/preview/from-data-to-experience/
+permalink: /blog/preview/compressing-the-world/
 preview: true
 sitemap: false
-bibliography: 2026-08-20-from-data-to-experience.bib
+bibliography: 2026-12-04-compressing-the-world.bib
 
 authors:
   - name: Xinming Tu

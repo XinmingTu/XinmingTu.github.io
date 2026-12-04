@@ -176,7 +176,7 @@ Data is following. A protein structure reaches text as a PDB file: one line per 
 
 {% include compressing-the-world/generations.html %}
 
-What they learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. To do that, the model has to discard the frame, which is arbitrary, and keep the shape, which is not. That is compression on the right of the spectrum, done by the model, with no person doing it first.
+What they learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. To do that, the model has to discard the frame, which is arbitrary, and keep the shape, which is not. Put in the language of geometry, its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture. Fable was never told about it; it found it in the data. That is compression on the right of the spectrum, done by the model, with no person doing it first.
 
 {% include compressing-the-world/rotation.html %}
 

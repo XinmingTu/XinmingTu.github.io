@@ -309,7 +309,9 @@ Data on the right of the spectrum is noisier than prose. Sequencing reads carry 
 
 </details>
 
-Records are still finite. They grow only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure, for their own questions. Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and they show cause, not only correlation. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to every other domain. The more a model understands, the better its next question.
+Records are still finite. They grow only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure, for their own questions.
+
+Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and they show cause, not only correlation. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to every other domain. The more a model understands, the better its next question.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why not generate more data?</summary>
@@ -319,6 +321,13 @@ A model can write new examples, and tools such as AlphaFold or a simulator can p
 </details>
 
 In code and mathematics this loop already runs: the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, which question to ask matters most, and that comes from understanding.
+
+<details class="ctw-note" markdown="1">
+<summary>Note: why the lab is slow</summary>
+
+An experiment needs a sample, an instrument and someone to run it, and it often fails or needs repeating. Its answer is noisy and covers one condition. Automated labs run many experiments in parallel and shorten the wait, but each answer still costs far more than a line of code.
+
+</details>
 
 At the far end of the spectrum there are no records left. There the world has to answer.
 

@@ -23,12 +23,14 @@ _styles: |
     --ctw-panel: #f6f7f9; --ctw-bg: #ffffff; --ctw-point: #5d6576;
     --ctw-accent: #d97757; --ctw-accent-text: #b4532f; --ctw-accent-soft: #fbeee8;
     --ctw-good: #2f8a5f; --ctw-bad: #c2453d;
+    --ctw-cartoon: #b9c0cc; --ctw-cartoon-end: #6b7385;
   }
   html[data-theme='dark'] d-article, html[data-theme='dark'] .ctw-figure {
     --ctw-ink: #eef0f4; --ctw-body: #cdd2db; --ctw-muted: #9aa2b2; --ctw-line: #3a404c;
     --ctw-panel: #20242c; --ctw-bg: #1c1c1d; --ctw-point: #b8bfcc;
     --ctw-accent: #e08a6c; --ctw-accent-text: #eda48a; --ctw-accent-soft: #4a3229;
     --ctw-good: #6cc398; --ctw-bad: #e58a82;
+    --ctw-cartoon: #7d8596; --ctw-cartoon-end: #c5cbd6;
   }
   d-article p, d-article li { color: var(--ctw-body); }
   html body d-article h2 { color: var(--ctw-ink); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin-top: 2.2rem; margin-bottom: 0.6em; }
@@ -75,9 +77,9 @@ _styles: |
 
   /* Figure 2: turn a protein, the prediction stays */
   .ctw-rot { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: stretch; }
-  .ctw-rot-view { position: relative; border: 1px solid var(--ctw-line); border-radius: 8px; min-height: 300px; }
-  .ctw-rot-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .ctw-rot-legend { position: absolute; left: 10px; bottom: 8px; font-size: 0.75rem; color: var(--ctw-muted); display: flex; align-items: center; gap: 6px; }
+  .ctw-rot-view { position: relative; border: 1px solid var(--ctw-line); border-radius: 8px; min-height: 340px; }
+  .ctw-rot-mol { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; cursor: grab; touch-action: none; }
+  .ctw-rot-legend { pointer-events: none; z-index: 1; position: absolute; left: 8px; bottom: 8px; background: var(--ctw-bg); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; color: var(--ctw-muted); display: flex; align-items: center; gap: 6px; }
   .ctw-dot-pred, .ctw-dot-true { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
   .ctw-dot-pred { background: var(--ctw-accent); }
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; }

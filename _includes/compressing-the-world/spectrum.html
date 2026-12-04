@@ -113,9 +113,11 @@
     fig.querySelectorAll(".ctw-line").forEach((line) => {
       const on = () => { active = line.dataset.part; fig.querySelectorAll(".ctw-line").forEach((l) => l.classList.toggle("on", l === line)); draw(); };
       const off = () => { active = null; line.classList.remove("on"); draw(); };
-      line.addEventListener("mouseenter", on);
-      line.addEventListener("mouseleave", off);
-      line.addEventListener("click", () => (active === line.dataset.part ? off() : on()));
+      line.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
+      line.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") off(); });
+      let lastType = "mouse";
+      line.addEventListener("pointerdown", (e) => { lastType = e.pointerType; });
+      line.addEventListener("click", () => { if (lastType === "mouse") return; active === line.dataset.part ? off() : on(); });
     });
     canvas.addEventListener("pointerdown", (e) => { dragging = true; idle = false; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", (e) => { if (!dragging) return; yaw += (e.clientX - lastX) * 0.01; lastX = e.clientX; draw(); });

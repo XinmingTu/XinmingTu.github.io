@@ -190,15 +190,17 @@ Put together, the picture is uneven. Scene files and PDB files sit at the same p
 
 ## Why compress more?
 
-So the latest Claude models can read a PDB file. Does that matter? AlphaFold already predicts structures better than any language model, and models will keep using it, as they use calculators and code. Why should a model also compress structure itself?
+So the latest Claude models can read a PDB file. Does that matter, when AlphaFold already predicts structures better than any language model?
 
-Because compression is how understanding is learned. Tycho Brahe had the best instruments of his time and decades of planetary positions. His tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, and the laws said where any planet would be on any night. They were shorter than the records and reached cases the records never held. That is what understanding is: rules that carry to cases you have not seen. Compression pushes toward such rules, because a short description cannot list every case.
+Think of a calculator. It multiplies without error, and models will keep using one. Still we want a model to understand multiplication: to know when a problem calls for it, roughly what the answer should be, and how it fits with everything else it knows. Calling a tool outsources the execution. Understanding keeps the principle.
 
-And there is one world. Newton saw that a falling apple and the orbiting Moon follow one law. Described apart, they took two; described together, one, and shorter. A kitchen and a protein share their geometry in the same way.
+Principles come from compression. Tycho Brahe had the best instruments of his time and decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, and the laws said where any planet would be on any night. A short description cannot list every case, so it has to find the rule, and the rule reaches cases no record held.
+
+Principles also combine. Newton saw that a falling apple and the orbiting Moon follow one law: described apart they took two, together one, and shorter. A kitchen and a protein share their geometry in the same way.
 
 {% include compressing-the-world/one-grammar.html %}
 
-AlphaFold is a Kepler for protein structure: excellent laws for one domain. A tool is understanding someone wrote down for one part of the world, and tools stay separate; none can see what the parts share. The step after Kepler is Newton: one description that holds structure together with evolution, chemistry and what has been written about them. Only a model that compresses them together can take that step. Whether it has found such rules, and how far they carry, shows on cases unlike anything it was trained on.
+AlphaFold is to structure what a calculator is to arithmetic: it executes one step, precisely, and models will keep calling it. What a model should hold itself is the principle: why a chain folds as it does, what a mutation would change, how structure ties to function and evolution. As compression moves right, the line between what a model outsources and what it does itself moves with it. Earlier Claude models could not place the next residue of a protein at all; Fable does it alone, with no tool and no reasoning.
 
 ## Where more comes from
 

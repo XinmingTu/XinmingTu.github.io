@@ -24,14 +24,14 @@
     if (!root || !window.$3Dmol) return;
     const col = (n, f) => getComputedStyle(root).getPropertyValue(n).trim() || f;
     const K = D.k, v = (p) => ({ x: p[0], y: p[1], z: p[2] });
-    const fmt = (line) => `${line.slice(13, 26).replace(/\s+/g, " ").trim().padEnd(13)}<span class="ctw-xyz">${line.slice(30, 54)}</span>`;
+    const fmt = (line, cls = "ctw-xyz") => `${line.slice(13, 26).replace(/\s+/g, " ").trim().padEnd(13)}<span class="${cls}">${line.slice(30, 54)}</span>`;
     const views = [];
     root.querySelectorAll(".ctw-rot2-panel").forEach((panel) => {
       const fr = panel.dataset.frame, f = D.frames[fr];
       panel.querySelector(".ctw-rot2-err").textContent = `error ${f.psi_err.toFixed(1)}°`;
       panel.querySelector(".ctw-rot2-text").innerHTML =
         `<div class="ctw-rot2-label">the file ends</div>${f.context_tail.slice(-1).map(fmt).join("\n")}` +
-        `<div class="ctw-rot2-label">Fable writes</div>${f.reply.slice(1, 4).map(fmt).join("\n")}`;
+        `<div class="ctw-rot2-label ctw-rot2-label-pred">Fable writes</div>${f.reply.slice(1, 4).map((l) => fmt(l, "ctw-xyz-pred")).join("\n")}`;
       const viewer = $3Dmol.createViewer(panel.querySelector(".ctw-rot2-mol"), { antialias: true });
       viewer.resize();
       const model = viewer.addModel(D.pdb_text, "pdb");

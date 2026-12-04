@@ -163,15 +163,15 @@ Put together, the picture is uneven. Scene files and PDB files sit at the same p
 
 ## Why compress more?
 
-AlphaFold already predicts protein structures better than any language model. So why should a language model compress structure itself?
+AlphaFold already predicts protein structures better than any language model. Models will keep using it, as they use calculators and code. So why should a model also compress structure itself?
 
-Because understanding is compression. To describe data in fewer bits, you have to find what produced it. A model that compresses PDB files well has found the geometry behind the numbers.
+Because compression is how understanding is learned. Tycho Brahe had the best instruments of his time and decades of planetary positions. His tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, and the laws said where any planet would be on any night. They were shorter than the records and reached cases the records never held. That is what understanding is: rules that carry to cases you have not seen. Compression pushes toward such rules, because a short description cannot list every case.
 
-And there is one world. A kitchen and a protein, a structure and its evolution, a molecule and the papers written about it share causes. Compressed separately, each description has to spell those causes out again. Compressed together, they are written once. The shortest description of the whole is shorter than the shortest descriptions of its parts, added up.
+And there is one world. Newton saw that a falling apple and the orbiting Moon follow one law. Described apart, they took two; described together, one, and shorter. A kitchen and a protein share their geometry in the same way.
 
 {% include compressing-the-world/one-grammar.html %}
 
-Many discoveries are exactly this: a shorter description that covers two things at once. Maxwell wrote electricity and magnetism as one set of equations. The double helix tied chemistry to heredity. A set of tools is a set of separate compressions, each covering its own part. No tool sees across them, so none can find what they share. Only a model that compresses them together is in a position to.
+AlphaFold is a Kepler for protein structure: excellent laws for one domain. A tool is understanding someone wrote down for one part of the world, and tools stay separate; none can see what the parts share. The step after Kepler is Newton: one description that holds structure together with evolution, chemistry and what has been written about them. Only a model that compresses them together can take that step. Whether it has found such rules, and how far they carry, shows on cases unlike anything it was trained on.
 
 ## Where more comes from
 
@@ -180,7 +180,7 @@ Everything so far was compressed from records: text, code and data that someone 
 Interaction removes both limits. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. It can ask where it is least sure, and what comes back is the consequence of its own action, which no record holds.
 
 
-Mathematics has gone this way. Models now prove theorems by reasoning alone, with a checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers that say whether a proof is right: their answers were compressed into the model.
+This is a loop. Every record came from a tool that ran earlier, where someone chose to look: the PDB from diffractometers and microscopes. Interaction is a tool that runs now, on a question the model chooses. What comes back can be compressed into the model, and the model can then aim the next tool.
 
 Biology is next, and slower. Simulations and labs answer too, at a cost of hours to months per question. A model that compresses what they return learns the world where no one has looked yet. Which language to train in is open: train a model on a language built for structure, and does it learn structure, or only the language?
 

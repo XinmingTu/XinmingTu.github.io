@@ -2,7 +2,7 @@
 layout: distill
 title: "Compressing the World"
 description: "Descriptions of the world run from a single word to raw measurement. Pretraining is moving along that line, from compressing what people wrote to compressing the world itself."
-date: 2026-08-20
+date: 2026-12-04
 last_updated: 2026-12-04
 tags: ['AI', 'learning', 'LLM']
 categories: blog
@@ -117,23 +117,14 @@ _styles: |
   .ctw-same-panel span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 0.8rem; color: var(--ctw-muted); }
   @media (max-width: 600px) { .ctw-same-panel { height: 200px; } }
 
-  /* Figure 4: ask the world */
-  .ctw-ask svg { display: block; width: 100%; height: auto; cursor: crosshair; font-family: inherit; }
-  .ctw-ask-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.8rem; color: var(--ctw-muted); margin-bottom: 6px; }
-  .ctw-ask-key { display: inline-flex; align-items: center; gap: 6px; }
-  .ctw-ask-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-  .ctw-ask-rec { background: var(--ctw-muted); } .ctw-ask-exp { background: var(--ctw-accent); }
-  .ctw-ask-reset { margin-left: auto; border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.78rem; cursor: pointer; }
-  .ctw-ask-axis { stroke: var(--ctw-line); stroke-width: 1.5; }
-  .ctw-ask-lab { font-size: 12px; fill: var(--ctw-muted); }
-  .ctw-ask-band { fill: #4c7fd9; fill-opacity: 0.13; }
-  .ctw-ask-fit { fill: none; stroke: #4c7fd9; stroke-width: 2.2; }
-  .ctw-ask-world { fill: none; stroke: var(--ctw-ink); stroke-width: 1.3; stroke-dasharray: 4 4; opacity: 0.55; }
-  .ctw-ask-pt-rec { fill: var(--ctw-muted); }
-  .ctw-ask-pt-exp { fill: var(--ctw-accent); stroke: var(--ctw-bg); stroke-width: 1.5; }
-  .ctw-ask-new { animation: ctw-ask-pop 0.5s ease-out; transform-box: fill-box; transform-origin: center; }
-  @keyframes ctw-ask-pop { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .ctw-ask-status { font-size: 0.82rem; color: var(--ctw-body); margin-top: 4px; }
+  /* Figure: where each model has reached */
+  .ctw-wm { display: grid; grid-template-columns: 70px repeat(4, 1fr); gap: 6px; align-items: stretch; }
+  .ctw-wm-col { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); padding: 0 4px 4px; }
+  .ctw-wm-row { font-size: 0.8rem; font-weight: 600; color: var(--ctw-ink); display: flex; align-items: center; }
+  .ctw-wm-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px; border-radius: 8px; background: var(--ctw-panel); min-height: 92px; }
+  .ctw-wm-cell span { border: 1.5px solid var(--ctw-accent); color: var(--ctw-accent-text); border-radius: 999px; padding: 1px 9px; font-size: 0.74rem; background: var(--ctw-bg); white-space: nowrap; }
+  .ctw-wm-none { background: transparent; border: 1.5px dashed var(--ctw-line); align-items: center; justify-content: center; color: var(--ctw-muted); font-size: 0.78rem; font-style: italic; }
+  @media (max-width: 600px) { .ctw-wm { grid-template-columns: 56px repeat(4, minmax(0, 1fr)); } .ctw-wm-cell span { font-size: 0.62rem; padding: 1px 5px; } }
 ---
 
 <div class="ctw-lede" markdown="1">
@@ -170,6 +161,10 @@ Some text was never written by people. A protein sequence was written by evoluti
 
 The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative, where copying the relative does as well; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
+Put together, the picture is uneven. Scene files and PDB files sit at the same point on the spectrum: both place objects in space with coordinates. Every frontier model reads scene files; only the latest Claude models read PDB. How far a model has moved right depends on the domain.
+
+{% include compressing-the-world/where-models-are.html %}
+
 ## Why compress more?
 
 AlphaFold already predicts structures better than any language model: 85 on [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), against 57 for Fable working with code and search. So why should a language model compress structure itself? Two reasons.
@@ -188,7 +183,6 @@ Everything so far was compressed from records: text, code and data that someone 
 
 Interaction removes both limits. An agent can act on the world and get the answer directly: run code, run a simulation, or, with a lab in the loop, run an experiment. It can ask where it is least sure, and what comes back is the consequence of its own action, which no record holds.
 
-{% include compressing-the-world/ask-the-world.html %}
 
 Mathematics has gone this way. Models now prove theorems by reasoning alone, with a checker such as Lean needed only to confirm the result. Part of that fluency came from training against checkers that say whether a proof is right: their answers were compressed into the model.
 

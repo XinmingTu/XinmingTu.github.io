@@ -161,7 +161,7 @@
     if (!card) return;
     // PDB card: the first lines of the file, coordinates in bold
     const lines = U.pdb.split("\n");
-    card.querySelector(".ctw-pdb").innerHTML = lines.slice(0, 9)
+    card.querySelector(".ctw-pdb").innerHTML = lines.slice(0, 6)
       .map((l) => `${l.slice(0, 30)}<b>${l.slice(30, 54)}</b>`).join("\n") + "\n…";
     if (!window.$3Dmol) return;
     // Simulated density: a Gaussian per heavy atom on a 1 Å grid, written as a cube file for 3Dmol.

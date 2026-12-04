@@ -1,0 +1,49 @@
+<figure class="ctw-figure" markdown="0">
+  <div class="ctw-envs">
+    <div class="ctw-env" data-env="text">
+      <div class="ctw-env-label">A document</div>
+      <div class="ctw-env-screen"><span class="ctw-muted">The cup fell off the table and</span> <span class="ctw-env-out">…</span></div>
+      <div class="ctw-env-prompt">Guess the next word:</div>
+      <div class="ctw-env-actions">
+        <button type="button" data-out="broke" data-guess="broke">broke</button>
+        <button type="button" data-out="broke" data-guess="bounced">bounced</button>
+        <button type="button" data-out="broke" data-guess="rolled">rolled</button>
+      </div>
+      <div class="ctw-env-note">Whatever you guess, the same word comes back. Only the score changes.</div>
+    </div>
+    <div class="ctw-env" data-env="world">
+      <div class="ctw-env-label">A terminal</div>
+      <div class="ctw-env-screen"><span class="ctw-muted">$</span> <span class="ctw-env-cmd"></span><br><span class="ctw-env-out">…</span></div>
+      <div class="ctw-env-prompt">Run a command:</div>
+      <div class="ctw-env-actions">
+        <button type="button" data-cmd="python fit.py" data-out="loss 0.412 → 0.087 after 200 steps">python fit.py</button>
+        <button type="button" data-cmd="pytest" data-out="3 passed, 1 failed: test_rotation">pytest</button>
+        <button type="button" data-cmd="ls data" data-out="scan_001.ply  scan_002.ply">ls data</button>
+      </div>
+      <div class="ctw-env-note">What comes back depends on what you did.</div>
+    </div>
+  </div>
+  <figcaption>Pretraining predicts a document that was written before the model arrived. An agent acts in an environment that answers.</figcaption>
+</figure>
+
+<script>
+(() => {
+  const init = () => {
+    document.querySelectorAll(".ctw-env").forEach((env) => {
+      const out = env.querySelector(".ctw-env-out"), cmd = env.querySelector(".ctw-env-cmd");
+      env.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        env.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        if (cmd) cmd.textContent = b.dataset.cmd;
+        if (env.dataset.env === "text") {
+          const right = b.dataset.guess === b.dataset.out;
+          out.innerHTML = `<b>${b.dataset.out}</b> <span class="${right ? "ctw-good" : "ctw-bad"}">${right ? "✓ right" : "✗ wrong"}</span>`;
+        } else {
+          out.textContent = b.dataset.out;
+        }
+        out.classList.remove("flash"); void out.offsetWidth; out.classList.add("flash");
+      }));
+    });
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();
+</script>

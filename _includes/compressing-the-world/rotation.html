@@ -1,0 +1,117 @@
+<figure class="ctw-figure ctw-wide" markdown="0">
+  <div class="ctw-rot">
+    <div class="ctw-rot-view">
+      <canvas aria-label="The last residues of a protein backbone, with Claude Fable 5.2's predicted next residue and the real one"></canvas>
+      <div class="ctw-rot-legend"><span class="ctw-dot-pred"></span>Fable's next residue <span class="ctw-dot-true"></span>the real one</div>
+    </div>
+    <div class="ctw-rot-side">
+      <div class="ctw-rot-toggle" role="group" aria-label="Frame">
+        <button type="button" data-frame="orig" class="on">As filed</button>
+        <button type="button" data-frame="moved">Turned at random</button>
+      </div>
+      <div class="ctw-rot-label">The end of the file Fable is given</div>
+      <pre class="ctw-rot-text" data-part="ctx"></pre>
+      <div class="ctw-rot-label">What Fable writes next</div>
+      <pre class="ctw-rot-text ctw-rot-reply" data-part="reply"></pre>
+      <div class="ctw-rot-stats">
+        <div><b data-part="err"></b><span>Fable's error</span></div>
+        <div><b data-part="knn"></b><span>closest known fragment</span></div>
+        <div><b>0</b><span>reasoning tokens</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>One protein released after the training cutoff (PDB 9T9Z, August 2026), cut after residue 19. Turn it and every coordinate in the file changes; Fable still puts residue 20 in the right place. Error: the psi angle that places the next residue. Over 71 proteins the median is 3.8° as filed and after turning.</figcaption>
+</figure>
+
+<script>
+(() => {
+  const D = {"pdb": "9T9Z", "k": 19, "frames": {"orig": {"context_tail": ["ATOM     69  N   ASN A  18     -29.622 -35.102  -0.098  1.00 21.56           N", "ATOM     70  CA  ASN A  18     -29.589 -33.887   0.709  1.00 23.77           C", "ATOM     71  C   ASN A  18     -30.913 -33.669   1.433  1.00 19.85           C", "ATOM     72  O   ASN A  18     -30.928 -33.251   2.597  1.00 23.02           O", "ATOM     73  N   SER A  19     -32.037 -33.970   0.775  1.00 20.86           N", "ATOM     74  CA  SER A  19     -33.335 -33.801   1.425  1.00 25.69           C", "ATOM     75  C   SER A  19     -33.500 -34.726   2.626  1.00 26.03           C"], "reply": ["ATOM     76  O   SER A  19     -34.287 -34.416   3.527  1.00 26.31           O", "ATOM     77  N   LEU A  20     -32.767 -35.841   2.666  1.00 24.52           N", "ATOM     78  CA  LEU A  20     -32.781 -36.762   3.798  1.00 25.83           C", "ATOM     79  C   LEU A  20     -31.694 -36.444   4.817  1.00 26.47           C", "ATOM     80  O   LEU A  20     -31.412 -37.270   5.693  1.00 28.35           O"], "backbone": [[[-35.702, -45.625, -5.156], [-35.938, -44.624, -6.191], [-34.769, -44.651, -7.165]], [[-35.075, -44.7, -8.458], [-34.088, -44.507, -9.512], [-34.194, -43.081, -10.037]], [[-33.05, -42.425, -10.218], [-33.049, -41.026, -10.633], [-31.744, -40.709, -11.35]], [[-31.738, -39.574, -12.05], [-30.497, -39.09, -12.632], [-29.587, -38.558, -11.524]], [[-28.348, -38.227, -11.894], [-27.362, -37.878, -10.874], [-27.764, -36.615, -10.127]], [[-28.283, -35.618, -10.846], [-28.671, -34.374, -10.192], [-29.767, -34.617, -9.164]], [[-30.795, -35.379, -9.544], [-31.881, -35.678, -8.619], [-31.393, -36.523, -7.451]], [[-30.501, -37.477, -7.72], [-29.956, -38.309, -6.651], [-29.232, -37.457, -5.618]], [[-28.391, -36.532, -6.082], [-27.714, -35.617, -5.17], [-28.722, -34.851, -4.324]], [[-29.754, -34.3, -4.969], [-30.749, -33.515, -4.246], [-31.505, -34.368, -3.235]], [[-31.85, -35.605, -3.604], [-32.661, -36.421, -2.707], [-31.884, -36.798, -1.452]], [[-30.637, -37.248, -1.605], [-29.827, -37.514, -0.419], [-29.789, -36.291, 0.488]], [[-29.622, -35.102, -0.098], [-29.589, -33.887, 0.709], [-30.913, -33.669, 1.433]], [[-32.037, -33.97, 0.775], [-33.335, -33.801, 1.425], [-33.5, -34.726, 2.626]]], "true_next": [[-32.763, -35.833, 2.671], [-32.758, -36.734, 3.816], [-31.744, -36.326, 4.879]], "pred_next": [[-32.767, -35.841, 2.666], [-32.781, -36.762, 3.798], [-31.694, -36.444, 4.817]], "psi_err": 0.4, "knn_psi_err": 19.7, "reasoning_tokens": 0}, "moved": {"context_tail": ["ATOM     69  N   ASN A  18      26.842  -2.292  13.815  1.00 21.56           N", "ATOM     70  CA  ASN A  18      27.771  -1.408  14.510  1.00 23.77           C", "ATOM     71  C   ASN A  18      27.876  -1.768  15.988  1.00 19.85           C", "ATOM     72  O   ASN A  18      28.970  -1.734  16.564  1.00 23.02           O", "ATOM     73  N   SER A  19      26.757  -2.140  16.616  1.00 20.86           N", "ATOM     74  CA  SER A  19      26.798  -2.514  18.028  1.00 25.69           C", "ATOM     75  C   SER A  19      27.637  -3.766  18.265  1.00 26.03           C"], "reply": ["ATOM     76  O   SER A  19      28.074  -3.993  19.397  1.00 26.57           O", "ATOM     77  N   LEU A  20      27.860  -4.580  17.228  1.00 24.52           N", "ATOM     78  CA  LEU A  20      28.713  -5.759  17.320  1.00 25.48           C", "ATOM     79  C   LEU A  20      30.134  -5.488  16.837  1.00 26.31           C", "ATOM     80  O   LEU A  20      30.899  -6.434  16.624  1.00 27.64           O"], "backbone": [[[17.986, -12.027, 13.49], [17.132, -10.859, 13.686], [16.771, -10.29, 12.322]], [[15.484, -10.029, 12.109], [15.011, -9.281, 10.952], [14.736, -7.842, 11.37]], [[15.179, -6.889, 10.553], [15.043, -5.48, 10.907], [15.025, -4.636, 9.64]], [[14.595, -3.383, 9.793], [14.697, -2.443, 8.69], [16.161, -2.049, 8.489]], [[16.425, -1.313, 7.407], [17.813, -1.041, 7.042], [18.51, -0.208, 8.109]], [[17.814, 0.787, 8.659], [18.431, 1.635, 9.673], [18.827, 0.82, 10.896]], [[17.918, -0.033, 11.376], [18.218, -0.865, 12.534], [19.325, -1.863, 12.224]], [[19.315, -2.428, 11.015], [20.36, -3.37, 10.627], [21.73, -2.708, 10.674]], [[21.836, -1.502, 10.115], [23.089, -0.758, 10.183], [23.528, -0.567, 11.629]], [[22.601, -0.137, 12.489], [22.941, 0.111, 13.885], [23.368, -1.171, 14.591]], [[22.687, -2.286, 14.313], [22.995, -3.514, 15.039], [24.382, -4.034, 14.679]], [[24.712, -4.077, 13.386], [26.069, -4.465, 13.012], [27.092, -3.603, 13.741]], [[26.842, -2.292, 13.815], [27.771, -1.408, 14.51], [27.876, -1.768, 15.988]], [[26.757, -2.14, 16.616], [26.798, -2.514, 18.028], [27.637, -3.766, 18.265]]], "true_next": [[27.813, -4.605, 17.246], [28.681, -5.773, 17.325], [30.13, -5.452, 16.974]], "pred_next": [[27.86, -4.58, 17.228], [28.713, -5.759, 17.32], [30.134, -5.488, 16.837]], "psi_err": 2.7, "knn_psi_err": 19.7, "reasoning_tokens": 0}}, "axis": [0.35133, 0.9349, 0.0502], "angle_deg": 69.31};
+  const init = () => {
+    const fig = document.querySelector(".ctw-rot");
+    if (!fig) return;
+    const canvas = fig.querySelector("canvas"), ctx = canvas.getContext("2d");
+    const part = (p) => fig.querySelector(`[data-part="${p}"]`);
+    const css = getComputedStyle(fig), col = (n, f) => css.getPropertyValue(n).trim() || f;
+
+    const sub = (a, b) => a.map((x, i) => x - b[i]);
+    const N_RES = 9;
+    const bbOf = (fr) => D.frames[fr].backbone.slice(-N_RES);
+    const flat = (fr) => [...bbOf(fr).flat(), ...D.frames[fr].true_next];
+    const centre = (fr) => { const p = flat(fr); return [0, 1, 2].map((i) => p.reduce((s, q) => s + q[i], 0) / p.length); };
+    const C = { orig: centre("orig"), moved: centre("moved") };
+    const rot = (v, k, th) => {   // Rodrigues
+      const c = Math.cos(th), s = Math.sin(th), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+      const x = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+      return v.map((vi, i) => vi * c + x[i] * s + k[i] * d * (1 - c));
+    };
+    const TH = D.angle_deg * Math.PI / 180;
+    const RADIUS = Math.max(...flat("orig").map((p) => Math.hypot(...sub(p, C.orig))));
+    let s = 0, target = 0, frame = "orig", anim = null;
+
+    const fmt = (line) => {         // PDB columns up to z, coordinates highlighted
+      const head = line.slice(0, 30), xyz = line.slice(30, 54);
+      return `${head}<span class="ctw-xyz">${xyz}</span>`;
+    };
+    const text = () => {
+      const f = D.frames[frame];
+      part("ctx").innerHTML = f.context_tail.slice(-3).map(fmt).join("\n");
+      part("reply").innerHTML = f.reply.map(fmt).join("\n");
+      part("err").textContent = f.psi_err.toFixed(1) + "°";
+      part("knn").textContent = f.knn_psi_err.toFixed(1) + "°";
+      fig.querySelectorAll(".ctw-xyz").forEach((e) => { e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash"); });
+    };
+
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const still = s === 0 || s === 1, fr = s === 1 ? "moved" : "orig";
+      const place = (p, fromFrame) => fromFrame === "moved" ? sub(p, C.moved) : rot(sub(p, C.orig), D.axis, s * TH);
+      const src = still ? fr : "orig";
+      const bb = bbOf(src).flat().map((p) => place(p, src));
+      const tru = D.frames[src].true_next.map((p) => place(p, src));
+      const pred = D.frames[still ? fr : "orig"].pred_next.map((p) => place(p, still ? fr : "orig"));
+      const scale = 0.78 * Math.min(w, h) / RADIUS;
+      const P = (p) => [w / 2 + p[0] * scale, h / 2 - p[1] * scale, p[2]];
+      const ink = col("--ctw-ink", "#1d2433"), muted = col("--ctw-point", "#5d6576"), hot = col("--ctw-accent", "#d97757");
+      // backbone: N-CA-C-N-...
+      const pts = bb.map(P);
+      for (let i = 1; i < pts.length; i++) {
+        const z = (pts[i][2] + pts[i - 1][2]) / 2;
+        ctx.strokeStyle = muted; ctx.globalAlpha = 0.45 + 0.4 * Math.max(0, Math.min(1, (z + 12) / 24));
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+      }
+      pts.forEach((q, i) => { if (i % 3 === 1) { ctx.globalAlpha = 0.9; ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, 7); ctx.fill(); } });
+      const last = pts[pts.length - 1];
+      const chainTo = (atoms, style, fill) => {
+        const q = atoms.map(P);
+        ctx.globalAlpha = 1; ctx.strokeStyle = style; ctx.lineWidth = 2; ctx.setLineDash(fill ? [] : [3, 3]);
+        ctx.beginPath(); ctx.moveTo(last[0], last[1]); q.forEach((p) => ctx.lineTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]);
+        q.forEach((p) => { ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 7); if (fill) { ctx.fillStyle = style; ctx.fill(); } else { ctx.lineWidth = 1.6; ctx.stroke(); } });
+      };
+      chainTo(tru, ink, false);
+      if (pred) chainTo(pred, hot, true);
+      ctx.globalAlpha = 1;
+    };
+
+    const go = (fr) => {
+      if (fr === frame && !anim) return;
+      frame = fr; target = fr === "moved" ? 1 : 0;
+      fig.querySelectorAll(".ctw-rot-toggle button").forEach((b) => b.classList.toggle("on", b.dataset.frame === fr));
+      text();
+      const start = s, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 900;
+      cancelAnimationFrame(anim);
+      const step = (now) => {
+        const u = Math.min(1, (now - t0) / dur), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        s = u === 1 ? target : start + (target - start) * e; draw();
+        anim = u < 1 ? requestAnimationFrame(step) : null;
+      };
+      anim = requestAnimationFrame(step);
+    };
+    fig.querySelectorAll(".ctw-rot-toggle button").forEach((b) => b.addEventListener("click", () => go(b.dataset.frame)));
+    new ResizeObserver(draw).observe(canvas);
+    text(); draw();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();
+</script>

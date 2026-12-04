@@ -207,6 +207,16 @@ _styles: |
   .ctw-sp .sp-gm { stroke: var(--ctw-accent); stroke-width: 1.4; }
   .ctw-sp .sp-gmname { font-size: 10.5px; fill: var(--ctw-accent-text); letter-spacing: 0.01em; }
 
+  /* On phones, figures with text inside keep a readable size and scroll sideways. */
+  @media (max-width: 600px) {
+    d-article figure.ctw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    d-article figure.ctw-scroll > svg, d-article figure.ctw-scroll .ctw-gen svg { min-width: 560px; }
+    d-article figure.ctw-scroll .ctw-gen { min-width: 560px; }
+    d-article figure.ctw-scroll figcaption { position: sticky; left: 0; max-width: calc(100vw - 32px); }
+  }
+  .ctw-nogl { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .ctw-nogl img { max-width: 70%; max-height: 85%; }
+
   /* Figure 3: one rotation turns both */
   .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }

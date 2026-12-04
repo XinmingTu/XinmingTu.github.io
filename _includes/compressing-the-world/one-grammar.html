@@ -8,6 +8,8 @@
 
 <script>
 (() => {
+  const ctwGL = (() => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } })();
+  const ctwNoGL = (el) => { el.innerHTML = '<div class="ctw-nogl"><img src="{{ '/assets/img/compressing-the-world/ubiquitin-cartoon.png' | relative_url }}" alt="Ubiquitin structure"></div>'; };
   const init = () => {
     const root = document.querySelector(".ctw-same");
     if (!root || !window.CTW_KITCHEN || !window.$3Dmol) return;
@@ -37,6 +39,7 @@
     };
 
     const el = root.querySelector(".ctw-same-mol");
+    if (!ctwGL) { ctwNoGL(el); new ResizeObserver(drawKitchen).observe(canvas); drawKitchen(); return; }
     const viewer = $3Dmol.createViewer(el, { antialias: true, nomouse: true });
     viewer.resize();
     viewer.addModel(window.CTW_UBQ, "pdb");

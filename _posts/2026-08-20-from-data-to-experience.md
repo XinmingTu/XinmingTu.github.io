@@ -15,7 +15,11 @@ authors:
   - name: Xinming Tu
     url: "https://xinmingtu.cn"
     affiliations:
-      name: University of Washington, Phylo
+      name: Phylo, University of Washington
+  - name: Xi Fu
+    url: "https://fx-bio.ai"
+    affiliations:
+      name: Columbia University
 
 _styles: |
   d-article, .ctw-figure {
@@ -99,18 +103,23 @@ _styles: |
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
   @media (max-width: 700px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
 
-  /* Figure 3: knowing and thinking */
-  .ctw-kt { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: center; }
-  .ctw-kt svg { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-kt svg text { font-size: 13px; fill: var(--ctw-ink); }
-  .ctw-kt .ctw-t-axis { font-size: 12px; fill: var(--ctw-muted); }
-  .ctw-kt .ctw-pt { cursor: pointer; }
-  .ctw-kt .ctw-pt circle { transition: r 0.15s; }
-  .ctw-kt .ctw-pt:hover circle, .ctw-kt .ctw-pt.on circle { r: 11; }
-  .ctw-kt-note { border-left: 3px solid var(--ctw-accent); padding: 4px 0 4px 14px; }
-  .ctw-kt-note b { display: block; color: var(--ctw-ink); font-size: 1rem; margin-bottom: 4px; }
-  .ctw-kt-note span { color: var(--ctw-body); font-size: 0.9rem; line-height: 1.5; }
-  @media (max-width: 700px) { .ctw-kt { grid-template-columns: 1fr; } }
+  /* Figure 3: one geometry */
+  .ctw-og-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .ctw-og-keys button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 3px 12px; font-size: 0.8rem; cursor: pointer; }
+  .ctw-og-keys button.on { border-color: var(--ctw-ink); }
+  .ctw-og-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+  .ctw-og-pos { background: #4c7fd9; } .ctw-og-dir { background: #8a63d2; } .ctw-og-in { background: #26a69a; }
+  .ctw-og-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ctw-og-head { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); margin-bottom: 6px; }
+  .ctw-og-code { background: var(--ctw-panel); border-radius: 6px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; line-height: 1.9; white-space: pre; overflow-x: auto; color: var(--ctw-ink); }
+  .ctw-og-dim { color: var(--ctw-muted); }
+  .ctw-og .c-pos, .ctw-og .c-dir, .ctw-og .c-in { border-radius: 3px; transition: background 0.15s, color 0.15s; }
+  .ctw-og .c-pos { color: #4c7fd9; } .ctw-og .c-dir { color: #8a63d2; } .ctw-og .c-in { color: #26a69a; }
+  .ctw-og[data-on="pos"] .c-pos { background: rgba(76, 127, 217, 0.16); }
+  .ctw-og[data-on="dir"] .c-dir { background: rgba(138, 99, 210, 0.16); }
+  .ctw-og[data-on="in"] .c-in { background: rgba(38, 166, 154, 0.16); }
+  .ctw-og[data-on="pos"] .c-dir, .ctw-og[data-on="pos"] .c-in, .ctw-og[data-on="dir"] .c-pos, .ctw-og[data-on="dir"] .c-in, .ctw-og[data-on="in"] .c-pos, .ctw-og[data-on="in"] .c-dir { color: var(--ctw-muted); }
+  @media (max-width: 700px) { .ctw-og-cols { grid-template-columns: 1fr; } }
 
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -165,19 +174,15 @@ The compression has limits. It covers local geometry. Asked for a whole chain, F
 
 ## Why compress more?
 
-A model can know an answer, work it out, or look it up. Tools are open to every model, and with tools the differences shrink: on [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), agents fold proteins with their own code and search, and Fable scores 57 against Gemini's 55 (GDT on CASP16). So why compress more?
+AlphaFold already predicts structures better than any language model: 85 on [Dream-Folding-Bench](https://zhengkid.github.io/dream-folding-bench/), against 57 for Fable working with code and search. So why should a language model compress structure itself? Two reasons.
 
-Think of reading a language with a dictionary. You can look up any word. But you look up one word at a time, only the words you think to look up. Speaking the language is not faster lookup. It is a different thing: every word is at hand at once, and you notice what you never thought to ask.
+The first is that tools hand back descriptions. AlphaFold takes a sequence from the left of the spectrum and returns coordinates from the right. What comes back still has to be understood, and a model understands the descriptions it has compressed. Given a protein complex as a PDB file, GPT-6.2 Sol puts the second chain in place 30% of the time. Given the same complex written as a scene, a form it learned from code, it succeeds 82% of the time. The information is the same; only the description changed.
 
-A tool is a dictionary. For protein structure the best one is AlphaFold. It has compressed the PDB and evolution deeply and predicts structures far better than any language model: 85 on the same benchmark. But AlphaFold cannot think. It cannot weigh a structure against the protein's chemistry or history, or decide what to try next. A language model can think, but for most models structure is a foreign language.
+The second is that there is one world. A kitchen and a protein are different things, but placing a fridge in a room and placing one chain against another use the same geometry: positions, orientations, frames inside frames. A compressor that sees both does better to learn that geometry once. Compressing more kinds of data does not add separate skills; it pushes a model toward what they share. Our experiments show both sides. Fable learned PDB as geometry, the same in any orientation. And models that never learned PDB dock proteins once the structure is written as a scene, with 3D skill learned from code.
 
-{% include compressing-the-world/know-think.html %}
+{% include compressing-the-world/one-grammar.html %}
 
-A tool also does not translate. Ask AlphaFold for a structure and you get back a PDB file: data, from the right of the spectrum. Using it means reading it, and most models cannot. Given a complex as PDB, GPT-6.2 Sol docks 30% correctly; rewritten as a scene, in a language it already knows, 82%. Calling a tool does not get around compression. The tool computes; the model still has to understand what comes back.
-
-So compressing more is not about getting answers. Tools give answers. It is about how much of the world a model can think in. Our experiments show the reading problem; that a model fluent in structure would also reason better is an argument, not yet a result.
-
-This is not what "intrinsic" usually means. OpenAI calls GPT-6's protein design [intrinsic](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) because it needs no specialised biology model, only reasoning and general coding tools. By that measure it docks small molecules well, 93% on PoseBusters. Asked to predict a structure from its sequence, it reaches a TM-score of 0.26, against 0.93 for ESMFold2. The first is good use of a dictionary. The second is fluency.
+A tool keeps what it learned to itself. AlphaFold's geometry cannot help a model think about a kitchen, or connect a structure to what papers say about it. A model that compresses structure, evolution and the literature together could find links that no single tool would. That is the strongest reason to compress more, and so far it is an argument, not a result.
 
 ## Where more comes from
 

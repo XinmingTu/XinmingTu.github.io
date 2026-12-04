@@ -198,7 +198,9 @@ Principles also combine. A falling apple and the orbiting Moon follow one law, a
 
 {% include compressing-the-world/one-grammar.html %}
 
-As compression moves right, work moves from tools into the model. Fable places the next residue itself. On protein sequences it is already the better tool: it predicts the next amino acid of little-studied proteins better than any open protein language model ([earlier post]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})), because what it knows about evolution sits beside everything else it knows. A model that holds 3D geometry can act in space, where no robot could call a tool for every movement. On structure, AlphaFold is still ahead, for now.
+Two kinds of tools differ here. A calculator runs exact rules, and a model will keep calling it, as people do. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model ([earlier post]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})). On structure, AlphaFold is still ahead, for now.
+
+The same holds for space. A model that holds 3D geometry itself can act in it, where no robot could call a tool for every movement.
 
 ## Where more comes from
 

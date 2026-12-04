@@ -52,9 +52,14 @@ _styles: |
   .ctw-figure button { font: inherit; }
 
   /* Figure 1: one kitchen, five descriptions */
-  .ctw-axis { display: flex; align-items: center; gap: 10px; color: var(--ctw-muted); font-size: 0.78rem; margin-bottom: 10px; }
-  .ctw-axis-line { flex: 1; height: 1px; background: var(--ctw-line); position: relative; }
-  .ctw-axis-line::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--ctw-line); border-right: 0; }
+  .ctw-axis { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .ctw-axis-end { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
+  .ctw-axis-end b { font-size: 0.86rem; font-weight: 600; color: var(--ctw-ink); }
+  .ctw-axis-end small { font-size: 0.74rem; color: var(--ctw-muted); }
+  .ctw-axis-right { text-align: right; }
+  .ctw-axis-line { flex: 1; height: 6px; border-radius: 3px; font-size: 0; position: relative;
+    background: linear-gradient(90deg, var(--ctw-ink), var(--ctw-accent)); opacity: 0.85; }
+  .ctw-axis-line::after { content: ""; position: absolute; right: -9px; top: -5px; border-left: 11px solid var(--ctw-accent); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
   .ctw-cards { display: grid; grid-template-columns: 0.45fr 0.95fr 1.8fr 1.5fr; gap: 26px; align-items: center; padding: 18px 0; }
   .ctw-card { display: flex; flex-direction: column; min-width: 0; }
   .ctw-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ctw-muted); margin-bottom: 6px; }
@@ -81,7 +86,7 @@ _styles: |
     .ctw-cards { grid-template-columns: 1fr 1fr; }
     .ctw-card:nth-child(3), .ctw-card:nth-child(4) { grid-column: span 2; }
     .ctw-cards { gap: 16px; }
-    .ctw-axis { display: none; }
+    .ctw-axis-end small { display: none; }
   }
 
   /* Figure 2: turn a protein, the prediction stays */

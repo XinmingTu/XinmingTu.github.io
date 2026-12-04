@@ -22,6 +22,10 @@ authors:
       name: Columbia University
 
 _styles: |
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/inter/inter-latin.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/jetbrains-mono/jbmono-latin.woff2") format("woff2"); }
+  /* Figures: Inter for labels, JetBrains Mono for sequences and coordinates, the body serif for descriptions. */
+  .ctw-figure, .ctw-peek { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "cv11" 1, "ss01" 0; }
   d-article, .ctw-figure {
     --ctw-ink: #1d2433; --ctw-body: #3c4454; --ctw-muted: #6b7385; --ctw-line: #d9dde4;
     --ctw-panel: #f6f7f9; --ctw-bg: #ffffff; --ctw-point: #5d6576;
@@ -70,7 +74,7 @@ _styles: |
   .ctw-card-size { font-size: 0.74rem; color: var(--ctw-accent-text); margin-top: 6px; font-variant-numeric: tabular-nums; }
   .ctw-word { font-family: "Source Serif 4", Charter, Georgia, serif; font-size: 1.35rem; font-style: italic; }
   .ctw-sentence { font-family: "Source Serif 4", Charter, Georgia, serif; font-size: 0.86rem; line-height: 1.5; text-align: left; }
-  .ctw-scene { background: var(--ctw-panel); border-radius: 6px; padding: 10px 8px; flex-direction: column; align-items: stretch; justify-content: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; line-height: 1.85; white-space: pre; overflow: hidden; }
+  .ctw-scene { background: var(--ctw-panel); border-radius: 6px; padding: 10px 8px; flex-direction: column; align-items: stretch; justify-content: center; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; line-height: 1.85; white-space: pre; overflow: hidden; }
   .ctw-line { cursor: default; border-radius: 3px; padding: 0 4px; color: var(--ctw-body); transition: background 0.12s; }
   .ctw-line b { color: var(--ctw-ink); font-weight: 600; }
   .ctw-line.ctw-child { padding-left: 16px; }
@@ -78,8 +82,8 @@ _styles: |
   .ctw-line.on b { color: var(--ctw-accent-text); }
   .ctw-scan canvas { width: 100%; height: 190px; cursor: grab; touch-action: none; }
   .ctw-scan canvas:active { cursor: grabbing; }
-  .ctw-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
-  .ctw-pdb { background: var(--ctw-panel); border-radius: 6px; padding: 10px 10px !important; display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
+  .ctw-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
+  .ctw-pdb { background: var(--ctw-panel); border-radius: 6px; padding: 10px 10px !important; display: block; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
   .ctw-pdb b { color: var(--ctw-ink); font-weight: 600; }
   .ctw-density { position: relative; height: 190px; }
   .ctw-density-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
@@ -103,7 +107,7 @@ _styles: |
   .ctw-rot2-err { color: var(--ctw-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
   .ctw-rot2-view { position: relative; height: 240px; overflow: hidden; }
   .ctw-rot2-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
-  .ctw-rot2-text { background: var(--ctw-panel); border-radius: 6px; padding: 8px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.65; color: var(--ctw-body); white-space: pre; overflow-x: auto; }
+  .ctw-rot2-text { background: var(--ctw-panel); border-radius: 6px; padding: 8px 12px; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.65; color: var(--ctw-body); white-space: pre; overflow-x: auto; }
   .ctw-rot2-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ctw-muted); margin-top: 2px; }
   .ctw-xyz { color: var(--ctw-ink); font-weight: 600; }
   .ctw-xyz-pred { color: var(--ctw-accent-text); font-weight: 600; }
@@ -125,7 +129,7 @@ _styles: |
   .ctw-gen-far circle { stroke-dasharray: 2 2; }
   .ctw-gen .ctw-gen-lab { font-size: 11.5px; fill: var(--ctw-muted); letter-spacing: 0.02em; }
   .ctw-gen .ctw-gen-name { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 18px; fill: var(--ctw-ink); }
-  .ctw-gen .ctw-gen-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
+  .ctw-gen .ctw-gen-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
   .ctw-gen .ctw-gen-halo { fill: none; stroke: var(--ctw-bg); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
   .ctw-gen .ctw-gen-chain { fill: none; stroke: var(--ctw-cartoon-end, #6b7385); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .ctw-gen .ctw-gen-d0 { fill: #4c7fd9; fill-opacity: 0.1; stroke: #4c7fd9; stroke-width: 1; stroke-opacity: 0.6; }
@@ -165,7 +169,7 @@ _styles: |
 
   /* Figure: two kinds of tools */
   .ctw-tools { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-tools .ctw-tl-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
+  .ctw-tools .ctw-tl-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
   .ctw-tools .ctw-tl-lab { font-size: 11px; fill: var(--ctw-muted); }
   .ctw-tl-paper rect { fill: var(--ctw-bg); stroke: var(--ctw-line); }
   .ctw-tl-paper line { stroke: var(--ctw-muted); stroke-width: 1.6; stroke-linecap: round; opacity: 0.6; }
@@ -199,7 +203,7 @@ _styles: |
   .ctw-sp .sp-hair { stroke: var(--ctw-line); stroke-width: 1; }
   .ctw-sp .sp-shared { font-size: 10.5px; font-style: italic; fill: var(--ctw-accent-text); }
   .ctw-sp .sp-desc { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 11.5px; fill: var(--ctw-ink); }
-  .ctw-sp .sp-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.6px; fill: var(--ctw-ink); }
+  .ctw-sp .sp-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.6px; fill: var(--ctw-ink); }
   .ctw-sp .sp-gm { stroke: var(--ctw-accent); stroke-width: 1.4; }
   .ctw-sp .sp-gmname { font-size: 10.5px; fill: var(--ctw-accent-text); letter-spacing: 0.01em; }
 

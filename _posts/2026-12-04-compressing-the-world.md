@@ -235,7 +235,7 @@ Language came first. From what people wrote, models learned a great deal about t
 
 Code came next. Code describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has [begun to move robot arms](https://the-decoder.com/gpt-6-astra-appears-to-show-a-step-change-in-spatial-reasoning-based-on-early-benchmarks/).
 
-Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within 4–6°, with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
+Data is following. A protein structure reaches text as a PDB file: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
 {% include compressing-the-world/generations.html %}
 
@@ -245,13 +245,13 @@ What Claude learned is geometry, not text. Turn the structure at random and ever
 
 {% include compressing-the-world/rotation.html %}
 
-These experiments, with Xi Fu, will be written up in full separately.
+The full experiments will be written up separately.
 
 The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
 
 ## Why compress more?
 
-So the latest Claude models can read a PDB file. Does that matter, when AlphaFold predicts structures better?
+The latest Claude models can read a PDB file. Does that matter, when AlphaFold predicts structures better?
 
 A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties are not only about multiplication. Algebra, physics and every problem that scales are built on them. A tool executes. Understanding holds the principle, and the principle carries to everything built on it.
 
@@ -261,11 +261,11 @@ Principles also combine. A falling apple and the orbiting Moon follow one law, a
 
 {% include compressing-the-world/one-grammar.html %}
 
-Two kinds of tools differ here. A calculator runs exact rules, and a model will keep calling it, as people do. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
 
 {% include compressing-the-world/foundation.html %}
 
-The same holds for space. A model that holds 3D geometry itself can act in it, where no robot could call a tool for every movement.
+The same goes for space. A model that has learned 3D geometry can act in it, where no robot could call a tool for every movement.
 
 ## Where more comes from
 
@@ -275,7 +275,7 @@ Interaction turns the stock into a flow. An agent can act on the world and get t
 
 So how much of the world a model can compress is no longer set by how much history has recorded. It is set by how much the model can interact. Each round runs the same way: act on what you understand, let the world answer, compress the answer, and act again with better understanding. Data becomes experience.
 
-In biology the flow is slow: simulations answer in hours, labs in weeks or months. And which language to train in is open. Train a model on a language built for structure, and does it learn structure, or only the language?
+In biology the flow is slow: simulations answer in hours, labs in weeks or months. Which language to train in is also open: train a model on a language built for structure, and does it learn structure, or only the language?
 
 At the far end of the spectrum there are no records left. There the world has to answer.
 

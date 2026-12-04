@@ -1,47 +1,39 @@
 <figure class="ctw-figure" markdown="0">
-  <div class="ctw-og">
-    <div class="ctw-og-keys" role="group" aria-label="Highlight">
-      <button type="button" data-k="pos"><i class="ctw-og-sw ctw-og-pos"></i>where it is</button>
-      <button type="button" data-k="dir"><i class="ctw-og-sw ctw-og-dir"></i>which way it faces</button>
-      <button type="button" data-k="in"><i class="ctw-og-sw ctw-og-in"></i>a frame inside a frame</button>
-    </div>
-    <div class="ctw-og-cols">
-      <div>
-        <div class="ctw-og-head">A kitchen</div>
-<div class="ctw-og-code"><span class="ctw-og-dim">object    centre             facing</span>
-counter  <span class="c-pos"> 0.4  0.45 -1.7</span>   <span class="c-dir"> 0  0  1</span>
-  sink   <span class="c-pos"> 0.0  0.40  0.0</span>   <span class="c-dir"> 0  0  1</span>  <span class="c-in">in counter</span>
-fridge   <span class="c-pos">-1.6  0.90 -1.6</span>   <span class="c-dir"> 1  0  0</span>
-table    <span class="c-pos"> 0.5  0.37  0.6</span>   <span class="c-dir"> 0  0  1</span></div>
-      </div>
-      <div>
-        <div class="ctw-og-head">A protein complex</div>
-<div class="ctw-og-code"><span class="ctw-og-dim">object    centre             facing</span>
-chain A  <span class="c-pos">-3.0  23.8  22.6</span>  <span class="c-dir">-0.87  0.45  0.22</span>
-chain B  <span class="c-pos">-3.1  -1.1  83.5</span>  <span class="c-dir">-0.61 -0.38  0.69</span>
-  loop   <span class="c-pos">10.0   7.3  11.1</span>  <span class="c-dir"> 0.75 -0.65 -0.16</span>  <span class="c-in">in chain B</span>
-  helix  <span class="c-pos">11.3   0.7   3.7</span>  <span class="c-dir">-0.42 -0.59 -0.68</span>  <span class="c-in">in chain B</span></div>
-      </div>
-    </div>
-  </div>
-  <figcaption>A kitchen and a protein, written the way three.js and Blender write scenes. The objects differ; the geometry is the same. Point at a key to see it in both.</figcaption>
-</figure>
+  <svg class="ctw-og2" viewBox="0 0 700 200" role="img" aria-label="Left: a fridge placed in a kitchen, with a dot for where it is and an arrow for which way it faces. Right: one protein chain placed against another, with the same dot and arrow. The geometry is the same.">
+    <defs>
+      <marker id="ctw-og2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L9,5 L1,9 Z" style="fill:#8a63d2"/></marker>
+    </defs>
 
-<script>
-(() => {
-  const init = () => {
-    const fig = document.querySelector(".ctw-og");
-    if (!fig) return;
-    const set = (k) => {
-      fig.dataset.on = k || "";
-      fig.querySelectorAll(".ctw-og-keys button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
-    };
-    fig.querySelectorAll(".ctw-og-keys button").forEach((b) => {
-      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(b.dataset.k); });
-      b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(""); });
-      b.addEventListener("click", () => set(fig.dataset.on === b.dataset.k ? "" : b.dataset.k));
-    });
-  };
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
-})();
-</script>
+    <!-- kitchen, seen from above -->
+    <rect x="30" y="24" width="250" height="140" rx="4" style="fill:none;stroke:var(--ctw-line);stroke-width:2"/>
+    <rect x="58" y="24" width="190" height="26" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
+    <text x="153" y="41" text-anchor="middle" class="ctw-og2-small">counter</text>
+    <rect x="150" y="98" width="62" height="42" rx="4" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
+    <text x="181" y="123" text-anchor="middle" class="ctw-og2-small">table</text>
+    <g transform="translate(78 108) rotate(-28)">
+      <rect x="-20" y="-24" width="40" height="48" rx="4" style="fill:var(--ctw-bg);stroke:var(--ctw-ink);stroke-width:1.8"/>
+      <line x1="0" y1="0" x2="0" y2="-44" style="stroke:#8a63d2;stroke-width:2.2" marker-end="url(#ctw-og2-arr)"/>
+      <circle r="4.5" style="fill:#4c7fd9"/>
+    </g>
+    <text x="78" y="160" text-anchor="middle" class="ctw-og2-small">fridge</text>
+    <text x="155" y="190" text-anchor="middle" class="ctw-og2-head">a fridge in a kitchen</text>
+
+    <text x="350" y="92" text-anchor="middle" class="ctw-og2-eq">same</text>
+    <text x="350" y="110" text-anchor="middle" class="ctw-og2-eq">geometry</text>
+
+    <!-- two protein chains -->
+    <path d="M440,150 C430,110 470,100 462,70 C454,42 492,30 510,52 C526,72 500,96 518,118 C534,138 512,160 488,158"
+          style="fill:none;stroke:var(--ctw-cartoon, #b9c0cc);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+    <text x="452" y="170" text-anchor="middle" class="ctw-og2-small">chain A</text>
+    <g transform="translate(600 100) rotate(32)">
+      <path d="M-30,40 C-40,10 -8,4 -14,-18 C-20,-40 14,-50 26,-30 C38,-10 12,8 24,28 C34,44 14,56 -6,52"
+            style="fill:none;stroke:var(--ctw-cartoon-end, #6b7385);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+      <line x1="0" y1="0" x2="0" y2="-50" style="stroke:#8a63d2;stroke-width:2.2" marker-end="url(#ctw-og2-arr)"/>
+      <circle r="4.5" style="fill:#4c7fd9"/>
+    </g>
+    <text x="630" y="170" text-anchor="middle" class="ctw-og2-small">chain B</text>
+    <text x="540" y="190" text-anchor="middle" class="ctw-og2-head">a chain against a chain</text>
+  </svg>
+  <div class="ctw-og2-key"><span><i style="background:#4c7fd9"></i>where it is</span><span><i class="ctw-og2-arrow"></i>which way it faces</span></div>
+  <figcaption>Putting a fridge in a kitchen and docking one chain against another is the same task: choose a position and an orientation.</figcaption>
+</figure>

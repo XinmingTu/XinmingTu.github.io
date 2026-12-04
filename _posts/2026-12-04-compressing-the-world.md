@@ -92,7 +92,13 @@ _styles: |
     .ctw-cards { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 16px; align-items: start; }
     .ctw-card, .ctw-card.ctw-p { border-top: 1px solid var(--ctw-line); padding: 12px 0; }
     .ctw-axis { display: none; }
-    .ctw-axis-mobile { display: block; font-size: 0.74rem; color: var(--ctw-muted); margin-bottom: 4px; }
+    .ctw-spec { position: relative; padding-left: 22px; }
+    .ctw-spec::before { content: ""; position: absolute; left: 4px; top: 40px; bottom: 46px; width: 4px; border-radius: 2px; background: linear-gradient(180deg, var(--ctw-ink), var(--ctw-accent)); opacity: 0.85; }
+    .ctw-spec::after { content: ""; position: absolute; left: -1px; bottom: 38px; border-top: 10px solid var(--ctw-accent); border-left: 7px solid transparent; border-right: 7px solid transparent; }
+    .ctw-axis-mobile { display: flex; flex-direction: column; line-height: 1.25; margin: 0 0 6px -22px; }
+    .ctw-axis-mobile b { font-size: 0.8rem; font-weight: 600; color: var(--ctw-ink); }
+    .ctw-axis-mobile small { font-size: 0.7rem; color: var(--ctw-muted); }
+    .ctw-axis-mobile-end { margin: 6px 0 0 -22px; }
     .ctw-scan canvas { height: 150px; }
     .ctw-density { height: 150px; }
     .ctw-scene { font-size: 0.5rem; }

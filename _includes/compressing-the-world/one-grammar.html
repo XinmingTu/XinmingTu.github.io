@@ -1,39 +1,69 @@
 <figure class="ctw-figure" markdown="0">
-  <svg class="ctw-og2" viewBox="0 0 700 200" role="img" aria-label="Left: a fridge placed in a kitchen, with a dot for where it is and an arrow for which way it faces. Right: one protein chain placed against another, with the same dot and arrow. The geometry is the same.">
-    <defs>
-      <marker id="ctw-og2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L9,5 L1,9 Z" style="fill:#8a63d2"/></marker>
-    </defs>
-
-    <!-- kitchen, seen from above -->
-    <rect x="30" y="24" width="250" height="140" rx="4" style="fill:none;stroke:var(--ctw-line);stroke-width:2"/>
-    <rect x="58" y="24" width="190" height="26" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
-    <text x="153" y="41" text-anchor="middle" class="ctw-og2-small">counter</text>
-    <rect x="150" y="98" width="62" height="42" rx="4" style="fill:var(--ctw-panel);stroke:var(--ctw-line)"/>
-    <text x="181" y="123" text-anchor="middle" class="ctw-og2-small">table</text>
-    <g transform="translate(78 108) rotate(-28)">
-      <rect x="-20" y="-24" width="40" height="48" rx="4" style="fill:var(--ctw-bg);stroke:var(--ctw-ink);stroke-width:1.8"/>
-      <line x1="0" y1="0" x2="0" y2="-44" style="stroke:#8a63d2;stroke-width:2.2" marker-end="url(#ctw-og2-arr)"/>
-      <circle r="4.5" style="fill:#4c7fd9"/>
-    </g>
-    <text x="78" y="160" text-anchor="middle" class="ctw-og2-small">fridge</text>
-    <text x="155" y="190" text-anchor="middle" class="ctw-og2-head">a fridge in a kitchen</text>
-
-    <text x="350" y="92" text-anchor="middle" class="ctw-og2-eq">same</text>
-    <text x="350" y="110" text-anchor="middle" class="ctw-og2-eq">geometry</text>
-
-    <!-- two protein chains -->
-    <path d="M440,150 C430,110 470,100 462,70 C454,42 492,30 510,52 C526,72 500,96 518,118 C534,138 512,160 488,158"
-          style="fill:none;stroke:var(--ctw-cartoon, #b9c0cc);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
-    <text x="452" y="170" text-anchor="middle" class="ctw-og2-small">chain A</text>
-    <g transform="translate(600 100) rotate(32)">
-      <path d="M-30,40 C-40,10 -8,4 -14,-18 C-20,-40 14,-50 26,-30 C38,-10 12,8 24,28 C34,44 14,56 -6,52"
-            style="fill:none;stroke:var(--ctw-cartoon-end, #6b7385);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
-      <line x1="0" y1="0" x2="0" y2="-50" style="stroke:#8a63d2;stroke-width:2.2" marker-end="url(#ctw-og2-arr)"/>
-      <circle r="4.5" style="fill:#4c7fd9"/>
-    </g>
-    <text x="630" y="170" text-anchor="middle" class="ctw-og2-small">chain B</text>
-    <text x="540" y="190" text-anchor="middle" class="ctw-og2-head">a chain against a chain</text>
-  </svg>
-  <div class="ctw-og2-key"><span><i style="background:#4c7fd9"></i>where it is</span><span><i class="ctw-og2-arrow"></i>which way it faces</span></div>
-  <figcaption>Putting a fridge in a kitchen and docking one chain against another is the same task: choose a position and an orientation.</figcaption>
+  <div class="ctw-same">
+    <div class="ctw-same-panel"><canvas aria-label="The kitchen point cloud"></canvas><span>a kitchen</span></div>
+    <div class="ctw-same-panel"><div class="ctw-same-mol" aria-label="The ubiquitin structure"></div><span>a protein</span></div>
+  </div>
+  <figcaption>One rotation turns both. Drag either to turn the two together: placing a fridge in a room and placing a chain in a protein use the same geometry.</figcaption>
 </figure>
+
+<script>
+(() => {
+  const init = () => {
+    const root = document.querySelector(".ctw-same");
+    if (!root || !window.CTW_KITCHEN || !window.$3Dmol) return;
+    const pts = window.CTW_KITCHEN;
+    const canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d");
+    const css = () => getComputedStyle(root);
+    const col = (n, f) => css().getPropertyValue(n).trim() || f;
+    const PART = { counter: "#4c7fd9", sink: "#26a69a", fridge: "#8a63d2", table: "#d9952b", cup: "#d9534f" };
+    let yaw = 0.5;
+    const pitch = 0.42;
+
+    const drawKitchen = () => {
+      const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const scale = Math.min(w, h) / 5.2, grey = col("--ctw-point", "#5d6576");
+      pts.map((p) => {
+        const x = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy, y = p.y - 1.1;
+        return { p, sx: w / 2 + x * scale, sy: h / 2 - (y * cp - z1 * sp) * scale, d: y * sp + z1 * cp };
+      }).sort((a, b) => a.d - b.d).forEach((q) => {
+        const own = PART[q.p.part], depth = Math.max(0, Math.min(1, (q.d + 3) / 6));
+        ctx.globalAlpha = (own ? 0.6 : 0.3) + 0.35 * depth; ctx.fillStyle = own || grey;
+        const r = own ? 1.4 : 1.1; ctx.fillRect(q.sx - r / 2, q.sy - r / 2, r, r);
+      });
+      ctx.globalAlpha = 1;
+    };
+
+    const el = root.querySelector(".ctw-same-mol");
+    const viewer = $3Dmol.createViewer(el, { antialias: true, nomouse: true });
+    viewer.resize();
+    viewer.addModel(window.CTW_UBQ, "pdb");
+    const paint = () => {
+      viewer.setBackgroundColor(col("--ctw-bg", "#ffffff"), 1);
+      viewer.setStyle({}, { cartoon: { color: "spectrum", thickness: 0.4 } });
+      viewer.render();
+    };
+    paint();
+    viewer.zoomTo(); viewer.zoom(1.25);
+    viewer.render();
+
+    // One rotation, applied to both: yaw about the screen's vertical axis.
+    const turn = (dRad) => { yaw += dRad; drawKitchen(); viewer.rotate(dRad * 180 / Math.PI, "vy"); viewer.render(); };
+    let dragging = false, lastX = 0, idle = true;
+    root.querySelectorAll(".ctw-same-panel").forEach((panel) => {
+      panel.addEventListener("pointerdown", (e) => { dragging = true; idle = false; lastX = e.clientX; panel.setPointerCapture(e.pointerId); });
+      panel.addEventListener("pointermove", (e) => { if (!dragging) return; turn((e.clientX - lastX) * 0.01); lastX = e.clientX; });
+      panel.addEventListener("pointerup", () => { dragging = false; });
+    });
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tick = () => { if (idle && !reduce) turn(0.004); requestAnimationFrame(tick); };
+    new MutationObserver(() => { paint(); drawKitchen(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    new ResizeObserver(() => { viewer.resize(); viewer.render(); drawKitchen(); }).observe(root);
+    drawKitchen();
+    tick();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();
+</script>

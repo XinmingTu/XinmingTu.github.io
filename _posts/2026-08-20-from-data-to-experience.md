@@ -103,16 +103,14 @@ _styles: |
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
   @media (max-width: 700px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
 
-  /* Figure 3: one geometry */
-  .ctw-og2 { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-og2 .ctw-og2-small { font-size: 12px; fill: var(--ctw-muted); }
-  .ctw-og2 .ctw-og2-head { font-size: 13px; fill: var(--ctw-ink); }
-  .ctw-og2 .ctw-og2-eq { font-size: 13px; font-weight: 600; fill: var(--ctw-ink); }
-  .ctw-og2-key { display: flex; gap: 16px; justify-content: center; font-size: 0.8rem; color: var(--ctw-muted); margin-top: 4px; }
-  .ctw-og2-key span { display: inline-flex; align-items: center; gap: 6px; }
-  .ctw-og2-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
-  .ctw-og2-key i.ctw-og2-arrow { width: 14px; height: 2px; border-radius: 0; background: #8a63d2; position: relative; }
-  .ctw-og2-key i.ctw-og2-arrow::after { content: ""; position: absolute; right: -4px; top: -3px; border-left: 6px solid #8a63d2; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  /* Figure 3: one rotation turns both */
+  .ctw-same { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ctw-same-panel { position: relative; height: 240px; cursor: grab; touch-action: none; }
+  .ctw-same-panel:active { cursor: grabbing; }
+  .ctw-same-panel canvas, .ctw-same-mol { position: absolute; inset: 0 0 22px 0; width: 100%; height: calc(100% - 22px); }
+  .ctw-same-mol { pointer-events: none; }
+  .ctw-same-panel span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 0.8rem; color: var(--ctw-muted); }
+  @media (max-width: 600px) { .ctw-same-panel { height: 200px; } }
 
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

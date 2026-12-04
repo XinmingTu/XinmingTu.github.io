@@ -33,7 +33,7 @@
       </div>
     </div>
   </div>
-  <figcaption>Five descriptions of one kitchen. Point at a line of the scene file to see the points it stands for. Drag the scan to turn it. The scan also holds what the scene file left out: a cup on the counter, and noise in every point.</figcaption>
+  <figcaption>Five descriptions of one kitchen. Point at a line of the scene file to see the points it stands for. Drag the scan to turn it. The scan also holds what the scene file left out: the red cup on the counter, and noise in every point.</figcaption>
 </figure>
 
 <script>
@@ -70,6 +70,9 @@
       rect("table", 30, (u) => [lx, 0.75 * u, lz]);
     rect("cup", 60, (u, v) => { const a = 2 * Math.PI * u; return [1.5 + 0.04 * Math.cos(a), 0.9 + 0.1 * v, -1.65 + 0.04 * Math.sin(a)]; });
 
+    // One colour per object; the room stays grey. The cup is in the scan but not in the scene file.
+    const PART_COLOR = { counter: "#4c7fd9", sink: "#26a69a", fridge: "#8a63d2", table: "#d9952b", cup: "#d9534f" };
+    fig.querySelectorAll(".ctw-line").forEach((l) => { const c = PART_COLOR[l.dataset.part]; if (c) l.querySelector("b").style.color = c; });
     let yaw = 0.55, pitch = 0.42, active = null, dragging = false, lastX = 0, idle = true;
     const css = getComputedStyle(fig);
     const color = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
@@ -90,9 +93,11 @@
       }).sort((a, b) => a.d - b.d);
       for (const q of proj) {
         const on = active && (q.p.part === active);
-        ctx.globalAlpha = on ? 0.95 : active ? 0.22 : 0.35 + 0.4 * Math.max(0, Math.min(1, (q.d + 3) / 6));
-        ctx.fillStyle = on ? hot : ink;
-        const r = on ? 1.5 : 1.1;
+        const depth = Math.max(0, Math.min(1, (q.d + 3) / 6));
+        const own = PART_COLOR[q.p.part];
+        ctx.globalAlpha = on ? 0.95 : active ? 0.12 : (own ? 0.6 : 0.3) + 0.35 * depth;
+        ctx.fillStyle = own || ink;
+        const r = on ? 1.7 : own ? 1.35 : 1.1;
         ctx.fillRect(q.sx - r / 2, q.sy - r / 2, r, r);
       }
       if (active === "window") {        // the window has no points: draw its outline

@@ -107,18 +107,6 @@ _styles: |
   .ctw-kt-note span { color: var(--ctw-body); font-size: 0.9rem; line-height: 1.5; }
   @media (max-width: 700px) { .ctw-kt { grid-template-columns: 1fr; } }
 
-  /* Figure 5: the world answers */
-  .ctw-wa { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-wa text { font-size: 13px; fill: var(--ctw-ink); }
-  .ctw-wa .ctw-wa-lab { font-size: 12px; fill: var(--ctw-muted); }
-  .ctw-wa .ctw-wa-say { font-size: 12.5px; }
-  .ctw-wa-records rect { fill: var(--ctw-ink); }
-  .ctw-wa-new { fill: var(--ctw-accent); animation: ctw-wa-new 3.2s infinite; }
-  @keyframes ctw-wa-new { 0%, 70% { opacity: 0; } 82%, 96% { opacity: 1; } 100% { opacity: 0; } }
-  .ctw-wa-pulse-ink { fill: var(--ctw-ink); }
-  .ctw-wa-pulse-hot { fill: var(--ctw-accent); }
-  @media (prefers-reduced-motion: reduce) { .ctw-wa-pulse-ink, .ctw-wa-pulse-hot { display: none; } .ctw-wa-new { animation: none; opacity: 1; } }
-
   /* Figure 4: an environment that answers */
   .ctw-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ctw-env { border: 1px solid var(--ctw-line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -203,5 +191,3 @@ Protein structure has not gone this way yet. The teachers exist: physical simula
 ## Coda
 
 Language models began by compressing what people had already compressed. They have moved right, through code, to data like PDB, and in places they now find the structure themselves. At the far end there are no records left. There the world has to answer.
-
-{% include compressing-the-world/world-answers.html %}

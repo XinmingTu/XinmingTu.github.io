@@ -256,15 +256,15 @@ Language models are said to learn language. But language is only one way to desc
 
 ## A spectrum of descriptions
 
-Take a kitchen. You can describe it with a word, a sentence, a scene file of the kind Blender or three.js reads, or a 3D scan. A protein runs the same way: a name, a sequence, a PDB file, and the density map an experiment measures.
+Take a kitchen. You can describe it with a word, a sentence, a scene file of the kind Blender or three.js reads, or a 3D scan. A protein can be described in the same four ways, by its name, its sequence, a PDB file, or the density map an experiment measures.
 
 {% include compressing-the-world/spectrum.html %}
 
-Reading left to right, each description keeps more. The word keeps only what the room is for. The scene file keeps enough to draw it. The scan keeps every surface, along with what a description would drop: the angle it was scanned from, a cup on the counter, noise in every point. The same holds for the protein: the PDB file is itself a compression of the density map, a few hundred atoms fitted into a cloud of measured values.
+Reading left to right, each description keeps more. The word says only what the room is for, and the scene file holds enough to draw it. The scan records every surface, along with things a description would drop, such as the angle it was taken from, a cup on the counter and noise in every point. The PDB file is a compression too, a few hundred atoms fitted into a cloud of measured density.
 
-Reading right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process: a whole room in one token, which works because every reader has seen kitchens.
+Reading right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
-Pretraining compresses whatever text it is given. On the left, it learns compressions people have already made. Further right, more of the work is left to the model: to find the room in a pile of coordinates.
+Pretraining compresses whatever text it is given. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
 ## Pretraining moves right
 
@@ -276,7 +276,7 @@ Data is following. A protein structure reaches text as a PDB file<d-cite key="be
 
 {% include compressing-the-world/generations.html %}
 
-Which models move right first depends on the domain: GPT in space, Claude in proteins.
+Which models get there first depends on the domain. GPT leads in 3D space, Claude in proteins.
 
 What Claude learned is the geometry behind the numbers. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
@@ -284,19 +284,19 @@ What Claude learned is the geometry behind the numbers. Turn the structure at ra
 
 (The full experiments will be written up separately.)
 
-This compression has limits. It covers local geometry, where examples are plentiful. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when they are famous. Where examples are dense the model learned rules; where they are sparse it falls back on memory.
+This compression has limits. It covers local geometry, where examples are plentiful. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when they are famous. The model learned rules where examples were dense and fell back on memory where they were sparse.
 
 ## Why compress more?
 
 The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
 
-A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A tool answers one question, while understanding gives a rule that carries to the rest.
+A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
 
 Such rules come from compression. When data is too large to remember case by case, the only way to predict it well is to find what generates it. And when one model compresses many kinds of data together, a rule they share is learned once. A kitchen and a protein live in the same 3D space, and a rotation that turns one turns the other by the same rigid-body mathematics.
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. On structure, AlphaFold is still ahead, for now.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead.
 
 {% include compressing-the-world/foundation.html %}
 
@@ -304,9 +304,9 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 ## Where more comes from
 
-What a model can understand is bounded by what it has seen. Compression finds only the rules that are in the data: Fable learned local geometry, where structures are plentiful, and for whole folds and complexes, where they are few, it remembers.
+What a model can understand is bounded by what it has seen, which is why Fable's grasp of structure stops at local geometry.
 
-So the first step is to use what already exists, and it reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world, all of it can be written as text, and most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
+So the first step is to use what already exists, and it reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be written as text, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 
 {% include compressing-the-world/beyond-language.html %}
 
@@ -328,7 +328,7 @@ A model can write new examples, and tools such as AlphaFold or a simulator can p
 
 </details>
 
-In code and mathematics this loop already runs: the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, choosing which question to ask matters most, and that choice depends on how much the model already understands.
+In code and mathematics this loop already runs, because the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, choosing which question to ask matters most, and that choice depends on how much the model already understands.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why the lab is slow</summary>

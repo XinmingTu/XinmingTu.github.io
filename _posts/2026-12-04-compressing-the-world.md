@@ -251,7 +251,7 @@ _styles: |
 ---
 
 <div class="ctw-lede" markdown="1">
-Language models are said to learn language. But language is only one way to describe the world. Descriptions run from a single word to a raw measurement, and each step along that line keeps more of the world and compresses it less. Pretraining compresses whatever text it sees, and it has been moving along this line, now as far as protein structure. This matters because compression is how a model comes to understand. And past what has been recorded, more has to come from acting on the world.
+Language models are said to learn language. But language is only one way to describe the world. Descriptions run from a single word to a raw measurement, and each step along that line keeps more of the world and compresses it less. Pretraining compresses whatever text it sees, and it has been moving along this line, now as far as protein structure. The further right it goes, the less it can lean on summaries people wrote, and the more structure it has to find itself.
 </div>
 
 ## A spectrum of descriptions
@@ -260,9 +260,9 @@ Take a kitchen. You can describe it with a word, a sentence, a scene file of the
 
 {% include compressing-the-world/spectrum.html %}
 
-Read left to right, each description keeps more. The word keeps only what the room is for. The scene file keeps enough to draw it. The scan keeps every surface, along with what a description would drop: the angle it was scanned from, a cup on the counter, noise in every point. The same holds for the protein: the PDB file is itself a compression of the density map, a few hundred atoms fitted into a cloud of measured values.
+Reading left to right, each description keeps more. The word keeps only what the room is for. The scene file keeps enough to draw it. The scan keeps every surface, along with what a description would drop: the angle it was scanned from, a cup on the counter, noise in every point. The same holds for the protein: the PDB file is itself a compression of the density map, a few hundred atoms fitted into a cloud of measured values.
 
-Read right to left, each step is compression. Someone decided what mattered and threw the rest away. A word is the end of that process: a whole room in one token, which works because every reader has seen kitchens.
+Reading right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process: a whole room in one token, which works because every reader has seen kitchens.
 
 Pretraining compresses whatever text it is given. On the left, it learns compressions people have already made. Further right, more of the work is left to the model: to find the room in a pile of coordinates.
 
@@ -276,25 +276,23 @@ Data is following. A protein structure reaches text as a PDB file<d-cite key="be
 
 {% include compressing-the-world/generations.html %}
 
-So moving right depends on the domain. In space, GPT went first; in proteins, Claude.
+Which models move right first depends on the domain: GPT in space, Claude in proteins.
 
-What Claude learned is geometry, not text. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Claude learned is the geometry behind the numbers. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
-The full experiments will be written up separately.
+(The full experiments will be written up separately.)
 
-The compression has limits. It covers local geometry. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when famous. Where the data is dense, the model learned structure. Past that, it remembers.
+This compression has limits. It covers local geometry, where examples are plentiful. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when they are famous. Where examples are dense the model learned rules; where they are sparse it falls back on memory.
 
 ## Why compress more?
 
 The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
 
-A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties are not only about multiplication. Algebra, physics and every problem that scales are built on them. A tool executes. Understanding holds the principle, and the principle carries to everything built on it.
+A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A tool answers one question, while understanding gives a rule that carries to the rest.
 
-Principles come from compression. Tycho Brahe recorded decades of planetary positions; his tables said where Mars had been on the nights he looked. Kepler compressed them into three laws, which said where any planet would be on any night. A short description cannot list every case, so it has to find the rule.
-
-Principles also combine. A falling apple and the orbiting Moon follow one law, and Newton's one description is shorter than two. A kitchen and a protein share their geometry the same way.
+Such rules come from compression. When data is too large to remember case by case, the only way to predict it well is to find what generates it. And when one model compresses many kinds of data together, a rule they share is learned once. A kitchen and a protein live in the same 3D space, and a rotation that turns one turns the other by the same rigid-body mathematics.
 
 {% include compressing-the-world/one-grammar.html %}
 
@@ -315,22 +313,22 @@ So the first step is to use what already exists, and it reaches far beyond langu
 <details class="ctw-note" markdown="1">
 <summary>Note: the raw data is messier</summary>
 
-Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. It takes more data, and more care.
+Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself, with more data and more care.
 
 </details>
 
 Records are still finite. They grow only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure, for their own questions.
 
-Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and they show cause, not only correlation. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to every other domain. The more a model understands, the better its next question.
+Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and because they come from acting, they reveal cause. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to other domains, and a model that understands more asks better questions next.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why not generate more data?</summary>
 
-A model can write new examples, and tools such as AlphaFold or a simulator can produce many more. They help a model use what is already known: a predicted structure carries what AlphaFold learned. They add nothing the model or the tool did not already hold. Only the world can say something new.
+A model can write new examples, and tools such as AlphaFold or a simulator can produce many more. They help a model use what is already known, since a predicted structure carries what AlphaFold learned, but they add nothing the model or the tool did not already hold. New information has to come from the world.
 
 </details>
 
-In code and mathematics this loop already runs: the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, which question to ask matters most, and that comes from understanding.
+In code and mathematics this loop already runs: the world answers in seconds, and models have improved fastest there. In biology it is just starting. Answers take weeks, an experiment for every question, and a lab in the loop lets a model propose the experiment and learn from the result. With each answer this costly, choosing which question to ask matters most, and that choice depends on how much the model already understands.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why the lab is slow</summary>
@@ -339,4 +337,4 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 
 </details>
 
-At the far end of the spectrum there are no records left. There the world has to answer.
+At the far end of the spectrum nothing has been recorded yet, and the only way to learn about it is to ask the world.

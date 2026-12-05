@@ -15,7 +15,7 @@ authors:
   - name: Xinming Tu
     url: "https://xinmingtu.cn"
     affiliations:
-      name: Phylo, University of Washington
+      name: Phylo
   - name: Xi Fu
     url: "https://fx-bio.ai"
     affiliations:

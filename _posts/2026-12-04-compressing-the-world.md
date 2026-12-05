@@ -223,11 +223,13 @@ _styles: |
   .ctw-nogl { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .ctw-nogl img { max-width: 70%; max-height: 85%; }
 
-  /* Figure: beyond language */
-  .ctw-gal { display: block; width: 100%; height: auto; font-family: inherit; }
-  .ctw-gal .g-ink { fill: var(--ctw-ink); } .ctw-gal .g-body { fill: var(--ctw-body); } .ctw-gal .g-muted { fill: var(--ctw-muted); }
-  .ctw-gal .g-inkline { stroke: var(--ctw-ink); } .ctw-gal .g-mutedline { stroke: var(--ctw-muted); }
-  .ctw-gal .g-mol { color: var(--ctw-ink); }
+  /* Figure: beyond language, a pile of cards */
+  .ctw-col { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-col .c-card { fill: #ffffff; stroke: #dde1e8; }
+  .ctw-col .c-ink { fill: var(--ctw-ink); } .ctw-col .c-muted { fill: var(--ctw-muted); }
+  .ctw-col .c-inkline { stroke: var(--ctw-ink); } .ctw-col .c-mutedline { stroke: var(--ctw-muted); }
+  .ctw-col .c-mol { color: var(--ctw-ink); }
+  html[data-theme='dark'] .ctw-col .c-card { fill: #262a31; stroke: #3a404c; }
 
   /* Expandable notes */
   d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }

@@ -223,6 +223,12 @@ _styles: |
   .ctw-nogl { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .ctw-nogl img { max-width: 70%; max-height: 85%; }
 
+  /* Figure: beyond language */
+  .ctw-gal { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-gal .g-ink { fill: var(--ctw-ink); } .ctw-gal .g-body { fill: var(--ctw-body); } .ctw-gal .g-muted { fill: var(--ctw-muted); }
+  .ctw-gal .g-inkline { stroke: var(--ctw-ink); } .ctw-gal .g-mutedline { stroke: var(--ctw-muted); }
+  .ctw-gal .g-mol { color: var(--ctw-ink); }
+
   /* Expandable notes */
   d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
   d-article details.ctw-note summary { cursor: pointer; color: var(--ctw-muted); font-size: 0.88rem; list-style: none; }
@@ -300,7 +306,9 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 What a model can understand is bounded by what it has seen. Compression finds only the rules that are in the data: Fable learned local geometry, where structures are plentiful, and for whole folds and complexes, where they are few, it remembers.
 
-So the first step is to use what already exists, and there is far more of it than language. UniProt holds about a billion distinct protein sequences<d-cite key="uniprot2026rel"></d-cite>. The Sequence Read Archive holds more than fifty petabases of raw sequencing<d-cite key="chikhi2024logan"></d-cite>. The PDB holds 264,000 measured structures, and AlphaFold has predicted 214 million more<d-cite key="varadi2024afdb"></d-cite>. Add genomes, 3D scenes, point clouds and the output of every instrument. All of it describes the world, all of it can be written as text, and most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
+So the first step is to use what already exists, and it reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world, all of it can be written as text, and most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
+
+{% include compressing-the-world/beyond-language.html %}
 
 <details class="ctw-note" markdown="1">
 <summary>Note: the raw data is messier</summary>

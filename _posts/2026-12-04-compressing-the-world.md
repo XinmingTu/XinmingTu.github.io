@@ -298,7 +298,7 @@ Principles also combine. A falling apple and the orbiting Moon follow one law, a
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite> (<a class="ctw-xref" href="#appendix-protein-lms">results</a>). On structure, AlphaFold is still ahead, for now.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is something else: a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. On sequences this has happened: Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. On structure, AlphaFold is still ahead, for now.
 
 {% include compressing-the-world/foundation.html %}
 
@@ -340,11 +340,3 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 </details>
 
 At the far end of the spectrum there are no records left. There the world has to answer.
-
-## Appendix
-
-### A general model against protein language models {#appendix-protein-lms}
-
-{% include compressing-the-world/general-vs-protein-lm.html %}
-
-{% include compressing-the-world/peek.html %}

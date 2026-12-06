@@ -33,6 +33,7 @@ figure.fig { margin: 2rem 0 2.4rem; font-family: var(--sans); font-variant-numer
 
 figure.fig figcaption { font-family: var(--sans); color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 0.75rem; }
 figure.fig button { font: inherit; }
+figure.fig .fig-title { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0 0 8px; line-height: 1.35; }
 figure.fig button.pill { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; padding: 1px 10px; }
 .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }
 .pill.on { background: var(--ink); color: #fff; border-color: var(--ink); }

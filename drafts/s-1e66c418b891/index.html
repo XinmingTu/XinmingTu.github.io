@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What frontier models know about protein structure</title>
-<link rel="stylesheet" href="base.css?v=1796581272">
+<link rel="stylesheet" href="base.css?v=1796581426">
 </head>
 <body>
 <main>
@@ -36,6 +36,7 @@ below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 
 text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.</p>
 
 <figure class="fig spectrum">
+<div class="fig-title">One protein, written four ways</div>
   <div class="spectrum-wrap">
     <div class="spectrum-axis" aria-hidden="true">
       <div class="spectrum-end"><b>more compressed</b><small>written for people</small></div>
@@ -176,6 +177,7 @@ one backbone angle, ψ (psi), which sets where the next residue goes. The fragme
 similar short stretches of known proteins do next.</p>
 
 <figure class="fig task_next" id="task_next">
+<div class="fig-title">The task: write the next residue</div>
 <style>
 .task_next-ask { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); margin: 0 0 20px; }
 .task_next-row { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; grid-auto-flow: column; column-gap: 36px; }
@@ -472,9 +474,9 @@ without thinking first. No other model we tested beats the baseline; the best, G
 #psi_pdb .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
   padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
 </style>
-<div class="dc-head"><span><b>Every structure turned and moved at random</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
+<div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. The dashed line copies the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -594,7 +596,7 @@ function draw() {
   });
   root.querySelector("figcaption").innerHTML =
     `Next-residue ψ error, every structure turned at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
-    `interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid ` +
+    `interval over proteins. The table has one row per residue ` +
     `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
     `stretches of known proteins.`;
 }
@@ -614,6 +616,7 @@ the input, and the output turns and moves with it. Many structure models build t
 architecture; Fable picked it up from data.</p>
 
 <figure class="fig rotation" id="rotation-fig">
+<div class="fig-title">Turned at random, the answer turns with the protein</div>
 <style>
 #rotation-fig .rotation-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #rotation-fig .rotation-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -658,9 +661,8 @@ root.querySelector(".rotation-turned").textContent = `Turned at random, ${Math.r
 root.querySelector(".rotation-knn").textContent = `· closest known fragment: off by ${F.orig.knn_psi_err.toFixed(1)}°`;
 const med = F.orig.median === F.moved.median ? `${F.orig.median.toFixed(1)}° either way` : `${F.orig.median.toFixed(1)}° as filed and ${F.moved.median.toFixed(1)}° turned`;
 root.querySelector("figcaption").textContent =
-  `Human ASPRV1 (PDB ${D.pdb}), released after the training cutoff, cut after residue ${K}. The two files share no coordinates; ` +
-  `Fable puts residue ${K + 1} in the right place in both. Error: the psi angle that places the next residue; over ${F.orig.n_prot} proteins ` +
-  `the median is ${med}. Drag either structure to turn it.`;
+  `Human ASPRV1 (PDB ${D.pdb}), released after the training cutoff, cut after residue ${K}. The errors shown are for this case; ` +
+  `over ${F.orig.n_prot} proteins the median is ${med}. Drag either structure to turn it.`;
 const panels = [...root.querySelectorAll(".rotation-panel")];
 panels.forEach(panel => {
   const f = F[panel.dataset.frame];
@@ -783,6 +785,7 @@ strands and turns. A protein's overall 3D shape, its fold, is not. We gave model
 sequence of a protein released after their training, and asked for the rest of the chain.</p>
 
 <figure class="fig task_chain" id="task_chain">
+<div class="fig-title">The task: continue the whole chain</div>
 <style>
 .task_chain-ask { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); margin: 0 0 20px; }
 .task_chain-row { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; grid-auto-flow: column; column-gap: 36px; }
@@ -1074,6 +1077,7 @@ fifty residues, but the ideal helix shows how far that drift goes without any kn
 lower throughout. A whole fold, these models have to have seen.</p>
 
 <figure class="fig" id="chain">
+<div class="fig-title">Fable continues a whole chain well only where a relative was known</div>
 <style>
 #chain .chain-chart { position: relative; }
 #chain .chain-chart svg { display: block; width: 100%; overflow: visible; }
@@ -1257,6 +1261,7 @@ move one away from the other and turn it, and ask the model to put it back, give
 whose C-alphas are within 8 Å in the complex. Below, 9TVB again, now as a dimer.</p>
 
 <figure class="fig task_dock" id="task_dock">
+<div class="fig-title">The task: put chain B back</div>
 <style>
 .task_dock-ask { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); margin: 0 0 14px; }
 .task_dock-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
@@ -1452,6 +1457,7 @@ then helices and strands, then atoms, each placed in the frame of the one above.
 setting the pose of one object.</p>
 
 <figure class="fig format" id="format">
+<div class="fig-title">The same dimer as a PDB file and as a scene</div>
 <style>
 .format { container-type: inline-size; position: relative; }
 .format-cols { display: grid; grid-template-columns: 0.62fr 1.38fr; gap: 28px; }
@@ -1651,7 +1657,7 @@ with the rigid move (77%) than in PDB (55%).</p>
 .docking-more .docking-wrapt { overflow-x: auto; }
 .docking-more p { margin: 6px 0; line-height: 1.5; }
 </style>
-<div style="font-weight:600;font-size:13.5px;color:var(--ink);margin:0 0 6px">Geometry only: 4 contacts given, which fix where chain B goes</div>
+<div style="font-weight:600;font-size:13.5px;color:var(--ink);margin:0 0 6px">Given four contacts, GPT places the chain once it does not have to write PDB</div>
 <div class="docking-key"></div>
 <div class="docking-plot"></div>
 <figcaption></figcaption>
@@ -2222,7 +2228,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 <figcaption>The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.7]},{"title":"Turned at random","base":[9.4,7.6,12.7]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.6],[3.8,3.2,4.6]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.5],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,10.9,16.0],[11.8,9.9,14.5]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.4],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.1,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.6,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,30.6],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.9,94.6],[76.7,63.6,87.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.3,85.6],[84.7,75.1,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Turned at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("asfiled");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";

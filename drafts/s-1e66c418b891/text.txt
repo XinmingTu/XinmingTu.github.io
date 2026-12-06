@@ -9,27 +9,27 @@ Thinking is not intrinsic understanding. It helps where the answer must be worke
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
-[Figure] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right keeps more of what an experiment measures and compresses it less: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
+[Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right keeps more of what an experiment measures and compresses it less: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
 
 Two models learned PDB
 
 We give a model the start of a protein backbone as a PDB file and ask it to write the next residue, the next amino acid in the chain. The file stops after residue k's C atom, before its O, which would give the answer away. Every structure is turned and moved at random first, so its coordinates appear nowhere on the web. We score one backbone angle, ψ (psi), which sets where the next residue goes. The fragment baseline copies what the most similar short stretches of known proteins do next.
 
-[Figure] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, turned at random; one of three random cuts.
+[Figure: The task: write the next residue] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, turned at random; one of three random cuts.
 
 Two models beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer without thinking first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.
 
-[Figure: Every structure turned and moved at random · Error in the next residue's ψ angle, lower is better] Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. The dashed line copies the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
+[Figure: Only Fable 5.2 and Opus 5.5 beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
 
 Write the same coordinates as a plain table, one row per residue, and both fall behind the baseline: Fable to 12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
-[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure turned at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
+[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure turned at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
 
 What they learned is geometry
 
 Every structure above was turned. Would the original file, which is on the web and could have been memorised, do better? No: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6° turned. The two files below share no coordinates, and Fable places the next residue correctly in both, turned with the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: turn and move the input, and the output turns and moves with it. Many structure models build this symmetry into their architecture; Fable picked it up from data.
 
-[Figure: As filed · error 3.7°] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The two files share no coordinates; Fable puts residue 116 in the right place in both. Error: the psi angle that places the next residue; over 71 proteins the median is 3.8° either way. Drag either structure to turn it.
+[Figure: Turned at random, the answer turns with the protein] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The errors shown are for this case; over 71 proteins the median is 3.8° either way. Drag either structure to turn it.
 
 Checking every protein
 
@@ -41,17 +41,17 @@ What they learned is local
 
 The next residue is a local question, and local geometry is everywhere in the PDB: every protein has helices, strands and turns. A protein's overall 3D shape, its fold, is not. We gave models the first 20 residues and the full sequence of a protein released after their training, and asked for the rest of the chain.
 
-[Figure] PDB 9TVB (72 amino acids), new, with no known relative: backbone cartoons, in the frame the model saw.
+[Figure: The task: continue the whole chain] PDB 9TVB (72 amino acids), new, with no known relative: backbone cartoons, in the frame the model saw.
 
 Fable continues a whole chain well only where a related protein's structure was public before its training. There it does about as well as copying the relative (lDDT, a 0-to-1 score of how well local distances match the truth: 0.61 against 0.63, 13 proteins). Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to the structure predictor ESMFold (0.87). Small errors per residue add up over fifty residues, but the ideal helix shows how far that drift goes without any knowledge of the fold. Opus 5.5 is lower throughout. A whole fold, these models have to have seen.
 
-[Figure: a known relative exists · · ESMFold 0.84] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored
+[Figure: Fable continues a whole chain well only where a relative was known] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored
 
 Other models can work out 3D geometry
 
 No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. Below, 9TVB again, now as a dimer.
 
-[Figure] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
+[Figure: The task: put chain B back] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
 
 With no contacts, putting the chain back is a question of memory, not geometry. Asked for the rigid move, a rotation R and a shift t, Fable puts it back acceptably (DockQ ≥ 0.23, the standard threshold for an acceptable pose) in 10 of 20 well-known complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes and none of 44 new ones; on those, no other model places more than two. How two chains fit, too, has to have been seen.
 
@@ -61,7 +61,7 @@ Four contact pairs change that: they fix where the moved chain must go, and a so
 
 Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains. GPT-6.2 Sol places 30%: in most of the rest it writes a few residues, a formula, or nothing. So we wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains, then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then setting the pose of one object.
 
-[Figure] A real dimer (9TVB) in both formats; hover to read a part. PDB lists atoms one by one, each with absolute x y z. The scene, inspired by Xi Fu’s MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent’s.
+[Figure: The same dimer as a PDB file and as a scene] A real dimer (9TVB) in both formats; hover to read a part. PDB lists atoms one by one, each with absolute x y z. The scene, inspired by Xi Fu’s MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent’s.
 
 With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked for the rigid move (R, t) instead, Sol places 84% and Astra 93%, close to the solver. Muse Spark 1.3 also does better with the rigid move (77%) than in PDB (55%).
 

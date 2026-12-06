@@ -1,7 +1,7 @@
 ---
 layout: distill
-title: "Compressing the World: From Language to the World"
-description: "Language models started on language. Pretraining is moving into code, protein structures and measurements, where the model has to find more of the structure itself."
+title: "Compressing the World"
+description: "From language to the world"
 date: 2026-12-04
 last_updated: 2026-12-04
 tags: ['AI', 'learning', 'LLM']
@@ -22,8 +22,6 @@ authors:
       name: Columbia University
 
 _styles: |
-  /* No subtitle on the page; the description stays for link previews. */
-  d-title p { display: none; }
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/inter/inter-latin.woff2") format("woff2"); }
   @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/jetbrains-mono/jbmono-latin.woff2") format("woff2"); }
   /* Figures: Inter for labels, JetBrains Mono for sequences and coordinates, the body serif for descriptions. */

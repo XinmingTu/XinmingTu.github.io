@@ -3,7 +3,7 @@ layout: distill
 title: "Compressing the World"
 description: "From language to the world, with proteins as a case study"
 date: 2026-12-04
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 tags: ['AI', 'learning', 'LLM']
 categories: blog
 permalink: /blog/preview/compressing-the-world/

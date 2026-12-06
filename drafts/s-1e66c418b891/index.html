@@ -24,9 +24,9 @@ proteins released after their training. The same coordinates in a plain table, a
 it.</li>
 <li>Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a
 rotation and a shift, GPT puts a moved chain back as well as a solver.</li>
-<li>Reasoning is not the same as what a model knows inside the network, and the two can conflict. Where the
-answer must be worked out, as in the geometry puzzle, thinking longer helps every model. Where the network already
-knows it, thinking gets in the way: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5°
+<li>Reasoning is a different thing from a model's intrinsic understanding. Where the answer must be worked out,
+as in the geometry puzzle, thinking longer helps every model. Where the intrinsic understanding already holds the
+answer, thinking makes it worse: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5°
 with it, three times worse than looking up fragments.</li>
 </ul>
 </aside>
@@ -50,7 +50,7 @@ the latest Claude models learned protein sequences in pretraining. Here we go on
 the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three
 coordinates each. We asked frontier models to read and write them, with no tools.</p>
 
-<p>A model can answer in two ways. It can write the answer directly, so whatever it knows works inside the network;
+<p>A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it learned in pretraining;
 or it can reason first, writing its understanding out in words. We test both, and they behave differently.</p>
 
 <h2 id="learned-pdb">Two models learned PDB</h2>
@@ -1720,7 +1720,7 @@ against each other. GPT-6.2 Sol, which never knew the answer, gets better, from 
 about the baseline. The geometry puzzle, which has to be worked out, is the control: there every model gets better
 with more thought.</p>
 
-<p>Where the knowledge is in the network, writing it out in words gets in the way; where it is not, words are all
+<p>Where a model's intrinsic understanding holds the answer, writing it out in words gets in the way; where it is not, words are all
 a model has, and they take it about as far as looking up similar fragments. Why Fable, thinking hard, ends up far
 worse than the baseline, we do not know.</p>
 
@@ -1949,7 +1949,7 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 <p>Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as
 memorised text, on proteins they have never seen. What they learned is local: one amino acid follows from the last,
 but a whole fold, or a complex, still has to have been seen. Other models understand 3D geometry too, once the
-format lets them write it down. And what the network knows works best unspoken: reasoning helps a model work
+format lets them write it down. And a model's intrinsic understanding works best unspoken: reasoning helps a model work
 out what it does not know, and gets in the way of what it does. The step beyond atomic coordinates is the experiment itself: the density maps and measurements the coordinates are fitted to. We write about what that means in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>. Every prompt, reply and score
 is public; if you want to know more than we wrote here, ask your agent to look.</p>
 

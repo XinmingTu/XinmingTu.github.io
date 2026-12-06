@@ -24,8 +24,10 @@ proteins released after their training. The same coordinates in a plain table, a
 it.</li>
 <li>Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a
 rotation and a shift, GPT puts a moved chain back as well as a solver.</li>
-<li>Thinking longer makes the Claude models worse at writing the next residue, and every model better at the
-geometry puzzle: reasoning helps where the answer must be worked out, not where it is already known.</li>
+<li>Reasoning is not the same as what a model knows inside the network, and the two can conflict. Where the
+answer must be worked out, as in the geometry puzzle, thinking longer helps every model. Where the network already
+knows it, thinking gets in the way: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5°
+with it, three times worse than looking up fragments.</li>
 </ul>
 </aside>
 
@@ -425,6 +427,67 @@ no reasoning first. No other model we tested beats the baseline; the best, GPT-6
 12.2° and Opus 5.5 fails outright, even with every atom included. mmCIF, the PDB's other format, works almost as
 well as PDB. A model that understood coordinates in general would not care how they are laid out. These two care:
 they learned these files, most likely from the PDB in their training data.</p>
+
+<figure class="fig" id="formats_small">
+<style>
+#formats_small .fs-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
+#formats_small svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
+</style>
+<div class="fs-head">The same coordinates work as PDB files and fail as a table</div>
+<div class="fs-chart"><svg></svg></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const D = {"n":71,"base":[9.4,7.3,12.7],"models":[["Fable 5.2","fable"],["Opus 5.5","opus55"]],"groups":[{"title":"As the PDB writes them","rows":[{"label":"PDB file","v":[[3.8,3.3,4.8],[6.1,4.8,7.3]]},{"label":"mmCIF file","v":[[5.2,4.3,6.0],[6.2,4.7,7.1]]}]},{"title":"Same numbers, as a plain table","rows":[{"label":"table","v":[[12.2,10.0,16.4],[71.8,60.9,87.5]]},{"label":"table, with O atoms","v":[[11.1,8.5,13.3],[20.0,15.7,24.3]]}]}]};
+const root = document.getElementById("formats_small"), box = root.querySelector(".fs-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 90, TICKS = [0, 30, 60, 90];
+const halo = () => ({ stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 118 : 150, R = 16, rh = 38, gh = 30, top = 18;
+  const H = top + D.groups.length * gh + D.groups.reduce((s, g) => s + g.rows.length * rh, 0) + 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  TICKS.forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: top, y2: H - 28, stroke: css("line") }, svg);
+    el("text", { x: X(t), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+  });
+  const [b] = D.base;
+  el("line", { x1: X(b), x2: X(b), y1: top - 4, y2: H - 28, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(b) + 4, y: top - 6, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
+  let y = top, first = true;
+  D.groups.forEach(g => {
+    el("text", { x: 0, y: y + 18, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = g.title;
+    y += gh;
+    g.rows.forEach(r => {
+      el("text", { x: L - 12, y: y + rh / 2 + 4, "text-anchor": "end", "font-size": 13, fill: css("ink") }, svg).textContent = r.label;
+      r.v.forEach((v, k) => {
+        const yy = y + rh / 2 + (k ? 7 : -7), col = css(D.models[k][1]);
+        el("line", { x1: X(v[1]), x2: X(v[2]), y1: yy, y2: yy, stroke: col, "stroke-width": 2 }, svg);
+        el("circle", { cx: X(v[0]), cy: yy, r: 5.5, fill: col }, svg);
+        const lab = (first ? D.models[k][0] + " " : "") + v[0].toFixed(1) + "°";
+        const right = X(v[2]) + 7 + 8 * lab.length < W;
+        el("text", { x: right ? X(v[2]) + 7 : X(v[1]) - 7, y: yy + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: col,
+          "font-weight": first ? 600 : 400, ...halo() }, svg).textContent = lab;
+      });
+      first = false;
+      y += rh;
+    });
+  });
+  root.querySelector("figcaption").innerHTML =
+    `Next-residue ψ error, every structure turned at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
+    `interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid ` +
+    `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
+    `stretches of known proteins.`;
+}
+draw(); new ResizeObserver(() => draw()).observe(box);
+})();
+</script>
+</figure>
+
 
 
 <h2 id="geometry">What they learned is geometry</h2>
@@ -2208,67 +2271,6 @@ function update() {
 draw(); update();
 let rw = chart.clientWidth;
 new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
-})();
-</script>
-</figure>
-
-<p>Fable 5.2 and Opus 5.5 on the 71 proteins also sent as a table with O atoms, so that the table holds exactly the atoms of the PDB file.</p>
-<figure class="fig" id="formats_small">
-<style>
-#formats_small .fs-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
-#formats_small svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
-</style>
-<div class="fs-head">The same coordinates work as PDB files and fail as a table</div>
-<div class="fs-chart"><svg></svg></div>
-<figcaption></figcaption>
-<script>
-(() => {
-const D = {"n":71,"base":[9.4,7.3,12.7],"models":[["Fable 5.2","fable"],["Opus 5.5","opus55"]],"groups":[{"title":"As the PDB writes them","rows":[{"label":"PDB file","v":[[3.8,3.3,4.8],[6.1,4.8,7.3]]},{"label":"mmCIF file","v":[[5.2,4.3,6.0],[6.2,4.7,7.1]]}]},{"title":"Same numbers, as a plain table","rows":[{"label":"table","v":[[12.2,10.0,16.4],[71.8,60.9,87.5]]},{"label":"table, with O atoms","v":[[11.1,8.5,13.3],[20.0,15.7,24.3]]}]}]};
-const root = document.getElementById("formats_small"), box = root.querySelector(".fs-chart"), svg = box.querySelector("svg");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const XMAX = 90, TICKS = [0, 30, 60, 90];
-const halo = () => ({ stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560, L = narrow ? 118 : 150, R = 16, rh = 38, gh = 30, top = 18;
-  const H = top + D.groups.length * gh + D.groups.reduce((s, g) => s + g.rows.length * rh, 0) + 34;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
-  TICKS.forEach(t => {
-    el("line", { x1: X(t), x2: X(t), y1: top, y2: H - 28, stroke: css("line") }, svg);
-    el("text", { x: X(t), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
-  });
-  const [b] = D.base;
-  el("line", { x1: X(b), x2: X(b), y1: top - 4, y2: H - 28, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
-  el("text", { x: X(b) + 4, y: top - 6, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
-  let y = top, first = true;
-  D.groups.forEach(g => {
-    el("text", { x: 0, y: y + 18, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = g.title;
-    y += gh;
-    g.rows.forEach(r => {
-      el("text", { x: L - 12, y: y + rh / 2 + 4, "text-anchor": "end", "font-size": 13, fill: css("ink") }, svg).textContent = r.label;
-      r.v.forEach((v, k) => {
-        const yy = y + rh / 2 + (k ? 7 : -7), col = css(D.models[k][1]);
-        el("line", { x1: X(v[1]), x2: X(v[2]), y1: yy, y2: yy, stroke: col, "stroke-width": 2 }, svg);
-        el("circle", { cx: X(v[0]), cy: yy, r: 5.5, fill: col }, svg);
-        const lab = (first ? D.models[k][0] + " " : "") + v[0].toFixed(1) + "°";
-        const right = X(v[2]) + 7 + 8 * lab.length < W;
-        el("text", { x: right ? X(v[2]) + 7 : X(v[1]) - 7, y: yy + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: col,
-          "font-weight": first ? 600 : 400, ...halo() }, svg).textContent = lab;
-      });
-      first = false;
-      y += rh;
-    });
-  });
-  root.querySelector("figcaption").innerHTML =
-    `Next-residue ψ error, every structure turned at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
-    `interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid ` +
-    `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
-    `stretches of known proteins.`;
-}
-draw(); new ResizeObserver(() => draw()).observe(box);
 })();
 </script>
 </figure>

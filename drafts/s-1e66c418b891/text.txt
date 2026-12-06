@@ -5,7 +5,7 @@ Claude Fable 5.2 and Opus 5.5 learned the PDB format in pretraining. Given the s
 What they learned is geometry, not memorised files: turn the protein in space, and the answer turns with it.
 The knowledge is local. A whole fold, or how two chains fit together, they recover only where they have seen it.
 Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a rotation and a shift, GPT puts a moved chain back as well as a solver.
-Thinking longer makes the Claude models worse at writing the next residue, and every model better at the geometry puzzle: reasoning helps where the answer must be worked out, not where it is already known.
+Reasoning is not the same as what a model knows inside the network, and the two can conflict. Where the answer must be worked out, as in the geometry puzzle, thinking longer helps every model. Where the network already knows it, thinking gets in the way: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5° with it, three times worse than looking up fragments.
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further, from the chain to the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
@@ -22,6 +22,8 @@ We give a model the start of a protein backbone as a PDB file, cut after one ami
 Claude Fable 5.2 gets the angle to 3.8° and Opus 5.5 to 5.7°, against 9.3° for the baseline. On proteins released after their training the gap is wider: 4.4° and 5.9° against 12.1°. They write the answer directly, with no reasoning first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.
 
 Write the same coordinates as a plain table, one row per amino acid, and the result reverses: Fable falls to 12.2° and Opus 5.5 fails outright, even with every atom included. mmCIF, the PDB's other format, works almost as well as PDB. A model that understood coordinates in general would not care how they are laid out. These two care: they learned these files, most likely from the PDB in their training data.
+
+[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure turned at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
 
 What they learned is geometry
 
@@ -103,10 +105,6 @@ Next residue in three formats, all models
 Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.
 
 [Figure] Psi error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
-
-Fable 5.2 and Opus 5.5 on the 71 proteins also sent as a table with O atoms, so that the table holds exactly the atoms of the PDB file.
-
-[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure turned at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
 
 Turning the protein, every number
 

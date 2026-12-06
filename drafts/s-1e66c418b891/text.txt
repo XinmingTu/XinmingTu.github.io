@@ -65,7 +65,7 @@ Asked to write the moved chain as PDB, over a hundred lines of new coordinates, 
 
 With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked for the rigid move (R, t) instead, Sol places 84% and Astra 93%, close to the solver. Muse Spark 1.3 also does better with the rigid move (77%) than in PDB (55%).
 
-[Figure] Share of 44 dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs (DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss. Dashed: a solver that only satisfies the contacts.
+[Figure] Share of 44 dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs (DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. Dashed: a solver that only satisfies the contacts.
 
 GPT does not know PDB the way Claude does, but it can work out 3D geometry when the answer is something it can write. The geometry was there; PDB was in the way. Here the models do reason: even at the lowest setting, docking replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.
 

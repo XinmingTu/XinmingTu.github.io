@@ -1686,64 +1686,41 @@ const pct = x => Math.round(x * 100);
 const H4 = "4", UNREAD = 0.2;  // contacts shown; note replies with no chain B read from this share on
 const FORMS = [["pdb", "rewrite chain B in PDB"], ["pdb_rt", "give only R, t"], ["scene", "scene: chain B's frame row"]];
 
-// PDB: open ring; R, t: filled dot (sits inside the ring when equal); scene: diamond
-const mark = (g, kind, x, y, col) => {
-  if (kind === "pdb") return el("circle", {cx: x, cy: y, r: 6.5, fill: "none", stroke: col, "stroke-width": 1.6}, g);
-  if (kind === "scene") return el("path", {d: `M${x} ${y - 5.5}L${x + 5.5} ${y}L${x} ${y + 5.5}L${x - 5.5} ${y}Z`, fill: col, "fill-opacity": 0.45}, g);
-  return el("circle", {cx: x, cy: y, r: 4, fill: col}, g);
-};
-const key = fig.querySelector(".docking-key");
-FORMS.forEach(([k, t]) => {
-  const s = document.createElement("span"), sv = el("svg", {width: 16, height: 16});
-  mark(sv, k, 8, 8, v("--ink")); s.appendChild(sv); s.appendChild(document.createTextNode(t)); key.appendChild(s);
-});
+// three bars per model, in the model's colour; shade = answer form, in the order of the text
+const ORDER = [["pdb", "rewrite chain B in PDB", 0.2], ["scene", "scene: edit chain B's frame row", 0.5], ["pdb_rt", "give only R, t", 1]];
+fig.querySelector(".docking-key").innerHTML = ORDER.map(([, t, o]) =>
+  `<span><i style="width:11px;height:11px;border-radius:2px;display:inline-block;background:var(--ink);opacity:${o}"></i>${t}</span>`).join("") +
+  `<span style="color:var(--muted)">· bar colour: the model</span>`;
 
 const box = fig.querySelector(".docking-plot");
 function render() {
-  const W = Math.max(300, box.clientWidth), narrow = W < 520;
-  const NW = narrow ? 92 : 124, NUM = narrow ? 78 : 118, ROW = narrow ? 50 : 46, T = 26, B = 26;
-  const X0 = NW, X1 = W - NUM - 14, x = p => X0 + p * (X1 - X0);
-  const H = T + ROW * DATA.models.length + B;
+  const W = Math.min(Math.max(300, box.clientWidth), 660), L = 40, R = 8, T = 18, ph = 190, B = 30, H = T + ph + B;
   box.innerHTML = "";
-  const svg = el("svg", {class: "docking-svg", role: "img", viewBox: `0 0 ${W} ${H}`, height: H,
+  const svg = el("svg", {class: "docking-svg", role: "img", viewBox: `0 0 ${W} ${H}`, height: H, style: `max-width:${W}px`,
     "aria-label": "Share of 44 dimers placed acceptably per model, for three answer forms"}, box);
-  const g = el("g", {}, svg);
-  // axis, grid, solver reference
-  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-    el("line", {x1: x(t), x2: x(t), y1: T - 4, y2: H - B + 2, stroke: v("--line"), "stroke-width": 0.8}, g);
-    if (!narrow || t * 2 === Math.round(t * 2)) el("text", {x: x(t), y: H - B + 17, "text-anchor": "middle", "font-size": 11, fill: v("--muted")}, g, `${pct(t)}%`);
-  }
-  el("text", {x: X0, y: 11, "font-size": 12, fill: v("--muted")}, g, narrow ? "acceptable, 4 contacts" : "placed acceptably, 4 contacts");
-  const s4 = DATA.solver[H4];
-  el("line", {x1: x(s4), x2: x(s4), y1: T - 4, y2: H - B + 2, stroke: v("--baseline"), "stroke-width": 1, "stroke-dasharray": "3 3"}, g);
-  el("text", {x: x(s4) - 4, y: T + 4, "text-anchor": "end", "font-size": 10.5, fill: v("--baseline"), stroke: v("--bg"), "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke"}, g, narrow ? `solver ${pct(s4)}%` : `contacts-only solver ${pct(s4)}%`);
-  // number columns
-  const cols = narrow ? [["pdb", "PDB"], ["pdb_rt", "R, t"], ["scene", "scn"]] : [["pdb", "PDB"], ["pdb_rt", "R, t"], ["scene", "scene"]];
-  const cx = j => W - NUM + (j + 0.5) * (NUM / 3);
-  cols.forEach(([, lab], j) => el("text", {x: cx(j), y: 11, "text-anchor": "middle", "font-size": 11, fill: v("--muted")}, g, lab));
-
-  DATA.models.forEach((m, i) => {
-    const r = DATA.rates[m], col = COL[m], y = T + ROW * i + 14;
-    el("text", {x: 0, y: y + 4, "font-size": narrow ? 12.5 : 13.5, fill: v("--ink"), "font-weight": 500}, g, NAME[m]);
-    el("line", {x1: X0, x2: X1, y1: y, y2: y, stroke: v("--line"), "stroke-width": 0.6}, g);
-    // the gap from rewriting chain B to giving the move
-    const a = r.pdb[H4].acc, b = r.pdb_rt[H4].acc;
-    if (Math.abs(b - a) > 0.05) el("line", {x1: x(a), x2: x(b), y1: y, y2: y, stroke: col, "stroke-width": 2.2, "stroke-opacity": 0.35}, g);
-    FORMS.forEach(([k, lab]) => {
-      if (!r[k]) return;
-      const q = r[k][H4];
-      const tip = `${NAME[m]}, ${lab}: ${q.k}/${q.n} placed acceptably (${pct(q.acc)}%)` + (q.placed < 1 ? `; no chain B read from ${pct(1 - q.placed)}% of replies` : "");
-      el("title", {}, mark(g, k, x(q.acc), y, col), tip);
-    });
-    cols.forEach(([k], j) => {
-      const q = r[k] && r[k][H4];
-      el("text", {x: cx(j), y: y + 4, "text-anchor": "middle", "font-size": 12, fill: q ? (k === "pdb_rt" ? col : v("--body")) : v("--muted"),
-        "font-weight": k === "pdb_rt" ? 600 : 400}, g, q ? pct(q.acc) : "–");
-    });
-    const unread = 1 - r.pdb[H4].placed;
-    if (unread >= UNREAD) el("text", {x: x(a), y: y + 21, "text-anchor": "middle", "font-size": 10.5, fill: v("--muted"), stroke: v("--bg"), "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke"}, g,
-      narrow ? `${pct(unread)}% no chain B` : `no usable chain B in ${pct(unread)}% (see appendix)`);
+  const Y = p => T + ph - p * ph;
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => {
+    el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: v("--line"), "stroke-dasharray": t ? "2 3" : ""}, svg);
+    el("text", {x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: v("--muted")}, svg, `${pct(t)}%`);
   });
+  const ms = DATA.models, gw = (W - L - R) / ms.length, bw = Math.min(26, (gw - 26) / 3);
+  ms.forEach((m, i) => {
+    const r = DATA.rates[m], col = COL[m], g0 = L + i * gw + (gw - 3 * bw) / 2;
+    ORDER.forEach(([k, lab, o], j) => {
+      const q = r[k] && r[k][H4]; if (!q) return;
+      const x = g0 + j * bw, y = Math.min(Y(q.acc), Y(0) - 1.5);
+      const tip = `${NAME[m]}, ${lab}: ${q.k}/${q.n} placed acceptably (${pct(q.acc)}%)` + (q.placed < 1 ? `; no chain B read from ${pct(1 - q.placed)}% of replies` : "");
+      el("title", {}, el("rect", {x: x + 1.5, y, width: bw - 3, height: Y(0) - y, rx: 1.5, fill: col, "fill-opacity": o,
+        stroke: col, "stroke-opacity": o < 1 ? 0.6 : 0}, svg), tip);
+      el("text", {x: x + bw / 2, y: y - 4, "text-anchor": "middle", "font-size": 10.5, fill: k === "pdb_rt" ? col : v("--muted"),
+        "font-weight": k === "pdb_rt" ? 600 : 400}, svg, pct(q.acc));
+    });
+    el("text", {x: L + i * gw + gw / 2, y: T + ph + 18, "text-anchor": "middle", "font-size": 12.5, fill: v("--ink")}, svg, NAME[m]);
+  });
+  const s4 = DATA.solver[H4];
+  el("line", {x1: L, x2: W - R, y1: Y(s4), y2: Y(s4), stroke: v("--baseline"), "stroke-width": 1.4, "stroke-dasharray": "5 3"}, svg);
+  el("text", {x: W - R, y: Y(s4) - 5, "text-anchor": "end", "font-size": 11, fill: v("--baseline"), stroke: v("--bg"), "stroke-width": 4,
+    "stroke-linejoin": "round", "paint-order": "stroke"}, svg, `contacts-only solver ${pct(s4)}%`);
 }
 render();
 let lastW = box.clientWidth;
@@ -1752,7 +1729,7 @@ new ResizeObserver(() => { if (box.clientWidth !== lastW) { lastW = box.clientWi
 fig.querySelector("figcaption").innerHTML =
   `Share of ${DATA.n_complex} dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs ` +
   `(DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and ` +
-  `translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss. ` +
+  `translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. ` +
   `Dashed: a solver that only satisfies the contacts.`;
 
 // expander: every number

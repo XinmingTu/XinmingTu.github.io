@@ -7,7 +7,9 @@ The knowledge is local. A whole fold, or how two chains fit together, they recov
 Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a rotation and a shift, GPT puts a moved chain back as well as a solver.
 Reasoning is a different thing from a model's intrinsic understanding. Where the answer must be worked out, as in the geometry puzzle, thinking longer helps every model. Where the intrinsic understanding already holds the answer, thinking makes it worse: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5° with it, three times worse than looking up fragments.
 
-In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further, from the chain to the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
+In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step to the right, from the chain to the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
+
+[Figure] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right keeps more of what an experiment measures and compresses it less: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
 
 A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it learned in pretraining; or it can reason first, writing its understanding out in words. We test both, and they behave differently.
 
@@ -83,7 +85,7 @@ At medium effort Fable decides for itself whether to think, and it thinks on abo
 
 Conclusion
 
-Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as memorised text, on proteins they have never seen. What they learned is local: one amino acid follows from the last, but a whole fold, or a complex, still has to have been seen. Other models understand 3D geometry too, once the format lets them write it down. And a model's intrinsic understanding works best unspoken: reasoning helps a model work out what it does not know, and gets in the way of what it does. The step beyond atomic coordinates is the experiment itself: the density maps and measurements the coordinates are fitted to. We write about what that means in Compressing the World. Every prompt, reply and score is public; if you want to know more than we wrote here, ask your agent to look.
+Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as memorised text, on proteins they have never seen. What they learned is local: one amino acid follows from the last, but a whole fold, or a complex, still has to have been seen. Other models understand 3D geometry too, once the format lets them write it down. And a model's intrinsic understanding works best unspoken: reasoning helps a model work out what it does not know, and gets in the way of what it does. The next step to the right is the experiment itself: the density maps and measurements the coordinates are fitted to. We write about what that means in Compressing the World. Every prompt, reply and score is public; if you want to know more than we wrote here, ask your agent to look.
 
 Appendix
 Limitations

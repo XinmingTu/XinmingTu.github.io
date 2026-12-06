@@ -253,7 +253,7 @@ _styles: |
 ---
 
 <div class="ctw-lede" markdown="1">
-Language models are said to learn language. But language is only one way to describe the world. Descriptions run from a single word to a raw measurement, and each step along that line keeps more of the world and compresses it less. Pretraining compresses whatever text it sees, and it has been moving along this line, now as far as protein structure. The further right it goes, the less it can lean on summaries people wrote, and the more structure it has to find itself.
+We call them language models because they started on language. But text can hold far more than language: code that draws a room, the sequence of a protein, the coordinates of every atom in it. Pretraining has been moving into that kind of text, and the further it goes, the more structure a model has to find on its own rather than read from what people wrote.
 </div>
 
 ## A spectrum of descriptions

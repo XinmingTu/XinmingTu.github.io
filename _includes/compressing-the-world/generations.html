@@ -1,6 +1,6 @@
 <figure class="ctw-figure ctw-scroll" markdown="0">
   <div class="ctw-gen">
-    <svg viewBox="0 0 700 175" role="img" aria-label="One band, the spectrum for proteins: name, sequence, structure, measurement. Each newer Claude generation fills more of it: Opus 4.5 stops before sequences, Opus 5 reaches sequences, Fable 5.2 reaches structures. Measurements are not reached.">
+    <svg viewBox="0 0 700 175" role="img" aria-label="One band, the spectrum for proteins: name, sequence, structure, measurement. Each newer Claude generation fills more of it: Opus 4.5 stops before sequences, Opus 5 reaches sequences, Opus 5.5 and Fable 5.2 reach structures. Measurements are not reached.">
       <defs>
         <linearGradient id="ctw-gen-fill" x1="0" x2="1">
           <stop offset="0" stop-color="#f3d3c4"/><stop offset="0.55" stop-color="#d97757"/><stop offset="1" stop-color="#9c3a1c"/>
@@ -10,7 +10,8 @@
       <g class="ctw-gen-marks">
         <g data-g="0"><line x1="200" y1="28" x2="200" y2="40"/><text x="200" y="20" text-anchor="middle">Opus 4.5</text></g>
         <g data-g="1"><line x1="310" y1="28" x2="310" y2="40"/><text x="310" y="20" text-anchor="middle">Opus 5</text></g>
-        <g data-g="2"><line x1="470" y1="28" x2="470" y2="40"/><text x="470" y="20" text-anchor="middle">Fable 5.2</text></g>
+        <g data-g="2"><line x1="450" y1="28" x2="450" y2="40"/><text x="450" y="20" text-anchor="middle">Opus 5.5</text></g>
+        <g data-g="3"><line x1="510" y1="28" x2="510" y2="40"/><text x="510" y="20" text-anchor="middle">Fable 5.2</text></g>
       </g>
       <rect x="40" y="44" width="620" height="8" rx="4" class="ctw-gen-track"/>
       <rect x="40" y="44" width="620" height="8" rx="4" fill="url(#ctw-gen-fill)" clip-path="url(#ctw-gen-clip)"/>
@@ -42,10 +43,11 @@
     <div class="ctw-gen-pick" role="group" aria-label="Generation">
       <button type="button" data-g="0">Opus 4.5</button>
       <button type="button" data-g="1">Opus 5</button>
-      <button type="button" data-g="2">Fable 5.2</button>
+      <button type="button" data-g="2">Opus 5.5</button>
+      <button type="button" data-g="3">Fable 5.2</button>
     </div>
   </div>
-  <figcaption>Each Claude generation has moved further along the spectrum for proteins, to structure. Sequence: the share of next amino acids guessed right is higher on real proteins than on shuffled ones by 2 percentage points for Opus 4.5, 10 for Opus 5 and 45 for Fable 5.2. Structure: the error placing the next residue falls from 10.5° (Opus 5) to 3.8° (Fable 5.2); copying the most similar known fragments gives 9.3°. The structure is 1UBQ; the map is computed from its atoms.</figcaption>
+  <figcaption>Each Claude generation has moved further along the spectrum for proteins, to structure. Sequence: the share of next amino acids guessed right is higher on real proteins than on shuffled ones by 2 percentage points for Opus 4.5, 10 for Opus 5, 27 for Opus 5.5 and 45 for Fable 5.2. Structure: the error placing the next residue falls from 10.5° (Opus 5) to 5.7° (Opus 5.5) and 3.8° (Fable 5.2); copying the most similar known fragments gives 9.3°. The structure is 1UBQ; the map is computed from its atoms.</figcaption>
 </figure>
 
 <script>
@@ -53,7 +55,7 @@
   const init = () => {
     const root = document.querySelector(".ctw-gen");
     if (!root) return;
-    const REACH = [200, 310, 470];          // where each generation's fill ends
+    const REACH = [200, 310, 455, 510];          // where each generation's fill ends
     const clip = root.querySelector(".ctw-gen-clip");
     let cur = -1, w = 0, anim = null;
     const paint = (x) => {
@@ -79,7 +81,7 @@
     root.querySelectorAll(".ctw-gen-pick button").forEach((b) => b.addEventListener("click", () => go(+b.dataset.g)));
     // Play once from the oldest generation to the newest when the figure comes into view.
     let played = false;
-    const play = () => { if (played) return; played = true; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { go(2); return; } go(0); setTimeout(() => go(1), 1100); setTimeout(() => go(2), 2200); };
+    const play = () => { if (played) return; played = true; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { go(3); return; } go(0); setTimeout(() => go(1), 1100); setTimeout(() => go(2), 2200); setTimeout(() => go(3), 3300); };
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { play(); ob.disconnect(); } }, { threshold: 0.5 }).observe(root);
     } else play();

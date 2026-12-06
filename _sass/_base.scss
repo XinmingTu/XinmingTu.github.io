@@ -112,6 +112,11 @@ blockquote {
   color: var(--global-theme-color);
 }
 
+// In dark mode the theme colour is too dark for small citation numbers.
+html[data-theme="dark"] d-cite {
+  --global-theme-color: #a9a4f5;
+}
+
 // Profile
 
 .profile {

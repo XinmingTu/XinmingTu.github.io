@@ -83,7 +83,7 @@ _styles: |
   .ctw-line.on b { color: var(--ctw-accent-text); }
   .ctw-scan canvas { width: 100%; height: 190px; cursor: grab; touch-action: none; }
   .ctw-scan canvas:active { cursor: grabbing; }
-  .ctw-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); }
+  .ctw-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.55; word-break: break-all; letter-spacing: 0.04em; color: var(--ctw-body); text-wrap: balance; }
   .ctw-pdb { background: var(--ctw-panel); border-radius: 6px; padding: 10px 10px !important; display: block; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.58rem; line-height: 1.7; white-space: pre; overflow: hidden; color: var(--ctw-muted); padding-top: 8px; }
   .ctw-pdb b { color: var(--ctw-ink); font-weight: 600; }
   .ctw-density { position: relative; height: 190px; }
@@ -103,7 +103,7 @@ _styles: |
     .ctw-scan canvas { height: 150px; }
     .ctw-density { height: 150px; }
     .ctw-scene { font-size: 0.5rem; }
-    .ctw-pdb { font-size: 0.42rem; }
+    .ctw-pdb { font-size: 0.42rem; overflow-x: auto; }
   }
 
   /* Figure 2: turn a protein, the prediction stays */
@@ -235,12 +235,14 @@ _styles: |
   .ctw-col .c-inkline { stroke: var(--ctw-ink); } .ctw-col .c-mutedline { stroke: var(--ctw-muted); }
   .ctw-col .c-mol { color: var(--ctw-ink); }
   html[data-theme='dark'] .ctw-col .c-card { fill: #262a31; stroke: #3a404c; }
+  html[data-theme='dark'] .ctw-col path[style*="fill:#FF0000"] { fill: #ff7a70 !important; }
+  html[data-theme='dark'] .ctw-col path[style*="stroke:#FF0000"] { stroke: #ff7a70 !important; }
 
   /* Read first: two earlier posts, each with a folded TL;DR */
   d-article .ctw-readfirst { border-top: 1px solid var(--ctw-line); border-bottom: 1px solid var(--ctw-line); padding: 0.6rem 0; margin: -0.8rem 0 2rem; font-size: 0.92rem; }
   d-article .ctw-readfirst p { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--ctw-muted); }
   d-article .ctw-readfirst details { margin: 0.2rem 0; padding: 0; background: none; border-radius: 0; }
-  d-article .ctw-readfirst summary { cursor: pointer; color: var(--ctw-body); list-style: none; }
+  d-article .ctw-readfirst summary { cursor: pointer; color: var(--ctw-body); list-style: none; font-family: "Source Serif 4", Charter, Georgia, serif; }
   d-article .ctw-readfirst summary::-webkit-details-marker { display: none; }
   d-article .ctw-readfirst summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--ctw-muted); }
   d-article .ctw-readfirst details[open] summary::before { content: "▾"; }

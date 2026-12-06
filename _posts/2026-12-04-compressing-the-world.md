@@ -216,6 +216,8 @@ _styles: |
   /* On phones, figures with text inside keep a readable size and scroll sideways. */
   @media (max-width: 600px) {
     d-article figure.ctw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    d-article figure.ctw-wide > svg { display: block; width: 100%; max-width: 900px; margin: 0 auto; }
+    d-article figure.ctw-wide figcaption { max-width: 704px; margin-left: auto; margin-right: auto; }
     d-article figure.ctw-scroll > svg, d-article figure.ctw-scroll .ctw-gen svg { min-width: 560px; }
     d-article figure.ctw-scroll .ctw-gen { min-width: 560px; }
     d-article figure.ctw-scroll figcaption { position: sticky; left: 0; max-width: calc(100vw - 32px); }

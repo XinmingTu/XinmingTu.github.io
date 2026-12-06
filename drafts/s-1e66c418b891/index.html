@@ -1429,9 +1429,9 @@ root.querySelector(".db-key").innerHTML = SETLAB.map((t, j) => `<span><i style="
   `<span style="color:var(--muted)">· bar colour: the model</span>`;
 function draw() {
   svg.innerHTML = "";
-  const W = Math.min(box.clientWidth, 660), L = 40, R = 8, top = 16, ph = 170, B = 30;
+  const W = box.clientWidth, L = 40, R = 8, top = 16, ph = 170, B = 30;
   const H = top + ph + B;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.style.maxWidth = W + "px";
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); 
   const Y = v => top + ph - Math.min(v, XMAX) / XMAX * ph;
   [0, 0.25, 0.5].forEach(t => {
     el("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: css("line"), "stroke-dasharray": t ? "2 3" : "" }, svg);
@@ -1694,9 +1694,9 @@ fig.querySelector(".docking-key").innerHTML = ORDER.map(([, t, o]) =>
 
 const box = fig.querySelector(".docking-plot");
 function render() {
-  const W = Math.min(Math.max(300, box.clientWidth), 660), L = 40, R = 8, T = 18, ph = 190, B = 30, H = T + ph + B;
+  const W = Math.max(300, box.clientWidth), L = 40, R = 8, T = 18, ph = 190, B = 30, H = T + ph + B;
   box.innerHTML = "";
-  const svg = el("svg", {class: "docking-svg", role: "img", viewBox: `0 0 ${W} ${H}`, height: H, style: `max-width:${W}px`,
+  const svg = el("svg", {class: "docking-svg", role: "img", viewBox: `0 0 ${W} ${H}`, height: H,
     "aria-label": "Share of 44 dimers placed acceptably per model, for three answer forms"}, box);
   const Y = p => T + ph - p * ph;
   [0, 0.25, 0.5, 0.75, 1].forEach(t => {

@@ -246,7 +246,7 @@ _styles: |
   d-article .ctw-readfirst details a { margin-left: 1em; font-size: 0.88rem; }
 
   /* Expandable notes */
-  d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
+  d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); background: none; border-radius: 0; }
   d-article details.ctw-note summary { cursor: pointer; color: var(--ctw-muted); font-size: 0.88rem; list-style: none; }
   d-article details.ctw-note summary::-webkit-details-marker { display: none; }
   d-article details.ctw-note summary::before { content: "+ "; color: var(--ctw-accent-text); font-weight: 600; }

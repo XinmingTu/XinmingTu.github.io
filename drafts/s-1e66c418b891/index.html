@@ -1890,7 +1890,7 @@ thinking on top of their intrinsic understanding, and do better than either alon
 
 <h3 class="appendix-group">How we ran it</h3>
 
-<details class="appendix" open><summary>Limitations</summary>
+<details class="appendix"><summary>Limitations</summary>
 <p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
 reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
 come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than
@@ -1898,14 +1898,14 @@ real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for 
 20 to 90 structures leave differences of a few degrees or about ten points within noise.</p>
 </details>
 
-<details class="appendix" open><summary>Models and settings</summary>
+<details class="appendix"><summary>Models and settings</summary>
 <p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark
 1.3; Kimi K3.1 Pro. Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
 reply per prompt, no tools. New proteins were released after 2026-08-01, after every model's training cutoff; their sequences or relatives may have been public earlier.</p>
 <p>Thinking: the providers return how many thinking tokens a reply used, not the thinking itself. We know whether and how long a model thought, not what it thought.</p>
 </details>
 
-<details class="appendix" open><summary>Scoring</summary>
+<details class="appendix"><summary>Scoring</summary>
 <p>Next residue: error of the psi angle at residue <i>k</i>, which places residue <i>k</i>+1, median over prompts
 with a 95% bootstrap interval over proteins; an unreadable reply counts as 180°. Whole chain: lDDT on C-alpha.</p>
 <p>Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error
@@ -1919,7 +1919,7 @@ heterodimers it falls back to the contacts solver.</p>
 
 <h3 class="appendix-group">More on each section</h3>
 
-<details class="appendix" open><summary>Next residue in three formats, all models</summary>
+<details class="appendix"><summary>Next residue in three formats, all models</summary>
 <p>Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.</p>
 <figure class="fig psi" id="psi">
 <style>
@@ -2212,7 +2212,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>Turning the protein, every number</summary>
+<details class="appendix"><summary>Turning the protein, every number</summary>
 <p>Every model, as filed and turned, on the same 71 proteins: no model does clearly better on the file as filed.</p>
 <figure class="fig" id="asfiled">
 <style>
@@ -2457,7 +2457,7 @@ draw(); new ResizeObserver(draw).observe(box);
 
 </details>
 
-<details class="appendix" open><summary>Continuing for 30 amino acids</summary>
+<details class="appendix"><summary>Continuing for 30 amino acids</summary>
 <p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
 counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues
 on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table
@@ -2566,7 +2566,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>The docking task in detail</summary>
+<details class="appendix"><summary>The docking task in detail</summary>
 <p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and
 moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within
 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes
@@ -2576,7 +2576,7 @@ famous and 20 obscure complexes. Two solvers see only what the model sees: one f
 given pairs without clashes; the other also assumes two-fold symmetry.</p>
 </details>
 
-<details class="appendix" open><summary>Docking by set, contacts and reasoning effort</summary>
+<details class="appendix"><summary>Docking by set, contacts and reasoning effort</summary>
 <p>All docking results with the answer given as <i>R</i>, <i>t</i>, for the famous, obscure and new sets, at low
 and high effort, against both solvers.</p>
 <figure class="fig" id="dock_main">
@@ -2750,7 +2750,7 @@ let rw; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimati
 
 </details>
 
-<details class="appendix" open><summary>Docking with chain B rewritten in PDB</summary>
+<details class="appendix"><summary>Docking with chain B rewritten in PDB</summary>
 <p>The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 famous
 complexes this way; with contacts, the GPT models lag because many replies contain no chain B.</p>
 <figure class="fig" id="memory">
@@ -2948,7 +2948,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix" open><summary>Every answer form</summary>
+<details class="appendix"><summary>Every answer form</summary>
 <p>With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for
 Fable every form works. USD and Blender are scene formats in the syntax of those programs.</p>
 <figure class="fig" id="app_formats">
@@ -3006,7 +3006,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix" open><summary>Replies we could not read</summary>
+<details class="appendix"><summary>Replies we could not read</summary>
 <p>We read each answer as asked and count a reply as a failure if the answer is not there in the requested form.
 We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or
 with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut
@@ -3095,7 +3095,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix" open><summary>Docking with side chains</summary>
+<details class="appendix"><summary>Docking with side chains</summary>
 <p>The rigid-move version again with every heavy atom, side chains included, on the 44 new dimers. It doubles the
 input (about 100,000 tokens per prompt) and changes almost nothing.</p>
 <figure class="fig" id="app_sidechains">
@@ -3166,7 +3166,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix" open><summary>Reasoning effort and a hint</summary>
+<details class="appendix"><summary>Reasoning effort and a hint</summary>
 <p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
 with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue
 task go the other way.</p>
@@ -3424,7 +3424,7 @@ root.querySelector("figcaption").innerHTML =
 
 <h3 class="appendix-group">Other experiments</h3>
 
-<details class="appendix" open><summary>Backbone angles instead of coordinates</summary>
+<details class="appendix"><summary>Backbone angles instead of coordinates</summary>
 <p>Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from
 the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and
 GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
@@ -3515,7 +3515,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>Open-weight models, with and without an instruction</summary>
+<details class="appendix"><summary>Open-weight models, with and without an instruction</summary>
 <p>Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain
 continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best,
 Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.3°. GLM 5.3, a thinking-only model, often ran
@@ -3655,7 +3655,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>Questions about two conformers</summary>
+<details class="appendix"><summary>Questions about two conformers</summary>
 <p>Shown two conformers of one protein and asked what changed (which loop moved, which domain turned), most models
 answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best,
 Fable answers 83% of questions correctly and Opus 5.5 69%. Unlike the next residue, this is not special to the

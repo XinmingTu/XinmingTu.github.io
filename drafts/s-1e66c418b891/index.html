@@ -1890,62 +1890,52 @@ root.querySelector("figcaption").innerHTML =
 were not harder: without thinking, at low effort, it got them right to 3.9°. Thinking about them, it misses by
 23.0°. On the cases where it did not think, nothing changes.</p>
 
-<figure class="fig" id="think_paired">
+<figure class="fig" id="think_scatter">
 <style>
-#think_paired .tp-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 4px; }
-#think_paired svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
+#think_scatter .ts-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 4px; }
+#think_scatter .ts-wrap { max-width:520px; margin:0 auto; }
+#think_scatter svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
 </style>
-<div class="tp-head">The same cases get worse when Fable thinks</div>
-<div class="tp-chart"><svg></svg></div>
+<div class="ts-head">The same cases get worse when Fable thinks</div>
+<div class="ts-wrap"><svg></svg></div>
 <figcaption></figcaption>
 <script>
 (() => {
-const D = {"groups":[{"title":"Cases where Fable did not think (66)","tok":0,"rows":[{"label":"low effort, no thinking","v":[4.51,25.81,1.31,20.03,23.79,3.29,15.13,6.83,0.46,3.06,1.57,10.12,14.18,6.95,9.24,9.89,2.7,6.6,4.1,5.37,7.28,0.61,0.46,0.75,11.48,1.05,10.6,1.2,7.64,10.88,9.54,0.87,2.11,4.1,4.69,9.71,1.06,0.27,1.72,0.98,2.66,0.23,1.52,2.31,0.74,0.62,3.09,5.62,11.62,2.44,8.0,13.71,12.71,6.24,2.48,8.51,5.87,0.13,18.7,7.15,13.06,5.27,17.98,5.32,6.5,4.17],"med":5.3},{"label":"medium effort, no thinking","v":[15.21,2.84,0.89,16.88,9.04,5.56,16.64,1.1,2.57,5.74,7.02,5.14,11.77,6.96,2.97,9.82,0.49,0.68,2.15,6.03,0.44,4.02,5.86,1.11,7.51,3.8,4.72,0.22,6.93,17.5,10.11,0.8,4.11,0.94,8.89,6.2,2.62,1.42,4.21,1.04,0.72,0.13,1.94,2.24,0.53,4.81,4.02,6.13,14.22,0.27,9.13,9.82,6.64,3.49,7.88,5.6,7.52,4.83,15.36,4.51,12.08,1.62,17.8,0.21,12.68,3.01],"med":4.8,"hot":false}],"delta":-0.1},{"title":"Cases where Fable chose to think (57)","tok":528,"rows":[{"label":"low effort, no thinking","v":[1.3,3.68,24.8,15.98,0.34,4.77,26.18,6.07,5.57,3.28,4.36,7.29,8.64,6.07,5.87,3.64,6.84,1.0,6.74,11.38,2.32,2.16,4.05,9.58,3.5,0.78,2.21,5.91,1.27,3.9,0.7,6.33,1.76,3.26,2.45,5.08,5.0,3.37,22.55,0.27,4.97,0.55,2.7,3.32,4.15,2.14,0.68,25.44,0.35,3.61,1.96,0.74,4.46,9.12,20.11,0.59,19.98],"med":3.9},{"label":"medium effort, thinking","v":[166.9,2.9,155.15,33.53,8.4,15.6,109.55,16.47,29.91,25.87,126.0,73.77,42.84,102.05,34.01,3.24,59.36,8.85,31.13,36.44,17.21,151.4,7.72,12.99,18.88,1.66,4.46,0.84,6.83,36.98,10.21,18.57,4.48,5.75,128.0,35.68,22.97,0.02,74.05,21.94,169.11,12.25,17.39,2.04,16.46,6.31,81.6,18.77,170.11,77.14,30.53,6.77,117.36,99.56,50.48,86.33,10.84],"med":23.0,"hot":true}],"delta":18.0}],"n":123,"base":12.1};
-const root = document.getElementById("think_paired"), box = root.querySelector(".tp-chart"), svg = box.querySelector("svg");
+const D = {"pts":[[4.51,15.21,0],[25.81,2.84,0],[1.31,0.89,0],[20.03,16.88,0],[1.3,166.9,1],[3.68,2.9,1],[24.8,155.15,1],[15.98,33.53,1],[23.79,9.04,0],[3.29,5.56,0],[15.13,16.64,0],[6.83,1.1,0],[0.34,8.4,1],[4.77,15.6,1],[26.18,109.55,1],[6.07,16.47,1],[5.57,29.91,1],[0.46,2.57,0],[3.06,5.74,0],[1.57,7.02,0],[3.28,25.87,1],[10.12,5.14,0],[14.18,11.77,0],[4.36,126.0,1],[6.95,6.96,0],[9.24,2.97,0],[7.29,73.77,1],[8.64,42.84,1],[9.89,9.82,0],[6.07,102.05,1],[5.87,34.01,1],[3.64,3.24,1],[2.7,0.49,0],[6.6,0.68,0],[4.1,2.15,0],[5.37,6.03,0],[6.84,59.36,1],[7.28,0.44,0],[0.61,4.02,0],[1.0,8.85,1],[6.74,31.13,1],[11.38,36.44,1],[2.32,17.21,1],[0.46,5.86,0],[2.16,151.4,1],[0.75,1.11,0],[4.05,7.72,1],[9.58,12.99,1],[3.5,18.88,1],[0.78,1.66,1],[11.48,7.51,0],[2.21,4.46,1],[5.91,0.84,1],[1.27,6.83,1],[1.05,3.8,0],[3.9,36.98,1],[0.7,10.21,1],[10.6,4.72,0],[6.33,18.57,1],[1.2,0.22,0],[1.76,4.48,1],[7.64,6.93,0],[10.88,17.5,0],[3.26,5.75,1],[9.54,10.11,0],[2.45,128.0,1],[0.87,0.8,0],[2.11,4.11,0],[4.1,0.94,0],[4.69,8.89,0],[9.71,6.2,0],[1.06,2.62,0],[0.27,1.42,0],[5.08,35.68,1],[1.72,4.21,0],[0.98,1.04,0],[2.66,0.72,0],[5.0,22.97,1],[3.37,0.02,1],[0.23,0.13,0],[1.52,1.94,0],[2.31,2.24,0],[22.55,74.05,1],[0.27,21.94,1],[4.97,169.11,1],[0.74,0.53,0],[0.55,12.25,1],[0.62,4.81,0],[2.7,17.39,1],[3.09,4.02,0],[3.32,2.04,1],[4.15,16.46,1],[2.14,6.31,1],[5.62,6.13,0],[11.62,14.22,0],[2.44,0.27,0],[0.68,81.6,1],[25.44,18.77,1],[8.0,9.13,0],[13.71,9.82,0],[0.35,170.11,1],[12.71,6.64,0],[6.24,3.49,0],[2.48,7.88,0],[8.51,5.6,0],[3.61,77.14,1],[5.87,7.52,0],[0.13,4.83,0],[18.7,15.36,0],[7.15,4.51,0],[1.96,30.53,1],[13.06,12.08,0],[0.74,6.77,1],[5.27,1.62,0],[17.98,17.8,0],[4.46,117.36,1],[5.32,0.21,0],[9.12,99.56,1],[6.5,12.68,0],[20.11,50.48,1],[0.59,86.33,1],[19.98,10.84,1],[4.17,3.01,0]],"think":[50,57],"no":[30,66],"med":{"think":[3.9,23.0],"no":[5.3,4.8]}};
+const root = document.getElementById("think_scatter"), box = root.querySelector(".ts-wrap"), svg = box.querySelector("svg");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const XMAX = 60;
+const LO = 0.3, HI = 200, TICKS = [1, 3, 10, 30, 100];
 function draw() {
   svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560, L = narrow ? 0 : 190, R = 96, band = 40, head = 24, gapG = 16;
-  const rowsH = narrow ? band + 16 : band;
-  const H = D.groups.length * (head + 2 * rowsH + gapG) + 30;
+  const W = box.clientWidth, L = 46, B = 40, T = 8, R = 8, S = W - L - R, H = T + S + B;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
-  [0, 15, 30, 45, 60].forEach(t => {
-    el("line", { x1: X(t), x2: X(t), y1: 0, y2: H - 28, stroke: css("line") }, svg);
-    el("text", { x: X(t), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+  const f = v => (Math.log(Math.max(v, LO)) - Math.log(LO)) / (Math.log(HI) - Math.log(LO));
+  const X = v => L + f(v) * S, Y = v => T + S - f(v) * S;
+  TICKS.forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: T, y2: T + S, stroke: css("line") }, svg);
+    el("line", { x1: L, x2: L + S, y1: Y(t), y2: Y(t), stroke: css("line") }, svg);
+    el("text", { x: X(t), y: T + S + 15, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+    el("text", { x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
   });
-  el("line", { x1: X(D.base), x2: X(D.base), y1: 0, y2: H - 28, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
-  el("text", { x: X(D.base) + 4, y: H - 30, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${D.base}°`;
-  let y = 0;
-  D.groups.forEach(g => {
-    el("text", { x: 0, y: y + 16, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = g.title;
-    y += head;
-    g.rows.forEach(r => {
-      const y0 = y + (narrow ? 16 : 0), yc = y0 + band / 2, col = css(r.hot ? "fable" : "baseline");
-      el("text", narrow ? { x: 0, y: y0 - 3, "font-size": 12, fill: css("body") } : { x: L - 12, y: yc + 4, "text-anchor": "end", "font-size": 12.5, fill: css("body") }, svg).textContent = r.label;
-      const placed = [], rad = 3;
-      [...r.v].sort((a, b) => a - b).forEach(v => {
-        const x = X(v); let dy = 0, k = 0;
-        while (placed.some(p => Math.hypot(p[0] - x, p[1] - dy) < 2 * rad + 0.5)) { k++; dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * rad * 1.15; }
-        placed.push([x, dy]); dy = Math.max(-band / 2 + rad, Math.min(band / 2 - rad, dy));
-        if (v > XMAX) el("path", { d: `M${x - 3},${yc + dy - 4} L${x + 4},${yc + dy} L${x - 3},${yc + dy + 4} Z`, fill: col, opacity: .6 }, svg);
-        else el("circle", { cx: x, cy: yc + dy, r: rad, fill: col, opacity: .6 }, svg);
-      });
-      el("line", { x1: X(r.med), x2: X(r.med), y1: y0 + 2, y2: y0 + band - 2, stroke: css("ink"), "stroke-width": 2.2 }, svg);
-      el("text", { x: W - R + 10, y: yc + 4, "font-size": 13, "font-weight": 600, fill: r.hot ? css("fable") : css("ink") }, svg).textContent = `median ${r.med.toFixed(1)}°`;
-      y += rowsH;
-    });
-    y += gapG;
-  });
-  const [a, b] = D.groups, sg = v => (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(1);
+  el("line", { x1: X(LO), y1: Y(LO), x2: X(HI), y2: Y(HI), stroke: css("muted"), "stroke-width": 1.2 }, svg);
+  const halo = { stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" };
+  
+  el("text", { x: L + S / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, fill: css("body") }, svg).textContent = "ψ error at low effort, no thinking (log scale)";
+  const yl = el("text", { x: 12, y: T + S / 2, "text-anchor": "middle", "font-size": 12, fill: css("body"), transform: `rotate(-90 12 ${T + S / 2})` }, svg);
+  yl.textContent = "same case at medium effort (log scale)";
+  D.pts.filter(p => !p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3, fill: css("baseline"), opacity: .45 }, svg));
+  D.pts.filter(p => p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.8, fill: css("fable"), opacity: .85 }, svg));
+  el("text", { x: X(0.33), y: Y(50), "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "above the line: worse at medium";
+  el("text", { x: X(150), y: Y(0.45), "text-anchor": "end", "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "below: better";
+  const f1 = v => v.toFixed(1);
   root.querySelector("figcaption").innerHTML =
-    `Fable 5.2, next residue on ${D.n} cases from new proteins, PDB. At medium effort Fable decides for each reply whether to think. ` +
-    `Each dot is one case; its position is the ψ error. The top row of each pair is the same case at low effort, where Fable never thinks: ` +
-    `the cases it chose to think about were not harder. Per case, the error changes by ${sg(a.delta)}° without thinking and ` +
-    `${sg(b.delta)}° with it (medians; median ${b.tok} thinking tokens). Arrows: beyond ${XMAX}°.`;
+    `Fable 5.2, next residue, ${D.pts.length} cases from new proteins, PDB. Each dot is one case: its error at low effort, where Fable ` +
+    `never thinks, against the same case at medium effort, where it decides for itself. <b style="color:var(--fable)">Red</b>: it chose to think ` +
+    `(${D.think[1]} cases); ${D.think[0]} of them land above the line, and the median error goes from ${f1(D.med.think[0])}° to ${f1(D.med.think[1])}°. ` +
+    `<span style="color:var(--muted)">Grey</span>: it did not think (${D.no[1]}); ${D.no[0]} land above the line, as asking the same question twice ` +
+    `would give (${f1(D.med.no[0])}° and ${f1(D.med.no[1])}°). Both axes are logarithmic; errors below ${LO}° are drawn at ${LO}°.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);
 })();

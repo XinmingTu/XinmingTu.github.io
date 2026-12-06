@@ -231,6 +231,10 @@ _styles: |
   .ctw-col .c-mol { color: var(--ctw-ink); }
   html[data-theme='dark'] .ctw-col .c-card { fill: #262a31; stroke: #3a404c; }
 
+  /* Reading note under the lede */
+  d-article .ctw-readfirst { background: var(--ctw-panel); border: 1px solid var(--ctw-line); border-radius: 8px; padding: 0.7rem 1rem; margin: -0.8rem 0 2rem; }
+  d-article .ctw-readfirst p { font-size: 0.92rem; line-height: 1.55; margin: 0; }
+
   /* Expandable notes */
   d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
   d-article details.ctw-note summary { cursor: pointer; color: var(--ctw-muted); font-size: 0.88rem; list-style: none; }
@@ -251,7 +255,11 @@ _styles: |
 ---
 
 <div class="ctw-lede" markdown="1">
-We call them language models because they started on language. But a model can learn from far more than language: code that draws a room, the sequence of a protein, the coordinates of every atom in it, an image from a microscope. Pretraining has been moving into that kind of data, and the further it goes, the more structure a model has to find on its own rather than read from what people wrote.
+We call them language models because they started on language. But a model can learn from far more than language: code that draws a room, the sequence of a protein, the coordinates of every atom in it. Pretraining has been moving into that kind of data, and the further it goes, the more structure a model has to find on its own rather than read from what people wrote.
+</div>
+
+<div class="ctw-readfirst" markdown="1">
+This post builds on two others, which you may want to read first: [Claude was trained on protein sequences at scale]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}), and a forthcoming post with Xi Fu on how Claude reads protein structures.
 </div>
 
 ## A spectrum of descriptions
@@ -264,7 +272,7 @@ From left to right in the figure, each description keeps more. The word says onl
 
 Going the other way, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
-Pretraining compresses whatever data it is given, text or otherwise. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
+Pretraining compresses whatever data it is given. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
 ## Pretraining moves right
 
@@ -306,7 +314,7 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 What a model can understand is bounded by what it has seen, which is why Fable's grasp of structure stops at local geometry.
 
-So the first step is to use what already exists, and what exists reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world, and a model can take it in, as text or in its own form such as images and signals, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
+So the first step is to use what already exists, and what exists reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 
 {% include compressing-the-world/beyond-language.html %}
 

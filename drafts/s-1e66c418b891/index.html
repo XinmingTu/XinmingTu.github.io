@@ -1843,11 +1843,18 @@ hard, ends up far worse than the baseline, we do not know.</p>
 <h2 id="conclusion">Conclusion</h2>
 
 <p>Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as
-memorised text, on proteins they have never seen. What they learned is local: one amino acid follows from the last,
-but a whole fold, or a complex, still has to have been seen. Other models understand 3D geometry too, once the
-format lets them write it down. And a model's intrinsic understanding works best without thinking first: reasoning helps a model work
-out what it does not know, and gets in the way of what it does. The next step to the right is the experiment itself: the density maps and measurements the coordinates are fitted to. We write about what that means in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>. Every prompt, reply and score
-is public; if you want to know more than we wrote here, ask your agent to look.</p>
+memorised text, on proteins they have never seen. Other models understand 3D geometry too, once the format lets them
+write it down.</p>
+
+<p>What the models learned is still local. A whole fold, or how two chains fit, they get right only where they have
+seen it; folding a new protein from its sequence does not yet generalise. We believe it will. Local geometry is
+what compression picks up first, and the global rules are in the same data, and in the measurements behind it,
+further to the right. We argue why in
+<a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>. Thinking, too, gets
+in the way of what a model learned today; we expect that to pass, as models learn to think with their intrinsic
+understanding rather than around it.</p>
+
+<p>Every prompt, reply and score is public; if you want to know more than we wrote here, ask your agent to look.</p>
 
 <hr>
 

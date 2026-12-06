@@ -233,7 +233,8 @@ _styles: |
 
   /* Reading note under the lede */
   d-article .ctw-readfirst { background: var(--ctw-panel); border: 1px solid var(--ctw-line); border-radius: 8px; padding: 0.7rem 1rem; margin: -0.8rem 0 2rem; }
-  d-article .ctw-readfirst p { font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  d-article .ctw-readfirst p, d-article .ctw-readfirst li { font-size: 0.92rem; line-height: 1.55; margin: 0; }
+  d-article .ctw-readfirst ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 
   /* Expandable notes */
   d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
@@ -259,7 +260,10 @@ We call them language models because they started on language. But a model can l
 </div>
 
 <div class="ctw-readfirst" markdown="1">
-This post builds on two others, which you may want to read first: [Claude was trained on protein sequences at scale]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}), and a forthcoming post with Xi Fu on how Claude reads protein structures.
+Read first:
+
+- [Claude was trained on protein sequences at scale]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})
+- [Protein structure as a language](#) <!-- placeholder: link to the structure post with Xi Fu -->
 </div>
 
 ## A spectrum of descriptions

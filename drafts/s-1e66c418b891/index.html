@@ -1864,7 +1864,25 @@ thinking on top of their intrinsic understanding, and do better than either alon
 
 <hr>
 
+<h2 id="data">Data and code</h2>
+<p>Every prompt, reply, score and the code are in
+<a href="https://github.com/fuxialexander/moleculeSVG/tree/main/results/llm_structure_probe">moleculeSVG/results/llm_structure_probe</a>. If you want to know more than we wrote here, ask your agent to look.</p>
+
+<h2 id="citation">Citation</h2>
+
+<pre><code>@misc{tu2026structure,
+  title  = {What frontier models know about protein structure},
+  author = {Tu, Xinming and Fu, Xi},
+  year   = {2026},
+  month  = {dec},
+  url    = {https://research.phylo.bio/posts/protein-structure/}
+}</code></pre>
+
+<hr>
+
 <h2 id="appendix">Appendix</h2>
+
+<h3 class="appendix-group">How we ran it</h3>
 
 <details class="appendix" open><summary>Limitations</summary>
 <p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
@@ -1892,6 +1910,8 @@ use the same pairs as the prompts. The symmetry solver places B as a 180° rotat
 among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on
 heterodimers it falls back to the contacts solver.</p>
 </details>
+
+<h3 class="appendix-group">More on each section</h3>
 
 <details class="appendix" open><summary>Next residue in three formats, all models</summary>
 <p>Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.</p>
@@ -2431,6 +2451,115 @@ draw(); new ResizeObserver(draw).observe(box);
 
 </details>
 
+<details class="appendix" open><summary>Continuing for 30 amino acids</summary>
+<p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
+counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues
+on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table
+every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).</p>
+<figure class="fig app_continue" id="app_continue">
+<style>
+.app_continue-top { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.app_continue-scope { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px; align-items: baseline; }
+.app_continue-scope button { border: none; background: none; padding: 2px 5px; color: var(--muted); cursor: pointer; font-size: 12.5px; border-bottom: 1px solid transparent; }
+.app_continue-scope button.on { color: var(--ink); border-bottom-color: var(--ink); }
+.app_continue-chart { position: relative; }
+.app_continue-chart svg { display: block; overflow: visible; }
+.app_continue-chart text { font-family: var(--sans); }
+.app_continue-chart text.app_continue-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.app_continue-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
+  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
+.app_continue-tip b { color: var(--ink); font-weight: 600; }
+</style>
+<div class="app_continue-top"><div class="app_continue-scope"></div></div>
+<div class="app_continue-chart"><svg></svg><div class="app_continue-tip"></div></div>
+<figcaption>
+Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their
+C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval.
+* GPT-6.2 Sol declined the plain prompt (<span class="app_continue-gpt"></span>); its row uses a prompt asking for a best guess.
+</figcaption>
+<script>
+(() => {
+const DATA = {"conds":[["file_pdb:moved","PDB"],["file_cif:moved","mmCIF"],["table:moved","Coordinate table"]],"scopes":[["all","all",51],["famous","famous",9],["old","obscure",20],["recent","new",22]],"plain_gpt":{"file_pdb:moved":0.0,"file_cif:moved":0.0,"table:moved":0.058823529411764705},"models":[{"name":"Fable 5.2","var":"fable","est":{"file_pdb:moved|all":[4.9,3.4,6.7,2.0],"file_pdb:moved|famous":[3.1,0.7,6.2,1.0],"file_pdb:moved|old":[6.3,4.0,9.1,4.5],"file_pdb:moved|recent":[4.3,2.1,6.9,1.5],"file_cif:moved|all":[9.5,7.2,11.8,8.0],"file_cif:moved|famous":[14.2,6.1,22.6,16.0],"file_cif:moved|old":[10.3,8.0,12.7,9.5],"file_cif:moved|recent":[6.9,4.0,10.1,4.5],"table:moved|all":[1.9,1.3,2.6,1.0],"table:moved|famous":[1.0,0.1,2.3,0.0],"table:moved|old":[2.0,1.0,3.2,1.0],"table:moved|recent":[2.2,1.2,3.4,1.0]}},{"name":"Opus 5.5","var":"opus55","est":{"file_pdb:moved|all":[5.4,4.4,6.5,5.0],"file_pdb:moved|famous":[7.2,4.7,9.9,8.0],"file_pdb:moved|old":[6.0,4.5,7.6,5.5],"file_pdb:moved|recent":[4.2,2.9,5.7,2.5],"file_cif:moved|all":[5.5,4.2,6.8,5.0],"file_cif:moved|famous":[9.0,5.4,14.1,7.0],"file_cif:moved|old":[6.2,4.7,7.8,6.5],"file_cif:moved|recent":[3.3,2.2,4.6,2.0],"table:moved|all":[1.6,1.2,2.2,1.0],"table:moved|famous":[0.6,0.2,0.9,1.0],"table:moved|old":[1.8,1.1,2.8,1.0],"table:moved|recent":[2.0,1.3,2.8,1.0]}},{"name":"GPT-6.2 Sol*","var":"gpt","est":{"file_pdb:moved|all":[1.4,1.0,1.9,1.0],"file_pdb:moved|famous":[0.6,0.1,1.0,0.0],"file_pdb:moved|old":[2.0,1.1,3.1,1.0],"file_pdb:moved|recent":[1.2,0.7,1.7,1.0],"file_cif:moved|all":[1.0,0.6,1.6,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[1.0,0.1,2.1,0.0],"file_cif:moved|recent":[1.3,0.6,2.0,1.0],"table:moved|all":[1.0,0.7,1.4,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.0,0.7,1.4,1.0],"table:moved|recent":[1.2,0.7,1.8,1.0]}},{"name":"Gemini 4 Carbon","var":"carbon","est":{"file_pdb:moved|all":[2.1,1.5,2.7,1.0],"file_pdb:moved|famous":[1.6,0.4,3.2,1.0],"file_pdb:moved|old":[2.3,1.6,3.1,1.0],"file_pdb:moved|recent":[2.2,1.3,3.3,1.0],"file_cif:moved|all":[2.3,1.7,2.9,1.0],"file_cif:moved|famous":[1.0,0.7,1.3,1.0],"file_cif:moved|old":[2.9,1.9,3.9,2.0],"file_cif:moved|recent":[2.2,1.4,3.1,1.0],"table:moved|all":[1.0,0.8,1.3,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.2,0.8,1.7,1.0],"table:moved|recent":[1.0,0.6,1.3,1.0]}},{"name":"Muse Spark 1.3","var":"muse","est":{"file_pdb:moved|all":[0.4,0.2,0.6,0.0],"file_pdb:moved|famous":[0.3,0.0,0.8,0.0],"file_pdb:moved|old":[0.2,0.1,0.5,0.0],"file_pdb:moved|recent":[0.5,0.3,0.9,0.0],"file_cif:moved|all":[0.4,0.2,0.5,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[0.3,0.1,0.6,0.0],"file_cif:moved|recent":[0.4,0.1,0.6,0.0],"table:moved|all":[0.4,0.2,0.6,0.0],"table:moved|famous":[0.3,0.0,0.7,0.0],"table:moved|old":[0.6,0.2,1.1,0.0],"table:moved|recent":[0.3,0.1,0.6,0.0]}}]};
+const root = document.getElementById("app_continue");
+const svg = root.querySelector("svg"), tip = root.querySelector(".app_continue-tip"), chart = root.querySelector(".app_continue-chart");
+const NS = "http://www.w3.org/2000/svg", P_ = "app_continue", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
+const SHORT = { "GPT-6.2 Sol*": "GPT Sol*", "Gemini 4 Carbon": "Gem. Carbon", "Muse Spark 1.3": "Muse Spark" };
+const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+const f1 = v => v.toFixed(1);
+const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; };
+const NSC = Object.fromEntries(DATA.scopes.map(s => [s[0], s]));
+let scope = "all";
+// one scale for every group: the largest interval end, rounded up to 5 residues
+const VM = 5 * Math.ceil(Math.max(...DATA.models.flatMap(m => Object.values(m.est).map(e => e[2]))) / 5);
+
+const gp = Object.values(DATA.plain_gpt);
+root.querySelector(`.${P_}-gpt`).textContent = `with it, ${f1(Math.max(...gp))} residues or fewer on average`;
+const box = root.querySelector(`.${P_}-scope`);
+DATA.scopes.forEach(([k, lab, n]) => {
+  const b = document.createElement("button"); b.dataset.k = k;
+  b.textContent = k === "all" ? `All ${n} proteins` : `${lab} (${n})`;
+  b.onclick = () => { scope = k; draw(); }; box.appendChild(b);
+});
+
+let W = 0, H = 0, phone = false;
+function draw() {
+  box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === scope));
+  root.querySelector(`.${P_}-n`).textContent = scope === "all" ? NSC.all[2] : `${NSC[scope][2]} ${NSC[scope][1]}`;
+  tip.style.opacity = 0;
+  W = chart.clientWidth; phone = W < 600;
+  const cols = phone ? 1 : 3, LW = phone ? 82 : 120, gap = phone ? 0 : 26, ARW = 30, headH = 22, rowH = phone ? 22 : 24;
+  const ploth = DATA.models.length * rowH + 4, blockH = headH + ploth + 22;
+  const pw = (W - LW - gap * (cols - 1)) / cols;
+  const P = DATA.conds.map(([c, name], i) => {
+    const cc = i % cols, r = Math.floor(i / cols), x0 = LW + cc * (pw + gap), top = r * (blockH + 20);
+    return { c, name, i, r, x0, top, plotTop: top + headH, plotBot: top + headH + ploth, x: v => x0 + (Math.min(v, VM) / VM) * (pw - ARW) };
+  });
+  H = Math.max(...P.map(p => p.plotBot)) + 22 + 24;
+  svg.innerHTML = "";
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const muted = css("--muted"), ink = css("--ink"), body = css("--body"), line = css("--line");
+  new Set(P.map(p => p.r)).forEach(r => {
+    const p = P.find(q => q.r === r);
+    DATA.models.forEach((m, j) => {
+      const b = BOLD.has(m.name);
+      el("text", { x: 0, y: p.plotTop + (j + 0.5) * rowH + 4, "font-size": phone ? 11 : 12.5, fill: b ? ink : body, "font-weight": b ? 600 : 400 },
+         phone ? (SHORT[m.name] || m.name) : m.name);
+    });
+  });
+  P.forEach(p => {
+    el("text", { x: p.x0, y: p.top + 12, "font-size": 13, fill: ink, "font-weight": 600 }, p.name);
+    for (let v = 0; v <= VM; v += 5) {
+      el("line", { x1: p.x(v), x2: p.x(v), y1: p.plotTop, y2: p.plotBot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
+      el("text", { x: p.x(v), y: p.plotBot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, String(v));
+    }
+    DATA.models.forEach((m, j) => {
+      const yy = p.plotTop + (j + 0.5) * rowH, [v, lo, hi, med] = m.est[`${p.c}|${scope}`], c = css("--" + m.var), b = BOLD.has(m.name);
+      el("line", { x1: p.x(lo), x2: p.x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": b ? 2 : 1.6, "stroke-linecap": "round" });
+      el("circle", { cx: p.x(v), cy: yy, r: b ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
+      el("text", { class: P_ + "-halo", x: p.x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
+      const hit = el("rect", { x: p.x0 - 4, y: yy - rowH / 2, width: p.x(VM) - p.x0 + 30, height: rowH, fill: "transparent" });
+      const show = () => {
+        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, turned<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
+          `median ${med}; ${NSC[scope][2]} ${scope === "all" ? "" : NSC[scope][1] + " "}proteins`;
+        tip.style.opacity = 1; const tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, p.x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
+      };
+      hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
+      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    });
+  });
+  el("text", { x: phone ? 0 : P[0].x0, y: Math.max(...P.map(p => p.plotBot)) + 36, "font-size": 11.5, fill: body },
+     phone ? "residues in a row within 2 Å · higher is better" : "residues in a row within 2 Å of the truth, of 30 asked · higher is better");
+}
+draw();
+let rw = chart.clientWidth;
+new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
+})();
+</script>
+</figure>
+
+</details>
+
 <details class="appendix" open><summary>The docking task in detail</summary>
 <p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and
 moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within
@@ -2609,262 +2738,6 @@ btn.addEventListener("click", () => {
 });
 key(); table(); draw();
 let rw; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimationFrame(draw); }).observe(box);
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix" open><summary>Reasoning effort and a hint</summary>
-<p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
-with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue
-task go the other way.</p>
-<p>For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet
-already raises the error, so the setting changes how they answer, not only how long they think.</p>
-<figure class="fig" id="effort">
-<style>
-#effort .effort-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--body); margin: 0 0 6px; }
-#effort .effort-key span { display: inline-flex; align-items: center; gap: 6px; }
-#effort .effort-key i { display: inline-block; width: 16px; height: 0; border-top: 2.4px solid; }
-#effort .effort-chart { position: relative; }
-#effort .effort-chart svg { display: block; width: 100%; overflow: visible; }
-#effort .effort-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.45; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-#effort .effort-m { color: var(--muted); }
-#effort details.effort-more { margin-top: 6px; font-size: 12.5px; }
-#effort .effort-more summary { cursor: pointer; color: var(--muted); list-style: none; }
-#effort .effort-more summary::-webkit-details-marker { display: none; }
-#effort .effort-more summary::after { content: " ▸"; }
-#effort .effort-more[open] summary::after { content: " ▾"; }
-#effort .effort-tw { overflow-x: auto; margin-top: 6px; }
-#effort table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
-#effort th, #effort td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); }
-#effort th { font-weight: 500; color: var(--muted); }
-#effort td small { color: var(--muted); font-size: 11px; }
-#effort .effort-l { text-align: left; padding-left: 0; color: var(--ink); }
-#effort tr.effort-sec td { color: var(--muted); padding-top: 12px; text-align: left; padding-left: 0; border-bottom: none; }
-#effort .effort-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; }
-</style>
-<div class="effort-key"></div>
-<div class="effort-chart"><svg></svg><div class="effort-tip"></div></div>
-<details class="effort-more"><summary>show all numbers</summary><div class="effort-tw"></div></details>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"dock":{"hints":[1,4],"rows":[{"label":"Fable 5.2","key":"fable","cells":[[{"pct":6.818,"ok":3,"n":44,"tok":958,"cut":0},{"pct":13.636,"ok":6,"n":44,"tok":3315,"cut":0},{"pct":43.182,"ok":19,"n":44,"tok":20218,"cut":0}],[{"pct":88.636,"ok":39,"n":44,"tok":2870,"cut":0},{"pct":88.636,"ok":39,"n":44,"tok":4178,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":23004,"cut":1}]]},{"label":"Opus 5.5","key":"opus55","cells":[[{"pct":6.818,"ok":3,"n":44,"tok":728,"cut":0},{"pct":25.0,"ok":11,"n":44,"tok":6046,"cut":0},{"pct":29.545,"ok":13,"n":44,"tok":9213,"cut":0}],[{"pct":25.0,"ok":11,"n":44,"tok":1119,"cut":0},{"pct":81.818,"ok":36,"n":44,"tok":6905,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":15285,"cut":0}]]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[[{"pct":13.636,"ok":6,"n":44,"tok":784,"cut":0},{"pct":25.0,"ok":11,"n":44,"tok":4570,"cut":0},{"pct":38.636,"ok":17,"n":44,"tok":11297,"cut":0}],[{"pct":84.091,"ok":37,"n":44,"tok":821,"cut":0},{"pct":90.909,"ok":40,"n":44,"tok":5583,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":12239,"cut":0}]]}],"solver":{"n":44,"pct":[6.269,89.511]},"hint":[[{"pct":9.091,"ok":4,"n":44,"tok":1466,"cut":0},null],[{"pct":2.273,"ok":1,"n":44,"tok":1051,"cut":0},null],[{"pct":22.727,"ok":10,"n":44,"tok":861,"cut":0},null]]},"next":{"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"median":4.362,"n":123,"unparsed":0,"tok":200},{"median":7.719,"n":123,"unparsed":0,"tok":207},{"median":37.482,"n":123,"unparsed":0,"tok":1521}]},{"label":"Opus 5.5","key":"opus55","cells":[{"median":5.899,"n":123,"unparsed":0,"tok":201},{"median":6.64,"n":123,"unparsed":0,"tok":201},{"median":13.394,"n":123,"unparsed":0,"tok":202}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"median":21.127,"n":123,"unparsed":0,"tok":198},{"median":12.451,"n":123,"unparsed":0,"tok":1152},{"median":11.108,"n":123,"unparsed":0,"tok":4355}]}],"baseline":12.14}}/*END*/;
-const root = document.getElementById("effort");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".effort-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".effort-tip");
-const EFF = ["low", "medium", "high"], D = X.dock, N = X.next, PSI_MAX = 40;
-const fmtTok = t => t >= 1000 ? (t / 1000).toFixed(t >= 10000 ? 0 : 1) + "k" : String(t);
-root.querySelector(".effort-key").innerHTML = D.rows.map(r => `<span><i style="border-color:var(--${r.key})"></i>${r.label}</span>`).join("") +
-  `<span><i style="border-top-width:6px;border-color:var(--baseline);opacity:.45;border-radius:3px"></i>solver (contacts only)</span>`;
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 14; if (x + w > r.width) x = e.clientX - r.left - w - 14;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, e.clientY - r.top - 80) + "px";
-}
-// one small panel: x = effort, three model lines, a reference line
-function panel(g, p) {
-  const { x, y, w, h, ticks, ys, sub, name, series, ref, tipRow } = p;
-  const xs = i => x + 14 + i * (w - 28) / 2;
-  el("text", { x, y: y - 10, "font-size": 12, fill: css("ink") }, g).textContent = sub;
-  ticks.forEach(t => {
-    el("line", { x1: x, x2: x + w, y1: ys(t.v), y2: ys(t.v), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t.solid ? "" : "2 3" }, g);
-    el("text", { x: x - 5, y: ys(t.v) + 4, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, g).textContent = t.label;
-  });
-  EFF.forEach((e, i) => el("text", { x: xs(i), y: y + h + 15, "text-anchor": "middle", "font-size": 11.5, fill: css("body") }, g).textContent = e);
-  // reference
-  const ry = ys(ref.v);
-  el("line", { x1: x, x2: x + w, y1: ry, y2: ry, stroke: css("baseline"), ...ref.style }, g);
-  el("text", { x: ref.start ? x + 4 : x + w, y: ry + ref.dy, "text-anchor": ref.start ? "start" : "end", "font-size": 11, fill: css("muted"),
-    stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" }, g).textContent = ref.label;
-  [...series.keys()].reverse().forEach(k => {
-    const s = series[k], col = css(s.key), main = k === 0;
-    el("polyline", { points: s.v.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": main ? 2.6 : 1.8, "stroke-linejoin": "round" }, g);
-    s.v.forEach((v, i) => el("circle", { cx: xs(i), cy: ys(v), r: main ? 4 : 3.2, fill: col, stroke: css("bg"), "stroke-width": 1.3 }, g));
-  });
-  (p.ends || []).forEach(([k, f]) => {  // first and last value written on the line
-    const s = series[k], col = css(s.key), n = s.v.length - 1, lab = { "font-size": 11.5, "font-weight": 600, fill: col,
-      stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
-    el("text", { x: xs(0) + 2, y: ys(s.v[0]) + (s.v[0] > s.v[1] ? 15 : -8), ...lab }, g).textContent = f(s.v[0]);
-    el("text", { x: xs(n) + 7, y: ys(s.v[n]) + 4, ...lab }, g).textContent = f(s.v[n]);
-  });
-  if (p.worse) el("text", { x: x + 4, y: y + h - 4, "text-anchor": "start", "font-size": 11, fill: css("muted") }, g).textContent = p.worse;
-  EFF.forEach((e, i) => {
-    const hit = el("rect", { x: xs(i) - (w - 28) / 4, y: y, width: (w - 28) / 2, height: h, fill: "transparent" }, g);
-    hit.addEventListener("mousemove", ev => show(ev, `<b>${name || sub}</b> · ${e} effort<br>` + series.map((s, k) => tipRow(k, i)).join("<br>")));
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 600;
-  const L = 40, gap = narrow ? 30 : 44, ph = narrow ? 150 : 170, head = 44, foot = 22;
-  let P;  // panel boxes
-  if (!narrow) {
-    const pw = (W - L - 2 * gap - 14) / 3;  // next residue first, then the two docking panels
-    const B = [0, 1, 2].map(i => ({ x: L + i * (pw + gap) + (i > 0 ? 14 : 0), y: head, w: pw }));
-    P = [B[1], B[2], B[0]];
-  } else {
-    const pw = (W - L - gap) / 2, y2 = head + ph + foot + head + 22;
-    P = [{ x: L, y: head, w: pw }, { x: L + pw + gap, y: head, w: pw }, { x: L, y: y2, w: W - L - 4 }];
-  }
-  const H = P[2].y + ph + foot + 6;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const grp = (x, y, t, n) => { const e = el("text", { x, y: y - 30, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg); e.textContent = t;
-    el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, e).textContent = " · " + n; };
-  grp(P[0].x - (narrow ? L - 4 : 0), P[0].y, "Docking", `${D.solver.n} new dimers, % acceptable`);
-  grp(P[2].x - L + 4, P[2].y, "Next residue", `${N.rows[0].cells[0].n} new-protein cases`);
-  D.hints.forEach((hn, j) => {
-    const ys = v => P[j].y + ph - v / 100 * ph;
-    panel(svg, { ...P[j], h: ph, ys, sub: hn === 1 ? "one contact" : "four contacts", name: `Docking, ${hn === 1 ? "one contact" : "four contacts"}`,
-      ticks: [{ v: 0, label: "0", solid: true }, { v: 50, label: "50" }, { v: 100, label: "100%" }],
-      series: D.rows.map(r => ({ key: r.key, v: r.cells[j].map(c => c.pct) })),
-      ref: { v: D.solver.pct[j], label: "solver " + Math.round(D.solver.pct[j]) + "%", dy: hn === 1 ? -8 : 22,
-             style: { "stroke-opacity": 0.45, "stroke-width": 6, "stroke-linecap": "round" } },
-      tipRow: (k, i) => { const r = D.rows[k], c = r.cells[j][i];
-        return `<span style="color:var(--${r.key})">●</span> ${r.label} ${Math.round(c.pct)}% <span class="effort-m">${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</span>`; } });
-  });
-  // next residue: error axis inverted so that up = better, as in the docking panels
-  const p = P[2], ysP = v => p.y + Math.min(v, PSI_MAX) / PSI_MAX * ph;
-  const kf = N.rows.findIndex(r => r.key === "fable"), kg = N.rows.findIndex(r => r.key === "gpt");
-  panel(svg, { ...p, h: ph, ys: ysP, sub: "median ψ error, drawn so that up is better", name: "Next residue, median ψ error",
-    ends: [[kf, v => v.toFixed(1) + "°"], [kg, v => v.toFixed(1) + "°"]], worse: "larger error ↓",
-    ticks: [{ v: 0, label: "0°" }, { v: 20, label: "20°" }, { v: 40, label: "40°", solid: true }],
-    series: N.rows.map(r => ({ key: r.key, v: r.cells.map(c => c.median) })),
-    ref: { v: N.baseline, label: `nearest fragment ${N.baseline.toFixed(0)}°`, start: true, dy: -6, style: { "stroke-width": 1.4, "stroke-dasharray": "5 4" } },
-    tipRow: (k, i) => { const r = N.rows[k], c = r.cells[i];
-      return `<span style="color:var(--${r.key})">●</span> ${r.label} ${c.median.toFixed(1)}° <span class="effort-m">${fmtTok(c.tok)} tok</span>`; } });
-  const ef = (x, y) => el("text", { x, y, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = "reasoning effort";
-  if (narrow) { ef(W / 2 + L / 2, P[0].y + ph + 31); ef(p.x + p.w / 2, p.y + ph + 31); }
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-
-const pc = c => `${Math.round(c.pct)}% <small>${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</small>`;
-root.querySelector(".effort-tw").innerHTML = `<table>` +
-  `<tr class="effort-sec"><td colspan="6">Docking, ${D.solver.n} new dimers, % acceptable (DockQ ≥ 0.23), median reply length in tokens</td></tr>` +
-  `<tr><th class="effort-l"></th><th>contacts</th><th>low</th><th>low + hint</th><th>medium</th><th>high</th></tr>` +
-  D.rows.map((r, k) => D.hints.map((hn, j) => `<tr><td class="effort-l">${j ? "" : r.label}</td><td>${hn}</td><td>${pc(r.cells[j][0])}</td><td>${D.hint[k][j] ? pc(D.hint[k][j]) : "–"}</td><td>${pc(r.cells[j][1])}</td><td>${pc(r.cells[j][2])}</td></tr>`).join("")).join("") +
-  D.hints.map((hn, j) => `<tr><td class="effort-l">${j ? "" : "Solver (contacts only)"}</td><td>${hn}</td><td colspan="4" style="text-align:left">${Math.round(D.solver.pct[j])}%</td></tr>`).join("") +
-  `<tr class="effort-sec"><td colspan="6">Next residue, ${N.rows[0].cells[0].n} cases on new proteins, median ψ error, median reply length in tokens</td></tr>` +
-  `<tr><th class="effort-l"></th><th></th><th>low</th><th></th><th>medium</th><th>high</th></tr>` +
-  N.rows.map(r => `<tr><td class="effort-l">${r.label}</td><td></td>` + r.cells.map((c, i) => `<td>${c.median.toFixed(1)}° <small>${fmtTok(c.tok)} tok</small></td>` + (i === 0 ? "<td></td>" : "")).join("") + `</tr>`).join("") +
-  `<tr><td class="effort-l">Nearest known fragment</td><td></td><td colspan="4" style="text-align:left">${N.baseline.toFixed(1)}°</td></tr></table>` +
-  `<p class="effort-note">Low + hint: low effort with a sentence asking the model to use what it knows about such complexes. ` +
-  `Cut replies: ${D.rows.map(r => r.cells.flat().reduce((a, c) => a + c.cut, 0)).reduce((a, b) => a + b, 0)} docking reply still cut at the model's maximum, counted as a failure. ` +
-  `Next residue: every reply readable at every setting.</p>`;
-
-root.querySelector("figcaption").innerHTML =
-  `The same three models at low, medium and high reasoning effort. Left, next residue: write residue <i>k</i>+1 given the chain up to <i>k</i>; ` +
-  `median ψ error over ${N.rows[0].cells[0].n} cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. ` +
-  `Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (<i>R</i>, <i>t</i>); ` +
-  `${D.solver.n} new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. ` +
-  `Replies cut at our output limit were rerun at the model's maximum.`;
-})();
-</script>
-</figure>
-
-<p>Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given
-one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it
-knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20).
-Twenty complexes per point; read it as a case study.</p>
-<figure class="fig" id="effort_onecontact">
-<style>
-#effort_onecontact .effort_onecontact-chart { position: relative; max-width: 620px; }
-#effort_onecontact .effort_onecontact-chart svg { display: block; width: 100%; overflow: visible; }
-#effort_onecontact .effort_onecontact-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-#effort_onecontact .effort_onecontact-m { color: var(--muted); }
-#effort_onecontact details.effort_onecontact-more { margin-top: 6px; font-size: 12.5px; }
-#effort_onecontact .effort_onecontact-more summary { cursor: pointer; color: var(--muted); list-style: none; }
-#effort_onecontact .effort_onecontact-more summary::-webkit-details-marker { display: none; }
-#effort_onecontact .effort_onecontact-more summary::after { content: " ▸"; }
-#effort_onecontact .effort_onecontact-more[open] summary::after { content: " ▾"; }
-#effort_onecontact .effort_onecontact-tw { overflow-x: auto; margin-top: 6px; }
-#effort_onecontact table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
-#effort_onecontact th, #effort_onecontact td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: bottom; }
-#effort_onecontact th { font-weight: 500; color: var(--muted); }
-#effort_onecontact .effort_onecontact-l { text-align: left; padding-left: 0; color: var(--ink); }
-#effort_onecontact td small { color: var(--muted); font-size: 11px; }
-#effort_onecontact .effort_onecontact-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; }
-</style>
-<div class="effort_onecontact-chart"><svg></svg><div class="effort_onecontact-tip"></div></div>
-<details class="effort_onecontact-more"><summary>show all numbers</summary><div class="effort_onecontact-tw"></div></details>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"conds":[{"h":0,"c":"low"},{"h":1,"c":"low"},{"h":1,"c":"low+hint"},{"h":1,"c":"medium"},{"h":1,"c":"high"}],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":50.0,"ok":10,"n":20,"tok":2053,"cut":0},{"pct":25.0,"ok":5,"n":20,"tok":1212,"cut":0},{"pct":50.0,"ok":10,"n":20,"tok":2223,"cut":0},{"pct":55.0,"ok":11,"n":20,"tok":1821,"cut":0},{"pct":65.0,"ok":13,"n":20,"tok":19220,"cut":0}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":5.0,"ok":1,"n":20,"tok":570,"cut":0},{"pct":15.0,"ok":3,"n":20,"tok":815,"cut":0},{"pct":20.0,"ok":4,"n":20,"tok":953,"cut":0},{"pct":40.0,"ok":8,"n":20,"tok":5761,"cut":0},{"pct":65.0,"ok":13,"n":20,"tok":8936,"cut":0}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":5.0,"ok":1,"n":20,"tok":665,"cut":0},{"pct":10.0,"ok":2,"n":20,"tok":403,"cut":0},{"pct":5.0,"ok":1,"n":20,"tok":571,"cut":0},{"pct":50.0,"ok":10,"n":20,"tok":4273,"cut":0},{"pct":55.0,"ok":11,"n":20,"tok":10206,"cut":0}]}]}/*END*/;
-const root = document.getElementById("effort_onecontact");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".effort_onecontact-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".effort_onecontact-tip");
-const EFF = { "low": "low effort", "low+hint": "low + hint", "medium": "medium", "high": "high" };
-const fmtTok = t => t >= 1000 ? (t / 1000).toFixed(t >= 10000 ? 0 : 1) + "k" : String(t);
-const condName = c => (c.h ? "one contact" : "no contacts") + " · " + (c.c === "low+hint" ? "low effort + hint" : c.c === "low" ? "low effort" : c.c + " effort");
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 54) + "px";
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 480;
-  const L = 40, R = 8, top = 22, ch = narrow ? 170 : 180, H = top + ch + 50;
-  const n = X.conds.length, step = (W - L - R) / n, xs = i => L + step * (i + 0.5), ys = v => top + ch - v / 100 * ch;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  [0, 50, 100].forEach(t => {
-    el("line", { x1: L, x2: W - R, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
-    el("text", { x: L - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
-  });
-  // x labels: effort row, then contacts row with a bracket over the one-contact conditions
-  X.conds.forEach((c, i) => {
-    el("text", { x: xs(i), y: top + ch + 17, "text-anchor": "middle", "font-size": narrow ? 11 : 12, fill: css("ink") }, svg)
-      .textContent = narrow && c.c === "low" ? "low" : EFF[c.c];
-  });
-  const yb = top + ch + 28;
-  el("text", { x: xs(0), y: yb + 13, "text-anchor": "middle", "font-size": 11.5, fill: css("muted") }, svg).textContent = "no contacts";
-  const b0 = xs(1) - step / 2 + 6, b1 = xs(n - 1) + step / 2 - 6;
-  el("path", { d: `M${b0},${yb - 3} V${yb} H${b1} V${yb - 3}`, fill: "none", stroke: css("baseline"), "stroke-width": 1 }, svg);
-  el("text", { x: (b0 + b1) / 2, y: yb + 13, "text-anchor": "middle", "font-size": 11.5, fill: css("muted") }, svg).textContent = "one true contact given";
-  const m = X.rows[0], col = css(m.key), v = m.cells.map(c => c.pct);
-  // reference: the no-contact level, carried across
-  el("line", { x1: xs(0), x2: W - R, y1: ys(v[0]), y2: ys(v[0]), stroke: col, "stroke-opacity": 0.35, "stroke-width": 1, "stroke-dasharray": "4 4" }, svg);
-  el("text", { x: W - R, y: ys(v[0]) + 14, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = narrow ? "no-contact level" : "level with no contacts";
-  el("polyline", { points: v.map((p, i) => `${xs(i)},${ys(p)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-  m.cells.forEach((c, i) => {
-    const dip = i === 1;
-    el("circle", { cx: xs(i), cy: ys(c.pct), r: 5, fill: dip ? css("bg") : col, stroke: col, "stroke-width": dip ? 2 : 1.5 }, svg);
-    el("text", { x: xs(i), y: ys(c.pct) - 11, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = Math.round(c.pct) + "%";
-    const hit = el("rect", { x: xs(i) - step / 2, y: top, width: step, height: ch, fill: "transparent" }, svg);
-    hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${condName(X.conds[i])}<br>${Math.round(c.pct)}% acceptable <span class="effort_onecontact-m">(${c.ok}/${c.n})</span><br><span class="effort_onecontact-m">median reply ${fmtTok(c.tok)} tokens</span>`));
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-  // annotation under the dip
-  const ax = xs(1), ay = ys(v[1]) + 20;
-  ["only the contact", "is satisfied"].forEach((t, k) => el("text", { x: ax, y: ay + k * 13, "text-anchor": "middle", "font-size": 11, "font-style": "italic", fill: css("muted") }, svg).textContent = t);
-  el("text", { x: L + 4, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = `${m.label} · ${m.cells[0].n} famous complexes · % acceptable`;
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-
-const head = X.conds.map(c => `<th>${c.h ? "1 contact" : "0 contacts"}<br>${c.c === "low+hint" ? "low + hint" : c.c}</th>`).join("");
-root.querySelector(".effort_onecontact-tw").innerHTML =
-  `<table><tr><th class="effort_onecontact-l"></th>${head}</tr>` +
-  X.rows.map(r => `<tr><td class="effort_onecontact-l">${r.label}</td>` + r.cells.map(c => `<td>${Math.round(c.pct)}% <small>${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</small></td>`).join("") + `</tr>`).join("") +
-  `</table><p class="effort_onecontact-note">Share docked acceptably (DockQ ≥ 0.23) on the ${X.rows[0].cells[0].n} famous complexes, with the median reply length in tokens (reasoning included). ` +
-  `Opus 5.5 and GPT-6.2 Sol recall few of these complexes without contacts (${X.rows.slice(1).map(r => Math.round(r.cells[0].pct) + "%").join(", ")}), so for them more effort is a gain in solving, not a return of memory.</p>`;
-
-root.querySelector("figcaption").innerHTML =
-  `Fable 5.2 docks chain B back onto chain A for ${X.rows[0].cells[0].n} famous complexes, answering with the rigid move (<i>R</i>, <i>t</i>). ` +
-  `With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. ` +
-  `A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.`;
 })();
 </script>
 </figure>
@@ -3287,105 +3160,345 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix" open><summary>Continuing for 30 amino acids</summary>
-<p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
-counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues
-on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table
-every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).</p>
-<figure class="fig app_continue" id="app_continue">
+<details class="appendix" open><summary>Reasoning effort and a hint</summary>
+<p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
+with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue
+task go the other way.</p>
+<p>For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet
+already raises the error, so the setting changes how they answer, not only how long they think.</p>
+<figure class="fig" id="effort">
 <style>
-.app_continue-top { display: flex; justify-content: flex-end; margin-bottom: 4px; }
-.app_continue-scope { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px; align-items: baseline; }
-.app_continue-scope button { border: none; background: none; padding: 2px 5px; color: var(--muted); cursor: pointer; font-size: 12.5px; border-bottom: 1px solid transparent; }
-.app_continue-scope button.on { color: var(--ink); border-bottom-color: var(--ink); }
-.app_continue-chart { position: relative; }
-.app_continue-chart svg { display: block; overflow: visible; }
-.app_continue-chart text { font-family: var(--sans); }
-.app_continue-chart text.app_continue-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
-.app_continue-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
-  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
-.app_continue-tip b { color: var(--ink); font-weight: 600; }
+#effort .effort-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--body); margin: 0 0 6px; }
+#effort .effort-key span { display: inline-flex; align-items: center; gap: 6px; }
+#effort .effort-key i { display: inline-block; width: 16px; height: 0; border-top: 2.4px solid; }
+#effort .effort-chart { position: relative; }
+#effort .effort-chart svg { display: block; width: 100%; overflow: visible; }
+#effort .effort-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.45; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+#effort .effort-m { color: var(--muted); }
+#effort details.effort-more { margin-top: 6px; font-size: 12.5px; }
+#effort .effort-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+#effort .effort-more summary::-webkit-details-marker { display: none; }
+#effort .effort-more summary::after { content: " ▸"; }
+#effort .effort-more[open] summary::after { content: " ▾"; }
+#effort .effort-tw { overflow-x: auto; margin-top: 6px; }
+#effort table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
+#effort th, #effort td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+#effort th { font-weight: 500; color: var(--muted); }
+#effort td small { color: var(--muted); font-size: 11px; }
+#effort .effort-l { text-align: left; padding-left: 0; color: var(--ink); }
+#effort tr.effort-sec td { color: var(--muted); padding-top: 12px; text-align: left; padding-left: 0; border-bottom: none; }
+#effort .effort-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; }
 </style>
-<div class="app_continue-top"><div class="app_continue-scope"></div></div>
-<div class="app_continue-chart"><svg></svg><div class="app_continue-tip"></div></div>
+<div class="effort-key"></div>
+<div class="effort-chart"><svg></svg><div class="effort-tip"></div></div>
+<details class="effort-more"><summary>show all numbers</summary><div class="effort-tw"></div></details>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"dock":{"hints":[1,4],"rows":[{"label":"Fable 5.2","key":"fable","cells":[[{"pct":6.818,"ok":3,"n":44,"tok":958,"cut":0},{"pct":13.636,"ok":6,"n":44,"tok":3315,"cut":0},{"pct":43.182,"ok":19,"n":44,"tok":20218,"cut":0}],[{"pct":88.636,"ok":39,"n":44,"tok":2870,"cut":0},{"pct":88.636,"ok":39,"n":44,"tok":4178,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":23004,"cut":1}]]},{"label":"Opus 5.5","key":"opus55","cells":[[{"pct":6.818,"ok":3,"n":44,"tok":728,"cut":0},{"pct":25.0,"ok":11,"n":44,"tok":6046,"cut":0},{"pct":29.545,"ok":13,"n":44,"tok":9213,"cut":0}],[{"pct":25.0,"ok":11,"n":44,"tok":1119,"cut":0},{"pct":81.818,"ok":36,"n":44,"tok":6905,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":15285,"cut":0}]]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[[{"pct":13.636,"ok":6,"n":44,"tok":784,"cut":0},{"pct":25.0,"ok":11,"n":44,"tok":4570,"cut":0},{"pct":38.636,"ok":17,"n":44,"tok":11297,"cut":0}],[{"pct":84.091,"ok":37,"n":44,"tok":821,"cut":0},{"pct":90.909,"ok":40,"n":44,"tok":5583,"cut":0},{"pct":93.182,"ok":41,"n":44,"tok":12239,"cut":0}]]}],"solver":{"n":44,"pct":[6.269,89.511]},"hint":[[{"pct":9.091,"ok":4,"n":44,"tok":1466,"cut":0},null],[{"pct":2.273,"ok":1,"n":44,"tok":1051,"cut":0},null],[{"pct":22.727,"ok":10,"n":44,"tok":861,"cut":0},null]]},"next":{"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"median":4.362,"n":123,"unparsed":0,"tok":200},{"median":7.719,"n":123,"unparsed":0,"tok":207},{"median":37.482,"n":123,"unparsed":0,"tok":1521}]},{"label":"Opus 5.5","key":"opus55","cells":[{"median":5.899,"n":123,"unparsed":0,"tok":201},{"median":6.64,"n":123,"unparsed":0,"tok":201},{"median":13.394,"n":123,"unparsed":0,"tok":202}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"median":21.127,"n":123,"unparsed":0,"tok":198},{"median":12.451,"n":123,"unparsed":0,"tok":1152},{"median":11.108,"n":123,"unparsed":0,"tok":4355}]}],"baseline":12.14}}/*END*/;
+const root = document.getElementById("effort");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".effort-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".effort-tip");
+const EFF = ["low", "medium", "high"], D = X.dock, N = X.next, PSI_MAX = 40;
+const fmtTok = t => t >= 1000 ? (t / 1000).toFixed(t >= 10000 ? 0 : 1) + "k" : String(t);
+root.querySelector(".effort-key").innerHTML = D.rows.map(r => `<span><i style="border-color:var(--${r.key})"></i>${r.label}</span>`).join("") +
+  `<span><i style="border-top-width:6px;border-color:var(--baseline);opacity:.45;border-radius:3px"></i>solver (contacts only)</span>`;
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 14; if (x + w > r.width) x = e.clientX - r.left - w - 14;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, e.clientY - r.top - 80) + "px";
+}
+// one small panel: x = effort, three model lines, a reference line
+function panel(g, p) {
+  const { x, y, w, h, ticks, ys, sub, name, series, ref, tipRow } = p;
+  const xs = i => x + 14 + i * (w - 28) / 2;
+  el("text", { x, y: y - 10, "font-size": 12, fill: css("ink") }, g).textContent = sub;
+  ticks.forEach(t => {
+    el("line", { x1: x, x2: x + w, y1: ys(t.v), y2: ys(t.v), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t.solid ? "" : "2 3" }, g);
+    el("text", { x: x - 5, y: ys(t.v) + 4, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, g).textContent = t.label;
+  });
+  EFF.forEach((e, i) => el("text", { x: xs(i), y: y + h + 15, "text-anchor": "middle", "font-size": 11.5, fill: css("body") }, g).textContent = e);
+  // reference
+  const ry = ys(ref.v);
+  el("line", { x1: x, x2: x + w, y1: ry, y2: ry, stroke: css("baseline"), ...ref.style }, g);
+  el("text", { x: ref.start ? x + 4 : x + w, y: ry + ref.dy, "text-anchor": ref.start ? "start" : "end", "font-size": 11, fill: css("muted"),
+    stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" }, g).textContent = ref.label;
+  [...series.keys()].reverse().forEach(k => {
+    const s = series[k], col = css(s.key), main = k === 0;
+    el("polyline", { points: s.v.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": main ? 2.6 : 1.8, "stroke-linejoin": "round" }, g);
+    s.v.forEach((v, i) => el("circle", { cx: xs(i), cy: ys(v), r: main ? 4 : 3.2, fill: col, stroke: css("bg"), "stroke-width": 1.3 }, g));
+  });
+  (p.ends || []).forEach(([k, f]) => {  // first and last value written on the line
+    const s = series[k], col = css(s.key), n = s.v.length - 1, lab = { "font-size": 11.5, "font-weight": 600, fill: col,
+      stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
+    el("text", { x: xs(0) + 2, y: ys(s.v[0]) + (s.v[0] > s.v[1] ? 15 : -8), ...lab }, g).textContent = f(s.v[0]);
+    el("text", { x: xs(n) + 7, y: ys(s.v[n]) + 4, ...lab }, g).textContent = f(s.v[n]);
+  });
+  if (p.worse) el("text", { x: x + 4, y: y + h - 4, "text-anchor": "start", "font-size": 11, fill: css("muted") }, g).textContent = p.worse;
+  EFF.forEach((e, i) => {
+    const hit = el("rect", { x: xs(i) - (w - 28) / 4, y: y, width: (w - 28) / 2, height: h, fill: "transparent" }, g);
+    hit.addEventListener("mousemove", ev => show(ev, `<b>${name || sub}</b> · ${e} effort<br>` + series.map((s, k) => tipRow(k, i)).join("<br>")));
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+  });
+}
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 600;
+  const L = 40, gap = narrow ? 30 : 44, ph = narrow ? 150 : 170, head = 44, foot = 22;
+  let P;  // panel boxes
+  if (!narrow) {
+    const pw = (W - L - 2 * gap - 14) / 3;  // next residue first, then the two docking panels
+    const B = [0, 1, 2].map(i => ({ x: L + i * (pw + gap) + (i > 0 ? 14 : 0), y: head, w: pw }));
+    P = [B[1], B[2], B[0]];
+  } else {
+    const pw = (W - L - gap) / 2, y2 = head + ph + foot + head + 22;
+    P = [{ x: L, y: head, w: pw }, { x: L + pw + gap, y: head, w: pw }, { x: L, y: y2, w: W - L - 4 }];
+  }
+  const H = P[2].y + ph + foot + 6;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const grp = (x, y, t, n) => { const e = el("text", { x, y: y - 30, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg); e.textContent = t;
+    el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, e).textContent = " · " + n; };
+  grp(P[0].x - (narrow ? L - 4 : 0), P[0].y, "Docking", `${D.solver.n} new dimers, % acceptable`);
+  grp(P[2].x - L + 4, P[2].y, "Next residue", `${N.rows[0].cells[0].n} new-protein cases`);
+  D.hints.forEach((hn, j) => {
+    const ys = v => P[j].y + ph - v / 100 * ph;
+    panel(svg, { ...P[j], h: ph, ys, sub: hn === 1 ? "one contact" : "four contacts", name: `Docking, ${hn === 1 ? "one contact" : "four contacts"}`,
+      ticks: [{ v: 0, label: "0", solid: true }, { v: 50, label: "50" }, { v: 100, label: "100%" }],
+      series: D.rows.map(r => ({ key: r.key, v: r.cells[j].map(c => c.pct) })),
+      ref: { v: D.solver.pct[j], label: "solver " + Math.round(D.solver.pct[j]) + "%", dy: hn === 1 ? -8 : 22,
+             style: { "stroke-opacity": 0.45, "stroke-width": 6, "stroke-linecap": "round" } },
+      tipRow: (k, i) => { const r = D.rows[k], c = r.cells[j][i];
+        return `<span style="color:var(--${r.key})">●</span> ${r.label} ${Math.round(c.pct)}% <span class="effort-m">${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</span>`; } });
+  });
+  // next residue: error axis inverted so that up = better, as in the docking panels
+  const p = P[2], ysP = v => p.y + Math.min(v, PSI_MAX) / PSI_MAX * ph;
+  const kf = N.rows.findIndex(r => r.key === "fable"), kg = N.rows.findIndex(r => r.key === "gpt");
+  panel(svg, { ...p, h: ph, ys: ysP, sub: "median ψ error, drawn so that up is better", name: "Next residue, median ψ error",
+    ends: [[kf, v => v.toFixed(1) + "°"], [kg, v => v.toFixed(1) + "°"]], worse: "larger error ↓",
+    ticks: [{ v: 0, label: "0°" }, { v: 20, label: "20°" }, { v: 40, label: "40°", solid: true }],
+    series: N.rows.map(r => ({ key: r.key, v: r.cells.map(c => c.median) })),
+    ref: { v: N.baseline, label: `nearest fragment ${N.baseline.toFixed(0)}°`, start: true, dy: -6, style: { "stroke-width": 1.4, "stroke-dasharray": "5 4" } },
+    tipRow: (k, i) => { const r = N.rows[k], c = r.cells[i];
+      return `<span style="color:var(--${r.key})">●</span> ${r.label} ${c.median.toFixed(1)}° <span class="effort-m">${fmtTok(c.tok)} tok</span>`; } });
+  const ef = (x, y) => el("text", { x, y, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = "reasoning effort";
+  if (narrow) { ef(W / 2 + L / 2, P[0].y + ph + 31); ef(p.x + p.w / 2, p.y + ph + 31); }
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+
+const pc = c => `${Math.round(c.pct)}% <small>${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</small>`;
+root.querySelector(".effort-tw").innerHTML = `<table>` +
+  `<tr class="effort-sec"><td colspan="6">Docking, ${D.solver.n} new dimers, % acceptable (DockQ ≥ 0.23), median reply length in tokens</td></tr>` +
+  `<tr><th class="effort-l"></th><th>contacts</th><th>low</th><th>low + hint</th><th>medium</th><th>high</th></tr>` +
+  D.rows.map((r, k) => D.hints.map((hn, j) => `<tr><td class="effort-l">${j ? "" : r.label}</td><td>${hn}</td><td>${pc(r.cells[j][0])}</td><td>${D.hint[k][j] ? pc(D.hint[k][j]) : "–"}</td><td>${pc(r.cells[j][1])}</td><td>${pc(r.cells[j][2])}</td></tr>`).join("")).join("") +
+  D.hints.map((hn, j) => `<tr><td class="effort-l">${j ? "" : "Solver (contacts only)"}</td><td>${hn}</td><td colspan="4" style="text-align:left">${Math.round(D.solver.pct[j])}%</td></tr>`).join("") +
+  `<tr class="effort-sec"><td colspan="6">Next residue, ${N.rows[0].cells[0].n} cases on new proteins, median ψ error, median reply length in tokens</td></tr>` +
+  `<tr><th class="effort-l"></th><th></th><th>low</th><th></th><th>medium</th><th>high</th></tr>` +
+  N.rows.map(r => `<tr><td class="effort-l">${r.label}</td><td></td>` + r.cells.map((c, i) => `<td>${c.median.toFixed(1)}° <small>${fmtTok(c.tok)} tok</small></td>` + (i === 0 ? "<td></td>" : "")).join("") + `</tr>`).join("") +
+  `<tr><td class="effort-l">Nearest known fragment</td><td></td><td colspan="4" style="text-align:left">${N.baseline.toFixed(1)}°</td></tr></table>` +
+  `<p class="effort-note">Low + hint: low effort with a sentence asking the model to use what it knows about such complexes. ` +
+  `Cut replies: ${D.rows.map(r => r.cells.flat().reduce((a, c) => a + c.cut, 0)).reduce((a, b) => a + b, 0)} docking reply still cut at the model's maximum, counted as a failure. ` +
+  `Next residue: every reply readable at every setting.</p>`;
+
+root.querySelector("figcaption").innerHTML =
+  `The same three models at low, medium and high reasoning effort. Left, next residue: write residue <i>k</i>+1 given the chain up to <i>k</i>; ` +
+  `median ψ error over ${N.rows[0].cells[0].n} cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. ` +
+  `Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (<i>R</i>, <i>t</i>); ` +
+  `${D.solver.n} new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. ` +
+  `Replies cut at our output limit were rerun at the model's maximum.`;
+})();
+</script>
+</figure>
+
+<p>Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given
+one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it
+knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20).
+Twenty complexes per point; read it as a case study.</p>
+<figure class="fig" id="effort_onecontact">
+<style>
+#effort_onecontact .effort_onecontact-chart { position: relative; max-width: 620px; }
+#effort_onecontact .effort_onecontact-chart svg { display: block; width: 100%; overflow: visible; }
+#effort_onecontact .effort_onecontact-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+#effort_onecontact .effort_onecontact-m { color: var(--muted); }
+#effort_onecontact details.effort_onecontact-more { margin-top: 6px; font-size: 12.5px; }
+#effort_onecontact .effort_onecontact-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+#effort_onecontact .effort_onecontact-more summary::-webkit-details-marker { display: none; }
+#effort_onecontact .effort_onecontact-more summary::after { content: " ▸"; }
+#effort_onecontact .effort_onecontact-more[open] summary::after { content: " ▾"; }
+#effort_onecontact .effort_onecontact-tw { overflow-x: auto; margin-top: 6px; }
+#effort_onecontact table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
+#effort_onecontact th, #effort_onecontact td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+#effort_onecontact th { font-weight: 500; color: var(--muted); }
+#effort_onecontact .effort_onecontact-l { text-align: left; padding-left: 0; color: var(--ink); }
+#effort_onecontact td small { color: var(--muted); font-size: 11px; }
+#effort_onecontact .effort_onecontact-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; }
+</style>
+<div class="effort_onecontact-chart"><svg></svg><div class="effort_onecontact-tip"></div></div>
+<details class="effort_onecontact-more"><summary>show all numbers</summary><div class="effort_onecontact-tw"></div></details>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"conds":[{"h":0,"c":"low"},{"h":1,"c":"low"},{"h":1,"c":"low+hint"},{"h":1,"c":"medium"},{"h":1,"c":"high"}],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":50.0,"ok":10,"n":20,"tok":2053,"cut":0},{"pct":25.0,"ok":5,"n":20,"tok":1212,"cut":0},{"pct":50.0,"ok":10,"n":20,"tok":2223,"cut":0},{"pct":55.0,"ok":11,"n":20,"tok":1821,"cut":0},{"pct":65.0,"ok":13,"n":20,"tok":19220,"cut":0}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":5.0,"ok":1,"n":20,"tok":570,"cut":0},{"pct":15.0,"ok":3,"n":20,"tok":815,"cut":0},{"pct":20.0,"ok":4,"n":20,"tok":953,"cut":0},{"pct":40.0,"ok":8,"n":20,"tok":5761,"cut":0},{"pct":65.0,"ok":13,"n":20,"tok":8936,"cut":0}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":5.0,"ok":1,"n":20,"tok":665,"cut":0},{"pct":10.0,"ok":2,"n":20,"tok":403,"cut":0},{"pct":5.0,"ok":1,"n":20,"tok":571,"cut":0},{"pct":50.0,"ok":10,"n":20,"tok":4273,"cut":0},{"pct":55.0,"ok":11,"n":20,"tok":10206,"cut":0}]}]}/*END*/;
+const root = document.getElementById("effort_onecontact");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".effort_onecontact-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".effort_onecontact-tip");
+const EFF = { "low": "low effort", "low+hint": "low + hint", "medium": "medium", "high": "high" };
+const fmtTok = t => t >= 1000 ? (t / 1000).toFixed(t >= 10000 ? 0 : 1) + "k" : String(t);
+const condName = c => (c.h ? "one contact" : "no contacts") + " · " + (c.c === "low+hint" ? "low effort + hint" : c.c === "low" ? "low effort" : c.c + " effort");
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 54) + "px";
+}
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 480;
+  const L = 40, R = 8, top = 22, ch = narrow ? 170 : 180, H = top + ch + 50;
+  const n = X.conds.length, step = (W - L - R) / n, xs = i => L + step * (i + 0.5), ys = v => top + ch - v / 100 * ch;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  [0, 50, 100].forEach(t => {
+    el("line", { x1: L, x2: W - R, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
+    el("text", { x: L - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
+  });
+  // x labels: effort row, then contacts row with a bracket over the one-contact conditions
+  X.conds.forEach((c, i) => {
+    el("text", { x: xs(i), y: top + ch + 17, "text-anchor": "middle", "font-size": narrow ? 11 : 12, fill: css("ink") }, svg)
+      .textContent = narrow && c.c === "low" ? "low" : EFF[c.c];
+  });
+  const yb = top + ch + 28;
+  el("text", { x: xs(0), y: yb + 13, "text-anchor": "middle", "font-size": 11.5, fill: css("muted") }, svg).textContent = "no contacts";
+  const b0 = xs(1) - step / 2 + 6, b1 = xs(n - 1) + step / 2 - 6;
+  el("path", { d: `M${b0},${yb - 3} V${yb} H${b1} V${yb - 3}`, fill: "none", stroke: css("baseline"), "stroke-width": 1 }, svg);
+  el("text", { x: (b0 + b1) / 2, y: yb + 13, "text-anchor": "middle", "font-size": 11.5, fill: css("muted") }, svg).textContent = "one true contact given";
+  const m = X.rows[0], col = css(m.key), v = m.cells.map(c => c.pct);
+  // reference: the no-contact level, carried across
+  el("line", { x1: xs(0), x2: W - R, y1: ys(v[0]), y2: ys(v[0]), stroke: col, "stroke-opacity": 0.35, "stroke-width": 1, "stroke-dasharray": "4 4" }, svg);
+  el("text", { x: W - R, y: ys(v[0]) + 14, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = narrow ? "no-contact level" : "level with no contacts";
+  el("polyline", { points: v.map((p, i) => `${xs(i)},${ys(p)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
+  m.cells.forEach((c, i) => {
+    const dip = i === 1;
+    el("circle", { cx: xs(i), cy: ys(c.pct), r: 5, fill: dip ? css("bg") : col, stroke: col, "stroke-width": dip ? 2 : 1.5 }, svg);
+    el("text", { x: xs(i), y: ys(c.pct) - 11, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = Math.round(c.pct) + "%";
+    const hit = el("rect", { x: xs(i) - step / 2, y: top, width: step, height: ch, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${condName(X.conds[i])}<br>${Math.round(c.pct)}% acceptable <span class="effort_onecontact-m">(${c.ok}/${c.n})</span><br><span class="effort_onecontact-m">median reply ${fmtTok(c.tok)} tokens</span>`));
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+  });
+  // annotation under the dip
+  const ax = xs(1), ay = ys(v[1]) + 20;
+  ["only the contact", "is satisfied"].forEach((t, k) => el("text", { x: ax, y: ay + k * 13, "text-anchor": "middle", "font-size": 11, "font-style": "italic", fill: css("muted") }, svg).textContent = t);
+  el("text", { x: L + 4, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = `${m.label} · ${m.cells[0].n} famous complexes · % acceptable`;
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+
+const head = X.conds.map(c => `<th>${c.h ? "1 contact" : "0 contacts"}<br>${c.c === "low+hint" ? "low + hint" : c.c}</th>`).join("");
+root.querySelector(".effort_onecontact-tw").innerHTML =
+  `<table><tr><th class="effort_onecontact-l"></th>${head}</tr>` +
+  X.rows.map(r => `<tr><td class="effort_onecontact-l">${r.label}</td>` + r.cells.map(c => `<td>${Math.round(c.pct)}% <small>${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</small></td>`).join("") + `</tr>`).join("") +
+  `</table><p class="effort_onecontact-note">Share docked acceptably (DockQ ≥ 0.23) on the ${X.rows[0].cells[0].n} famous complexes, with the median reply length in tokens (reasoning included). ` +
+  `Opus 5.5 and GPT-6.2 Sol recall few of these complexes without contacts (${X.rows.slice(1).map(r => Math.round(r.cells[0].pct) + "%").join(", ")}), so for them more effort is a gain in solving, not a return of memory.</p>`;
+
+root.querySelector("figcaption").innerHTML =
+  `Fable 5.2 docks chain B back onto chain A for ${X.rows[0].cells[0].n} famous complexes, answering with the rigid move (<i>R</i>, <i>t</i>). ` +
+  `With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. ` +
+  `A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.`;
+})();
+</script>
+</figure>
+
+</details>
+
+<h3 class="appendix-group">Other experiments</h3>
+
+<details class="appendix" open><summary>Backbone angles instead of coordinates</summary>
+<p>Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from
+the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and
+GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
+<figure class="fig app_angles" id="app_angles">
+<style>
+.app_angles-snip { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; white-space: pre; overflow-x: auto; }
+.app_angles-snip b { color: var(--accent-text); font-weight: 600; }
+.app_angles-chart { position: relative; }
+.app_angles-chart svg { display: block; overflow: visible; }
+.app_angles-chart text { font-family: var(--sans); }
+.app_angles-chart text.app_angles-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.app_angles-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
+  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
+.app_angles-tip b { color: var(--ink); font-weight: 600; }
+</style>
+<div class="app_angles-snip"></div>
+<div class="app_angles-chart"><svg></svg><div class="app_angles-tip"></div></div>
 <figcaption>
-Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their
-C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval.
-* GPT-6.2 Sol declined the plain prompt (<span class="app_continue-gpt"></span>); its row uses a prompt asking for a best guess.
+Psi error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
+starting with <b>psi</b>). Predicting the next angle from the previous ones needs no geometry. Dot: median over <span class="app_angles-cuts"></span>
+cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments.
 </figcaption>
 <script>
 (() => {
-const DATA = {"conds":[["file_pdb:moved","PDB"],["file_cif:moved","mmCIF"],["table:moved","Coordinate table"]],"scopes":[["all","all",51],["famous","famous",9],["old","obscure",20],["recent","new",22]],"plain_gpt":{"file_pdb:moved":0.0,"file_cif:moved":0.0,"table:moved":0.058823529411764705},"models":[{"name":"Fable 5.2","var":"fable","est":{"file_pdb:moved|all":[4.9,3.4,6.7,2.0],"file_pdb:moved|famous":[3.1,0.7,6.2,1.0],"file_pdb:moved|old":[6.3,4.0,9.1,4.5],"file_pdb:moved|recent":[4.3,2.1,6.9,1.5],"file_cif:moved|all":[9.5,7.2,11.8,8.0],"file_cif:moved|famous":[14.2,6.1,22.6,16.0],"file_cif:moved|old":[10.3,8.0,12.7,9.5],"file_cif:moved|recent":[6.9,4.0,10.1,4.5],"table:moved|all":[1.9,1.3,2.6,1.0],"table:moved|famous":[1.0,0.1,2.3,0.0],"table:moved|old":[2.0,1.0,3.2,1.0],"table:moved|recent":[2.2,1.2,3.4,1.0]}},{"name":"Opus 5.5","var":"opus55","est":{"file_pdb:moved|all":[5.4,4.4,6.5,5.0],"file_pdb:moved|famous":[7.2,4.7,9.9,8.0],"file_pdb:moved|old":[6.0,4.5,7.6,5.5],"file_pdb:moved|recent":[4.2,2.9,5.7,2.5],"file_cif:moved|all":[5.5,4.2,6.8,5.0],"file_cif:moved|famous":[9.0,5.4,14.1,7.0],"file_cif:moved|old":[6.2,4.7,7.8,6.5],"file_cif:moved|recent":[3.3,2.2,4.6,2.0],"table:moved|all":[1.6,1.2,2.2,1.0],"table:moved|famous":[0.6,0.2,0.9,1.0],"table:moved|old":[1.8,1.1,2.8,1.0],"table:moved|recent":[2.0,1.3,2.8,1.0]}},{"name":"GPT-6.2 Sol*","var":"gpt","est":{"file_pdb:moved|all":[1.4,1.0,1.9,1.0],"file_pdb:moved|famous":[0.6,0.1,1.0,0.0],"file_pdb:moved|old":[2.0,1.1,3.1,1.0],"file_pdb:moved|recent":[1.2,0.7,1.7,1.0],"file_cif:moved|all":[1.0,0.6,1.6,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[1.0,0.1,2.1,0.0],"file_cif:moved|recent":[1.3,0.6,2.0,1.0],"table:moved|all":[1.0,0.7,1.4,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.0,0.7,1.4,1.0],"table:moved|recent":[1.2,0.7,1.8,1.0]}},{"name":"Gemini 4 Carbon","var":"carbon","est":{"file_pdb:moved|all":[2.1,1.5,2.7,1.0],"file_pdb:moved|famous":[1.6,0.4,3.2,1.0],"file_pdb:moved|old":[2.3,1.6,3.1,1.0],"file_pdb:moved|recent":[2.2,1.3,3.3,1.0],"file_cif:moved|all":[2.3,1.7,2.9,1.0],"file_cif:moved|famous":[1.0,0.7,1.3,1.0],"file_cif:moved|old":[2.9,1.9,3.9,2.0],"file_cif:moved|recent":[2.2,1.4,3.1,1.0],"table:moved|all":[1.0,0.8,1.3,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.2,0.8,1.7,1.0],"table:moved|recent":[1.0,0.6,1.3,1.0]}},{"name":"Muse Spark 1.3","var":"muse","est":{"file_pdb:moved|all":[0.4,0.2,0.6,0.0],"file_pdb:moved|famous":[0.3,0.0,0.8,0.0],"file_pdb:moved|old":[0.2,0.1,0.5,0.0],"file_pdb:moved|recent":[0.5,0.3,0.9,0.0],"file_cif:moved|all":[0.4,0.2,0.5,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[0.3,0.1,0.6,0.0],"file_cif:moved|recent":[0.4,0.1,0.6,0.0],"table:moved|all":[0.4,0.2,0.6,0.0],"table:moved|famous":[0.3,0.0,0.7,0.0],"table:moved|old":[0.6,0.2,1.1,0.0],"table:moved|recent":[0.3,0.1,0.6,0.0]}}]};
-const root = document.getElementById("app_continue");
-const svg = root.querySelector("svg"), tip = root.querySelector(".app_continue-tip"), chart = root.querySelector(".app_continue-chart");
-const NS = "http://www.w3.org/2000/svg", P_ = "app_continue", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
-const SHORT = { "GPT-6.2 Sol*": "GPT Sol*", "Gemini 4 Carbon": "Gem. Carbon", "Muse Spark 1.3": "Muse Spark" };
+const DATA = {"base":[9.3,7.5,12.5],"n":90,"cuts":270,"snip":{"head":"res aa phi N-CA-C psi omega CA-C-N C-N-CA","rows":["21 T -52.7 109.7 136.3 178.2 116.5 118.4","22 P -57.0 110.0"]},"models":[{"lab":"Anthropic","name":"Fable 5.2","var":"fable","est":[6.2,5.0,7.5],"unp":0},{"lab":"Anthropic","name":"Opus 5.5","var":"opus55","est":[8.1,6.7,10.6],"unp":0},{"lab":"Anthropic","name":"Opus 5","var":"opus5","est":[9.2,7.1,13.4],"unp":0},{"lab":"Anthropic","name":"Opus 4.8","var":"opus48","est":[8.4,6.5,10.8],"unp":0},{"lab":"Anthropic","name":"Opus 4.7","var":"opus47","est":[8.8,6.4,11.5],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Astra","var":"astra","est":[6.3,4.9,8.6],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Sol","var":"gpt","est":[7.9,5.4,10.6],"unp":0},{"lab":"Google","name":"Gemini 4 Carbon","var":"carbon","est":[7.6,6.0,9.1],"unp":0},{"lab":"Google","name":"Gemini 4 Neon","var":"neon","est":[6.9,5.7,9.6],"unp":0},{"lab":"Meta","name":"Muse Spark 1.3","var":"muse","est":[11.0,8.9,14.2],"unp":18},{"lab":"Open-weight","name":"Kimi K3.1 Pro","var":"kimi","est":[10.2,7.7,15.0],"unp":8}]};
+const root = document.getElementById("app_angles");
+const svg = root.querySelector("svg"), tip = root.querySelector(".app_angles-tip"), chart = root.querySelector(".app_angles-chart");
+const NS = "http://www.w3.org/2000/svg", P_ = "app_angles", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
+const SHORT = { "GPT-6.2 Sol": "GPT Sol", "GPT-6.2 Astra": "GPT Astra", "Gemini 4 Carbon": "Gem. Carbon", "Gemini 4 Neon": "Gem. Neon", "Muse Spark 1.3": "Muse Spark", "Kimi K3.1 Pro": "Kimi K3.1" };
+const VM = 5 * Math.ceil(Math.max(DATA.base[2], ...DATA.models.map(m => m.est[2])) / 5);
 const css = v => getComputedStyle(root).getPropertyValue(v).trim();
 const f1 = v => v.toFixed(1);
 const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; };
-const NSC = Object.fromEntries(DATA.scopes.map(s => [s[0], s]));
-let scope = "all";
-// one scale for every group: the largest interval end, rounded up to 5 residues
-const VM = 5 * Math.ceil(Math.max(...DATA.models.flatMap(m => Object.values(m.est).map(e => e[2]))) / 5);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-const gp = Object.values(DATA.plain_gpt);
-root.querySelector(`.${P_}-gpt`).textContent = `with it, ${f1(Math.max(...gp))} residues or fewer on average`;
-const box = root.querySelector(`.${P_}-scope`);
-DATA.scopes.forEach(([k, lab, n]) => {
-  const b = document.createElement("button"); b.dataset.k = k;
-  b.textContent = k === "all" ? `All ${n} proteins` : `${lab} (${n})`;
-  b.onclick = () => { scope = k; draw(); }; box.appendChild(b);
-});
+root.querySelector(`.${P_}-cuts`).textContent = DATA.cuts;
+root.querySelector(`.${P_}-n`).textContent = DATA.n;
+{ const [r1, r2] = DATA.snip.rows;
+  root.querySelector(`.${P_}-snip`).innerHTML = `${esc(DATA.snip.head)}\n…\n${esc(r1)}\n${esc(r2)} <b>psi ?</b>`; }
 
 let W = 0, H = 0, phone = false;
 function draw() {
-  box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === scope));
-  root.querySelector(`.${P_}-n`).textContent = scope === "all" ? NSC.all[2] : `${NSC[scope][2]} ${NSC[scope][1]}`;
-  tip.style.opacity = 0;
   W = chart.clientWidth; phone = W < 600;
-  const cols = phone ? 1 : 3, LW = phone ? 82 : 120, gap = phone ? 0 : 26, ARW = 30, headH = 22, rowH = phone ? 22 : 24;
-  const ploth = DATA.models.length * rowH + 4, blockH = headH + ploth + 22;
-  const pw = (W - LW - gap * (cols - 1)) / cols;
-  const P = DATA.conds.map(([c, name], i) => {
-    const cc = i % cols, r = Math.floor(i / cols), x0 = LW + cc * (pw + gap), top = r * (blockH + 20);
-    return { c, name, i, r, x0, top, plotTop: top + headH, plotBot: top + headH + ploth, x: v => x0 + (Math.min(v, VM) / VM) * (pw - ARW) };
+  const LW = phone ? 82 : 132, ARW = 40, rowH = phone ? 20 : 21, labH = phone ? 6 : 17;
+  const R = []; let y = 0, lab = null;
+  DATA.models.forEach(m => {
+    if (m.lab !== lab) { if (lab !== null) y += 4; R.push({ head: m.lab, y }); y += labH; lab = m.lab; }
+    R.push({ m, y: y + rowH / 2 }); y += rowH;
   });
-  H = Math.max(...P.map(p => p.plotBot)) + 22 + 24;
+  const top = 4, bot = top + y + 4, x = v => LW + (Math.min(v, VM) / VM) * (W - LW - ARW);
+  H = bot + 44;
   svg.innerHTML = "";
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const muted = css("--muted"), ink = css("--ink"), body = css("--body"), line = css("--line");
-  new Set(P.map(p => p.r)).forEach(r => {
-    const p = P.find(q => q.r === r);
-    DATA.models.forEach((m, j) => {
-      const b = BOLD.has(m.name);
-      el("text", { x: 0, y: p.plotTop + (j + 0.5) * rowH + 4, "font-size": phone ? 11 : 12.5, fill: b ? ink : body, "font-weight": b ? 600 : 400 },
-         phone ? (SHORT[m.name] || m.name) : m.name);
-    });
+  const [b, blo, bhi] = DATA.base;
+  el("rect", { x: x(blo), y: top, width: x(bhi) - x(blo), height: bot - top, fill: css("--baseline"), opacity: 0.25 });
+  for (let v = 0; v <= VM; v += 5) {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: bot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
+    el("text", { x: x(v), y: bot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, v + "°");
+  }
+  el("line", { x1: x(b), x2: x(b), y1: top, y2: bot, stroke: muted, "stroke-width": 1, "stroke-dasharray": "3 3" });
+  el("text", { class: P_ + "-halo", x: x(bhi) + 3, y: top + 9, "font-size": 10, fill: muted }, `baseline ${f1(b)}°`);
+  R.forEach(row => {
+    if (row.head) { if (!phone) el("text", { x: 0, y: top + row.y + 11, "font-size": 9.5, fill: muted, "letter-spacing": "0.06em", "font-weight": 600 }, row.head.toUpperCase()); return; }
+    const m = row.m, yy = top + row.y, c = css("--" + m.var), bo = BOLD.has(m.name), [v, lo, hi] = m.est;
+    el("text", { x: 0, y: yy + 4, "font-size": phone ? 11 : 12.5, fill: bo ? ink : body, "font-weight": bo ? 600 : 400 }, phone ? (SHORT[m.name] || m.name) : m.name);
+    el("line", { x1: x(lo), x2: x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": bo ? 2 : 1.6, "stroke-linecap": "round" });
+    el("circle", { cx: x(v), cy: yy, r: bo ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
+    el("text", { class: P_ + "-halo", x: x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: bo ? ink : muted, "font-weight": bo ? 600 : 400 }, f1(v) + "°");
+    const hit = el("rect", { x: 0, y: yy - 9, width: W, height: 18, fill: "transparent" });
+    const show = () => {
+      tip.innerHTML = `<b>${m.name}</b> · angle table<br>median error <b>${f1(v)}°</b>, 95% interval ${f1(lo)}–${f1(hi)}°<br>baseline ${f1(b)}°; ${DATA.n} proteins, ${DATA.cuts} cuts` +
+        (m.unp ? `<br>${m.unp} replies unreadable (counted as 180°)` : "");
+      tip.style.opacity = 1; const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
+    };
+    hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
   });
-  P.forEach(p => {
-    el("text", { x: p.x0, y: p.top + 12, "font-size": 13, fill: ink, "font-weight": 600 }, p.name);
-    for (let v = 0; v <= VM; v += 5) {
-      el("line", { x1: p.x(v), x2: p.x(v), y1: p.plotTop, y2: p.plotBot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
-      el("text", { x: p.x(v), y: p.plotBot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, String(v));
-    }
-    DATA.models.forEach((m, j) => {
-      const yy = p.plotTop + (j + 0.5) * rowH, [v, lo, hi, med] = m.est[`${p.c}|${scope}`], c = css("--" + m.var), b = BOLD.has(m.name);
-      el("line", { x1: p.x(lo), x2: p.x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": b ? 2 : 1.6, "stroke-linecap": "round" });
-      el("circle", { cx: p.x(v), cy: yy, r: b ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
-      el("text", { class: P_ + "-halo", x: p.x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
-      const hit = el("rect", { x: p.x0 - 4, y: yy - rowH / 2, width: p.x(VM) - p.x0 + 30, height: rowH, fill: "transparent" });
-      const show = () => {
-        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, turned<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
-          `median ${med}; ${NSC[scope][2]} ${scope === "all" ? "" : NSC[scope][1] + " "}proteins`;
-        tip.style.opacity = 1; const tw = tip.offsetWidth;
-        tip.style.left = Math.min(Math.max(0, p.x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
-      };
-      hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
-      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-    });
-  });
-  el("text", { x: phone ? 0 : P[0].x0, y: Math.max(...P.map(p => p.plotBot)) + 36, "font-size": 11.5, fill: body },
-     phone ? "residues in a row within 2 Å · higher is better" : "residues in a row within 2 Å of the truth, of 30 asked · higher is better");
+  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "psi error of the next residue (degrees) · lower is better");
 }
 draw();
 let rw = chart.clientWidth;
@@ -3536,97 +3649,6 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>Backbone angles instead of coordinates</summary>
-<p>Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from
-the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and
-GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
-<figure class="fig app_angles" id="app_angles">
-<style>
-.app_angles-snip { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; white-space: pre; overflow-x: auto; }
-.app_angles-snip b { color: var(--accent-text); font-weight: 600; }
-.app_angles-chart { position: relative; }
-.app_angles-chart svg { display: block; overflow: visible; }
-.app_angles-chart text { font-family: var(--sans); }
-.app_angles-chart text.app_angles-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
-.app_angles-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
-  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
-.app_angles-tip b { color: var(--ink); font-weight: 600; }
-</style>
-<div class="app_angles-snip"></div>
-<div class="app_angles-chart"><svg></svg><div class="app_angles-tip"></div></div>
-<figcaption>
-Psi error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
-starting with <b>psi</b>). Predicting the next angle from the previous ones needs no geometry. Dot: median over <span class="app_angles-cuts"></span>
-cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments.
-</figcaption>
-<script>
-(() => {
-const DATA = {"base":[9.3,7.5,12.5],"n":90,"cuts":270,"snip":{"head":"res aa phi N-CA-C psi omega CA-C-N C-N-CA","rows":["21 T -52.7 109.7 136.3 178.2 116.5 118.4","22 P -57.0 110.0"]},"models":[{"lab":"Anthropic","name":"Fable 5.2","var":"fable","est":[6.2,5.0,7.5],"unp":0},{"lab":"Anthropic","name":"Opus 5.5","var":"opus55","est":[8.1,6.7,10.6],"unp":0},{"lab":"Anthropic","name":"Opus 5","var":"opus5","est":[9.2,7.1,13.4],"unp":0},{"lab":"Anthropic","name":"Opus 4.8","var":"opus48","est":[8.4,6.5,10.8],"unp":0},{"lab":"Anthropic","name":"Opus 4.7","var":"opus47","est":[8.8,6.4,11.5],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Astra","var":"astra","est":[6.3,4.9,8.6],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Sol","var":"gpt","est":[7.9,5.4,10.6],"unp":0},{"lab":"Google","name":"Gemini 4 Carbon","var":"carbon","est":[7.6,6.0,9.1],"unp":0},{"lab":"Google","name":"Gemini 4 Neon","var":"neon","est":[6.9,5.7,9.6],"unp":0},{"lab":"Meta","name":"Muse Spark 1.3","var":"muse","est":[11.0,8.9,14.2],"unp":18},{"lab":"Open-weight","name":"Kimi K3.1 Pro","var":"kimi","est":[10.2,7.7,15.0],"unp":8}]};
-const root = document.getElementById("app_angles");
-const svg = root.querySelector("svg"), tip = root.querySelector(".app_angles-tip"), chart = root.querySelector(".app_angles-chart");
-const NS = "http://www.w3.org/2000/svg", P_ = "app_angles", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
-const SHORT = { "GPT-6.2 Sol": "GPT Sol", "GPT-6.2 Astra": "GPT Astra", "Gemini 4 Carbon": "Gem. Carbon", "Gemini 4 Neon": "Gem. Neon", "Muse Spark 1.3": "Muse Spark", "Kimi K3.1 Pro": "Kimi K3.1" };
-const VM = 5 * Math.ceil(Math.max(DATA.base[2], ...DATA.models.map(m => m.est[2])) / 5);
-const css = v => getComputedStyle(root).getPropertyValue(v).trim();
-const f1 = v => v.toFixed(1);
-const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; };
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-root.querySelector(`.${P_}-cuts`).textContent = DATA.cuts;
-root.querySelector(`.${P_}-n`).textContent = DATA.n;
-{ const [r1, r2] = DATA.snip.rows;
-  root.querySelector(`.${P_}-snip`).innerHTML = `${esc(DATA.snip.head)}\n…\n${esc(r1)}\n${esc(r2)} <b>psi ?</b>`; }
-
-let W = 0, H = 0, phone = false;
-function draw() {
-  W = chart.clientWidth; phone = W < 600;
-  const LW = phone ? 82 : 132, ARW = 40, rowH = phone ? 20 : 21, labH = phone ? 6 : 17;
-  const R = []; let y = 0, lab = null;
-  DATA.models.forEach(m => {
-    if (m.lab !== lab) { if (lab !== null) y += 4; R.push({ head: m.lab, y }); y += labH; lab = m.lab; }
-    R.push({ m, y: y + rowH / 2 }); y += rowH;
-  });
-  const top = 4, bot = top + y + 4, x = v => LW + (Math.min(v, VM) / VM) * (W - LW - ARW);
-  H = bot + 44;
-  svg.innerHTML = "";
-  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const muted = css("--muted"), ink = css("--ink"), body = css("--body"), line = css("--line");
-  const [b, blo, bhi] = DATA.base;
-  el("rect", { x: x(blo), y: top, width: x(bhi) - x(blo), height: bot - top, fill: css("--baseline"), opacity: 0.25 });
-  for (let v = 0; v <= VM; v += 5) {
-    el("line", { x1: x(v), x2: x(v), y1: top, y2: bot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
-    el("text", { x: x(v), y: bot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, v + "°");
-  }
-  el("line", { x1: x(b), x2: x(b), y1: top, y2: bot, stroke: muted, "stroke-width": 1, "stroke-dasharray": "3 3" });
-  el("text", { class: P_ + "-halo", x: x(bhi) + 3, y: top + 9, "font-size": 10, fill: muted }, `baseline ${f1(b)}°`);
-  R.forEach(row => {
-    if (row.head) { if (!phone) el("text", { x: 0, y: top + row.y + 11, "font-size": 9.5, fill: muted, "letter-spacing": "0.06em", "font-weight": 600 }, row.head.toUpperCase()); return; }
-    const m = row.m, yy = top + row.y, c = css("--" + m.var), bo = BOLD.has(m.name), [v, lo, hi] = m.est;
-    el("text", { x: 0, y: yy + 4, "font-size": phone ? 11 : 12.5, fill: bo ? ink : body, "font-weight": bo ? 600 : 400 }, phone ? (SHORT[m.name] || m.name) : m.name);
-    el("line", { x1: x(lo), x2: x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": bo ? 2 : 1.6, "stroke-linecap": "round" });
-    el("circle", { cx: x(v), cy: yy, r: bo ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
-    el("text", { class: P_ + "-halo", x: x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: bo ? ink : muted, "font-weight": bo ? 600 : 400 }, f1(v) + "°");
-    const hit = el("rect", { x: 0, y: yy - 9, width: W, height: 18, fill: "transparent" });
-    const show = () => {
-      tip.innerHTML = `<b>${m.name}</b> · angle table<br>median error <b>${f1(v)}°</b>, 95% interval ${f1(lo)}–${f1(hi)}°<br>baseline ${f1(b)}°; ${DATA.n} proteins, ${DATA.cuts} cuts` +
-        (m.unp ? `<br>${m.unp} replies unreadable (counted as 180°)` : "");
-      tip.style.opacity = 1; const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(0, x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
-    };
-    hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "psi error of the next residue (degrees) · lower is better");
-}
-draw();
-let rw = chart.clientWidth;
-new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
-})();
-</script>
-</figure>
-
-</details>
-
 <details class="appendix" open><summary>Questions about two conformers</summary>
 <p>Shown two conformers of one protein and asked what changed (which loop moved, which domain turned), most models
 answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best,
@@ -3732,20 +3754,6 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix" open><summary>Data and code</summary>
-<p>Every prompt, reply, score and the code are in
-<a href="https://github.com/fuxialexander/moleculeSVG/tree/main/results/llm_structure_probe">moleculeSVG/results/llm_structure_probe</a>. If you want to know more than we wrote here, ask your agent to look.</p>
-</details>
-
-<h2 id="citation">Citation</h2>
-
-<pre><code>@misc{tu2026structure,
-  title  = {What frontier models know about protein structure},
-  author = {Tu, Xinming and Fu, Xi},
-  year   = {2026},
-  month  = {dec},
-  url    = {https://research.phylo.bio/posts/protein-structure/}
-}</code></pre>
 
 </main>
 <script>

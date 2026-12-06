@@ -27,6 +27,8 @@ figure.fig { margin: 2rem 0 2.4rem; font-family: var(--sans); font-variant-numer
 /* Figures may be wider than the text: 880 px by default, 1040 px for .wide, on screens that fit them. */
 @media (min-width: 1280px) { figure.fig { width: 800px; margin-left: calc((688px - 800px) / 2); } }
 @media (min-width: 1360px) { figure.fig.wide { width: 920px; margin-left: calc((688px - 920px) / 2); } }
+/* the contents sit 32px left of the widest figure beside them */
+@media (min-width: 1280px) { .toc { left: max(16px, calc(50% - 400px - 32px - 160px)) !important; } }
 figure.fig figcaption { font-family: var(--sans); color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 0.75rem; }
 figure.fig button { font: inherit; }
 .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }
@@ -44,7 +46,7 @@ pre code { background: none; padding: 0; }
 .tldr-h { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .toc { display: none; }
 @media (min-width: 1080px) {
-  .toc { display: block; position: fixed; top: 64px; left: max(20px, calc(50% - 344px - 116px - 180px)); width: 160px;
+  .toc { display: block; position: fixed; top: 64px; left: max(16px, calc(50% - 344px - 32px - 160px)); width: 160px;
     font-family: var(--sans); font-size: 13px; line-height: 1.4; }
   .toc ol { list-style: none; margin: 10px 0 0; padding: 0; border-left: 1px solid var(--line); }
   .toc li { margin: 0; }

@@ -103,7 +103,10 @@ _styles: |
     .ctw-scan canvas { height: 150px; }
     .ctw-density { height: 150px; }
     .ctw-scene { font-size: 0.5rem; }
-    .ctw-pdb { font-size: 0.42rem; overflow-x: auto; }
+    .ctw-pdb { font-size: 0.42rem; }
+  }
+  @media (max-width: 600px) {
+    .ctw-pdb { font-size: 0.3rem; }
   }
 
   /* Figure 2: turn a protein, the prediction stays */

@@ -283,7 +283,7 @@ We call them language models because they started on language. But a model can l
       <li>Claude Fable 5.2 and Opus 5.5 learned PDB: they continue a protein's PDB file better than copying known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.</li>
       <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it; a whole fold, or how two chains fit, they get right only if they have seen it. We expect models to learn these too; this post argues why.</li>
       <li>Other models can work out 3D geometry but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.</li>
-      <li>Thinking gets in the way of what was learned: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks. We expect future models to think on top of what they learned and do better than either alone.</li>
+      <li>Thinking gets in the way of what was learned: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks. We expect future models to think on top of what they learned and do better than either alone; this post argues why.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>

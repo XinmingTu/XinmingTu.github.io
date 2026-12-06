@@ -142,7 +142,7 @@ Continuing for 30 amino acids
 
 Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues on average (14 on famous proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).
 
-[Figure] Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
+[Figure] Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval; an arrow, an interval that runs past 15. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
 
 The docking task in detail
 

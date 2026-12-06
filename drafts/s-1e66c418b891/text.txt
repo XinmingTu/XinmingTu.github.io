@@ -5,7 +5,7 @@ Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB f
 What they learned is geometry. Turn the protein, and the answer turns with it.
 What they learned is local. A whole fold, or how two chains fit, they get right only if they have seen it (we expect models will learn it; why, in Compressing the World).
 Other models can work out 3D geometry, but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.
-Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future models to combine the two and do better than either, for the same reasons).
+Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future models to combine the two and do better than either).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
@@ -45,11 +45,11 @@ The next residue is a local question, and local geometry is everywhere in the PD
 
 Fable continues a whole chain well only where a related protein's structure was public before its training. There it does about as well as copying the relative (lDDT, a 0-to-1 score of how well local distances match the truth: 0.61 against 0.63, 13 proteins). Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to the structure predictor ESMFold (0.87). Small errors per residue add up over fifty residues, but the ideal helix shows how far that drift goes without any knowledge of the fold. Opus 5.5 is lower throughout. A whole fold, these models have to have seen.
 
-[Figure: Fable continues a whole chain well only where a relative was known] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored
+[Figure: Fable continues a whole chain well only where a relative was known] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored.
 
 Other models can work out 3D geometry
 
-No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. Below, 9TVB again, now as a dimer.
+No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where only memory can help, then give four, which make it a question of geometry. Below, 9TVB again, now as a dimer.
 
 [Figure: The task: put chain B back] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
 
@@ -184,7 +184,7 @@ Reasoning effort and a hint
 
 Docking at low, medium and high effort, answering with R and t, and one condition at low effort with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue task go the other way.
 
-For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet already raises the error, so the setting changes how they answer, not only how long they think.
+On the next-residue task, Opus 5.5's replies stay about 200 tokens long at every setting, yet its error rises from 5.9° to 13.4° at high effort, so for Opus the setting changes how it answers, not only how long it thinks. Fable's median reply barely lengthens at medium effort either, but only because it thinks on 57 of the 123 cases; on those its error rises from 3.9° to 23.0°.
 
 [Figure] The same three models at low, medium and high reasoning effort. Next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
 

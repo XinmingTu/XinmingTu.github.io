@@ -25,7 +25,7 @@ known fragments, even on proteins newer than their training. As a plain table, t
 a moved chain back about as well as a solver.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
 model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future
-models to combine the two and do better than either, for the same reasons).</li>
+models to combine the two and do better than either).</li>
 </ul>
 </aside>
 
@@ -1204,7 +1204,7 @@ root.querySelector("figcaption").innerHTML =
   `Each model gets the first ${VS[0].given} residues and the sequence of a protein released after its cutoff, and writes the rest; ` +
   `dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. ` +
   `Below, in each group the protein whose Fable lDDT is nearest the group median (${VS.map(v => v.pdb).join(", ")}), ` +
-  `superposed on the residues that are scored`;
+  `superposed on the residues that are scored.`;
 
 // ---- 3D views ----------------------------------------------------------------------------
 root.querySelector(".chain-given").textContent = `first ${VS[0].given} residues, given`;
@@ -1260,7 +1260,8 @@ window.__mol.then(() => {
 <p>No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
 two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer),
 move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues
-whose C-alphas are within 8 Å in the complex. Below, 9TVB again, now as a dimer.</p>
+whose C-alphas are within 8 Å in the complex. We start with no contacts, where only memory can help, then give four,
+which make it a question of geometry. Below, 9TVB again, now as a dimer.</p>
 
 <figure class="fig task_dock" id="task_dock">
 <div class="fig-title">The task: put chain B back</div>
@@ -3166,8 +3167,10 @@ root.querySelector("figcaption").innerHTML =
 <p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
 with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue
 task go the other way.</p>
-<p>For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet
-already raises the error, so the setting changes how they answer, not only how long they think.</p>
+<p>On the next-residue task, Opus 5.5's replies stay about 200 tokens long at every setting, yet its error rises from
+5.9° to 13.4° at high effort, so for Opus the setting changes how it answers, not only how long it thinks. Fable's median
+reply barely lengthens at medium effort either, but only because it thinks on 57 of the 123 cases; on those its error
+rises from 3.9° to 23.0°.</p>
 <figure class="fig" id="effort">
 <style>
 #effort .effort-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--body); margin: 0 0 6px; }

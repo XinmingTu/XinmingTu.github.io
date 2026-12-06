@@ -36,7 +36,7 @@ geometry puzzle: reasoning helps where the answer must be worked out, not where 
 <li><a href="#geometry">What they learned is geometry</a></li>
 <li><a href="#local">The knowledge is local</a></li>
 <li><a href="#other-models">Other models understand 3D geometry</a></li>
-<li><a href="#thinking">Thinking helps where the answer is worked out</a></li>
+<li><a href="#thinking">Thinking gets in the way of what was learned</a></li>
 <li><a href="#conclusion">Conclusion</a></li>
 <li><a href="#noticed">Things we noticed</a></li>
 <li><a href="#appendix">Appendix</a></li>
@@ -1689,12 +1689,13 @@ fig.querySelector(".docking-body").innerHTML = h;
 </figure>
 
 
-<h2 id="thinking">Thinking helps where the answer is worked out</h2>
+<h2 id="thinking">Thinking gets in the way of what was learned</h2>
 
-<p>We ran the next residue and the geometry puzzle again at higher reasoning effort. The two tasks go opposite
-ways. On the next residue, the models that learned PDB get worse the longer they think: Fable from 4.4° to 37.5°,
-Opus 5.5 from 5.9° to 13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and
-stops at about the baseline. On the puzzle, which has to be worked out, every model gets better.</p>
+<p>We asked for the next residue again at higher reasoning effort. The models that learned PDB get worse the
+longer they think: Fable from 4.4° to 37.5°, Opus 5.5 from 5.9° to 13.4°. Reasoning and what they learned pull
+against each other. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at
+about the baseline. The geometry puzzle, which has to be worked out, is the control: there every model gets better
+with more thought.</p>
 
 <p>Where the knowledge is in the network, writing it out in words gets in the way; where it is not, words are all
 a model has, and they take it about as far as looking up similar fragments. Why Fable, thinking hard, ends up far

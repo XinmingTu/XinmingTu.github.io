@@ -20,12 +20,12 @@
 known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates, and the predicted residue
 rotates and shifts with them.</li>
-<li><b>What they learned is local.</b> They cannot yet fold a protein they have not seen (we expect models will
+<li><b>What they learned is local.</b> They cannot yet fold a protein they have not seen (we believe models will
 learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
 <li><b>Other models work out 3D geometry too, but cannot write PDB.</b> GPT-6.2 Astra puts a moved chain back in
 45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
-model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future
+model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future
 models to combine the two and do better than either).</li>
 </ul>
 </aside>
@@ -609,14 +609,14 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 </figure>
 
 
-<h2 id="geometry">What they learned is geometry</h2>
+<h2 id="geometry">What they learned is geometry, not text</h2>
 
 <p>PDB files are plain text, and all public: could a model simply recite them? That is why every structure above
 was rotated and shifted. And the original files, which could have been memorised, do no better: on the 49 proteins
 released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with
 the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift
 the input, and the output rotates and shifts with it. Many structure models build this symmetry into their
-architecture; Fable picked it up from data.</p>
+architecture; Fable picked it up from text.</p>
 
 <figure class="fig rotation" id="rotation-fig">
 <div class="fig-title">Rotated at random, the answer rotates with the protein</div>
@@ -1467,7 +1467,8 @@ puts it back 90% of the time. Docking becomes a geometry puzzle that needs no bi
 docking accuracies.</p>
 
 <p>Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains.
-GPT-6.2 Sol places 30%: in most of the rest it writes a few residues, a formula, or nothing. So we wrote structures
+GPT-6.2 Sol places 30% and Astra 45%: in most of the rest Sol writes a few residues, a formula, or nothing, and Astra
+a formula. So we wrote structures
 the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains,
 then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then
 setting the pose of one object.</p>
@@ -3291,7 +3292,7 @@ function draw() {
     ends: [[kf, v => v.toFixed(1) + "°"], [kg, v => v.toFixed(1) + "°"]], worse: "larger error ↓",
     ticks: [{ v: 0, label: "0°" }, { v: 20, label: "20°" }, { v: 40, label: "40°", solid: true }],
     series: N.rows.map(r => ({ key: r.key, v: r.cells.map(c => c.median) })),
-    ref: { v: N.baseline, label: `nearest fragment ${N.baseline.toFixed(0)}°`, start: true, dy: -6, style: { "stroke-width": 1.4, "stroke-dasharray": "5 4" } },
+    ref: { v: N.baseline, label: `baseline ${N.baseline.toFixed(1)}°`, start: true, dy: -6, style: { "stroke-width": 1.4, "stroke-dasharray": "5 4" } },
     tipRow: (k, i) => { const r = N.rows[k], c = r.cells[i];
       return `<span style="color:var(--${r.key})">●</span> ${r.label} ${c.median.toFixed(1)}° <span class="effort-m">${fmtTok(c.tok)} tok</span>`; } });
   const ef = (x, y) => el("text", { x, y, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = "reasoning effort";
@@ -3309,14 +3310,14 @@ root.querySelector(".effort-tw").innerHTML = `<table>` +
   `<tr class="effort-sec"><td colspan="6">Next residue, ${N.rows[0].cells[0].n} cases on new proteins, median ψ error, median reply length in tokens</td></tr>` +
   `<tr><th class="effort-l"></th><th></th><th>low</th><th></th><th>medium</th><th>high</th></tr>` +
   N.rows.map(r => `<tr><td class="effort-l">${r.label}</td><td></td>` + r.cells.map((c, i) => `<td>${c.median.toFixed(1)}° <small>${fmtTok(c.tok)} tok</small></td>` + (i === 0 ? "<td></td>" : "")).join("") + `</tr>`).join("") +
-  `<tr><td class="effort-l">Nearest known fragment</td><td></td><td colspan="4" style="text-align:left">${N.baseline.toFixed(1)}°</td></tr></table>` +
+  `<tr><td class="effort-l">Fragment baseline</td><td></td><td colspan="4" style="text-align:left">${N.baseline.toFixed(1)}°</td></tr></table>` +
   `<p class="effort-note">Low + hint: low effort with a sentence asking the model to use what it knows about such complexes. ` +
   `Cut replies: ${D.rows.map(r => r.cells.flat().reduce((a, c) => a + c.cut, 0)).reduce((a, b) => a + b, 0)} docking reply still cut at the model's maximum, counted as a failure. ` +
   `Next residue: every reply readable at every setting.</p>`;
 
 root.querySelector("figcaption").innerHTML =
   `The same three models at low, medium and high reasoning effort. Next residue: write residue <i>k</i>+1 given the chain up to <i>k</i>; ` +
-  `median ψ error over ${N.rows[0].cells[0].n} cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. ` +
+  `median ψ error over ${N.rows[0].cells[0].n} cases on new proteins, axis flipped so that up is better; dashed: the fragment baseline. ` +
   `Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (<i>R</i>, <i>t</i>); ` +
   `${D.solver.n} new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. ` +
   `Replies cut at our output limit were rerun at the model's maximum.`;

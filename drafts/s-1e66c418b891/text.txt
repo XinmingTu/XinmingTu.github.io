@@ -87,8 +87,6 @@ Pretraining has reached atomic coordinates. Two Claude models read and write PDB
 
 What the models learned is still local. A whole fold, or how two chains fit, they get right only where they have seen it; folding a new protein from its sequence does not yet generalise. We believe it will. Local geometry is what compression picks up first, and the global rules are in the same data, and in the measurements behind it, further to the right. We argue why in Compressing the World. Thinking, too, gets in the way of what a model learned today; we expect that to pass, as models learn to think with their intrinsic understanding rather than around it.
 
-Every prompt, reply and score is public; if you want to know more than we wrote here, ask your agent to look.
-
 Appendix
 Limitations
 
@@ -196,7 +194,7 @@ Shown two conformers of one protein and asked what changed (which loop moved, wh
 
 Data and code
 
-Every prompt, reply, score and the code are in moleculeSVG/results/llm_structure_probe.
+Every prompt, reply, score and the code are in moleculeSVG/results/llm_structure_probe. If you want to know more than we wrote here, ask your agent to look.
 
 Citation
 @misc{tu2026structure,

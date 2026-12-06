@@ -218,6 +218,12 @@ _styles: |
 
   /* Figure: specialist models, one general model */
   .ctw-sp { display: block; width: 100%; height: auto; font-family: inherit; }
+  .ctw-sp-v { display: none; }
+  @media (max-width: 600px) {
+    .ctw-sp-h { display: none; } .ctw-sp-v { display: block; max-width: 420px; margin: 0 auto; }
+    .ctw-sp-v .sp-name { font-size: 15px; } .ctw-sp-v .sp-shared { font-size: 15px; } .ctw-sp-v .sp-gmname { font-size: 14px; }
+    .ctw-sp-v .sp-desc { font-size: 16px; } .ctw-sp-v .sp-seq { font-size: 12.5px; }
+  }
   .ctw-sp .sp-name { font-size: 10.5px; fill: var(--ctw-muted); letter-spacing: 0.01em; }
   .ctw-sp .sp-own { stroke: var(--ctw-muted); stroke-width: 1; }
   .ctw-sp .sp-hair { stroke: var(--ctw-line); stroke-width: 1; }

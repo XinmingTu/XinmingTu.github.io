@@ -1885,6 +1885,73 @@ root.querySelector("figcaption").innerHTML =
 </figure>
 
 
+<p>At medium effort Fable decides for itself whether to think, and it thinks on about half the cases. Those cases
+were not harder: without thinking, at low effort, it got them right to 3.9°. Thinking about them, it misses by
+23.0°. On the cases where it did not think, nothing changes.</p>
+
+<figure class="fig" id="think_paired">
+<style>
+#think_paired .tp-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 4px; }
+#think_paired svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
+</style>
+<div class="tp-head">The same cases get worse when Fable thinks</div>
+<div class="tp-chart"><svg></svg></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const D = {"groups":[{"title":"Cases where Fable did not think (66)","tok":0,"rows":[{"label":"low effort, no thinking","v":[4.51,25.81,1.31,20.03,23.79,3.29,15.13,6.83,0.46,3.06,1.57,10.12,14.18,6.95,9.24,9.89,2.7,6.6,4.1,5.37,7.28,0.61,0.46,0.75,11.48,1.05,10.6,1.2,7.64,10.88,9.54,0.87,2.11,4.1,4.69,9.71,1.06,0.27,1.72,0.98,2.66,0.23,1.52,2.31,0.74,0.62,3.09,5.62,11.62,2.44,8.0,13.71,12.71,6.24,2.48,8.51,5.87,0.13,18.7,7.15,13.06,5.27,17.98,5.32,6.5,4.17],"med":5.3},{"label":"medium effort, no thinking","v":[15.21,2.84,0.89,16.88,9.04,5.56,16.64,1.1,2.57,5.74,7.02,5.14,11.77,6.96,2.97,9.82,0.49,0.68,2.15,6.03,0.44,4.02,5.86,1.11,7.51,3.8,4.72,0.22,6.93,17.5,10.11,0.8,4.11,0.94,8.89,6.2,2.62,1.42,4.21,1.04,0.72,0.13,1.94,2.24,0.53,4.81,4.02,6.13,14.22,0.27,9.13,9.82,6.64,3.49,7.88,5.6,7.52,4.83,15.36,4.51,12.08,1.62,17.8,0.21,12.68,3.01],"med":4.8,"hot":false}],"delta":-0.1},{"title":"Cases where Fable chose to think (57)","tok":528,"rows":[{"label":"low effort, no thinking","v":[1.3,3.68,24.8,15.98,0.34,4.77,26.18,6.07,5.57,3.28,4.36,7.29,8.64,6.07,5.87,3.64,6.84,1.0,6.74,11.38,2.32,2.16,4.05,9.58,3.5,0.78,2.21,5.91,1.27,3.9,0.7,6.33,1.76,3.26,2.45,5.08,5.0,3.37,22.55,0.27,4.97,0.55,2.7,3.32,4.15,2.14,0.68,25.44,0.35,3.61,1.96,0.74,4.46,9.12,20.11,0.59,19.98],"med":3.9},{"label":"medium effort, thinking","v":[166.9,2.9,155.15,33.53,8.4,15.6,109.55,16.47,29.91,25.87,126.0,73.77,42.84,102.05,34.01,3.24,59.36,8.85,31.13,36.44,17.21,151.4,7.72,12.99,18.88,1.66,4.46,0.84,6.83,36.98,10.21,18.57,4.48,5.75,128.0,35.68,22.97,0.02,74.05,21.94,169.11,12.25,17.39,2.04,16.46,6.31,81.6,18.77,170.11,77.14,30.53,6.77,117.36,99.56,50.48,86.33,10.84],"med":23.0,"hot":true}],"delta":18.0}],"n":123,"base":12.1};
+const root = document.getElementById("think_paired"), box = root.querySelector(".tp-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 60;
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 0 : 190, R = 96, band = 40, head = 24, gapG = 16;
+  const rowsH = narrow ? band + 16 : band;
+  const H = D.groups.length * (head + 2 * rowsH + gapG) + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  [0, 15, 30, 45, 60].forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: 0, y2: H - 28, stroke: css("line") }, svg);
+    el("text", { x: X(t), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+  });
+  el("line", { x1: X(D.base), x2: X(D.base), y1: 0, y2: H - 28, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(D.base) + 4, y: H - 30, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${D.base}°`;
+  let y = 0;
+  D.groups.forEach(g => {
+    el("text", { x: 0, y: y + 16, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = g.title;
+    y += head;
+    g.rows.forEach(r => {
+      const y0 = y + (narrow ? 16 : 0), yc = y0 + band / 2, col = css(r.hot ? "fable" : "baseline");
+      el("text", narrow ? { x: 0, y: y0 - 3, "font-size": 12, fill: css("body") } : { x: L - 12, y: yc + 4, "text-anchor": "end", "font-size": 12.5, fill: css("body") }, svg).textContent = r.label;
+      const placed = [], rad = 3;
+      [...r.v].sort((a, b) => a - b).forEach(v => {
+        const x = X(v); let dy = 0, k = 0;
+        while (placed.some(p => Math.hypot(p[0] - x, p[1] - dy) < 2 * rad + 0.5)) { k++; dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * rad * 1.15; }
+        placed.push([x, dy]); dy = Math.max(-band / 2 + rad, Math.min(band / 2 - rad, dy));
+        if (v > XMAX) el("path", { d: `M${x - 3},${yc + dy - 4} L${x + 4},${yc + dy} L${x - 3},${yc + dy + 4} Z`, fill: col, opacity: .6 }, svg);
+        else el("circle", { cx: x, cy: yc + dy, r: rad, fill: col, opacity: .6 }, svg);
+      });
+      el("line", { x1: X(r.med), x2: X(r.med), y1: y0 + 2, y2: y0 + band - 2, stroke: css("ink"), "stroke-width": 2.2 }, svg);
+      el("text", { x: W - R + 10, y: yc + 4, "font-size": 13, "font-weight": 600, fill: r.hot ? css("fable") : css("ink") }, svg).textContent = `median ${r.med.toFixed(1)}°`;
+      y += rowsH;
+    });
+    y += gapG;
+  });
+  const [a, b] = D.groups, sg = v => (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(1);
+  root.querySelector("figcaption").innerHTML =
+    `Fable 5.2, next residue on ${D.n} cases from new proteins, PDB. At medium effort Fable decides for each reply whether to think. ` +
+    `Each dot is one case; its position is the ψ error. The top row of each pair is the same case at low effort, where Fable never thinks: ` +
+    `the cases it chose to think about were not harder. Per case, the error changes by ${sg(a.delta)}° without thinking and ` +
+    `${sg(b.delta)}° with it (medians; median ${b.tok} thinking tokens). Arrows: beyond ${XMAX}°.`;
+}
+draw(); new ResizeObserver(() => draw()).observe(box);
+})();
+</script>
+</figure>
+
+
 <p>Memory of whole complexes behaves the same way. With no clue, Fable recognises famous complexes and places half
 of them. Give it one contact pair and it does worse: it reasons about the pair and guesses the rest. Reminded to use
 what it knows, or allowed to think longer, it does better again. These are 20 complexes per point; read it as a

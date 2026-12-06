@@ -229,7 +229,7 @@ defaults:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  exclude: ['robots.txt', 'drafts/**/*']
   uglifier_args:
     harmony: true
 

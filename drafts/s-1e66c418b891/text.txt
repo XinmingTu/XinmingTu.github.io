@@ -47,11 +47,9 @@ Fable can continue a whole chain only where it has seen a relative. Where an ear
 
 [Figure: a known relative exists · · ESMFold 0.84] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored; 3Dmol draws helices and strands from each chain's own backbone.
 
-Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to put it back, with no clue at all; so that writing a long PDB file does not get in the way, the model only gives the rotation and shift. On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it places none, and on 44 released after its training none either; no other model places more than two.
+Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to put it back, with no clue at all; so that writing a long PDB file does not get in the way, the model only gives the rotation and shift. On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it places none, and on 44 released after its training none either; no other model places more than two. What the models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have to have seen.
 
 [Figure: No clue at all: chain B moved away and turned, put it back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Famous and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it.
-
-What the models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have to have seen.
 
 Other models understand 3D geometry
 

@@ -1250,7 +1250,8 @@ window.__mol.then(() => {
 put it back, with no clue at all; so that writing a long PDB file does not get in the way, the model only gives the
 rotation and shift. On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a haemoglobin α
 chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it places none, and on 44
-released after its training none either; no other model places more than two.</p>
+released after its training none either; no other model places more than two. What the models learned holds from one amino acid to the next;
+a whole fold, or how two chains fit, they have to have seen.</p>
 
 <figure class="fig" id="dock_blind">
 <style>
@@ -1295,9 +1296,6 @@ draw(); new ResizeObserver(draw).observe(box);
 </script>
 </figure>
 
-
-<p>What the models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have
-to have seen.</p>
 
 <h2 id="other-models">Other models understand 3D geometry</h2>
 

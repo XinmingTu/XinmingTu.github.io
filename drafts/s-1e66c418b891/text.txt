@@ -3,9 +3,9 @@ Xinming Tu and Xi Fu · December 2026
 TL;DR
 Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file better than copying known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.
 What they learned is geometry. Turn the protein, and the answer turns with it.
-What they learned is local. A whole fold, or how two chains fit, they get right only if they have seen it (we believe global structure will follow).
+What they learned is local. A whole fold, or how two chains fit, they get right only if they have seen it (we expect models will learn it; why, in Compressing the World).
 Other models can work out 3D geometry, but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.
-Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect the two to work together in time).
+Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect the two to work together in time, for the same reasons).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 

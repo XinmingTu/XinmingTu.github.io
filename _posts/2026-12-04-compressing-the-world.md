@@ -49,7 +49,8 @@ _styles: |
   d-article .ctw-lede p { margin: 0; }
   d-article figure.ctw-figure { margin: 1.6rem 0 2rem; }
   @media (min-width: 1000px) {
-    d-article > figure.ctw-wide { grid-column: page; justify-self: center; width: 100%; max-width: 980px; }
+    /* The spectrum bleeds past the text column; its caption stays in it. */
+    d-article > figure.ctw-wide > .ctw-spec { width: min(980px, calc(100vw - 80px)); margin-left: calc((100% - min(980px, calc(100vw - 80px))) / 2); }
   }
   d-article figure.ctw-figure figcaption { color: var(--ctw-muted); font-size: 0.83rem; line-height: 1.45; margin-top: 0.65rem; }
   .ctw-figure .ctw-muted { color: var(--ctw-muted); }
@@ -88,7 +89,7 @@ _styles: |
   .ctw-density { position: relative; height: 190px; }
   .ctw-density-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
   .ctw-world { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 0.86rem; color: var(--ctw-muted); text-align: center; }
-  @media (max-width: 760px) {
+  @media (max-width: 999px) {
     .ctw-cards { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 16px; align-items: start; }
     .ctw-card, .ctw-card.ctw-p { border-top: 1px solid var(--ctw-line); padding: 12px 0; }
     .ctw-axis { display: none; }
@@ -124,7 +125,7 @@ _styles: |
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
   /* Foundation figure: the drawing bleeds past the text column on wide screens; the caption stays in it. */
   @media (min-width: 1000px) { d-article figure.ctw-bleed > svg { width: 132%; max-width: none; margin-left: -16%; } }
-  @media (max-width: 700px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
+  @media (max-width: 999px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
 
   /* Figure: generations moving right */
   .ctw-gen svg { display: block; width: 100%; height: auto; font-family: inherit; }
@@ -216,7 +217,8 @@ _styles: |
   .ctw-sp .sp-gmname { font-size: 10.5px; fill: var(--ctw-accent-text); letter-spacing: 0.01em; }
 
   /* On phones, figures with text inside keep a readable size and scroll sideways. */
-  @media (max-width: 600px) {
+  @media (max-width: 999px) {
+    d-article figure.ctw-scroll figcaption::before { content: "Scroll sideways to see the whole figure. "; font-style: italic; }
     d-article figure.ctw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     d-article figure.ctw-scroll > svg, d-article figure.ctw-scroll .ctw-gen svg { min-width: 560px; }
     d-article figure.ctw-scroll .ctw-gen { min-width: 560px; }
@@ -224,6 +226,7 @@ _styles: |
   }
   .ctw-nogl { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .ctw-nogl img { max-width: 70%; max-height: 85%; }
+  .ctw-nogl-note { font-size: 0.8rem; color: var(--ctw-muted); text-align: center; padding: 1rem; }
 
   /* Figure: beyond language, a pile of cards */
   .ctw-col { display: block; width: 100%; height: auto; font-family: inherit; }
@@ -236,7 +239,7 @@ _styles: |
   /* Read first: two earlier posts, each with a folded TL;DR */
   d-article .ctw-readfirst { border-top: 1px solid var(--ctw-line); border-bottom: 1px solid var(--ctw-line); padding: 0.6rem 0; margin: -0.8rem 0 2rem; font-size: 0.92rem; }
   d-article .ctw-readfirst p { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--ctw-muted); }
-  d-article .ctw-readfirst details { margin: 0.2rem 0; }
+  d-article .ctw-readfirst details { margin: 0.2rem 0; padding: 0; background: none; border-radius: 0; }
   d-article .ctw-readfirst summary { cursor: pointer; color: var(--ctw-body); list-style: none; }
   d-article .ctw-readfirst summary::-webkit-details-marker { display: none; }
   d-article .ctw-readfirst summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--ctw-muted); }

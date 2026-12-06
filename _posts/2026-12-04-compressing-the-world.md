@@ -208,8 +208,8 @@ _styles: |
   .ctw-sp .sp-own { stroke: var(--ctw-muted); stroke-width: 1; }
   .ctw-sp .sp-hair { stroke: var(--ctw-line); stroke-width: 1; }
   .ctw-sp .sp-shared { font-size: 10.5px; font-style: italic; fill: var(--ctw-accent-text); }
-  .ctw-sp .sp-desc { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 13px; fill: var(--ctw-ink); }
-  .ctw-sp .sp-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.4px; fill: var(--ctw-ink); }
+  .ctw-sp .sp-desc { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 11px; fill: var(--ctw-ink); }
+  .ctw-sp .sp-seq { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; letter-spacing: 0.5px; fill: var(--ctw-ink); }
   .ctw-sp .sp-gm { stroke: var(--ctw-accent); stroke-width: 1.4; }
   .ctw-sp .sp-gmname { font-size: 10.5px; fill: var(--ctw-accent-text); letter-spacing: 0.01em; }
 

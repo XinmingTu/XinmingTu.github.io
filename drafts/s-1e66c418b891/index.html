@@ -426,80 +426,6 @@ no reasoning first. No other model we tested beats the baseline; the best, GPT-6
 well as PDB. A model that understood coordinates in general would not care how they are laid out. These two care:
 they learned these files, most likely from the PDB in their training data.</p>
 
-<figure class="fig" id="formats_small">
-<style>
-#formats_small .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
-#formats_small .dc-head b { color:var(--ink); font-weight:600; }
-#formats_small .dc-chart { position:relative; }
-#formats_small svg { display:block; width:100%; overflow:visible; font-family:var(--sans); }
-#formats_small .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
-  padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
-</style>
-<div class="dc-head"><span><b>Same turned coordinates, four layouts</b></span><span style='color:var(--fable)'>● Fable 5.2</span><span style='color:var(--opus55)'>● Opus 5.5</span></div>
-<div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Next-residue ψ error on the 71 proteins sent in all four layouts. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; Table + O adds the O atom, so it holds exactly the atoms of the PDB file. Top four rows Fable 5.2, bottom four Opus 5.5. Arrow: beyond 30°.</figcaption>
-<script>
-(() => {
-const D = {"cols":[{"title":"","base":[9.4,7.6,12.8]}],"rows":[{"label":"PDB","color":"fable","vals":[[3.8,3.2,4.6]],"sep":false},{"label":"mmCIF","color":"fable","vals":[[5.2,4.3,6.0]],"sep":false},{"label":"Table","color":"fable","vals":[[12.2,10.0,17.9]],"sep":false},{"label":"Table + O","color":"fable","vals":[[11.1,8.5,13.8]],"sep":false},{"label":"PDB","color":"opus55","vals":[[6.1,4.8,7.3]],"sep":true},{"label":"mmCIF","color":"opus55","vals":[[6.2,4.7,7.1]],"sep":false},{"label":"Table","color":"opus55","vals":[[71.8,59.6,87.5]],"sep":false},{"label":"Table + O","color":"opus55","vals":[[20.0,15.7,24.3]],"sep":false}],"left":90,"rowh":24,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
-const root = document.getElementById("formats_small");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dc-tip");
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560;
-  const cols = narrow ? D.cols.slice(0, 1) : D.cols;
-  const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  D.rows.forEach((r, i) => {
-    const y = top + i * rh + rh / 2;
-    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
-    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
-  });
-  cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
-    D.ticks.forEach(t => {
-      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
-      el("text", { x: X(t), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
-    });
-    if (c.base) {
-      const [b] = c.base;
-      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
-      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
-    }
-    D.rows.forEach((r, i) => {
-      const v = r.vals[j]; if (!v) return;
-      const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
-      const fade = c.base && v[0] >= c.base[0];
-      const op = fade ? .45 : 1, off = v[0] > D.xmax;
-      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
-      if (off) {  // beyond the axis: an arrow at its end, the value beside it
-        const e = x0 + pw;
-        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
-        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
-      } else {
-        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
-        const right = v[2] < D.xmax * 0.8;
-        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
-      }
-      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", e => {
-        const b = box.getBoundingClientRect();
-        tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
-        tip.style.left = Math.min(e.clientX - b.left + 12, W - 220) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; tip.style.opacity = 1;
-      });
-      hit.addEventListener("mouseleave", () => tip.style.opacity = 0);
-    });
-  });
-}
-draw(); new ResizeObserver(draw).observe(box);
-})();
-</script>
-</figure>
-
 
 <h2 id="geometry">What they learned is geometry</h2>
 
@@ -2385,6 +2311,67 @@ function update() {
 draw(); update();
 let rw = chart.clientWidth;
 new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
+})();
+</script>
+</figure>
+
+<p>Fable 5.2 and Opus 5.5 on the 71 proteins also sent as a table with O atoms, so that the table holds exactly the atoms of the PDB file.</p>
+<figure class="fig" id="formats_small">
+<style>
+#formats_small .fs-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
+#formats_small svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
+</style>
+<div class="fs-head">The same coordinates work as PDB files and fail as a table</div>
+<div class="fs-chart"><svg></svg></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const D = {"n":71,"base":[9.4,7.3,12.7],"models":[["Fable 5.2","fable"],["Opus 5.5","opus55"]],"groups":[{"title":"As the PDB writes them","rows":[{"label":"PDB file","v":[[3.8,3.3,4.8],[6.1,4.8,7.3]]},{"label":"mmCIF file","v":[[5.2,4.3,6.0],[6.2,4.7,7.1]]}]},{"title":"Same numbers, as a plain table","rows":[{"label":"table","v":[[12.2,10.0,16.4],[71.8,60.9,87.5]]},{"label":"table, with O atoms","v":[[11.1,8.5,13.3],[20.0,15.7,24.3]]}]}]};
+const root = document.getElementById("formats_small"), box = root.querySelector(".fs-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 90, TICKS = [0, 30, 60, 90];
+const halo = () => ({ stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 118 : 150, R = 16, rh = 38, gh = 30, top = 18;
+  const H = top + D.groups.length * gh + D.groups.reduce((s, g) => s + g.rows.length * rh, 0) + 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  TICKS.forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: top, y2: H - 28, stroke: css("line") }, svg);
+    el("text", { x: X(t), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+  });
+  const [b] = D.base;
+  el("line", { x1: X(b), x2: X(b), y1: top - 4, y2: H - 28, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(b) + 4, y: top - 6, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
+  let y = top, first = true;
+  D.groups.forEach(g => {
+    el("text", { x: 0, y: y + 18, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = g.title;
+    y += gh;
+    g.rows.forEach(r => {
+      el("text", { x: L - 12, y: y + rh / 2 + 4, "text-anchor": "end", "font-size": 13, fill: css("ink") }, svg).textContent = r.label;
+      r.v.forEach((v, k) => {
+        const yy = y + rh / 2 + (k ? 7 : -7), col = css(D.models[k][1]);
+        el("line", { x1: X(v[1]), x2: X(v[2]), y1: yy, y2: yy, stroke: col, "stroke-width": 2 }, svg);
+        el("circle", { cx: X(v[0]), cy: yy, r: 5.5, fill: col }, svg);
+        const lab = (first ? D.models[k][0] + " " : "") + v[0].toFixed(1) + "°";
+        const right = X(v[2]) + 7 + 8 * lab.length < W;
+        el("text", { x: right ? X(v[2]) + 7 : X(v[1]) - 7, y: yy + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: col,
+          "font-weight": first ? 600 : 400, ...halo() }, svg).textContent = lab;
+      });
+      first = false;
+      y += rh;
+    });
+  });
+  root.querySelector("figcaption").innerHTML =
+    `Next-residue ψ error, every structure turned at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
+    `interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid ` +
+    `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
+    `stretches of known proteins.`;
+}
+draw(); new ResizeObserver(() => draw()).observe(box);
 })();
 </script>
 </figure>

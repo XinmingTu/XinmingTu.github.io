@@ -55,7 +55,7 @@ No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or 
 
 With no contacts, putting the chain back is a question of memory, not geometry. Asked for the rigid move, a rotation R and a shift t, Fable puts it back acceptably (DockQ ≥ 0.23, the standard threshold for an acceptable pose) in 10 of 20 well-known complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes and none of 44 new ones; on those, no other model places more than two. How two chains fit, too, has to have been seen.
 
-[Figure: With no contacts, only remembered complexes are put back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Well-known and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it. Equal values are stacked; hover a dot for its count.
+[Figure: With no contacts, only remembered complexes are put back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Well-known and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it. The number above each bar is how many complexes were put back.
 
 Four contact pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it back 90% of the time. Docking becomes a geometry puzzle that needs no biology, so the scores below are not docking accuracies.
 

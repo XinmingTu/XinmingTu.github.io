@@ -317,7 +317,7 @@ What Claude learned is the geometry behind the numbers. Rotate the structure at 
 
 (The full experiments will be written up separately.)
 
-This compression has limits. It covers local geometry, where examples are plentiful. Asked for a whole chain, Fable does well only on proteins with a known relative; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. Complexes are recalled only when they are famous. The model learned rules where examples were dense and fell back on memory where they were sparse.
+This compression has limits. It generalizes for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>.
 
 ## Why compress more?
 
@@ -329,11 +329,9 @@ Such rules come from compression. When data is too large to remember case by cas
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead. I expect that to change soon, with a general model writing out the coordinates directly.
 
 {% include compressing-the-world/foundation.html %}
-
-The same goes for space. A model that has learned 3D geometry can act in it, where no robot could call a tool for every movement.
 
 ## Where more comes from
 

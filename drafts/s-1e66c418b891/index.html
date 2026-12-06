@@ -1424,8 +1424,9 @@ const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const XMAX = 0.5;
-const SETCOL = ["#9C3A1C", "#DE8D6C", "#EBD9CF"], SETLAB = ["well-known (20)", "obscure (20)", "new, after every cutoff (44)"];
-root.querySelector(".db-key").innerHTML = SETLAB.map((t, j) => `<span><i style="background:${SETCOL[j]}"></i>${t}</span>`).join("");
+const SETOP = [1, 0.5, 0.2], SETLAB = ["well-known (20)", "obscure (20)", "new, after every cutoff (44)"];
+root.querySelector(".db-key").innerHTML = SETLAB.map((t, j) => `<span><i style="background:var(--ink);opacity:${SETOP[j]}"></i>${t}</span>`).join("") +
+  `<span style="color:var(--muted)">· bar colour: the model</span>`;
 function draw() {
   svg.innerHTML = "";
   const W = Math.min(box.clientWidth, 660), L = 40, R = 8, top = 16, ph = 170, B = 30;
@@ -1441,7 +1442,7 @@ function draw() {
     const g0 = L + i * gw + (gw - ns * bw) / 2;
     r.cells.forEach(([k, m], j) => {
       const x = g0 + j * bw, y = Y(k / m), yb = Math.min(y, Y(0) - 1.5);
-      const b = el("rect", { x: x + 1.5, y: yb, width: bw - 3, height: Y(0) - yb, fill: SETCOL[j], rx: 1.5 }, svg);
+      const b = el("rect", { x: x + 1.5, y: yb, width: bw - 3, height: Y(0) - yb, fill: css(r.color), "fill-opacity": SETOP[j], stroke: css(r.color), "stroke-opacity": j ? 0.6 : 0, "stroke-width": 1, rx: 1.5 }, svg);
       el("title", {}, b).textContent = `${r.label}, ${SETLAB[j]}: ${k}/${m}`;
       el("text", { x: x + bw / 2, y: yb - 4, "text-anchor": "middle", "font-size": 10.5, fill: css("muted") }, svg).textContent = k;
     });

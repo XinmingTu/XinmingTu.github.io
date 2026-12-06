@@ -16,26 +16,28 @@
 <aside class="tldr">
 <div class="tldr-h">TL;DR</div>
 <ul>
-<li>Claude Fable 5.2 and Opus 5.5 learned the PDB format in pretraining. Given the start of a protein backbone,
-they write the next amino acid's atoms directly, more accurately than looking up similar known fragments, on
-proteins released after their training. The same coordinates in a plain table, and they fail.</li>
-<li>What they learned is geometry, not memorised files: turn the protein in space, and the answer turns with it.</li>
-<li>What they learned is local. A whole fold, or how two chains fit together, they recover only where they have seen
-it.</li>
-<li>Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a
-rotation and a shift, GPT puts a moved chain back as well as a solver.</li>
-<li>Reasoning is a different thing from a model's intrinsic understanding. Where the answer must be worked out,
-as in the geometry puzzle, thinking longer helps every model. Where the intrinsic understanding already holds the
-answer, thinking makes it worse: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5°
-with it, three times worse than looking up fragments.</li>
+<li><b>Two models learned PDB.</b> Given the start of a protein backbone as a PDB file, Claude Fable 5.2 and Opus
+5.5 write the next residue more accurately than copying similar known fragments, even on proteins released after
+their training. Written as a plain table, the same coordinates defeat them: what they learned is the file format.</li>
+<li><b>What they learned is geometry.</b> Turn the protein in space, and the answer turns with it; the original
+file, which a model could have memorised, does no better. A symmetry that structure models build in by hand, these
+models picked up from data.</li>
+<li><b>What they learned is local.</b> One residue follows from the last, but a whole fold, or how two chains fit,
+they get right only where a relative was public before their training. Global structure is not learned yet.</li>
+<li><b>Other models can work out 3D geometry, but cannot write PDB.</b> Given four contact pairs and an answer
+they can write, a 3D scene or a single rigid move, GPT-6.2 puts a moved chain back about as well as a solver. The
+geometry was there; the format was in the way.</li>
+<li><b>Thinking is not the same as intrinsic understanding.</b> Where the answer must be worked out, thinking
+helps. Where the model learned it, thinking gets in the way: on the cases Fable chooses to think about, its
+next-residue error rises from 3.9° to 23.0°. What a model learned and how it reasons do not yet work together.</li>
 </ul>
 </aside>
 
 
 <p>In <a href="https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">an earlier post</a> we found that
-the latest Claude models learned protein sequences in pretraining. Here we go one step to the right, from the chain to
-the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three
-coordinates each. We asked frontier models to read and write them, with no tools.</p>
+the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line
+below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as
+text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.</p>
 
 <figure class="fig spectrum">
   <div class="spectrum-wrap">
@@ -171,10 +173,11 @@ coordinates each. We asked frontier models to read and write them, with no tools
 
 <h2 id="learned-pdb">Two models learned PDB</h2>
 
-<p>We give a model the start of a protein backbone as a PDB file, cut after one amino acid, and ask it to write
-the next one. Every structure is turned and moved at random first, so its coordinates appear nowhere on the web.
-We score the angle that sets where the next amino acid goes. The baseline copies what the most similar short
-stretches of known proteins do next.</p>
+<p>We give a model the start of a protein backbone as a PDB file and ask it to write the next residue, the next
+amino acid in the chain. The file stops after residue <i>k</i>'s C atom, before its O, which would give the answer
+away. Every structure is turned and moved at random first, so its coordinates appear nowhere on the web. We score
+one backbone angle, ψ (psi), which sets where the next residue goes. The fragment baseline copies what the most
+similar short stretches of known proteins do next.</p>
 
 <figure class="fig task_next" id="task_next">
 <style>
@@ -460,9 +463,9 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 </figure>
 
 
-<p>Two models beat the baseline. Claude Fable 5.2 gets the angle to 3.8° and Opus 5.5 to 5.7°, against 9.3°; on
-proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer directly, with no
-reasoning first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.</p>
+<p>Two models beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°,
+against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer
+without thinking first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.</p>
 
 <figure class="fig" id="psi_pdb">
 <style>
@@ -539,10 +542,10 @@ draw(); new ResizeObserver(draw).observe(box);
 </figure>
 
 
-<p>Write the same coordinates as a plain table, one row per amino acid, and the result reverses: Fable falls to
-12.2° and Opus 5.5 fails outright, even with every atom included. mmCIF, the PDB's other format, works almost as
-well as PDB. A model that understood coordinates in general would not care how they are laid out. These two care:
-they learned these files, most likely from the PDB in their training data.</p>
+<p>Write the same coordinates as a plain table, one row per residue, and both fall behind the baseline: Fable to
+12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works
+almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far
+better on the PDB's own files, which points to having learned them, most likely in pretraining.</p>
 
 <figure class="fig" id="formats_small">
 <style>
@@ -607,11 +610,11 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 
 <h2 id="geometry">What they learned is geometry</h2>
 
-<p>Every structure above was turned. Would the original file do better? It is on the web, written in whatever
-frame its authors chose, and a model could have memorised it. It does not: given the same proteins as filed, Fable's
-error is 3.8° either way. The two files below share no coordinates, and Fable writes the same next residue in both,
-turned with the protein. In the language of structure models, its answers are SE(3)-equivariant: rotate and shift
-the input, and the output rotates and shifts with it. Many structure models build this symmetry into their
+<p>Every structure above was turned. Would the original file, which is on the web and could have been memorised,
+do better? No: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6°
+turned. The two files below share no coordinates, and Fable places the next residue correctly in both, turned with
+the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: turn and move
+the input, and the output turns and moves with it. Many structure models build this symmetry into their
 architecture; Fable picked it up from data.</p>
 
 <figure class="fig rotation" id="rotation-fig">
@@ -707,9 +710,9 @@ window.__mol.then(() => {
 
 
 <details class="appendix"><summary>Checking every protein</summary>
-<p>We sent each of 71 proteins eight times as filed and eight times turned at random, and mapped every answer
-back. Turning the input changes Fable's answer no more than asking again does (by 0.3°, 95% interval −0.2 to
-0.7).</p>
+<p>We sent each of 71 proteins eight times as filed and eight times turned at random, and turned each answer back
+into the original frame. Turning spreads Fable's answers no more than rewriting the file's serial numbers and
+B-factors does: the spread grows by 0.3° (95% interval −0.2° to +0.7°) against 0.6° for the rewrite.</p>
 <figure class="fig" id="equiv_strip">
 <style>
 #equiv_strip .es-top { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 4px; }
@@ -779,9 +782,9 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 
 <h2 id="local">What they learned is local</h2>
 
-<p>The next amino acid is a local question, and local geometry is everywhere in the PDB: every protein has
-helices, strands and turns. A whole fold is not. We gave models the first 20 amino acids and the full sequence of
-a protein released after their training, and asked for the rest of the chain.</p>
+<p>The next residue is a local question, and local geometry is everywhere in the PDB: every protein has helices,
+strands and turns. A protein's overall 3D shape, its fold, is not. We gave models the first 20 residues and the full
+sequence of a protein released after their training, and asked for the rest of the chain.</p>
 
 <figure class="fig task_chain" id="task_chain">
 <style>
@@ -1067,10 +1070,12 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 </figure>
 
 
-<p>Fable can continue a whole chain only where it has seen a relative. Where an earlier structure of a relative
-exists, it does about as well as copying it (lDDT 0.61 against 0.63). Where none exists, as for 9TVB above, it falls
-to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87): the chain starts right and drifts. What the
-models learned holds from one amino acid to the next; a whole fold they have to have seen.</p>
+<p>Fable continues a whole chain well only where a related protein's structure was public before its training.
+There it does about as well as copying the relative (lDDT, a 0-to-1 score of how well local distances match the
+truth: 0.61 against 0.63, 13 proteins). Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer
+to a single ideal helix (0.23) than to the structure predictor ESMFold (0.87). Small errors per residue add up over
+fifty residues, but the ideal helix shows how far that drift goes without any knowledge of the fold. Opus 5.5 is
+lower throughout. A whole fold, these models have to have seen.</p>
 
 <figure class="fig" id="chain">
 <style>
@@ -1197,7 +1202,7 @@ root.querySelector("figcaption").innerHTML =
   `Each model gets the first ${VS[0].given} residues and the sequence of a protein released after its cutoff, and writes the rest; ` +
   `dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. ` +
   `Below, in each group the protein whose Fable lDDT is nearest the group median (${VS.map(v => v.pdb).join(", ")}), ` +
-  `superposed on the residues that are scored; 3Dmol draws helices and strands from each chain's own backbone.`;
+  `superposed on the residues that are scored`;
 
 // ---- 3D views ----------------------------------------------------------------------------
 root.querySelector(".chain-given").textContent = `first ${VS[0].given} residues, given`;
@@ -1248,12 +1253,12 @@ window.__mol.then(() => {
 </figure>
 
 
-<h2 id="other-models">Other models understand 3D geometry</h2>
+<h2 id="other-models">Other models can work out 3D geometry</h2>
 
-<p>Every model but these two fails at PDB. Do the others lack 3D geometry, or only the format? To ask, we need a
-task that tests geometry. We use docking: we take a dimer, move one chain away from the other and turn it, and ask
-the model to put it back, given up to four pairs of residues that touch in the complex. Below, 9TVB again, now as a
-dimer.</p>
+<p>No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
+two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer),
+move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues
+whose C-alphas are within 8 Å in the complex. Below, 9TVB again, now as a dimer.</p>
 
 <figure class="fig task_dock" id="task_dock">
 <style>
@@ -1389,25 +1394,26 @@ fit(); addEventListener("resize", fit);
 </figure>
 
 
-<p>With no clue, putting the chain back is a question of memory, not geometry. Asked for just the rotation and
-shift, Fable puts it back in 10 of 20 famous complexes, and says why: "This looks like a haemoglobin α chain (A) and
-β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure complexes it places none, and on 44 released
-after its training none either; no other model places more than two. Like a whole fold, how two chains fit has to
-have been seen.</p>
+<p>With no contacts, putting the chain back is a question of memory, not geometry. Asked for the rigid move,
+a rotation <i>R</i> and a shift <i>t</i>, Fable puts it back acceptably (DockQ ≥ 0.23, the standard threshold for an acceptable pose) in 10 of 20
+well-known complexes, and says why: "This
+looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of
+20 obscure complexes and none of 44 new ones; on those, no other model places more than two. How two chains fit,
+too, has to have been seen.</p>
 
 <figure class="fig" id="dock_blind">
 <style>
 #dock_blind .db-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
 #dock_blind svg { display:block; width:100%; font-family:var(--sans); }
 </style>
-<div class="db-head">No clue at all: chain B moved away and turned, put it back</div>
+<div class="db-head">With no contacts, only remembered complexes are put back</div>
 <div class="db-chart"><svg></svg></div>
 <figcaption>Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid
-move (<i>R</i>, <i>t</i>). Famous and obscure: 20 complexes each, from before every model's cutoff. New: 44 released
+move (<i>R</i>, <i>t</i>). Well-known and obscure: 20 complexes each, from before every model's cutoff. New: 44 released
 after it.</figcaption>
 <script>
 (() => {
-const D = {"sets":["Famous","Obscure","New, after every cutoff"],"rows":[{"label":"Fable 5.2","color":"fable","cells":[[10,20],[0,20],[0,44]]},{"label":"GPT-6.2 Astra","color":"astra","cells":[[5,20],[2,20],[1,44]]},{"label":"GPT-6.2 Sol","color":"gpt","cells":[[1,20],[2,20],[1,44]]},{"label":"Muse Spark 1.3","color":"muse","cells":[[1,20],[1,20],[0,44]]},{"label":"Opus 5.5","color":"opus55","cells":[[1,20],[1,20],[0,44]]}]};
+const D = {"sets":["Well-known","Obscure","New, after every cutoff"],"rows":[{"label":"Fable 5.2","color":"fable","cells":[[10,20],[0,20],[0,44]]},{"label":"GPT-6.2 Astra","color":"astra","cells":[[5,20],[2,20],[1,44]]},{"label":"GPT-6.2 Sol","color":"gpt","cells":[[1,20],[2,20],[1,44]]},{"label":"Muse Spark 1.3","color":"muse","cells":[[1,20],[1,20],[0,44]]},{"label":"Opus 5.5","color":"opus55","cells":[[1,20],[1,20],[0,44]]}]};
 const root = document.getElementById("dock_blind"), box = root.querySelector(".db-chart"), svg = box.querySelector("svg");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -1439,15 +1445,15 @@ draw(); new ResizeObserver(draw).observe(box);
 </figure>
 
 
-<p>Four pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it
-back 90% of the time. With them, docking becomes a geometry puzzle that needs no biology. It is not docking in the
-biological sense, and the scores below are not docking accuracies.</p>
+<p>Four contact pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs
+puts it back 90% of the time. Docking becomes a geometry puzzle that needs no biology, so the scores below are not
+docking accuracies.</p>
 
 <p>Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains.
-GPT-6.2 Sol places 30%: in most of the rest it writes no chain at all, only a few residues, or a formula. So we
-wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from the
-whole to its parts, chains, then helices and strands, then atoms, each placed in the frame of the one above.
-Putting the chain back is then setting the pose of one object.</p>
+GPT-6.2 Sol places 30%: in most of the rest it writes a few residues, a formula, or nothing. So we wrote structures
+the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains,
+then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then
+setting the pose of one object.</p>
 
 <figure class="fig format" id="format">
 <style>
@@ -1628,8 +1634,9 @@ root.querySelector("figcaption").innerHTML = `A real dimer (${D.pdb_id}) in both
 </figure>
 
 
-<p>With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked directly for the
-move, a rotation and a shift, Sol places 84% and Astra 93%, as well as the solver.</p>
+<p>With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked for the rigid move
+(<i>R</i>, <i>t</i>) instead, Sol places 84% and Astra 93%, close to the solver. Muse Spark 1.3 also does better
+with the rigid move (77%) than in PDB (55%).</p>
 
 <figure class="fig docking" id="docking-fig">
 <style>
@@ -1752,19 +1759,20 @@ fig.querySelector(".docking-body").innerHTML = h;
 </figure>
 
 
-<p>GPT does not know PDB the way Claude does, but it can work out 3D geometry, when the answer is something it can
-write. The geometry was there; PDB was in the way.</p>
+<p>GPT does not know PDB the way Claude does, but it can work out 3D geometry when the answer is something it can
+write. The geometry was there; PDB was in the way. Here the models do reason: even at the lowest setting, docking
+replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
 
 <h2 id="thinking">Thinking gets in the way of what was learned</h2>
 
 <p>A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it
-learned in pretraining. Or it can think first: produce a stretch of tokens before the answer and build on them.
-Everything so far was written directly. Here we let the models think.</p>
+learned in training. Or it can think first: produce a stretch of tokens before the answer and build on them. The
+next-residue answers so far were written directly. Here we let the models think.</p>
 
-<p>Let Fable think, and the same question gets a worse answer. At medium effort it decides for itself whether to
-think, and it thinks on about half the cases. Those cases were not harder: without thinking, at low effort, it got
-them right to 3.9°. Thinking about them, it misses by 23.0°. On the cases where it did not think, nothing changes.
-At high effort it thinks every time, and 112 of the 123 cases get worse.</p>
+<p>Let Fable think, and the same question gets a worse answer. At medium reasoning effort, an API setting, it
+decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without
+thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not
+think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.</p>
 
 <figure class="fig" id="think_scatter">
 <style>
@@ -1831,37 +1839,39 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 </figure>
 
 
-<p>It depends on what the model knows. Opus 5.5, which also learned PDB, gets worse with thought too, from 5.9° to
-13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline.
-On the geometry puzzle, which has to be worked out, every model gets better with thought (all three, by effort, in
-the appendix).</p>
+<p>The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more
+effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which has to be worked
+out, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9°
+to 13.4°, though its replies barely lengthen, so for Opus the setting, not visible thinking, changes the answer
+(all three models, by effort, in the appendix).</p>
 
 <p>Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not,
-thinking is all a model has, and it takes it about as far as looking up similar fragments. Why Fable, thinking
-hard, ends up far worse than the baseline, we do not know.</p>
+thinking helps, but only up to what copying fragments gives. We do not know why Fable, thinking hard, ends up far
+worse than the baseline.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as
-memorised text, on proteins they have never seen. Other models understand 3D geometry too, once the format lets them
-write it down.</p>
+<p>Pretraining has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is
+geometry: it holds on proteins released after their training and turns with the protein, a symmetry no one built in.</p>
 
-<p>What the models learned is still local. A whole fold, or how two chains fit, they get right only where they have
-seen it; folding a new protein from its sequence does not yet generalise. We believe it will. Local geometry is
-what compression picks up first, and the global rules are in the same data, and in the measurements behind it,
-further to the right. We argue why in
-<a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>. Thinking, too, gets
-in the way of what a model learned today; we expect that to pass, as models learn to think with their intrinsic
-understanding rather than around it.</p>
+<p>What they learned is still local. A whole fold, or how two chains fit, they get right only where they have seen
+it; folding a new protein does not yet generalise. We believe it will. Local geometry is what compression picks up
+first, and the global rules are in the same data, and in the measurements behind it, further along the line. We
+argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>
 
+<p>Other models can work out 3D geometry, but what they show depends on what they can write. How we write
+structures for models, as flat files or as scenes, decides how much of their geometry we see.</p>
+
+<p>And what a model learned and how it reasons do not yet work together: thinking helps it work out what it does
+not know, and gets in the way of what it does. We expect that to pass, as models learn to think with their
+intrinsic understanding rather than around it.</p>
 
 <hr>
 
 <h2 id="appendix">Appendix</h2>
 
 <details class="appendix" open><summary>Limitations</summary>
-<p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each
-prompt got one reply. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
+<p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
 reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
 come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than
 real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Groups of
@@ -2763,10 +2773,10 @@ root.querySelector("figcaption").innerHTML =
 </script>
 </figure>
 
-<p>Remembered complexes go another way. With no clue, Fable places half of 20 famous complexes. Given one contact
-pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it knows, or
-allowed to think longer, it recovers and does better than with no clue. Twenty complexes per point; read it as a
-case study.</p>
+<p>Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given
+one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it
+knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20).
+Twenty complexes per point; read it as a case study.</p>
 <figure class="fig" id="effort_onecontact">
 <style>
 #effort_onecontact .effort_onecontact-chart { position: relative; max-width: 620px; }
@@ -3303,7 +3313,7 @@ every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new p
 <div class="app_continue-top"><div class="app_continue-scope"></div></div>
 <div class="app_continue-chart"><svg></svg><div class="app_continue-tip"></div></div>
 <figcaption>
-Given the first 20 residues of a backbone, rotated at random, and asked for the next 30: how many residues in a row from the cut keep their
+Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their
 C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval.
 * GPT-6.2 Sol declined the plain prompt (<span class="app_continue-gpt"></span>); its row uses a prompt asking for a best guess.
 </figcaption>
@@ -3369,7 +3379,7 @@ function draw() {
       el("text", { class: P_ + "-halo", x: p.x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
       const hit = el("rect", { x: p.x0 - 4, y: yy - rowH / 2, width: p.x(VM) - p.x0 + 30, height: rowH, fill: "transparent" });
       const show = () => {
-        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, rotated<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
+        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, turned<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
           `median ${med}; ${NSC[scope][2]} ${scope === "all" ? "" : NSC[scope][1] + " "}proteins`;
         tip.style.opacity = 1; const tw = tip.offsetWidth;
         tip.style.left = Math.min(Math.max(0, p.x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
@@ -3646,7 +3656,7 @@ Claude models.</p>
 <div class="app_conformers-top"><div class="app_conformers-key"></div><div class="app_conformers-count"></div></div>
 <div class="app_conformers-chart"><svg></svg><div class="app_conformers-tip"></div></div>
 <figcaption>
-Two conformers of one protein, each written as a PDB file and rotated on its own (<span class="app_conformers-pairs"></span> pairs). Questions
+Two conformers of one protein, each written as a PDB file and turned on its own (<span class="app_conformers-pairs"></span> pairs). Questions
 of the form “is residue B or C closer to A?”, where the answer differs between the two conformers. Dot: share answered right, told to answer
 at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance
 (median, reasoning included; the answers alone take about 185).

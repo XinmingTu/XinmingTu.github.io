@@ -5,7 +5,7 @@ Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB f
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
 What they learned is local. They cannot yet fold a protein they have not seen (we believe models will learn this; why, in Compressing the World).
 Other models work out 3D geometry too, but cannot write PDB. GPT-6.2 Astra puts a moved chain back in 45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.
-Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
+Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
@@ -77,7 +77,7 @@ When Fable thinks, it often answers worse. At medium reasoning effort, an API se
 
 [Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). At medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. At high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
 
-The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which has to be worked out, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9° to 13.4°, though its replies barely lengthen, so for Opus the setting, not visible thinking, changes the answer (all three models, by effort, in the appendix).
+The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which no model knows in advance, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9° to 13.4°, though its replies barely lengthen, so for Opus the setting, not visible thinking, changes the answer (all three models, by effort, in the appendix).
 
 Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not, thinking helps, but only up to what copying fragments gives.
 
@@ -89,7 +89,7 @@ What they learned is still local. They cannot yet fold a new protein, let alone 
 
 Other models work out 3D geometry too, but how much of it we see depends on what we ask them to write: a PDB file hides most of GPT's geometry; the rigid move shows it.
 
-Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it does not know, and gets in the way of what it does. We believe future models will combine the two, thinking on top of their intrinsic understanding, and that a general model that does so will understand structure better than any specialised predictor.
+Today, what a model learned and how it thinks do not yet work together: thinking helps it work out what it does not know, and gets in the way of what it does. We believe future models will combine the two, thinking on top of their intrinsic understanding, and that a general model that does so will understand structure better than any specialised predictor.
 
 Data and code
 

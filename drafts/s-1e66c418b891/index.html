@@ -24,8 +24,8 @@ rotates and shifts with them.</li>
 learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
 <li><b>Other models work out 3D geometry too, but cannot write PDB.</b> GPT-6.2 Astra puts a moved chain back in
 45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.</li>
-<li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
-model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future
+<li><b>Thinking is not intrinsic understanding.</b> It helps a model with what it does not know, and gets in the way
+of what it does: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future
 models will combine the two and do better than either).</li>
 </ul>
 </aside>
@@ -1837,8 +1837,8 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 
 
 <p>The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more
-effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which has to be worked
-out, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9°
+effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which no model knows in
+advance, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9°
 to 13.4°, though its replies barely lengthen, so for Opus the setting, not visible thinking, changes the answer
 (all three models, by effort, in the appendix).</p>
 
@@ -1860,7 +1860,7 @@ argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">
 <p>Other models work out 3D geometry too, but how much of it we see depends on what we ask them to write: a PDB
 file hides most of GPT's geometry; the rigid move shows it.</p>
 
-<p>Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it
+<p>Today, what a model learned and how it thinks do not yet work together: thinking helps it work out what it
 does not know, and gets in the way of what it does. We believe future models will combine the two, thinking on
 top of their intrinsic understanding, and that a general model that does so will understand structure better than
 any specialised predictor.</p>

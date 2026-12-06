@@ -1419,6 +1419,7 @@ const root = document.getElementById("dock_blind"), box = root.querySelector(".d
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 0.5;
 function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560, L = narrow ? 104 : 124, gap = narrow ? 14 : 26, top = 26, rh = 26;
@@ -1427,11 +1428,11 @@ function draw() {
   D.rows.forEach((r, i) => el("text", { x: L - 10, y: top + i * rh + rh / 2 + 4, "text-anchor": "end", "font-size": 13,
     fill: css("ink"), "font-weight": i === 0 ? 600 : 400 }, svg).textContent = r.label);
   D.sets.forEach((s, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + v * (pw - 40);
+    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, XMAX) / XMAX * (pw - 44);
     el("text", { x: x0, y: 12, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = narrow ? s.split(",")[0] : s;
-    [0, 0.5, 1].forEach(t => {
+    [0, 0.25, 0.5].forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 4, y2: H - 22, stroke: css("line") }, svg);
-      el("text", { x: X(t), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t * 100 + "%";
+      el("text", { x: X(t), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = Math.round(t * 100) + "%";
     });
     D.rows.forEach((r, i) => {
       const [k, n] = r.cells[j], y = top + i * rh + 6;

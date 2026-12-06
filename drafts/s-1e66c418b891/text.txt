@@ -1,0 +1,200 @@
+What frontier models know about protein structure
+Xinming Tu and Xi Fu · December 2026
+TL;DR
+Claude Fable 5.2 and Opus 5.5 learned the PDB format in pretraining. Given the start of a protein backbone, they write the next amino acid's atoms directly, more accurately than looking up similar known fragments, on proteins released after their training. The same coordinates in a plain table, and they fail.
+What they learned is geometry, not memorised files: turn the protein in space, and the answer turns with it.
+The knowledge is local. A whole fold, or how two chains fit together, they recover only where they have seen it.
+Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a rotation and a shift, GPT puts a moved chain back as well as a solver.
+Thinking longer makes the Claude models worse at writing the next residue, and every model better at the geometry puzzle: reasoning helps where the answer must be worked out, not where it is already known.
+
+In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further, from the chain to the atoms. The Protein Data Bank holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
+
+A model can answer in two ways. It can write the answer directly, so whatever it knows works inside the network; or it can reason first, writing its understanding out in words. We test both, and they behave differently.
+
+Two models learned PDB
+
+We give a model the start of a protein backbone as a PDB file, cut after one amino acid, and ask it to write the next one. Every structure is turned and moved at random first, so its coordinates appear nowhere on the web. We score the angle that sets where the next amino acid goes. The baseline copies what the most similar short stretches of known proteins do next.
+
+[Figure] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, turned at random; one of three random cuts.
+
+[Figure: Every structure turned and moved at random · Error in the next residue's ψ angle, lower is better] Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. The dashed line copies the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
+
+Claude Fable 5.2 gets the angle to 3.8° and Opus 5.5 to 5.7°, against 9.3° for the baseline. On proteins released after their training the gap is wider: 4.4° and 5.9° against 12.1°. They write the answer directly, with no reasoning first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.
+
+Write the same coordinates as a plain table, one row per amino acid, and the result reverses: Fable falls to 12.2° and Opus 5.5 fails outright, even with every atom included. mmCIF, the PDB's other format, works almost as well as PDB. A model that understood coordinates in general would not care how they are laid out. These two care: they learned these files, most likely from the PDB in their training data.
+
+What they learned is geometry
+
+Every structure above was turned. Would the original file do better? It is on the web, written in whatever frame its authors chose, and a model could have memorised it. We gave the same proteins as filed. No model does clearly better: Fable's error is 3.8° both ways.
+
+[Figure: Same proteins, same PDB format · Error in the next residue's ψ angle, lower is better] The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better. Arrows: beyond 30°, value given.
+
+Turned, every coordinate changes into numbers no model has seen, and Fable writes the same next residue, turned with the protein. Many structure models build this symmetry into their architecture; Fable picked it up from data.
+
+[Figure: As filed · error 3.7°] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The two files share no coordinates; Fable puts residue 116 in the right place in both. Error: the psi angle that places the next residue; over 71 proteins the median is 3.8° either way. Drag either structure to turn it.
+
+Checking every protein
+
+We sent each of 71 proteins eight times as filed and eight times turned at random, and mapped every answer back. Turning the input changes Fable's answer no more than asking again does (by 0.3°, 95% interval −0.2 to 0.7).
+
+[Figure: Turning the protein changes the answers no more than asking again] Fable 5.2: each dot is one of 71 proteins, sent 8 times as filed and 8 times turned at random (the turned answers turned back); its position is how far apart those 8 answers are. Black bars: medians. Per protein, turning changes this by +0.3° (95% interval −0.2 to +0.7); as a control, rewriting only the file's serial numbers and B-factors changes it by +0.6° (+0.1 to +0.9). Arrows: beyond 15°.
+
+The knowledge is local
+
+The next amino acid is a local question, and local geometry is everywhere in the PDB: every protein has helices, strands and turns. A whole fold is not. We gave models the first 20 amino acids and the full sequence of a protein released after their training, and asked for the rest of the chain.
+
+[Figure] PDB 9TVB (72 amino acids), new, with no known relative: backbone cartoons, in the frame the model saw.
+
+[Figure: a known relative exists · · ESMFold 0.84] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored; 3Dmol draws helices and strands from each chain's own backbone.
+
+Where an earlier structure of a relative exists, Fable does about as well as copying it (lDDT 0.61 against 0.63). Where none exists, it falls to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87). The chain starts right and drifts.
+
+Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to put it back, with no clue at all. So that writing a long PDB file does not get in the way, the model only gives the rotation and shift that puts chain B back.
+
+[Figure] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
+
+On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it places none, and on 44 released after its training none either; no other model places more than two. What the models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have to have seen.
+
+[Figure: No clue at all: chain B moved away and turned, put it back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Famous and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it.
+
+Other models understand 3D geometry
+
+Every model but these two fails at PDB. Do the others lack 3D geometry, or only the format? To separate the two, we take the same docking task, where with no clue almost nothing was placed, and turn it into a geometry puzzle that needs no biology: we tell the model four pairs of residues that touch in the complex. Four pairs fix where the moved chain must go; a solver that sees only the pairs puts it back 90% of the time. This is not docking in the biological sense, and the scores below are not docking accuracies.
+
+Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains. GPT-6.2 Sol places 30%: in most of the rest it writes no chain at all, only a few residues, or a formula. So we wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from the whole to its parts, chains, then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then setting the pose of one object. With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked directly for the move, a rotation and a shift, Sol places 84% and Astra 93%.
+
+GPT does not know PDB the way Claude does, but it can work out 3D geometry, when the answer is something it can write. The geometry was there; PDB was in the way.
+
+[Figure] A real dimer (9TVB) in both formats; hover to read a part. PDB lists atoms one by one, each with absolute x y z. The scene, inspired by Xi Fu’s MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent’s.
+
+[Figure] Share of 44 dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs (DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss. Dashed: a solver that only satisfies the contacts.
+
+Thinking gets in the way of what was learned
+
+We asked for the next residue again at higher reasoning effort. The models that learned PDB get worse the longer they think: Fable from 4.4° to 37.5°, Opus 5.5 from 5.9° to 13.4°. Reasoning and what they learned pull against each other. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline. The geometry puzzle, which has to be worked out, is the control: there every model gets better with more thought.
+
+Where the knowledge is in the network, writing it out in words gets in the way; where it is not, words are all a model has, and they take it about as far as looking up similar fragments. Why Fable, thinking hard, ends up far worse than the baseline, we do not know.
+
+[Figure] The same three models at low, medium and high reasoning effort. Left, next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
+
+At medium effort Fable decides for itself whether to think, and it thinks on about half the cases. Those cases were not harder: without thinking, at low effort, it got them right to 3.9°. Thinking about them, it misses by 23.0°. On the cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
+
+[Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). Left, medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. Right, high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
+
+Memory of whole complexes behaves the same way. With no clue, Fable recognises famous complexes and places half of them. Give it one contact pair and it does worse: it reasons about the pair and guesses the rest. Reminded to use what it knows, or allowed to think longer, it does better again. These are 20 complexes per point; read it as a case study.
+
+[Figure] Fable 5.2 docks chain B back onto chain A for 20 famous complexes, answering with the rigid move (R, t). With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.
+
+Conclusion
+
+Pretraining has reached atomic coordinates. Two Claude models read and write PDB files as geometry, not as memorised text, on proteins they have never seen. What they learned is local: one amino acid follows from the last, but a whole fold, or a complex, still has to have been seen. Other models understand 3D geometry too, once the format lets them write it down. And what the network knows works best unspoken: reasoning helps a model work out what it does not know, and gets in the way of what it does. The step beyond atomic coordinates is the experiment itself: the density maps and measurements the coordinates are fitted to. We write about what that means in Compressing the World. Every prompt, reply and score is public; if you want to know more than we wrote here, ask your agent to look.
+
+Appendix
+Limitations
+
+The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Groups of 20 to 90 structures leave differences of a few degrees or about ten points within noise.
+
+Models and settings
+
+Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark 1.3; Kimi K3.1 Pro. Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one reply per prompt, no tools. New proteins were released after 2026-08-01, after every model's training cutoff.
+
+Scoring
+
+Next residue: error of the psi angle at residue k, which places residue k+1, median over prompts with a 95% bootstrap interval over proteins; an unreadable reply counts as 180°. Whole chain: lDDT on C-alpha.
+
+Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two solvers use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
+
+Next residue in three formats, all models
+
+Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.
+
+[Figure] Psi error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
+
+Fable 5.2 and Opus 5.5 on the 71 proteins also sent as a table with O atoms, so that the table holds exactly the atoms of the PDB file.
+
+[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure turned at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
+
+Turning the protein, every number
+
+One protein's 8 answers in each condition, and every summary with its interval, for both models.
+
+[Figure] Each of 71 proteins was sent 8 times as filed and 8 times turned at random; the model wrote the next residue, and we compare its angle ψ (turned answers turned back). Turning the protein changes the answer no more than asking again.
+
+The docking task in detail
+
+We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20 famous and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the given pairs without clashes; the other also assumes two-fold symmetry.
+
+Docking by set, contacts and reasoning effort
+
+All docking results with the answer given as R, t, for the famous, obscure and new sets, at low and high effort, against both solvers.
+
+[Figure] Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a translation t) that puts B back. Acceptable: DockQ ≥ 0.23. Famous and obscure complexes are older; the 44 new dimers were released after every model's cutoff (n = 20, 20, 44; in famous and obscure one complex is 5 points). Grey marks: a solver that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.
+
+Reasoning effort and a hint
+
+Docking at low, medium and high effort, answering with R and t, and one condition at low effort with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue task go the other way.
+
+For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet already raises the error, so the setting changes how they answer, not only how long they think.
+
+Docking with chain B rewritten in PDB
+
+The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 famous complexes this way; with contacts, the GPT models lag because many replies contain no chain B.
+
+[Figure] Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.
+
+[Figure] 44 dimers released after the cutoff; chain B is given in PDB, moved off chain A, and the model writes it back in PDB; acceptable: DockQ ≥ 0.23. Grey: a solver that uses only the given contacts (not run at 0 contacts, drawn as 0).
+
+Every answer form
+
+With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for Fable every form works. USD and Blender are scene formats in the syntax of those programs.
+
+[Figure] Share of placements acceptable (DockQ ≥ 0.23) on 44 dimers released after the cutoff, with four contacts given, by what the model is asked to write. The scene holds C-alpha only (CA) or the full backbone (bb), the same atoms as PDB. A reply with no readable placement counts as a failure. GPT-6.2 Astra has no full-backbone scene run (—).
+
+Replies we could not read
+
+We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA.
+
+[Figure] Share of the 176 placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). No unread reply was cut off at the output limit. GPT-6.2 Astra has no full-backbone scene run (—).
+
+Docking with side chains
+
+The rigid-move version again with every heavy atom, side chains included, on the 44 new dimers. It doubles the input (about 100,000 tokens per prompt) and changes almost nothing.
+
+[Figure] Share of placements acceptable (DockQ ≥ 0.23) on 44 dimers released after the cutoff, when the model is given full-atom chains (with side chains) or backbone only, and answers with the rigid move R, t. GPT-6.2 Astra has no side-chain run.
+
+Continuing for 30 amino acids
+
+Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).
+
+[Figure] Given the first 20 residues of a backbone, rotated at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
+
+Open-weight models, with and without an instruction
+
+Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best, Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.3°. GLM 5.3, a thinking-only model, often ran out of output with the instruction and was stopped.
+
+[Figure] Psi error of the next residue for six open-weight models, given the file simply cut (plain text continuation, as in pretraining; first 71 proteins) or with the instruction every other model gets (all 90 proteins). Dot: median over three cuts per protein; line: 95% interval; arrow: off the scale. Grey band: copying the psi after the most similar known fragments, 9.3° on all 90 proteins (9.4° on the first 71). GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.
+
+Backbone angles instead of coordinates
+
+Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and GPT-6.2 Astra about 6°, most others 7 to 9°.
+
+[Figure] Psi error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row, starting with psi). Predicting the next angle from the previous ones needs no geometry. Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments.
+
+Questions about two conformers
+
+Shown two conformers of one protein and asked what changed (which loop moved, which domain turned), most models answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best, Fable answers 83% of questions correctly and Opus 5.5 69%. Unlike the next residue, this is not special to the Claude models.
+
+[Figure] Two conformers of one protein, each written as a PDB file and rotated on its own (60 pairs). Questions of the form “is residue B or C closer to A?”, where the answer differs between the two conformers. Dot: share answered right, told to answer at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance (median, reasoning included; the answers alone take about 185).
+
+Data and code
+
+Every prompt, reply, score and the code are in moleculeSVG/results/llm_structure_probe.
+
+Citation
+@misc{tu2026structure,
+  title  = {What frontier models know about protein structure},
+  author = {Tu, Xinming and Fu, Xi},
+  year   = {2026},
+  month  = {dec},
+  url    = {https://research.phylo.bio/posts/protein-structure/}
+}

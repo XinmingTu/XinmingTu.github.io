@@ -284,7 +284,7 @@ We call them language models because they started on language. But a model can l
     <ul>
       <li>Claude Fable 5.2 and Opus 5.5 learned the PDB format: they continue a protein's PDB file better than copying the most similar known fragments, even on proteins newer than their training. Given the same coordinates as a plain table, they fail.</li>
       <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it. They get a whole fold, or how two chains fit, right only if they have seen it. We expect models to learn these too, and argue why below.</li>
-      <li>Other models can work out 3D geometry but cannot write PDB files. Given the structure as a 3D scene, a format it can write, GPT-6.2 puts a moved chain back nearly as often as a geometry solver.</li>
+      <li>Other models can work out 3D geometry but write PDB files poorly. Given the structure as a 3D scene, GPT-6.2 Astra puts a moved chain back about as often as a geometry solver.</li>
       <li>Thinking gets in the way of what was learned: made to think on 123 cases from new proteins, Fable's median error rises from 4.4° to 37.5°. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
@@ -307,20 +307,20 @@ Pretraining compresses whatever data it is given. On the left, it learns compres
 
 Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 Astra has begun to act in the physical world: in an early benchmark it drove a pair of robot arms through desk tasks, finishing 7 of 100 where a dedicated robot model finished none<d-cite key="decoder2026gpt6"></d-cite>.
+Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. Given a protein complex written as a 3D scene, one chain moved away and a few contacts as clues, GPT-6.2 Astra puts the chain back in 89% of cases, about as often as a geometry solver (90%). GPT-6 Astra has begun to act in the physical world: in an early benchmark it drove a pair of robot arms through desk tasks, finishing 7 of 100 where a dedicated robot model finished none<d-cite key="decoder2026gpt6"></d-cite>.
 
-Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files from their training data. Given a protein backbone up to some residue, they place the next residue to within a few degrees (3.8° for Fable, 5.7° for Opus 5.5) without thinking, and they still do on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment. GPT-6.2 cannot write a PDB file, but give it a protein complex written as a 3D scene, one chain moved away and a few contacts as clues, and it puts the chain back nearly as often as a geometry solver.
+Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files, most likely in pretraining. Given a protein backbone up to some residue, they place the next residue without thinking, to within a few degrees of the backbone angle that sets where it goes: 3.8° for Fable and 5.7° for Opus 5.5, and 4.4° and 5.9° on proteins released after their training cutoff. No other model we tested beats copying what the most similar stretches of known structures do next.
 
 {% include compressing-the-world/generations.html %}
 
 
-What Fable learned is the geometry behind the numbers. Rotate the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Fable learned is the geometry behind the numbers. Rotate the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
 (The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
 
-This compression has limits. It generalizes to new proteins only for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: made to think first on 123 cases from new proteins, Fable's median error on the next residue rises from 4.4° to 37.5°.
+This compression has limits. It generalizes to new proteins only for local geometry. Given the start of a chain and its sequence, Fable writes the rest well only when a known relative exists; without one it reaches 0.37 lDDT (a 0-to-1 score of agreement with the true structure), against 0.87 for the structure predictor ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: made to think first on 123 cases from new proteins, Fable's median error on the next residue rises from 4.4° to 37.5°.
 
 ## Why compress more?
 
@@ -332,7 +332,7 @@ Such rules come from compression. When data is too large to remember case by cas
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead, but it has no data a general model lacks. It compresses the same public structures and sequences. The rules of the whole fold are in that data; Fable has not yet compressed it hard enough to find them. We believe a general model will find them, and then write out coordinates directly, better than AlphaFold does.
+Which tools a model should keep depends on their kind. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model we tested<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead, but it has no data a general model lacks. It compresses the same public structures and sequences. The rules of the whole fold are in that data. Fable has not yet found them, and that depends on how the data is written and trained on. We believe a general model will find them, and then write out coordinates directly, better than AlphaFold does.
 
 {% include compressing-the-world/foundation.html %}
 
@@ -342,7 +342,7 @@ Nor can thinking replace compression. Using what a model has learned is also com
 
 Compressing harder can only find what is in the data.
 
-So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from a small part of it.
+So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from a small part of it. How the data is written matters as much as what it holds: the same coordinates, as a PDB file, a plain table or a 3D scene, teach a model very different amounts.
 
 {% include compressing-the-world/beyond-language.html %}
 
@@ -353,14 +353,14 @@ Data on the right of the spectrum is noisier than prose. Sequencing reads carry 
 
 </details>
 
-But existing records are finite. They grow only as fast as people measure (the PDB adds about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>), and they hold what others chose to study, for their own questions.
+But existing records are finite. They grow only as fast as people measure (the PDB adds about seventeen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>), and they hold what others chose to study, for their own questions.
 
-Beyond the records, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, asked where it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and because they come from acting, they reveal cause. Compressed with everything else, what one answer teaches about chemistry or geometry carries to other domains. A model that understands more then asks better questions.
+Beyond the records, new data has to come from the world itself. An agent acts and the world answers<d-cite key="sutton2018reinforcement"></d-cite>: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, asked where it is least sure, and because they come from acting, they reveal cause: change one residue, measure the protein, and the difference is that residue's doing. Compressed with everything else, what one answer teaches about chemistry or geometry carries to other domains. A model that understands more then asks better questions.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why not generate more data?</summary>
 
-Generated data comes in three kinds. A model's own output holds nothing it did not already know. Another model's output, such as AlphaFold's predicted structures, can pass on what that model learned, but no more. A simulator produces whatever its equations allow. All three help a model use what is already known; none can tell it something the world has not yet been asked.
+Generated data comes in three kinds. A model's own output holds nothing it did not already know. Another model's output, such as AlphaFold's predicted structures, can pass on what that model learned, but no more. A simulator produces whatever its equations allow. All three help a model work out what is already implied; none can tell it something the world has not yet been asked.
 
 </details>
 
@@ -373,4 +373,4 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 
 </details>
 
-Past the right end of the spectrum lies what nobody has recorded yet, and the only way to learn it is to ask the world.
+Past the right end of the spectrum lies what nobody has recorded yet. The only way to learn it is to ask the world, and compress the answer with everything else.

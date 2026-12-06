@@ -77,9 +77,7 @@ Let Fable think, and the same question gets a worse answer. At medium effort it 
 
 [Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). Left, medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. Right, high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
 
-It depends on what the model knows. Opus 5.5, which also learned PDB, gets worse with thought too, from 5.9° to 13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline. On the geometry puzzle, which has to be worked out, every model gets better with thought.
-
-[Figure] Next residue at low, medium and high reasoning effort: median ψ error over 123 cases on new proteins, PDB, axis flipped so that up is better. Dashed: copying the nearest known fragment. Every reply was readable at every setting.
+It depends on what the model knows. Opus 5.5, which also learned PDB, gets worse with thought too, from 5.9° to 13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline. On the geometry puzzle, which has to be worked out, every model gets better with thought (all three, by effort, in the appendix).
 
 Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not, thinking is all a model has, and it takes it about as far as looking up similar fragments. Why Fable, thinking hard, ends up far worse than the baseline, we do not know.
 

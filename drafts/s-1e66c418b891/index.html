@@ -610,8 +610,9 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 <p>Every structure above was turned. Would the original file do better? It is on the web, written in whatever
 frame its authors chose, and a model could have memorised it. It does not: given the same proteins as filed, Fable's
 error is 3.8° either way. The two files below share no coordinates, and Fable writes the same next residue in both,
-turned with the protein. Many structure models build this symmetry into their architecture; Fable picked it up from
-data.</p>
+turned with the protein. In the language of structure models, its answers are SE(3)-equivariant: rotate and shift
+the input, and the output rotates and shifts with it. Many structure models build this symmetry into their
+architecture; Fable picked it up from data.</p>
 
 <figure class="fig rotation" id="rotation-fig">
 <style>

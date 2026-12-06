@@ -30,7 +30,7 @@ figure.fig { margin: 2rem 0 2.4rem; font-family: var(--sans); font-variant-numer
 /* the contents sit 32px left of the widest figure beside them */
 @media (min-width: 1280px) { .toc { left: max(16px, calc(50% - 400px - 32px - 160px + 96px)) !important; } }
 /* with the contents beside it, the column moves right by half their width, so the two together sit centred */
-@media (min-width: 1080px) { main { position: relative; left: 96px; } }
+
 figure.fig figcaption { font-family: var(--sans); color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 0.75rem; }
 figure.fig button { font: inherit; }
 .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What frontier models know about protein structure</title>
-<link rel="stylesheet" href="base.css?v=1796578933">
+<link rel="stylesheet" href="base.css?v=1796579236">
 </head>
 <body>
 <main>
@@ -31,19 +31,6 @@ with it, three times worse than looking up fragments.</li>
 </ul>
 </aside>
 
-<nav class="toc">
-<div class="tldr-h">Contents</div>
-<ol>
-<li><a href="#learned-pdb">Two models learned PDB</a></li>
-<li><a href="#geometry">What they learned is geometry</a></li>
-<li><a href="#local">The knowledge is local</a></li>
-<li><a href="#other-models">Other models understand 3D geometry</a></li>
-<li><a href="#thinking">Thinking gets in the way of what was learned</a></li>
-<li><a href="#conclusion">Conclusion</a></li>
-<li><a href="#appendix">Appendix</a></li>
-<li><a href="#citation">Citation</a></li>
-</ol>
-</nav>
 
 <p>In <a href="https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">an earlier post</a> we found that
 the latest Claude models learned protein sequences in pretraining. Here we go one step to the right, from the chain to
@@ -3747,15 +3734,6 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
   url    = {https://research.phylo.bio/posts/protein-structure/}
 }</code></pre>
 
-<script>
-// contents sidebar: mark the section being read
-(() => {
-  const links = [...document.querySelectorAll(".toc a")], heads = links.map(a => document.querySelector(a.getAttribute("href")));
-  const mark = () => { let k = 0; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 120) k = i; });
-    links.forEach((a, i) => a.classList.toggle("on", i === k)); };
-  addEventListener("scroll", mark, { passive: true }); mark();
-})();
-</script>
 </main>
 <script>
 // the wheel scrolls the page, never zooms a 3D view (pinch, which sends ctrl+wheel, still zooms)

@@ -481,10 +481,10 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 </style>
 <div class="dc-head"><span><b>Every structure turned and moved at random</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. The dashed line copies the most similar stretches of known proteins. Faded: no better than that baseline.</figcaption>
+<figcaption>Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. The dashed line copies the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmin":2,"xmax":120,"ticks":[2,5,10,20,50,100]};
+const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("psi_pdb");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -495,16 +495,15 @@ function draw() {
   const W = box.clientWidth, narrow = W < 560;
   const cols = narrow ? D.cols.slice(0, 1) : D.cols;
   const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 40) / cols.length;
+  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const lg = v => Math.log(Math.max(v, D.xmin));
   D.rows.forEach((r, i) => {
     const y = top + i * rh + rh / 2;
     if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
     el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
   });
   cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + (lg(v) - lg(D.xmin)) / (lg(D.xmax) - lg(D.xmin)) * pw;
+    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
@@ -519,10 +518,17 @@ function draw() {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
       const fade = c.base && v[0] >= c.base[0];
-      el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: fade ? .45 : 1 }, svg);
-      const dot = el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: fade ? .45 : 1 }, svg);
-      const right = X(v[2]) + 40 < x0 + pw + (j == cols.length - 1 ? 40 : gap);
-      el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      const op = fade ? .45 : 1, off = v[0] > D.xmax;
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
+      if (off) {  // beyond the axis: an arrow at its end, the value beside it
+        const e = x0 + pw;
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
+      } else {
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
+        const right = v[2] < D.xmax * 0.8;
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      }
       const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
       hit.addEventListener("mousemove", e => {
         const b = box.getBoundingClientRect();
@@ -559,10 +565,10 @@ they learned these files, most likely from the PDB in their training data.</p>
 </style>
 <div class="dc-head"><span><b>Same turned coordinates, four layouts</b></span><span style='color:var(--fable)'>● Fable 5.2</span><span style='color:var(--opus55)'>● Opus 5.5</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Next-residue ψ error on the 71 proteins sent in all four layouts. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; Table + O adds the O atom, so it holds exactly the atoms of the PDB file. Top four rows Fable 5.2, bottom four Opus 5.5.</figcaption>
+<figcaption>Next-residue ψ error on the 71 proteins sent in all four layouts. PDB and mmCIF are the Protein Data Bank's two file formats. The table has one row per amino acid with the N, CA and C coordinates; Table + O adds the O atom, so it holds exactly the atoms of the PDB file. Top four rows Fable 5.2, bottom four Opus 5.5. Arrow: beyond 30°.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"","base":[9.4,7.6,12.8]}],"rows":[{"label":"PDB","color":"fable","vals":[[3.8,3.2,4.6]],"sep":false},{"label":"mmCIF","color":"fable","vals":[[5.2,4.3,6.0]],"sep":false},{"label":"Table","color":"fable","vals":[[12.2,10.0,17.9]],"sep":false},{"label":"Table + O","color":"fable","vals":[[11.1,8.5,13.8]],"sep":false},{"label":"PDB","color":"opus55","vals":[[6.1,4.8,7.3]],"sep":true},{"label":"mmCIF","color":"opus55","vals":[[6.2,4.7,7.1]],"sep":false},{"label":"Table","color":"opus55","vals":[[71.8,59.6,87.5]],"sep":false},{"label":"Table + O","color":"opus55","vals":[[20.0,15.7,24.3]],"sep":false}],"left":90,"rowh":24,"xmin":2,"xmax":120,"ticks":[2,5,10,20,50,100]};
+const D = {"cols":[{"title":"","base":[9.4,7.6,12.8]}],"rows":[{"label":"PDB","color":"fable","vals":[[3.8,3.2,4.6]],"sep":false},{"label":"mmCIF","color":"fable","vals":[[5.2,4.3,6.0]],"sep":false},{"label":"Table","color":"fable","vals":[[12.2,10.0,17.9]],"sep":false},{"label":"Table + O","color":"fable","vals":[[11.1,8.5,13.8]],"sep":false},{"label":"PDB","color":"opus55","vals":[[6.1,4.8,7.3]],"sep":true},{"label":"mmCIF","color":"opus55","vals":[[6.2,4.7,7.1]],"sep":false},{"label":"Table","color":"opus55","vals":[[71.8,59.6,87.5]],"sep":false},{"label":"Table + O","color":"opus55","vals":[[20.0,15.7,24.3]],"sep":false}],"left":90,"rowh":24,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("formats_small");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -573,16 +579,15 @@ function draw() {
   const W = box.clientWidth, narrow = W < 560;
   const cols = narrow ? D.cols.slice(0, 1) : D.cols;
   const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 40) / cols.length;
+  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const lg = v => Math.log(Math.max(v, D.xmin));
   D.rows.forEach((r, i) => {
     const y = top + i * rh + rh / 2;
     if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
     el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
   });
   cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + (lg(v) - lg(D.xmin)) / (lg(D.xmax) - lg(D.xmin)) * pw;
+    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
@@ -597,10 +602,17 @@ function draw() {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
       const fade = c.base && v[0] >= c.base[0];
-      el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: fade ? .45 : 1 }, svg);
-      const dot = el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: fade ? .45 : 1 }, svg);
-      const right = X(v[2]) + 40 < x0 + pw + (j == cols.length - 1 ? 40 : gap);
-      el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      const op = fade ? .45 : 1, off = v[0] > D.xmax;
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
+      if (off) {  // beyond the axis: an arrow at its end, the value beside it
+        const e = x0 + pw;
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
+      } else {
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
+        const right = v[2] < D.xmax * 0.8;
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      }
       const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
       hit.addEventListener("mousemove", e => {
         const b = box.getBoundingClientRect();
@@ -635,10 +647,10 @@ both.</p>
 </style>
 <div class="dc-head"><span><b>Same proteins, same PDB format</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better.</figcaption>
+<figcaption>The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.7]},{"title":"Turned at random","base":[9.4,7.6,12.7]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.6],[3.8,3.2,4.6]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.5],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,10.9,16.0],[11.8,9.9,14.5]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.4],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.1,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.6,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,30.6],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.9,94.6],[76.7,63.6,87.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.3,85.6],[84.7,75.1,91.9]]}],"left":130,"rowh":26,"xmin":2,"xmax":120,"ticks":[2,5,10,20,50,100]};
+const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.7]},{"title":"Turned at random","base":[9.4,7.6,12.7]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.6],[3.8,3.2,4.6]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.5],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,10.9,16.0],[11.8,9.9,14.5]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.4],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.1,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.6,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,30.6],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.9,94.6],[76.7,63.6,87.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.3,85.6],[84.7,75.1,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("asfiled");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -649,16 +661,15 @@ function draw() {
   const W = box.clientWidth, narrow = W < 560;
   const cols = narrow ? D.cols.slice(0, 1) : D.cols;
   const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 40) / cols.length;
+  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const lg = v => Math.log(Math.max(v, D.xmin));
   D.rows.forEach((r, i) => {
     const y = top + i * rh + rh / 2;
     if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
     el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
   });
   cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + (lg(v) - lg(D.xmin)) / (lg(D.xmax) - lg(D.xmin)) * pw;
+    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
@@ -673,10 +684,17 @@ function draw() {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
       const fade = c.base && v[0] >= c.base[0];
-      el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: fade ? .45 : 1 }, svg);
-      const dot = el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: fade ? .45 : 1 }, svg);
-      const right = X(v[2]) + 40 < x0 + pw + (j == cols.length - 1 ? 40 : gap);
-      el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      const op = fade ? .45 : 1, off = v[0] > D.xmax;
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
+      if (off) {  // beyond the axis: an arrow at its end, the value beside it
+        const e = x0 + pw;
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
+      } else {
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
+        const right = v[2] < D.xmax * 0.8;
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+      }
       const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
       hit.addEventListener("mousemove", e => {
         const b = box.getBoundingClientRect();

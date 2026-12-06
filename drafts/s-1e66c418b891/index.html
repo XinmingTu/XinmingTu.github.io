@@ -476,7 +476,7 @@ without thinking first. No other model we tested beats the baseline; the best, G
 </style>
 <div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -488,43 +488,45 @@ const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip
 function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
-  const cols = narrow ? D.cols.slice(0, 1) : D.cols;
-  const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
+  const cols = D.cols;  // stacked on narrow screens
+  const L = narrow ? 122 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  D.rows.forEach((r, i) => {
+  const labels = g => D.rows.forEach((r, i) => {
     const y = top + i * rh + rh / 2;
-    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
-    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
+    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
+    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
   });
   cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
+    const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
+    if (narrow || !j) labels(g);
+    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
-      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
-      el("text", { x: X(t), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
+      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
     });
     if (c.base) {
       const [b] = c.base;
-      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
-      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
+      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
+      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
     }
     D.rows.forEach((r, i) => {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
       const fade = c.base && v[0] >= c.base[0];
       const op = fade ? .45 : 1, off = v[0] > D.xmax;
-      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
       if (off) {  // beyond the axis: an arrow at its end, the value beside it
         const e = x0 + pw;
-        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
-        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0] + "° →";
       } else {
-        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
         const right = v[2] < D.xmax * 0.8;
-        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0] + "°";
       }
-      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
+      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
       hit.addEventListener("mousemove", e => {
         const b = box.getBoundingClientRect();
         tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
@@ -564,7 +566,7 @@ const XMAX = 90, TICKS = [0, 30, 60, 90];
 const halo = () => ({ stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
 function draw() {
   svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560, L = narrow ? 118 : 150, R = 16, rh = 38, gh = 30, top = 18;
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 134 : 150, R = 16, rh = 38, gh = 30, top = 18;
   const H = top + D.groups.length * gh + D.groups.reduce((s, g) => s + g.rows.length * rh, 0) + 34;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
@@ -738,7 +740,7 @@ function draw() {
   [...pills.children].forEach((b, i) => b.classList.toggle("on", i === cur));
   const M = D.models[cur], col = css(M.color);
   svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560, L = narrow ? 0 : 172, R = 96, top = narrow ? 22 : 8, band = 64, gapRow = narrow ? 22 : 8;
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 10 : 172, R = narrow ? 88 : 96, top = narrow ? 22 : 8, band = 64, gapRow = narrow ? 22 : 8;
   const H = top + 2 * (band + gapRow) + 34;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
@@ -746,8 +748,8 @@ function draw() {
     el("line", { x1: X(t), x2: X(t), y1: top, y2: H - 30, stroke: css("line") }, svg);
     el("text", { x: X(t), y: H - 14, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
   });
-  el("text", { x: X(XMAX), y: H - 1, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent =
-    "how far apart the 8 answers are (ψ, per protein)";
+  el("text", { x: narrow ? 0 : X(XMAX), y: H - 1, "text-anchor": narrow ? "start" : "end", "font-size": 11, fill: css("muted") }, svg).textContent =
+    narrow ? "how far apart the 8 answers are (ψ)" : "how far apart the 8 answers are (ψ, per protein)";
   M.rows.forEach((r, i) => {
     const y0 = top + i * (band + gapRow) + (narrow ? 14 * (i + 1) : 0), yc = y0 + band / 2;
     el("text", narrow ? { x: 0, y: y0 - 4, "font-size": 12.5, fill: css("ink") } : { x: L - 12, y: yc + 4, "text-anchor": "end", "font-size": 13, fill: css("ink") }, svg).textContent = r.label;
@@ -1437,17 +1439,18 @@ function draw() {
     el("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: css("line"), "stroke-dasharray": t ? "2 3" : "" }, svg);
     el("text", { x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = Math.round(t * 100) + "%";
   });
-  const ns = D.sets.length, gw = (W - L - R) / D.rows.length, bw = Math.min(24, (gw - 30) / ns);
+  const ns = D.sets.length, gw = (W - L - R) / D.rows.length, bw = Math.min(24, (gw - (gw < 90 ? 10 : 30)) / ns), fs = bw < 18 ? 9.5 : 10.5;
+  const short = n => gw < 110 ? n.replace(/^GPT-6\.2 /, "").replace(/ [\d.]+$/, "").replace(" Spark", "") : n;
   D.rows.forEach((r, i) => {
     const g0 = L + i * gw + (gw - ns * bw) / 2;
     r.cells.forEach(([k, m], j) => {
       const x = g0 + j * bw, y = Y(k / m), yb = Math.min(y, Y(0) - 1.5);
       const b = el("rect", { x: x + 1.5, y: yb, width: bw - 3, height: Y(0) - yb, fill: css(r.color), "fill-opacity": SETOP[j], stroke: css(r.color), "stroke-opacity": j ? 0.6 : 0, "stroke-width": 1, rx: 1.5 }, svg);
       el("title", {}, b).textContent = `${r.label}, ${SETLAB[j]}: ${k}/${m}`;
-      el("text", { x: x + bw / 2, y: yb - 4, "text-anchor": "middle", "font-size": 10.5, fill: css("muted") }, svg).textContent = k;
+      el("text", { x: x + bw / 2, y: yb - 4, "text-anchor": "middle", "font-size": fs, fill: css("muted") }, svg).textContent = k;
     });
     el("text", { x: L + i * gw + gw / 2, y: top + ph + 18, "text-anchor": "middle", "font-size": 12.5, "font-weight": i === 0 ? 600 : 400,
-      fill: css("ink") }, svg).textContent = r.label;
+      fill: css("ink") }, svg).textContent = short(r.label);
   });
 }
 draw(); new ResizeObserver(draw).observe(box);
@@ -1703,7 +1706,8 @@ function render() {
     el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: v("--line"), "stroke-dasharray": t ? "2 3" : ""}, svg);
     el("text", {x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: v("--muted")}, svg, `${pct(t)}%`);
   });
-  const ms = DATA.models, gw = (W - L - R) / ms.length, bw = Math.min(26, (gw - 26) / 3);
+  const ms = DATA.models, gw = (W - L - R) / ms.length, bw = Math.min(26, (gw - (gw < 90 ? 10 : 26)) / 3), fs = bw < 18 ? 9.5 : 10.5;
+  const short = n => gw < 110 ? n.replace(/^GPT-6\.2 /, "").replace(/ [\d.]+$/, "").replace(" Spark", "") : n;
   ms.forEach((m, i) => {
     const r = DATA.rates[m], col = COL[m], g0 = L + i * gw + (gw - 3 * bw) / 2;
     ORDER.forEach(([k, lab, o], j) => {
@@ -1712,15 +1716,15 @@ function render() {
       const tip = `${NAME[m]}, ${lab}: ${q.k}/${q.n} placed acceptably (${pct(q.acc)}%)` + (q.placed < 1 ? `; no chain B read from ${pct(1 - q.placed)}% of replies` : "");
       el("title", {}, el("rect", {x: x + 1.5, y, width: bw - 3, height: Y(0) - y, rx: 1.5, fill: col, "fill-opacity": o,
         stroke: col, "stroke-opacity": o < 1 ? 0.6 : 0}, svg), tip);
-      el("text", {x: x + bw / 2, y: y - 4, "text-anchor": "middle", "font-size": 10.5, fill: k === "pdb_rt" ? col : v("--muted"),
+      el("text", {x: x + bw / 2, y: y - 4, "text-anchor": "middle", "font-size": fs, fill: k === "pdb_rt" ? col : v("--muted"),
         "font-weight": k === "pdb_rt" ? 600 : 400}, svg, pct(q.acc));
     });
-    el("text", {x: L + i * gw + gw / 2, y: T + ph + 18, "text-anchor": "middle", "font-size": 12.5, fill: v("--ink")}, svg, NAME[m]);
+    el("text", {x: L + i * gw + gw / 2, y: T + ph + 18, "text-anchor": "middle", "font-size": 12.5, fill: v("--ink")}, svg, short(NAME[m]));
   });
   const s4 = DATA.solver[H4];
   el("line", {x1: L, x2: W - R, y1: Y(s4), y2: Y(s4), stroke: v("--baseline"), "stroke-width": 1.4, "stroke-dasharray": "5 3"}, svg);
   el("text", {x: W - R, y: Y(s4) - 5, "text-anchor": "end", "font-size": 11, fill: v("--baseline"), stroke: v("--bg"), "stroke-width": 4,
-    "stroke-linejoin": "round", "paint-order": "stroke"}, svg, `contacts-only solver ${pct(s4)}%`);
+    "stroke-linejoin": "round", "paint-order": "stroke"}, svg, `${W < 520 ? "solver" : "contacts-only solver"} ${pct(s4)}%`);
 }
 render();
 let lastW = box.clientWidth;
@@ -1816,10 +1820,10 @@ function draw() {
   const [m, h] = D.panels;
   root.querySelector("figcaption").innerHTML =
     `Fable 5.2, next residue, ${m.pts.length} cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) ` +
-    `against the same case at low effort, where Fable never thinks (y). Left, medium effort: <b style="color:var(--fable)">red</b>, ` +
+    `against the same case at low effort, where Fable never thinks (y). At medium effort: <b style="color:var(--fable)">red</b>, ` +
     `the ${m.think.n} cases where Fable chose to think, median ${f1(m.think.low)}° without thinking and ${f1(m.think.eff)}° with it; ` +
     `<span style="color:var(--muted)">grey</span>, the ${m.no.n} where it did not, ${m.no.worse} of them worse, as asking the same ` +
-    `question twice would give. Right, high effort, where Fable thinks every time: ${h.think.worse} of ${h.think.n} worse, median ` +
+    `question twice would give. At high effort, where Fable thinks every time: ${h.think.worse} of ${h.think.n} worse, median ` +
     `${f1(h.think.low)}° to ${f1(h.think.eff)}°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);
@@ -1979,7 +1983,7 @@ const rangeBox = root.querySelector(".psi-range");
 });
 
 // always shown under each panel title; the button opens a small drawing of how each format lays out one atom
-const DESC = { pdb: "one line per atom, fixed columns", cif: "named columns; the PDB’s current format", table: "one row per amino acid; N, CA, C only" };
+const DESC = { pdb: "one line per atom", cif: "the PDB’s current format", table: "N, CA, C per amino acid" };
 const ABOUT = {
   pdb: "One line per atom, every value in fixed character columns: the PDB's original format.",
   cif: "The PDB's current format: a header names the columns, then one line of values per atom, separated by spaces.",
@@ -2212,7 +2216,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </style>
 <div class="dc-head"><span><b>Same proteins, same PDB format</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>The same 71 proteins and cuts, as filed in the PDB and turned and moved at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Turned at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -2224,43 +2228,45 @@ const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip
 function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
-  const cols = narrow ? D.cols.slice(0, 1) : D.cols;
-  const L = narrow ? 112 : D.left, gap = 28, top = 34, rh = D.rowh, H = top + D.rows.length * rh + 30;
-  const pw = (W - L - gap * (cols.length - 1) - 10) / cols.length;
+  const cols = D.cols;  // stacked on narrow screens
+  const L = narrow ? 122 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  D.rows.forEach((r, i) => {
+  const labels = g => D.rows.forEach((r, i) => {
     const y = top + i * rh + rh / 2;
-    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, svg);
-    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, svg).textContent = r.label;
+    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
+    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
   });
   cols.forEach((c, j) => {
-    const x0 = L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = c.title;
+    const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
+    if (narrow || !j) labels(g);
+    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
-      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
-      el("text", { x: X(t), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
+      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
     });
     if (c.base) {
       const [b] = c.base;
-      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
-      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b}°`;
+      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
+      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
     }
     D.rows.forEach((r, i) => {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
       const fade = c.base && v[0] >= c.base[0];
       const op = fade ? .45 : 1, off = v[0] > D.xmax;
-      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, svg);
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
       if (off) {  // beyond the axis: an arrow at its end, the value beside it
         const e = x0 + pw;
-        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, svg);
-        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "° →";
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0] + "° →";
       } else {
-        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, svg);
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
         const right = v[2] < D.xmax * 0.8;
-        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, svg).textContent = v[0] + "°";
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0] + "°";
       }
-      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, svg);
+      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
       hit.addEventListener("mousemove", e => {
         const b = box.getBoundingClientRect();
         tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
@@ -2333,7 +2339,7 @@ draw(); new ResizeObserver(draw).observe(box);
     const color = `var(${col})`;
     const W = Math.max(300, root.clientWidth), side = W >= 560;
     const LAB = side ? 170 : 0, VALW = 44;
-    const cw = Math.min(W - (side ? LAB : 14) - VALW, 440);
+    const cw = W - (side ? LAB : 14) - VALW;
     const cx = side ? LAB : 14;
     const LH = side ? 0 : 15, ZT = side ? 12 : 8;  // label line above each row on narrow screens
     root.innerHTML = "";
@@ -2447,8 +2453,8 @@ draw(); new ResizeObserver(draw).observe(box);
 <details class="appendix"><summary>Continuing for 30 amino acids</summary>
 <p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
 counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues
-on average (14 on famous proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table
-every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).</p>
+on average (14 on well-known proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table
+every model drifts at once. The groups are small (9 well-known, 20 obscure, 22 new proteins).</p>
 <figure class="fig app_continue" id="app_continue">
 <style>
 .app_continue-top { display: flex; justify-content: flex-end; margin-bottom: 4px; }
@@ -2472,7 +2478,7 @@ C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></
 </figcaption>
 <script>
 (() => {
-const DATA = {"conds":[["file_pdb:moved","PDB"],["file_cif:moved","mmCIF"],["table:moved","Coordinate table"]],"scopes":[["all","all",51],["famous","famous",9],["old","obscure",20],["recent","new",22]],"plain_gpt":{"file_pdb:moved":0.0,"file_cif:moved":0.0,"table:moved":0.058823529411764705},"models":[{"name":"Fable 5.2","var":"fable","est":{"file_pdb:moved|all":[4.9,3.4,6.7,2.0],"file_pdb:moved|famous":[3.1,0.7,6.2,1.0],"file_pdb:moved|old":[6.3,4.0,9.1,4.5],"file_pdb:moved|recent":[4.3,2.1,6.9,1.5],"file_cif:moved|all":[9.5,7.2,11.8,8.0],"file_cif:moved|famous":[14.2,6.1,22.6,16.0],"file_cif:moved|old":[10.3,8.0,12.7,9.5],"file_cif:moved|recent":[6.9,4.0,10.1,4.5],"table:moved|all":[1.9,1.3,2.6,1.0],"table:moved|famous":[1.0,0.1,2.3,0.0],"table:moved|old":[2.0,1.0,3.2,1.0],"table:moved|recent":[2.2,1.2,3.4,1.0]}},{"name":"Opus 5.5","var":"opus55","est":{"file_pdb:moved|all":[5.4,4.4,6.5,5.0],"file_pdb:moved|famous":[7.2,4.7,9.9,8.0],"file_pdb:moved|old":[6.0,4.5,7.6,5.5],"file_pdb:moved|recent":[4.2,2.9,5.7,2.5],"file_cif:moved|all":[5.5,4.2,6.8,5.0],"file_cif:moved|famous":[9.0,5.4,14.1,7.0],"file_cif:moved|old":[6.2,4.7,7.8,6.5],"file_cif:moved|recent":[3.3,2.2,4.6,2.0],"table:moved|all":[1.6,1.2,2.2,1.0],"table:moved|famous":[0.6,0.2,0.9,1.0],"table:moved|old":[1.8,1.1,2.8,1.0],"table:moved|recent":[2.0,1.3,2.8,1.0]}},{"name":"GPT-6.2 Sol*","var":"gpt","est":{"file_pdb:moved|all":[1.4,1.0,1.9,1.0],"file_pdb:moved|famous":[0.6,0.1,1.0,0.0],"file_pdb:moved|old":[2.0,1.1,3.1,1.0],"file_pdb:moved|recent":[1.2,0.7,1.7,1.0],"file_cif:moved|all":[1.0,0.6,1.6,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[1.0,0.1,2.1,0.0],"file_cif:moved|recent":[1.3,0.6,2.0,1.0],"table:moved|all":[1.0,0.7,1.4,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.0,0.7,1.4,1.0],"table:moved|recent":[1.2,0.7,1.8,1.0]}},{"name":"Gemini 4 Carbon","var":"carbon","est":{"file_pdb:moved|all":[2.1,1.5,2.7,1.0],"file_pdb:moved|famous":[1.6,0.4,3.2,1.0],"file_pdb:moved|old":[2.3,1.6,3.1,1.0],"file_pdb:moved|recent":[2.2,1.3,3.3,1.0],"file_cif:moved|all":[2.3,1.7,2.9,1.0],"file_cif:moved|famous":[1.0,0.7,1.3,1.0],"file_cif:moved|old":[2.9,1.9,3.9,2.0],"file_cif:moved|recent":[2.2,1.4,3.1,1.0],"table:moved|all":[1.0,0.8,1.3,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.2,0.8,1.7,1.0],"table:moved|recent":[1.0,0.6,1.3,1.0]}},{"name":"Muse Spark 1.3","var":"muse","est":{"file_pdb:moved|all":[0.4,0.2,0.6,0.0],"file_pdb:moved|famous":[0.3,0.0,0.8,0.0],"file_pdb:moved|old":[0.2,0.1,0.5,0.0],"file_pdb:moved|recent":[0.5,0.3,0.9,0.0],"file_cif:moved|all":[0.4,0.2,0.5,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[0.3,0.1,0.6,0.0],"file_cif:moved|recent":[0.4,0.1,0.6,0.0],"table:moved|all":[0.4,0.2,0.6,0.0],"table:moved|famous":[0.3,0.0,0.7,0.0],"table:moved|old":[0.6,0.2,1.1,0.0],"table:moved|recent":[0.3,0.1,0.6,0.0]}}]};
+const DATA = {"conds":[["file_pdb:moved","PDB"],["file_cif:moved","mmCIF"],["table:moved","Coordinate table"]],"scopes":[["all","all",51],["famous","well-known",9],["old","obscure",20],["recent","new",22]],"plain_gpt":{"file_pdb:moved":0.0,"file_cif:moved":0.0,"table:moved":0.058823529411764705},"models":[{"name":"Fable 5.2","var":"fable","est":{"file_pdb:moved|all":[4.9,3.4,6.7,2.0],"file_pdb:moved|famous":[3.1,0.7,6.2,1.0],"file_pdb:moved|old":[6.3,4.0,9.1,4.5],"file_pdb:moved|recent":[4.3,2.1,6.9,1.5],"file_cif:moved|all":[9.5,7.2,11.8,8.0],"file_cif:moved|famous":[14.2,6.1,22.6,16.0],"file_cif:moved|old":[10.3,8.0,12.7,9.5],"file_cif:moved|recent":[6.9,4.0,10.1,4.5],"table:moved|all":[1.9,1.3,2.6,1.0],"table:moved|famous":[1.0,0.1,2.3,0.0],"table:moved|old":[2.0,1.0,3.2,1.0],"table:moved|recent":[2.2,1.2,3.4,1.0]}},{"name":"Opus 5.5","var":"opus55","est":{"file_pdb:moved|all":[5.4,4.4,6.5,5.0],"file_pdb:moved|famous":[7.2,4.7,9.9,8.0],"file_pdb:moved|old":[6.0,4.5,7.6,5.5],"file_pdb:moved|recent":[4.2,2.9,5.7,2.5],"file_cif:moved|all":[5.5,4.2,6.8,5.0],"file_cif:moved|famous":[9.0,5.4,14.1,7.0],"file_cif:moved|old":[6.2,4.7,7.8,6.5],"file_cif:moved|recent":[3.3,2.2,4.6,2.0],"table:moved|all":[1.6,1.2,2.2,1.0],"table:moved|famous":[0.6,0.2,0.9,1.0],"table:moved|old":[1.8,1.1,2.8,1.0],"table:moved|recent":[2.0,1.3,2.8,1.0]}},{"name":"GPT-6.2 Sol*","var":"gpt","est":{"file_pdb:moved|all":[1.4,1.0,1.9,1.0],"file_pdb:moved|famous":[0.6,0.1,1.0,0.0],"file_pdb:moved|old":[2.0,1.1,3.1,1.0],"file_pdb:moved|recent":[1.2,0.7,1.7,1.0],"file_cif:moved|all":[1.0,0.6,1.6,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[1.0,0.1,2.1,0.0],"file_cif:moved|recent":[1.3,0.6,2.0,1.0],"table:moved|all":[1.0,0.7,1.4,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.0,0.7,1.4,1.0],"table:moved|recent":[1.2,0.7,1.8,1.0]}},{"name":"Gemini 4 Carbon","var":"carbon","est":{"file_pdb:moved|all":[2.1,1.5,2.7,1.0],"file_pdb:moved|famous":[1.6,0.4,3.2,1.0],"file_pdb:moved|old":[2.3,1.6,3.1,1.0],"file_pdb:moved|recent":[2.2,1.3,3.3,1.0],"file_cif:moved|all":[2.3,1.7,2.9,1.0],"file_cif:moved|famous":[1.0,0.7,1.3,1.0],"file_cif:moved|old":[2.9,1.9,3.9,2.0],"file_cif:moved|recent":[2.2,1.4,3.1,1.0],"table:moved|all":[1.0,0.8,1.3,1.0],"table:moved|famous":[0.7,0.3,1.0,1.0],"table:moved|old":[1.2,0.8,1.7,1.0],"table:moved|recent":[1.0,0.6,1.3,1.0]}},{"name":"Muse Spark 1.3","var":"muse","est":{"file_pdb:moved|all":[0.4,0.2,0.6,0.0],"file_pdb:moved|famous":[0.3,0.0,0.8,0.0],"file_pdb:moved|old":[0.2,0.1,0.5,0.0],"file_pdb:moved|recent":[0.5,0.3,0.9,0.0],"file_cif:moved|all":[0.4,0.2,0.5,0.0],"file_cif:moved|famous":[0.4,0.1,0.8,0.0],"file_cif:moved|old":[0.3,0.1,0.6,0.0],"file_cif:moved|recent":[0.4,0.1,0.6,0.0],"table:moved|all":[0.4,0.2,0.6,0.0],"table:moved|famous":[0.3,0.0,0.7,0.0],"table:moved|old":[0.6,0.2,1.1,0.0],"table:moved|recent":[0.3,0.1,0.6,0.0]}}]};
 const root = document.getElementById("app_continue");
 const svg = root.querySelector("svg"), tip = root.querySelector(".app_continue-tip"), chart = root.querySelector(".app_continue-chart");
 const NS = "http://www.w3.org/2000/svg", P_ = "app_continue", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
@@ -2561,12 +2567,12 @@ moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each 
 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes
 nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds
 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20
-famous and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the
+well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the
 given pairs without clashes; the other also assumes two-fold symmetry.</p>
 </details>
 
 <details class="appendix"><summary>Docking by set, contacts and reasoning effort</summary>
-<p>All docking results with the answer given as <i>R</i>, <i>t</i>, for the famous, obscure and new sets, at low
+<p>All docking results with the answer given as <i>R</i>, <i>t</i>, for the well-known, obscure and new sets, at low
 and high effort, against both solvers.</p>
 <figure class="fig" id="dock_main">
 <style>
@@ -2587,7 +2593,7 @@ and high effort, against both solvers.</p>
 #dock_main .dock_main-more[open] summary::after { content: " ▾"; }
 #dock_main .dock_main-tw { overflow-x: auto; margin-top: 6px; }
 #dock_main table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
-#dock_main th, #dock_main td { padding: 2px 9px; text-align: right; border-bottom: 1px solid var(--line); }
+#dock_main th, #dock_main td { padding: 2px 5px; text-align: right; border-bottom: 1px solid var(--line); }
 #dock_main th { font-weight: 500; color: var(--muted); }
 #dock_main td small { color: var(--muted); font-size: 11px; }
 #dock_main .dock_main-l { text-align: left; padding-left: 0; color: var(--ink); }
@@ -2599,14 +2605,14 @@ and high effort, against both solvers.</p>
 <div class="dock_main-chart"><svg></svg><div class="dock_main-tip"></div></div>
 <details class="dock_main-more"><summary>show all numbers</summary><div class="dock_main-tw"></div></details>
 <figcaption>Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a translation t)
-that puts B back. Acceptable: DockQ ≥ 0.23. Famous and obscure complexes are older; the 44 new dimers were released
-after every model's cutoff (n = 20, 20, 44; in famous and obscure one complex is 5 points). Grey marks: a solver
+that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released
+after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Grey marks: a solver
 that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold
 symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a
 single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.</figcaption>
 <script>
 (() => {
-const X = /*DATA*/{"hints":[0,1,4],"tiers":[{"key":"famous","label":"famous","n":20,"homo":10,"c2":6,"co":[null,6.503,92.128],"sym":[null,13.281,77.735],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":50.0,"ok":10},{"pct":25.0,"ok":5},{"pct":100.0,"ok":20}],"low+hint":[{"pct":60.0,"ok":12},{"pct":50.0,"ok":10},null],"medium":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":15.0,"ok":3},{"pct":20.0,"ok":4}],"low+hint":[{"pct":15.0,"ok":3},{"pct":20.0,"ok":4},null],"medium":[null,{"pct":40.0,"ok":8},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":5.0,"ok":1},{"pct":10.0,"ok":2},{"pct":90.0,"ok":18}],"low+hint":[{"pct":15.0,"ok":3},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":50.0,"ok":10},{"pct":100.0,"ok":20}],"high":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}]}}]},{"key":"obscure","label":"obscure","n":20,"homo":20,"c2":15,"co":[null,7.189,92.558],"sym":[null,30.0,90.0],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":10.0,"ok":2},{"pct":85.0,"ok":17}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":5.0,"ok":1},{"pct":90.0,"ok":18}],"high":[null,{"pct":40.0,"ok":8},{"pct":100.0,"ok":20}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":5.0,"ok":1},{"pct":20.0,"ok":4}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":15.0,"ok":3},{"pct":80.0,"ok":16}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":10.0,"ok":2},{"pct":25.0,"ok":5},{"pct":95.0,"ok":19}],"low+hint":[{"pct":5.0,"ok":1},{"pct":30.0,"ok":6},null],"medium":[null,{"pct":60.0,"ok":12},{"pct":95.0,"ok":19}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}}]},{"key":"new","label":"new","n":44,"homo":40,"c2":30,"co":[null,6.269,89.511],"sym":[null,31.986,81.736],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":88.636,"ok":39}],"low+hint":[{"pct":0.0,"ok":0},{"pct":9.091,"ok":4},null],"medium":[null,{"pct":13.636,"ok":6},{"pct":88.636,"ok":39}],"high":[null,{"pct":43.182,"ok":19},{"pct":93.182,"ok":41}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":25.0,"ok":11}],"low+hint":[{"pct":2.273,"ok":1},{"pct":2.273,"ok":1},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":81.818,"ok":36}],"high":[null,{"pct":29.545,"ok":13},{"pct":93.182,"ok":41}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":2.273,"ok":1},{"pct":13.636,"ok":6},{"pct":84.091,"ok":37}],"low+hint":[{"pct":0.0,"ok":0},{"pct":22.727,"ok":10},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":90.909,"ok":40}],"high":[null,{"pct":38.636,"ok":17},{"pct":93.182,"ok":41}]}}]}]}/*END*/;
+const X = /*DATA*/{"hints":[0,1,4],"tiers":[{"key":"famous","label":"well-known","n":20,"homo":10,"c2":6,"co":[null,6.503,92.128],"sym":[null,13.281,77.735],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":50.0,"ok":10},{"pct":25.0,"ok":5},{"pct":100.0,"ok":20}],"low+hint":[{"pct":60.0,"ok":12},{"pct":50.0,"ok":10},null],"medium":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":15.0,"ok":3},{"pct":20.0,"ok":4}],"low+hint":[{"pct":15.0,"ok":3},{"pct":20.0,"ok":4},null],"medium":[null,{"pct":40.0,"ok":8},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":5.0,"ok":1},{"pct":10.0,"ok":2},{"pct":90.0,"ok":18}],"low+hint":[{"pct":15.0,"ok":3},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":50.0,"ok":10},{"pct":100.0,"ok":20}],"high":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}]}}]},{"key":"obscure","label":"obscure","n":20,"homo":20,"c2":15,"co":[null,7.189,92.558],"sym":[null,30.0,90.0],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":10.0,"ok":2},{"pct":85.0,"ok":17}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":5.0,"ok":1},{"pct":90.0,"ok":18}],"high":[null,{"pct":40.0,"ok":8},{"pct":100.0,"ok":20}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":5.0,"ok":1},{"pct":20.0,"ok":4}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":15.0,"ok":3},{"pct":80.0,"ok":16}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":10.0,"ok":2},{"pct":25.0,"ok":5},{"pct":95.0,"ok":19}],"low+hint":[{"pct":5.0,"ok":1},{"pct":30.0,"ok":6},null],"medium":[null,{"pct":60.0,"ok":12},{"pct":95.0,"ok":19}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}}]},{"key":"new","label":"new","n":44,"homo":40,"c2":30,"co":[null,6.269,89.511],"sym":[null,31.986,81.736],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":88.636,"ok":39}],"low+hint":[{"pct":0.0,"ok":0},{"pct":9.091,"ok":4},null],"medium":[null,{"pct":13.636,"ok":6},{"pct":88.636,"ok":39}],"high":[null,{"pct":43.182,"ok":19},{"pct":93.182,"ok":41}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":25.0,"ok":11}],"low+hint":[{"pct":2.273,"ok":1},{"pct":2.273,"ok":1},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":81.818,"ok":36}],"high":[null,{"pct":29.545,"ok":13},{"pct":93.182,"ok":41}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":2.273,"ok":1},{"pct":13.636,"ok":6},{"pct":84.091,"ok":37}],"low+hint":[{"pct":0.0,"ok":0},{"pct":22.727,"ok":10},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":90.909,"ok":40}],"high":[null,{"pct":38.636,"ok":17},{"pct":93.182,"ok":41}]}}]}]}/*END*/;
 const root = document.getElementById("dock_main");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -2720,7 +2726,7 @@ function table() {
     sentence asking the model to use what it knows about the complex. Contacts only: the share of the solver's solutions that are
     acceptable (the chance level of a pick among them). Contacts + symmetry: homodimers placed as an exact 2-fold rotation,
     picking the solution with the most buried interface; heterodimers use the contacts-only solver; no kept solution counts as a
-    miss. Homodimers: famous ${X.tiers[0].homo}/20 (${X.tiers[0].c2} natively 2-fold), obscure ${X.tiers[1].homo}/20 (${X.tiers[1].c2}),
+    miss. Homodimers: well-known ${X.tiers[0].homo}/20 (${X.tiers[0].c2} natively 2-fold), obscure ${X.tiers[1].homo}/20 (${X.tiers[1].c2}),
     new ${X.tiers[2].homo}/44 (${X.tiers[2].c2}).</p>`;
   root.querySelector(".dock_main-tw").innerHTML = s;
 }
@@ -2740,7 +2746,7 @@ let rw; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimati
 </details>
 
 <details class="appendix"><summary>Docking with chain B rewritten in PDB</summary>
-<p>The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 famous
+<p>The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known
 complexes this way; with contacts, the GPT models lag because many replies contain no chain B.</p>
 <figure class="fig" id="memory">
 <style>
@@ -2769,7 +2775,7 @@ complexes this way; with contacts, the GPT models lag because many replies conta
 <figcaption></figcaption>
 <script>
 (() => {
-const X = /*DATA*/{"tiers":["Famous","Obscure","New"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":30.0,"ok":6,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":25.0,"ok":5,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]}],"pooled":{"0":{"ok":27,"n":80},"1":{"ok":18,"n":80}},"single":{"0":{"ok":6,"n":20},"1":{"ok":3,"n":20}},"quotes":[{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":0,"text":"Chain A looks like a papain-family cysteine protease (catalytic Cys42 and His174) and chain B like a cystatin-type inhibitor, so I docked chain B by hand as a rigid body with its inhibitory wedge in the active-site cleft.","dockq":0.42},{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":1,"text":"Only the stated contact (A 84 – B 3) is satisfied by construction","dockq":0.04},{"pdb":"2HBC","name":"haemoglobin α/β","contacts":0,"text":"This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer.","dockq":0.32},{"pdb":"2HBC","name":"haemoglobin α/β","contacts":1,"text":"This puts B 119 CA about 6 Å from A 111 CA, with the bulk of chain B pointing away from chain A's centre. The relative orientation is a crude guess","dockq":0.05}]}/*END*/;
+const X = /*DATA*/{"tiers":["Well-known","Obscure","New"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":30.0,"ok":6,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":25.0,"ok":5,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]}],"pooled":{"0":{"ok":27,"n":80},"1":{"ok":18,"n":80}},"single":{"0":{"ok":6,"n":20},"1":{"ok":3,"n":20}},"quotes":[{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":0,"text":"Chain A looks like a papain-family cysteine protease (catalytic Cys42 and His174) and chain B like a cystatin-type inhibitor, so I docked chain B by hand as a rigid body with its inhibitory wedge in the active-site cleft.","dockq":0.42},{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":1,"text":"Only the stated contact (A 84 – B 3) is satisfied by construction","dockq":0.04},{"pdb":"2HBC","name":"haemoglobin α/β","contacts":0,"text":"This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer.","dockq":0.32},{"pdb":"2HBC","name":"haemoglobin α/β","contacts":1,"text":"This puts B 119 CA about 6 Å from A 111 CA, with the bulk of chain B pointing away from chain A's centre. The relative orientation is a crude guess","dockq":0.05}]}/*END*/;
 const root = document.getElementById("memory");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -2788,8 +2794,9 @@ function draw() {
     const n = X.rows[0].cells[i].n;
     const lab = el("text", { x: x0(i), y: 13 + T, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg);
     lab.textContent = t;
-    el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, lab).textContent = ` · ${n}`;
-    if (NOTE[t]) el("text", { x: x0(i), y: 27 + T, "font-size": 11, fill: css("muted") }, svg).textContent = NOTE[t];
+    if (!narrow) el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, lab).textContent = ` · ${n}`;
+    const note = narrow ? `n = ${n}` : NOTE[t];  // narrow: only the count, on the second line
+    if (note) el("text", { x: x0(i), y: 27 + T, "font-size": 11, fill: css("muted") }, svg).textContent = note;
     if (!narrow) el("text", { x: x0(i) + tw, y: 27 + T, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, svg).textContent = `${MAX}%`;
   });
   X.rows.forEach((m, mi) => {
@@ -2819,7 +2826,7 @@ let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(dra
 const P = X.pooled, S = X.single, pc = o => Math.round(100 * o.ok / o.n) + "%";
 const byPdb = {}; X.quotes.forEach(q => { (byPdb[q.pdb] = byPdb[q.pdb] || { name: q.name })[q.contacts] = q; });
 root.querySelector(".memory-body").innerHTML =
-  `<p>Given one true contact, Fable docks famous complexes less often, not more: ${pc(S["0"])} → ${pc(S["1"])} in PDB (${S["0"].ok} → ${S["1"].ok} of ${S["0"].n}), ` +
+  `<p>Given one true contact, Fable docks well-known complexes less often, not more: ${pc(S["0"])} → ${pc(S["1"])} in PDB (${S["0"].ok} → ${S["1"].ok} of ${S["0"].n}), ` +
   `and ${P["0"].ok} → ${P["1"].ok} of ${P["0"].n} across the four answer formats. With no contact it places B from the complex it recognises; one contact ` +
   `fixes a point but not the orientation, and the recalled pose gives way to a guess around that point. Excerpts of its replies:</p>` +
   `<div class="memory-q"><span></span><span class="memory-h">no contacts</span><span class="memory-h">1 contact</span>` +
@@ -3250,10 +3257,10 @@ function draw() {
     const B = [0, 1, 2].map(i => ({ x: L + i * (pw + gap) + (i > 0 ? 14 : 0), y: head, w: pw }));
     P = [B[1], B[2], B[0]];
   } else {
-    const pw = (W - L - gap) / 2, y2 = head + ph + foot + head + 22;
-    P = [{ x: L, y: head, w: pw }, { x: L + pw + gap, y: head, w: pw }, { x: L, y: y2, w: W - L - 4 }];
+    const pw = (W - L - gap) / 2, y2 = head + ph + foot + head + 22;  // next residue on top, as on wide screens and in the text
+    P = [{ x: L, y: y2, w: pw }, { x: L + pw + gap, y: y2, w: pw }, { x: L, y: head, w: W - L - 46 }];
   }
-  const H = P[2].y + ph + foot + 6;
+  const H = Math.max(...P.map(q => q.y)) + ph + foot + 6;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const grp = (x, y, t, n) => { const e = el("text", { x, y: y - 30, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg); e.textContent = t;
     el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, e).textContent = " · " + n; };
@@ -3300,9 +3307,9 @@ root.querySelector(".effort-tw").innerHTML = `<table>` +
   `Next residue: every reply readable at every setting.</p>`;
 
 root.querySelector("figcaption").innerHTML =
-  `The same three models at low, medium and high reasoning effort. Left, next residue: write residue <i>k</i>+1 given the chain up to <i>k</i>; ` +
+  `The same three models at low, medium and high reasoning effort. Next residue: write residue <i>k</i>+1 given the chain up to <i>k</i>; ` +
   `median ψ error over ${N.rows[0].cells[0].n} cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. ` +
-  `Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (<i>R</i>, <i>t</i>); ` +
+  `Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (<i>R</i>, <i>t</i>); ` +
   `${D.solver.n} new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. ` +
   `Replies cut at our output limit were rerun at the model's maximum.`;
 })();
@@ -3389,7 +3396,7 @@ function draw() {
   // annotation under the dip
   const ax = xs(1), ay = ys(v[1]) + 20;
   ["only the contact", "is satisfied"].forEach((t, k) => el("text", { x: ax, y: ay + k * 13, "text-anchor": "middle", "font-size": 11, "font-style": "italic", fill: css("muted") }, svg).textContent = t);
-  el("text", { x: L + 4, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = `${m.label} · ${m.cells[0].n} famous complexes · % acceptable`;
+  el("text", { x: L + 4, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = `${m.label} · ${m.cells[0].n} well-known complexes · % acceptable`;
 }
 draw();
 let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
@@ -3398,11 +3405,11 @@ const head = X.conds.map(c => `<th>${c.h ? "1 contact" : "0 contacts"}<br>${c.c 
 root.querySelector(".effort_onecontact-tw").innerHTML =
   `<table><tr><th class="effort_onecontact-l"></th>${head}</tr>` +
   X.rows.map(r => `<tr><td class="effort_onecontact-l">${r.label}</td>` + r.cells.map(c => `<td>${Math.round(c.pct)}% <small>${c.ok}/${c.n} · ${fmtTok(c.tok)} tok</small></td>`).join("") + `</tr>`).join("") +
-  `</table><p class="effort_onecontact-note">Share docked acceptably (DockQ ≥ 0.23) on the ${X.rows[0].cells[0].n} famous complexes, with the median reply length in tokens (reasoning included). ` +
+  `</table><p class="effort_onecontact-note">Share docked acceptably (DockQ ≥ 0.23) on the ${X.rows[0].cells[0].n} well-known complexes, with the median reply length in tokens (reasoning included). ` +
   `Opus 5.5 and GPT-6.2 Sol recall few of these complexes without contacts (${X.rows.slice(1).map(r => Math.round(r.cells[0].pct) + "%").join(", ")}), so for them more effort is a gain in solving, not a return of memory.</p>`;
 
 root.querySelector("figcaption").innerHTML =
-  `Fable 5.2 docks chain B back onto chain A for ${X.rows[0].cells[0].n} famous complexes, answering with the rigid move (<i>R</i>, <i>t</i>). ` +
+  `Fable 5.2 docks chain B back onto chain A for ${X.rows[0].cells[0].n} well-known complexes, answering with the rigid move (<i>R</i>, <i>t</i>). ` +
   `With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. ` +
   `A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.`;
 })();

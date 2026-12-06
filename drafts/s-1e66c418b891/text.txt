@@ -19,7 +19,7 @@ We give a model the start of a protein backbone as a PDB file and ask it to writ
 
 Two models beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer without thinking first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.
 
-[Figure: Only Fable 5.2 and Opus 5.5 beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Left: all 90 proteins. Right: the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
+[Figure: Only Fable 5.2 and Opus 5.5 beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
 
 Write the same coordinates as a plain table, one row per residue, and both fall behind the baseline: Fable to 12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
@@ -75,7 +75,7 @@ A model can answer in two ways. It can write the answer directly, from its intri
 
 Let Fable think, and the same question gets a worse answer. At medium reasoning effort, an API setting, it decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
 
-[Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). Left, medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. Right, high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
+[Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). At medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. At high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
 
 The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which has to be worked out, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9° to 13.4°, though its replies barely lengthen, so for Opus the setting, not visible thinking, changes the answer (all three models, by effort, in the appendix).
 
@@ -132,7 +132,7 @@ Turning the protein, every number
 
 Every model, as filed and turned, on the same 71 proteins: no model does clearly better on the file as filed.
 
-[Figure: Same proteins, same PDB format · Error in the next residue's ψ angle, lower is better] The same 71 proteins and cuts, as filed in the PDB (left) and turned and moved at random (right). If a model had memorised the files, the left column would be better. Arrows: beyond 30°, value given.
+[Figure: Same proteins, same PDB format · Error in the next residue's ψ angle, lower is better] The same 71 proteins and cuts, as filed in the PDB and turned and moved at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.
 
 One protein's 8 answers in each condition, and every summary with its interval, for both models.
 
@@ -140,23 +140,23 @@ One protein's 8 answers in each condition, and every summary with its interval, 
 
 Continuing for 30 amino acids
 
-Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues on average (14 on famous proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).
+Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues on average (14 on well-known proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 well-known, 20 obscure, 22 new proteins).
 
 [Figure] Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval; an arrow, an interval that runs past 15. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
 
 The docking task in detail
 
-We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20 famous and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the given pairs without clashes; the other also assumes two-fold symmetry.
+We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20 well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the given pairs without clashes; the other also assumes two-fold symmetry.
 
 Docking by set, contacts and reasoning effort
 
-All docking results with the answer given as R, t, for the famous, obscure and new sets, at low and high effort, against both solvers.
+All docking results with the answer given as R, t, for the well-known, obscure and new sets, at low and high effort, against both solvers.
 
-[Figure] Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a translation t) that puts B back. Acceptable: DockQ ≥ 0.23. Famous and obscure complexes are older; the 44 new dimers were released after every model's cutoff (n = 20, 20, 44; in famous and obscure one complex is 5 points). Grey marks: a solver that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.
+[Figure] Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a translation t) that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Grey marks: a solver that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.
 
 Docking with chain B rewritten in PDB
 
-The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 famous complexes this way; with contacts, the GPT models lag because many replies contain no chain B.
+The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known complexes this way; with contacts, the GPT models lag because many replies contain no chain B.
 
 [Figure] Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.
 
@@ -186,11 +186,11 @@ Docking at low, medium and high effort, answering with R and t, and one conditio
 
 For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet already raises the error, so the setting changes how they answer, not only how long they think.
 
-[Figure] The same three models at low, medium and high reasoning effort. Left, next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
+[Figure] The same three models at low, medium and high reasoning effort. Next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
 
 Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20). Twenty complexes per point; read it as a case study.
 
-[Figure] Fable 5.2 docks chain B back onto chain A for 20 famous complexes, answering with the rigid move (R, t). With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.
+[Figure] Fable 5.2 docks chain B back onto chain A for 20 well-known complexes, answering with the rigid move (R, t). With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.
 
 Other experiments
 Backbone angles instead of coordinates

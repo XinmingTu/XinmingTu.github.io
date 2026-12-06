@@ -128,7 +128,17 @@ _styles: |
   .ctw-dot-true { border: 1.6px solid var(--ctw-ink); margin-left: 8px; opacity: 0.6; }
   /* Foundation figure: the drawing bleeds past the text column on wide screens; the caption stays in it. */
   @media (min-width: 1000px) { d-article figure.ctw-bleed > svg { width: 132%; max-width: none; margin-left: -16%; } }
-  @media (max-width: 999px) { .ctw-rot2 { grid-template-columns: 1fr; } .ctw-rot2-view { height: 260px; } }
+  /* Narrow screens: keep the two files side by side, smaller; the point is the comparison. */
+  @media (max-width: 999px) {
+    .ctw-rot2 { gap: 10px; } .ctw-rot2-view { height: 200px; }
+    .ctw-rot2-head { font-size: 0.82rem; } .ctw-rot2-head b { font-size: 0.82rem; }
+    .ctw-rot2-text { font-size: 0.5rem; padding: 6px 8px; }
+  }
+  @media (max-width: 600px) {
+    .ctw-rot2 { gap: 8px; } .ctw-rot2-view { height: 160px; }
+    .ctw-rot2-head { flex-direction: column; gap: 0; font-size: 0.74rem; } .ctw-rot2-head b { font-size: 0.74rem; }
+    .ctw-rot2-text { font-size: 0.34rem; padding: 5px 6px; } .ctw-rot2-label { font-size: 0.5rem; }
+  }
 
   /* Figure: generations moving right */
   .ctw-gen svg { display: block; width: 100%; height: auto; font-family: inherit; }

@@ -376,4 +376,4 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 
 </details>
 
-Past the right end of the spectrum lies what nobody has recorded yet. The only way to learn it is to ask the world, and compress the answer with everything else.
+Language models began by compressing what people wrote. Moving right, they compress what instruments measured: sequences, structures, scenes. Past the right end of the spectrum lies what nobody has recorded yet, and there a model has to ask the world and compress each answer with everything else. We call them language models because they started on language. What they are learning to compress is the world.

@@ -1906,13 +1906,13 @@ const root = document.getElementById("think_scatter"), box = root.querySelector(
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const XH = 180, YH = 30, XT = [0, 45, 90, 135, 180], YT = [0, 10, 20, 30];
+const XH = 180, YH = 180, XT = [0, 45, 90, 135, 180], YT = [0, 45, 90, 135, 180];
 const TITLE = { medium: "Medium effort: Fable decides whether to think", high: "High effort: Fable always thinks" };
 const f1 = v => v.toFixed(1);
 function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 600, L = 44, gap = 36, B = 40, head = 22;
-  const S = narrow ? W - L - 8 : (W - 2 * L - gap - 16) / 2, SH = S * 0.62;
+  const S = narrow ? W - L - 8 : (W - 2 * L - gap - 16) / 2, SH = S;
   const H = narrow ? 2 * (head + SH + B) : head + SH + B;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const halo = { stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" };
@@ -1928,8 +1928,8 @@ function draw() {
       el("line", { x1: x0, x2: x0 + S, y1: Y(t), y2: Y(t), stroke: css("line") }, svg);
       el("text", { x: x0 - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
     });
-    el("line", { x1: X(0), y1: Y(0), x2: X(YH), y2: Y(YH), stroke: css("muted"), "stroke-width": 1.2, "stroke-dasharray": "4 3" }, svg);
-    el("text", { x: X(YH) + 5, y: Y(YH) + 11, "font-size": 11, fill: css("muted"), ...halo }, svg).textContent = "same error at both";
+    el("line", { x1: X(0), y1: Y(0), x2: X(180), y2: Y(180), stroke: css("muted"), "stroke-width": 1.2, "stroke-dasharray": "4 3" }, svg);
+    el("text", { x: X(100), y: Y(108), "text-anchor": "end", "font-size": 11, fill: css("muted"), ...halo }, svg).textContent = "same error at both";
     el("text", { x: x0 + S / 2, y: y0 + SH + 33, "text-anchor": "middle", "font-size": 12, fill: css("body") }, svg).textContent =
       `ψ error at ${P.level} effort`;
     const yc = y0 + SH / 2, yx = x0 - 34;
@@ -1937,8 +1937,8 @@ function draw() {
       "low effort, no thinking";
     P.pts.filter(p => !p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: css("baseline"), opacity: .25 }, svg));
     P.pts.filter(p => p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.4, fill: css("fable"), opacity: .8 }, svg));
-    el("text", { x: X(178), y: Y(26), "text-anchor": "end", "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "right of the dashed line: worse with thinking";
-    el("text", { x: X(178), y: Y(21.5), "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: css("fable"), ...halo }, svg).textContent =
+    el("text", { x: X(176), y: Y(62), "text-anchor": "end", "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "below the line: worse with thinking";
+    el("text", { x: X(176), y: Y(48), "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: css("fable"), ...halo }, svg).textContent =
       `${P.think.worse} of ${P.think.n} thinking cases worse`;
   });
   const [m, h] = D.panels;
@@ -1948,7 +1948,7 @@ function draw() {
     `the ${m.think.n} cases where Fable chose to think, median ${f1(m.think.low)}° without thinking and ${f1(m.think.eff)}° with it; ` +
     `<span style="color:var(--muted)">grey</span>, the ${m.no.n} where it did not, ${m.no.worse} of them worse, as asking the same ` +
     `question twice would give. Right, high effort, where Fable thinks every time: ${h.think.worse} of ${h.think.n} worse, median ` +
-    `${f1(h.think.low)}° to ${f1(h.think.eff)}°. The axes differ: x runs to 180°, the largest possible error; y to 30°, since no error at low effort exceeds it. Dashed: the same error at both settings.`;
+    `${f1(h.think.low)}° to ${f1(h.think.eff)}°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);
 })();

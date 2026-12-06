@@ -681,171 +681,70 @@ window.__mol.then(() => {
 <p>We sent each of 71 proteins eight times as filed and eight times turned at random, and mapped every answer
 back. Turning the input changes Fable's answer no more than asking again does (by 0.3°, 95% interval −0.2 to
 0.7).</p>
-<figure class="fig equivariance">
-  <div class="equivariance-pills" role="group" aria-label="Model"></div>
-  <div class="equivariance-chart" role="img" aria-label="The 8 answers when the same file is sent again and when the protein is turned at random look alike; over all proteins turning adds almost nothing to how much the answers vary"></div>
-  <details class="equivariance-more"><summary>show all numbers</summary><div class="equivariance-table"></div></details>
-  <figcaption>Each of <span class="equivariance-n">71</span> proteins was sent 8 times as filed and 8 times turned at random; the model wrote the next residue, and we compare its angle ψ (turned answers turned back). Turning the protein changes the answer no more than asking again.</figcaption>
-</figure>
+<figure class="fig" id="equiv_strip">
 <style>
-  .equivariance-pills { display: flex; gap: 6px; margin-bottom: 6px; }
-  .equivariance-chart { width: 100%; }
-  .equivariance-chart svg { display: block; overflow: visible; }
-  .equivariance-chart text { font-family: var(--sans); font-size: 12.5px; fill: var(--body); }
-  .equivariance-chart .equivariance-sec { font-size: 11px; font-weight: 600; fill: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-  .equivariance-chart .equivariance-tick { font-size: 10.5px; fill: var(--muted); }
-  .equivariance-chart .equivariance-val { font-size: 12px; fill: var(--muted); }
-  .equivariance-chart .equivariance-strong { fill: var(--ink); font-weight: 600; }
-  .equivariance-axis { stroke: var(--line); stroke-width: 1; }
-  .equivariance-zero { stroke: var(--truth); stroke-width: 1.2; opacity: 0.45; }
-  .equivariance-dot { fill-opacity: 0.75; }
-  .equivariance-bar { fill-opacity: 0.7; }
-  .equivariance-ci { fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0.45; }
-  .equivariance-more { margin-top: 10px; font-size: 13px; color: var(--body); }
-  .equivariance-more summary { cursor: pointer; color: var(--muted); list-style: none; }
-  .equivariance-more summary::-webkit-details-marker { display: none; }
-  .equivariance-more summary::after { content: " ▸"; }
-  .equivariance-more[open] summary::after { content: " ▾"; }
-  .equivariance-table { overflow-x: auto; }
-  .equivariance-table table { border-collapse: collapse; margin: 8px 0 4px; font-size: 13px; }
-  .equivariance-table th, .equivariance-table td { text-align: left; padding: 3px 14px 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
-  .equivariance-table th { font-weight: 600; color: var(--ink); }
-  .equivariance-table td.equivariance-num { white-space: nowrap; }
-  .equivariance-table tr.equivariance-group td { color: var(--muted); font-weight: 600; padding-top: 10px; border-bottom: 0; }
-  .equivariance-iv { color: var(--muted); }
-  @media (max-width: 560px) { .equivariance-iv { display: block; font-size: 12px; } .equivariance-table th, .equivariance-table td { padding-right: 10px; } }
-  .equivariance-table p { margin: 6px 0; color: var(--muted); line-height: 1.5; }
+#equiv_strip .es-top { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 4px; }
+#equiv_strip .es-head { font-size:13.5px; font-weight:600; color:var(--ink); }
+#equiv_strip .es-pills button { font:inherit; font-size:12.5px; border:1px solid var(--line); background:var(--bg); color:var(--body);
+  border-radius:999px; padding:2px 10px; margin-left:4px; cursor:pointer; }
+#equiv_strip .es-pills button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+#equiv_strip svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
 </style>
+<div class="es-top"><div class="es-head">Turning the protein changes the answers no more than asking again</div><div class="es-pills"></div></div>
+<div class="es-chart"><svg></svg></div>
+<figcaption></figcaption>
 <script>
 (() => {
-  const D = /*DATA*/{"n_prot":71,"n_rep":8,"summary":{"claude-fable-5-2":{"orig_spread_psi":[2.68,1.69,3.25],"text_spread_psi":[3.04,2.42,4.17],"rot_spread_psi":[2.63,2.23,3.18],"orig_acc_psi":[3.52,3.02,5.41],"orig_mean_psi":[3.43,2.82,4.47]},"claude-opus-5-5":{"orig_spread_psi":[3.47,3.0,4.51],"text_spread_psi":[4.9,3.84,5.48],"rot_spread_psi":[5.2,4.21,6.27],"orig_acc_psi":[6.79,5.07,7.77],"orig_mean_psi":[5.64,4.08,7.14]}},"paired":{"claude-fable-5-2":{"rot_minus_orig":[0.32,-0.15,0.66],"text_minus_orig":[0.55,0.13,0.92],"one_minus_mean":[0.1,-0.0,0.33]},"claude-opus-5-5":{"rot_minus_orig":[1.16,0.03,1.85],"text_minus_orig":[0.95,0.14,1.21],"one_minus_mean":[0.37,0.15,0.9]}},"example":{"pdb":"6KJK","tier":"old","k":10,"true_psi":125.0,"psi":{"claude-fable-5-2":{"orig":[0.38,-0.82,-2.81,-5.45,0.37,-6.38,-5.52,-0.37],"text":[-0.18,-9.46,-4.44,-10.11,-9.39,1.2,-3.31,-6.84],"rot":[2.29,-5.37,-4.37,-1.93,0.41,-2.25,-6.29,-3.52]},"claude-opus-5-5":{"orig":[3.4,13.03,13.18,13.02,12.73,9.7,6.13,12.89],"text":[-9.07,-6.53,-3.56,6.54,-2.48,1.29,-3.05,1.54],"rot":[-0.54,1.0,-2.15,3.22,1.9,4.95,9.33,8.1]}},"spread":{"claude-fable-5-2":{"orig":3.19,"text":4.98,"rot":2.95},"claude-opus-5-5":{"orig":3.33,"text":5.05,"rot":4.21}}}}/*END*/;
-  const root = document.querySelector(".equivariance-chart");
-  if (!root) return;
-  const fig = root.closest("figure");
-  const MODELS = [["claude-fable-5-2", "Fable 5.2", "--fable"], ["claude-opus-5-5", "Opus 5.5", "--opus55"]];
-  const NS = "http://www.w3.org/2000/svg";
-  const el = (p, tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; p.appendChild(e); return e; };
-  const r1 = (v) => Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-6) / 10;  // half away from zero, as in the text
-  const deg = (v) => `${r1(v) < 0 ? "−" : ""}${Math.abs(r1(v)).toFixed(1)}°`;
-  const sdeg = (v) => `${r1(v) > 0 ? "+" : r1(v) < 0 ? "−" : ""}${Math.abs(r1(v)).toFixed(1)}°`;
-  const tick = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}°`;
-  fig.querySelector(".equivariance-n").textContent = D.n_prot;
-  let cur = 0;
-
-  const ROW = 28;
-  const draw = () => {
-    const [key, name, col] = MODELS[cur];
-    const color = `var(${col})`;
-    const W = Math.max(300, root.clientWidth), side = W >= 560;
-    const LAB = side ? 170 : 0, VALW = 44;
-    const cw = Math.min(W - (side ? LAB : 14) - VALW, 440);
-    const cx = side ? LAB : 14;
-    const LH = side ? 0 : 15, ZT = side ? 12 : 8;  // label line above each row on narrow screens
-    root.innerHTML = "";
-    const svg = el(root, "svg", { width: W, height: 10, viewBox: `0 0 ${W} 10` });
-    let y = 0;
-    const label = (yy, text, strong) => {
-      if (side) el(svg, "text", { x: 0, y: yy + 4, class: strong ? "equivariance-strong" : "" }, text);
-      else el(svg, "text", { x: 0, y: yy - 11, class: strong ? "equivariance-strong" : "", "font-size": 12 }, text);
-    };
-    const ex = D.example, psi = ex.psi[key];
-    const sec = (text) => { y += 13; el(svg, "text", { x: 0, y, class: "equivariance-sec" }, text); y += 10; };
-
-    // 1. One protein: the 8 answers per condition, relative to the true psi.
-    sec(`One protein (${ex.pdb}): the 8 answers`);
-    el(svg, "text", { x: cx + cw + VALW, y: y - 10, "text-anchor": "end", class: "equivariance-tick" }, "differ by");
-    const all = [...psi.orig, ...psi.rot].filter((v) => v != null);
-    const lo1 = Math.min(-2, Math.floor((Math.min(...all) - 0.8) / 2) * 2), hi1 = Math.max(2, Math.ceil((Math.max(...all) + 0.8) / 2) * 2);
-    const X = (v) => cx + ((v - lo1) / (hi1 - lo1)) * cw;
-    const rows1 = [["orig", "same file, asked 8 times"], ["rot", "turned at random, 8 times"]];
-    rows1.forEach(([c, lab]) => {
-      y += LH + ROW / 2 + 4;
-      label(y, lab, false);
-      el(svg, "line", { x1: cx, x2: cx + cw, y1: y, y2: y, class: "equivariance-axis" });
-      el(svg, "line", { x1: X(0), x2: X(0), y1: y - ZT, y2: y + 10, class: "equivariance-zero" });
-      const placed = [];
-      psi[c].filter((v) => v != null).sort((a, b) => a - b).forEach((v) => {
-        const px = X(v); let lvl = 0;
-        while (placed.some((q) => q.l === lvl && Math.abs(q.x - px) < 7.5)) lvl++;
-        placed.push({ x: px, l: lvl });
-        const dot = el(svg, "circle", { cx: px, cy: y - lvl * 6, r: 4, fill: color, class: "equivariance-dot" });
-        el(dot, "title", {}, `${name}, ${lab}: ${sdeg(v)} from the true ψ`);
-      });
-      el(svg, "text", { x: cx + cw + VALW, y: y + 4, "text-anchor": "end", class: "equivariance-val" }, deg(ex.spread[key][c]));
-      y += ROW / 2 - 4;
-    });
-    y += 14;
-    const step1 = hi1 - lo1 > 12 ? 4 : 2;
-    for (let t = lo1; t <= hi1; t += step1) el(svg, "text", { x: X(t), y, "text-anchor": "middle", class: "equivariance-tick" }, t ? tick(t) : "true ψ");
-    y += 22;
-
-    // 2. All proteins: how much the 8 answers vary (median over proteins), and the change per protein.
-    sec(`All ${D.n_prot} proteins: how much the 8 answers vary`);
-    const S = D.summary[key], P = D.paired[key].rot_minus_orig;
-    const lo2 = Math.min(0, Math.floor(P[1])), hi2 = Math.ceil(Math.max(S.orig_spread_psi[0], S.rot_spread_psi[0], P[2]) + 0.3);
-    const B = (v) => cx + ((v - lo2) / (hi2 - lo2)) * cw;
-    const rows2 = [["orig_spread_psi", "same file, asked 8 times"], ["rot_spread_psi", "turned at random, 8 times"]];
-    rows2.forEach(([k, lab]) => {
-      y += LH + ROW / 2 + 4;
-      label(y, lab, false);
-      const [m, a, b] = S[k];
-      el(svg, "line", { x1: B(0), x2: B(0), y1: y - ZT, y2: y + 12, class: "equivariance-zero" });
-      const bar = el(svg, "rect", { x: B(0), y: y - 7, width: B(m) - B(0), height: 14, fill: color, class: "equivariance-bar" });
-      el(bar, "title", {}, `${name}, ${lab}: the 8 answers differ by ${deg(m)} (median over proteins; 95% interval ${deg(a)} to ${deg(b)})`);
-      el(svg, "text", { x: B(m) + 6, y: y + 4, class: "equivariance-val" }, deg(m));
-      y += ROW / 2 - 4;
-    });
-    y += LH + ROW / 2 + 6;
-    label(y, "turning adds, per protein", true);
-    el(svg, "line", { x1: B(0), x2: B(0), y1: y - ZT, y2: y + 10, class: "equivariance-zero" });
-    el(svg, "line", { x1: B(P[1]), x2: B(P[2]), y1: y, y2: y, stroke: color, class: "equivariance-ci" });
-    const d = el(svg, "circle", { cx: B(P[0]), cy: y, r: 4.5, fill: color });
-    el(d, "title", {}, `${name}: per protein, turned minus same file, median ${sdeg(P[0])} (95% interval ${sdeg(P[1])} to ${sdeg(P[2])})`);
-    el(svg, "text", { x: B(P[2]) + 6, y: y + 4, class: "equivariance-val equivariance-strong" }, sdeg(P[0]));
-    y += ROW / 2 - 2;
-    y += 14;
-    for (let t = lo2; t <= hi2; t++) el(svg, "text", { x: B(t), y, "text-anchor": "middle", class: "equivariance-tick" }, t ? tick(t) : "0°");
-    y += 4;
-    svg.setAttribute("height", y); svg.setAttribute("viewBox", `0 0 ${W} ${y}`);
-  };
-
-  const pills = fig.querySelector(".equivariance-pills");
-  MODELS.forEach(([, name], i) => {
-    const b = document.createElement("button");
-    b.className = "pill" + (i === cur ? " on" : ""); b.textContent = name;
-    b.onclick = () => { cur = i; pills.querySelectorAll("button").forEach((x, j) => x.classList.toggle("on", j === i)); draw(); };
-    pills.appendChild(b);
+const D = {"n":71,"rep":8,"models":[{"name":"Fable 5.2","color":"fable","rows":[{"label":"same file, asked 8 times","v":[4.32,7.35,17.43,1.36,0.0,3.01,1.38,4.73,0.0,9.04,3.85,3.27,1.49,3.88,3.6,1.0,6.46,1.38,1.06,1.59,3.21,2.32,5.84,7.94,6.19,1.97,3.51,1.49,10.99,10.04,1.9,2.86,1.3,3.93,4.16,2.68,6.68,2.09,1.5,3.16,3.19,1.5,1.69,1.4,4.06,1.64,0.7,1.17,1.95,1.83,1.56,3.66,1.63,3.33,1.41,0.82,1.56,0.87,3.35,12.1,3.17,1.24,4.81,1.56,1.18,3.25,2.97,1.49,46.09,1.95,3.72],"med":[2.68,1.69,3.25]},{"label":"turned at random, 8 times","v":[7.69,9.33,14.84,2.25,1.64,3.33,3.91,2.63,3.27,20.78,2.21,4.34,2.6,6.73,2.57,2.82,4.8,2.68,1.8,1.39,4.53,1.65,2.07,10.09,0.98,2.43,2.06,2.36,4.98,7.79,2.46,3.18,1.96,3.02,3.18,3.75,7.36,3.37,1.01,3.18,2.95,3.09,1.61,1.04,2.35,0.87,1.22,0.65,1.81,1.38,1.29,3.51,3.31,3.43,1.31,1.6,1.9,1.23,4.67,1.85,3.91,1.81,14.43,3.9,2.76,1.05,2.23,1.77,7.18,1.82,3.26],"med":[2.63,2.23,3.18]}],"diff":[0.32,-0.15,0.66],"text":[0.55,0.13,0.92]},{"name":"Opus 5.5","color":"opus55","rows":[{"label":"same file, asked 8 times","v":[3.16,6.54,8.19,3.78,1.52,2.21,5.79,4.94,3.57,4.51,10.02,14.69,3.14,6.71,5.58,1.26,4.28,4.79,2.91,2.16,4.91,2.66,7.35,12.45,138.4,2.19,2.83,2.12,3.25,3.25,9.71,4.95,2.36,1.59,5.54,6.64,2.72,4.0,17.87,7.08,3.33,2.38,3.69,3.47,2.44,2.76,2.63,3.25,2.78,4.52,4.06,11.16,4.01,2.63,2.37,2.33,3.44,2.0,6.47,4.62,2.8,2.77,26.5,1.06,2.77,3.0,5.11,1.95,5.82,2.64,8.74],"med":[3.47,3.0,4.51]},{"label":"turned at random, 8 times","v":[10.61,7.7,7.09,6.83,5.07,6.86,10.71,10.74,6.98,21.55,5.15,8.61,3.99,7.71,8.24,7.5,6.41,17.71,2.37,3.52,9.58,3.78,6.36,14.1,12.96,4.05,6.27,4.1,11.05,7.36,6.1,6.21,2.64,5.5,5.56,5.2,10.15,2.15,4.5,7.76,4.21,3.91,2.01,1.38,3.84,4.87,5.12,2.21,5.31,3.55,3.93,12.4,3.16,2.65,4.36,6.9,3.63,3.39,6.13,3.36,2.47,1.76,16.42,3.29,1.99,2.25,3.49,4.24,3.97,5.69,7.45],"med":[5.2,4.21,6.27]}],"diff":[1.16,0.03,1.85],"text":[0.95,0.14,1.21]}]};
+const root = document.getElementById("equiv_strip"), box = root.querySelector(".es-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 15;
+let cur = 0;
+const pills = root.querySelector(".es-pills");
+D.models.forEach((m, i) => { const b = document.createElement("button"); b.textContent = m.name; b.onclick = () => { cur = i; draw(); }; pills.appendChild(b); });
+function draw() {
+  [...pills.children].forEach((b, i) => b.classList.toggle("on", i === cur));
+  const M = D.models[cur], col = css(M.color);
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 0 : 172, R = 96, top = narrow ? 22 : 8, band = 64, gapRow = narrow ? 22 : 8;
+  const H = top + 2 * (band + gapRow) + 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  [0, 5, 10, 15].forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: top, y2: H - 30, stroke: css("line") }, svg);
+    el("text", { x: X(t), y: H - 14, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
   });
-
-  // All numbers, both models.
-  const ci = (v, s) => `${(s ? sdeg : deg)(v[0])} <span class="equivariance-iv">[${(s ? sdeg : deg)(v[1])}, ${(s ? sdeg : deg)(v[2])}]</span>`;
-  const rows = [
-    ["How much the 8 answers differ (median over proteins)"],
-    ["same file, asked 8 times", (m) => ci(D.summary[m].orig_spread_psi)],
-    ["turned at random, 8 times", (m) => ci(D.summary[m].rot_spread_psi)],
-    ["same geometry, file text changed (serial numbers, B-factors)", (m) => ci(D.summary[m].text_spread_psi)],
-    ["Change per protein (median)"],
-    ["turned − same file", (m) => ci(D.paired[m].rot_minus_orig, 1)],
-    ["text changed − same file", (m) => ci(D.paired[m].text_minus_orig, 1)],
-    ["Error of ψ (median over proteins)"],
-    ["one answer", (m) => ci(D.summary[m].orig_acc_psi)],
-    ["average of the 8 answers", (m) => ci(D.summary[m].orig_mean_psi)],
-    ["one answer − average, per protein", (m) => ci(D.paired[m].one_minus_mean, 1)]];
-  let h = `<table><tr><th></th>${MODELS.map(([, n]) => `<th>${n}</th>`).join("")}</tr>`;
-  rows.forEach(([lab, f]) => {
-    h += f ? `<tr><td>${lab}</td>${MODELS.map(([m]) => `<td class="equivariance-num">${f(m)}</td>`).join("")}</tr>`
-           : `<tr class="equivariance-group"><td colspan="3">${lab}</td></tr>`;
+  el("text", { x: X(XMAX), y: H - 1, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent =
+    "how far apart the 8 answers are (ψ, per protein)";
+  M.rows.forEach((r, i) => {
+    const y0 = top + i * (band + gapRow) + (narrow ? 14 * (i + 1) : 0), yc = y0 + band / 2;
+    el("text", narrow ? { x: 0, y: y0 - 4, "font-size": 12.5, fill: css("ink") } : { x: L - 12, y: yc + 4, "text-anchor": "end", "font-size": 13, fill: css("ink") }, svg).textContent = r.label;
+    // a simple beeswarm: dots placed left to right, each moved up or down until it clears the ones before
+    const placed = [], rad = 3.2;
+    [...r.v].sort((a, b) => a - b).forEach(v => {
+      const x = X(v); let dy = 0, k = 0;
+      while (placed.some(p => Math.hypot(p[0] - x, p[1] - dy) < 2 * rad + 0.6)) { k++; dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (rad * 1.2); }
+      placed.push([x, dy]);
+      if (v > XMAX) el("path", { d: `M${x - 3},${yc + dy - 4} L${x + 4},${yc + dy} L${x - 3},${yc + dy + 4} Z`, fill: col, opacity: .55 }, svg);
+      else el("circle", { cx: x, cy: yc + Math.max(-band / 2 + rad, Math.min(band / 2 - rad, dy)), r: rad, fill: col, opacity: .55 }, svg);
+    });
+    const [m] = r.med;
+    el("line", { x1: X(m), x2: X(m), y1: y0 + 2, y2: y0 + band - 2, stroke: css("ink"), "stroke-width": 2.2 }, svg);
+    el("text", { x: W - R + 10, y: yc + 4, "font-size": 13, "font-weight": 600, fill: css("ink") }, svg).textContent = `median ${m.toFixed(1)}°`;
   });
-  h += `</table><p>Brackets: 95% bootstrap intervals over the ${D.n_prot} proteins. "Differ" is the median difference between two of the 8 answers.</p>`;
-  h += `<p>Text changed is a control: the model is not blind to the file's text, since rewriting serial numbers and B-factors alone moves the answers a little. Turning, which rewrites every coordinate, moves them no more than that.</p>`;
-  h += `<p>Averaging the 8 answers barely lowers the error, so the answer is consistently off rather than noisy. Opus 5.5 is less consistent: turning adds ${sdeg(D.paired["claude-opus-5-5"].rot_minus_orig[0])}.</p>`;
-  fig.querySelector(".equivariance-table").innerHTML = h;
-
-  draw();
-  let last = root.clientWidth;
-  new ResizeObserver(() => { if (root.clientWidth !== last) { last = root.clientWidth; draw(); } }).observe(root);
+  const [dm, lo, hi] = M.diff, [tm, tlo, thi] = M.text, sg = v => (v >= 0 ? "+" : "\u2212") + (Math.round(Math.abs(v) * 10 + 1e-9) / 10).toFixed(1);
+  root.querySelector("figcaption").innerHTML =
+    `${M.name}: each dot is one of ${D.n} proteins, sent ${D.rep} times as filed and ${D.rep} times turned at random ` +
+    `(the turned answers turned back); its position is how far apart those ${D.rep} answers are. Black bars: medians. ` +
+    `Per protein, turning changes this by ${sg(dm)}° (95% interval ${sg(lo)} to ${sg(hi)}); as a control, rewriting only the ` +
+    `file's serial numbers and B-factors changes it by ${sg(tm)}° (${sg(tlo)} to ${sg(thi)}). Arrows: beyond ${XMAX}°.`;
+}
+draw(); new ResizeObserver(() => draw()).observe(box);
 })();
 </script>
+</figure>
 
 </details>
 
@@ -2418,6 +2317,176 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 })();
 </script>
 </figure>
+
+</details>
+
+<details class="appendix" open><summary>Turning the protein, every number</summary>
+<p>One protein's 8 answers in each condition, and every summary with its interval, for both models.</p>
+<figure class="fig equivariance">
+  <div class="equivariance-pills" role="group" aria-label="Model"></div>
+  <div class="equivariance-chart" role="img" aria-label="The 8 answers when the same file is sent again and when the protein is turned at random look alike; over all proteins turning adds almost nothing to how much the answers vary"></div>
+  <details class="equivariance-more"><summary>show all numbers</summary><div class="equivariance-table"></div></details>
+  <figcaption>Each of <span class="equivariance-n">71</span> proteins was sent 8 times as filed and 8 times turned at random; the model wrote the next residue, and we compare its angle ψ (turned answers turned back). Turning the protein changes the answer no more than asking again.</figcaption>
+</figure>
+<style>
+  .equivariance-pills { display: flex; gap: 6px; margin-bottom: 6px; }
+  .equivariance-chart { width: 100%; }
+  .equivariance-chart svg { display: block; overflow: visible; }
+  .equivariance-chart text { font-family: var(--sans); font-size: 12.5px; fill: var(--body); }
+  .equivariance-chart .equivariance-sec { font-size: 11px; font-weight: 600; fill: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .equivariance-chart .equivariance-tick { font-size: 10.5px; fill: var(--muted); }
+  .equivariance-chart .equivariance-val { font-size: 12px; fill: var(--muted); }
+  .equivariance-chart .equivariance-strong { fill: var(--ink); font-weight: 600; }
+  .equivariance-axis { stroke: var(--line); stroke-width: 1; }
+  .equivariance-zero { stroke: var(--truth); stroke-width: 1.2; opacity: 0.45; }
+  .equivariance-dot { fill-opacity: 0.75; }
+  .equivariance-bar { fill-opacity: 0.7; }
+  .equivariance-ci { fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0.45; }
+  .equivariance-more { margin-top: 10px; font-size: 13px; color: var(--body); }
+  .equivariance-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+  .equivariance-more summary::-webkit-details-marker { display: none; }
+  .equivariance-more summary::after { content: " ▸"; }
+  .equivariance-more[open] summary::after { content: " ▾"; }
+  .equivariance-table { overflow-x: auto; }
+  .equivariance-table table { border-collapse: collapse; margin: 8px 0 4px; font-size: 13px; }
+  .equivariance-table th, .equivariance-table td { text-align: left; padding: 3px 14px 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .equivariance-table th { font-weight: 600; color: var(--ink); }
+  .equivariance-table td.equivariance-num { white-space: nowrap; }
+  .equivariance-table tr.equivariance-group td { color: var(--muted); font-weight: 600; padding-top: 10px; border-bottom: 0; }
+  .equivariance-iv { color: var(--muted); }
+  @media (max-width: 560px) { .equivariance-iv { display: block; font-size: 12px; } .equivariance-table th, .equivariance-table td { padding-right: 10px; } }
+  .equivariance-table p { margin: 6px 0; color: var(--muted); line-height: 1.5; }
+</style>
+<script>
+(() => {
+  const D = /*DATA*/{"n_prot":71,"n_rep":8,"summary":{"claude-fable-5-2":{"orig_spread_psi":[2.68,1.69,3.25],"text_spread_psi":[3.04,2.42,4.17],"rot_spread_psi":[2.63,2.23,3.18],"orig_acc_psi":[3.52,3.02,5.41],"orig_mean_psi":[3.43,2.82,4.47]},"claude-opus-5-5":{"orig_spread_psi":[3.47,3.0,4.51],"text_spread_psi":[4.9,3.84,5.48],"rot_spread_psi":[5.2,4.21,6.27],"orig_acc_psi":[6.79,5.07,7.77],"orig_mean_psi":[5.64,4.08,7.14]}},"paired":{"claude-fable-5-2":{"rot_minus_orig":[0.32,-0.15,0.66],"text_minus_orig":[0.55,0.13,0.92],"one_minus_mean":[0.1,-0.0,0.33]},"claude-opus-5-5":{"rot_minus_orig":[1.16,0.03,1.85],"text_minus_orig":[0.95,0.14,1.21],"one_minus_mean":[0.37,0.15,0.9]}},"example":{"pdb":"6KJK","tier":"old","k":10,"true_psi":125.0,"psi":{"claude-fable-5-2":{"orig":[0.38,-0.82,-2.81,-5.45,0.37,-6.38,-5.52,-0.37],"text":[-0.18,-9.46,-4.44,-10.11,-9.39,1.2,-3.31,-6.84],"rot":[2.29,-5.37,-4.37,-1.93,0.41,-2.25,-6.29,-3.52]},"claude-opus-5-5":{"orig":[3.4,13.03,13.18,13.02,12.73,9.7,6.13,12.89],"text":[-9.07,-6.53,-3.56,6.54,-2.48,1.29,-3.05,1.54],"rot":[-0.54,1.0,-2.15,3.22,1.9,4.95,9.33,8.1]}},"spread":{"claude-fable-5-2":{"orig":3.19,"text":4.98,"rot":2.95},"claude-opus-5-5":{"orig":3.33,"text":5.05,"rot":4.21}}}}/*END*/;
+  const root = document.querySelector(".equivariance-chart");
+  if (!root) return;
+  const fig = root.closest("figure");
+  const MODELS = [["claude-fable-5-2", "Fable 5.2", "--fable"], ["claude-opus-5-5", "Opus 5.5", "--opus55"]];
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (p, tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; p.appendChild(e); return e; };
+  const r1 = (v) => Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-6) / 10;  // half away from zero, as in the text
+  const deg = (v) => `${r1(v) < 0 ? "−" : ""}${Math.abs(r1(v)).toFixed(1)}°`;
+  const sdeg = (v) => `${r1(v) > 0 ? "+" : r1(v) < 0 ? "−" : ""}${Math.abs(r1(v)).toFixed(1)}°`;
+  const tick = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}°`;
+  fig.querySelector(".equivariance-n").textContent = D.n_prot;
+  let cur = 0;
+
+  const ROW = 28;
+  const draw = () => {
+    const [key, name, col] = MODELS[cur];
+    const color = `var(${col})`;
+    const W = Math.max(300, root.clientWidth), side = W >= 560;
+    const LAB = side ? 170 : 0, VALW = 44;
+    const cw = Math.min(W - (side ? LAB : 14) - VALW, 440);
+    const cx = side ? LAB : 14;
+    const LH = side ? 0 : 15, ZT = side ? 12 : 8;  // label line above each row on narrow screens
+    root.innerHTML = "";
+    const svg = el(root, "svg", { width: W, height: 10, viewBox: `0 0 ${W} 10` });
+    let y = 0;
+    const label = (yy, text, strong) => {
+      if (side) el(svg, "text", { x: 0, y: yy + 4, class: strong ? "equivariance-strong" : "" }, text);
+      else el(svg, "text", { x: 0, y: yy - 11, class: strong ? "equivariance-strong" : "", "font-size": 12 }, text);
+    };
+    const ex = D.example, psi = ex.psi[key];
+    const sec = (text) => { y += 13; el(svg, "text", { x: 0, y, class: "equivariance-sec" }, text); y += 10; };
+
+    // 1. One protein: the 8 answers per condition, relative to the true psi.
+    sec(`One protein (${ex.pdb}): the 8 answers`);
+    el(svg, "text", { x: cx + cw + VALW, y: y - 10, "text-anchor": "end", class: "equivariance-tick" }, "differ by");
+    const all = [...psi.orig, ...psi.rot].filter((v) => v != null);
+    const lo1 = Math.min(-2, Math.floor((Math.min(...all) - 0.8) / 2) * 2), hi1 = Math.max(2, Math.ceil((Math.max(...all) + 0.8) / 2) * 2);
+    const X = (v) => cx + ((v - lo1) / (hi1 - lo1)) * cw;
+    const rows1 = [["orig", "same file, asked 8 times"], ["rot", "turned at random, 8 times"]];
+    rows1.forEach(([c, lab]) => {
+      y += LH + ROW / 2 + 4;
+      label(y, lab, false);
+      el(svg, "line", { x1: cx, x2: cx + cw, y1: y, y2: y, class: "equivariance-axis" });
+      el(svg, "line", { x1: X(0), x2: X(0), y1: y - ZT, y2: y + 10, class: "equivariance-zero" });
+      const placed = [];
+      psi[c].filter((v) => v != null).sort((a, b) => a - b).forEach((v) => {
+        const px = X(v); let lvl = 0;
+        while (placed.some((q) => q.l === lvl && Math.abs(q.x - px) < 7.5)) lvl++;
+        placed.push({ x: px, l: lvl });
+        const dot = el(svg, "circle", { cx: px, cy: y - lvl * 6, r: 4, fill: color, class: "equivariance-dot" });
+        el(dot, "title", {}, `${name}, ${lab}: ${sdeg(v)} from the true ψ`);
+      });
+      el(svg, "text", { x: cx + cw + VALW, y: y + 4, "text-anchor": "end", class: "equivariance-val" }, deg(ex.spread[key][c]));
+      y += ROW / 2 - 4;
+    });
+    y += 14;
+    const step1 = hi1 - lo1 > 12 ? 4 : 2;
+    for (let t = lo1; t <= hi1; t += step1) el(svg, "text", { x: X(t), y, "text-anchor": "middle", class: "equivariance-tick" }, t ? tick(t) : "true ψ");
+    y += 22;
+
+    // 2. All proteins: how much the 8 answers vary (median over proteins), and the change per protein.
+    sec(`All ${D.n_prot} proteins: how much the 8 answers vary`);
+    const S = D.summary[key], P = D.paired[key].rot_minus_orig;
+    const lo2 = Math.min(0, Math.floor(P[1])), hi2 = Math.ceil(Math.max(S.orig_spread_psi[0], S.rot_spread_psi[0], P[2]) + 0.3);
+    const B = (v) => cx + ((v - lo2) / (hi2 - lo2)) * cw;
+    const rows2 = [["orig_spread_psi", "same file, asked 8 times"], ["rot_spread_psi", "turned at random, 8 times"]];
+    rows2.forEach(([k, lab]) => {
+      y += LH + ROW / 2 + 4;
+      label(y, lab, false);
+      const [m, a, b] = S[k];
+      el(svg, "line", { x1: B(0), x2: B(0), y1: y - ZT, y2: y + 12, class: "equivariance-zero" });
+      const bar = el(svg, "rect", { x: B(0), y: y - 7, width: B(m) - B(0), height: 14, fill: color, class: "equivariance-bar" });
+      el(bar, "title", {}, `${name}, ${lab}: the 8 answers differ by ${deg(m)} (median over proteins; 95% interval ${deg(a)} to ${deg(b)})`);
+      el(svg, "text", { x: B(m) + 6, y: y + 4, class: "equivariance-val" }, deg(m));
+      y += ROW / 2 - 4;
+    });
+    y += LH + ROW / 2 + 6;
+    label(y, "turning adds, per protein", true);
+    el(svg, "line", { x1: B(0), x2: B(0), y1: y - ZT, y2: y + 10, class: "equivariance-zero" });
+    el(svg, "line", { x1: B(P[1]), x2: B(P[2]), y1: y, y2: y, stroke: color, class: "equivariance-ci" });
+    const d = el(svg, "circle", { cx: B(P[0]), cy: y, r: 4.5, fill: color });
+    el(d, "title", {}, `${name}: per protein, turned minus same file, median ${sdeg(P[0])} (95% interval ${sdeg(P[1])} to ${sdeg(P[2])})`);
+    el(svg, "text", { x: B(P[2]) + 6, y: y + 4, class: "equivariance-val equivariance-strong" }, sdeg(P[0]));
+    y += ROW / 2 - 2;
+    y += 14;
+    for (let t = lo2; t <= hi2; t++) el(svg, "text", { x: B(t), y, "text-anchor": "middle", class: "equivariance-tick" }, t ? tick(t) : "0°");
+    y += 4;
+    svg.setAttribute("height", y); svg.setAttribute("viewBox", `0 0 ${W} ${y}`);
+  };
+
+  const pills = fig.querySelector(".equivariance-pills");
+  MODELS.forEach(([, name], i) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (i === cur ? " on" : ""); b.textContent = name;
+    b.onclick = () => { cur = i; pills.querySelectorAll("button").forEach((x, j) => x.classList.toggle("on", j === i)); draw(); };
+    pills.appendChild(b);
+  });
+
+  // All numbers, both models.
+  const ci = (v, s) => `${(s ? sdeg : deg)(v[0])} <span class="equivariance-iv">[${(s ? sdeg : deg)(v[1])}, ${(s ? sdeg : deg)(v[2])}]</span>`;
+  const rows = [
+    ["How much the 8 answers differ (median over proteins)"],
+    ["same file, asked 8 times", (m) => ci(D.summary[m].orig_spread_psi)],
+    ["turned at random, 8 times", (m) => ci(D.summary[m].rot_spread_psi)],
+    ["same geometry, file text changed (serial numbers, B-factors)", (m) => ci(D.summary[m].text_spread_psi)],
+    ["Change per protein (median)"],
+    ["turned − same file", (m) => ci(D.paired[m].rot_minus_orig, 1)],
+    ["text changed − same file", (m) => ci(D.paired[m].text_minus_orig, 1)],
+    ["Error of ψ (median over proteins)"],
+    ["one answer", (m) => ci(D.summary[m].orig_acc_psi)],
+    ["average of the 8 answers", (m) => ci(D.summary[m].orig_mean_psi)],
+    ["one answer − average, per protein", (m) => ci(D.paired[m].one_minus_mean, 1)]];
+  let h = `<table><tr><th></th>${MODELS.map(([, n]) => `<th>${n}</th>`).join("")}</tr>`;
+  rows.forEach(([lab, f]) => {
+    h += f ? `<tr><td>${lab}</td>${MODELS.map(([m]) => `<td class="equivariance-num">${f(m)}</td>`).join("")}</tr>`
+           : `<tr class="equivariance-group"><td colspan="3">${lab}</td></tr>`;
+  });
+  h += `</table><p>Brackets: 95% bootstrap intervals over the ${D.n_prot} proteins. "Differ" is the median difference between two of the 8 answers.</p>`;
+  h += `<p>Text changed is a control: the model is not blind to the file's text, since rewriting serial numbers and B-factors alone moves the answers a little. Turning, which rewrites every coordinate, moves them no more than that.</p>`;
+  h += `<p>Averaging the 8 answers barely lowers the error, so the answer is consistently off rather than noisy. Opus 5.5 is less consistent: turning adds ${sdeg(D.paired["claude-opus-5-5"].rot_minus_orig[0])}.</p>`;
+  fig.querySelector(".equivariance-table").innerHTML = h;
+
+  draw();
+  let last = root.clientWidth;
+  new ResizeObserver(() => { if (root.clientWidth !== last) { last = root.clientWidth; draw(); } }).observe(root);
+})();
+</script>
 
 </details>
 

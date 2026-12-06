@@ -5,7 +5,7 @@ Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB f
 What they learned is geometry. Turn the protein, and the answer turns with it.
 What they learned is local. A whole fold, or how two chains fit, they get right only if they have seen it (we expect models will learn it; why, in Compressing the World).
 Other models can work out 3D geometry, but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.
-Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect the two to work together in time, for the same reasons).
+Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future models to combine the two and do better than either, for the same reasons).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
@@ -89,7 +89,7 @@ What they learned is still local. A whole fold, or how two chains fit, they get 
 
 Other models can work out 3D geometry, but what they show depends on what they can write. How we write structures for models, as flat files or as scenes, decides how much of their geometry we see.
 
-And what a model learned and how it reasons do not yet work together: thinking helps it work out what it does not know, and gets in the way of what it does. We expect that to pass, as models learn to think with their intrinsic understanding rather than around it.
+Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it does not know, and gets in the way of what it does. We believe future models will combine the two seamlessly, thinking on top of their intrinsic understanding, and do better than either alone.
 
 Appendix
 Limitations

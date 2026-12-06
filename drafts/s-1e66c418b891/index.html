@@ -24,8 +24,8 @@ known fragments, even on proteins newer than their training. As a plain table, t
 <li><b>Other models can work out 3D geometry, but cannot write PDB.</b> Given an answer they can write, GPT-6.2 puts
 a moved chain back about as well as a solver.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
-model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect the two to
-work together in time, for the same reasons).</li>
+model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future
+models to combine the two and do better than either, for the same reasons).</li>
 </ul>
 </aside>
 
@@ -1858,9 +1858,9 @@ argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">
 <p>Other models can work out 3D geometry, but what they show depends on what they can write. How we write
 structures for models, as flat files or as scenes, decides how much of their geometry we see.</p>
 
-<p>And what a model learned and how it reasons do not yet work together: thinking helps it work out what it does
-not know, and gets in the way of what it does. We expect that to pass, as models learn to think with their
-intrinsic understanding rather than around it.</p>
+<p>Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it
+does not know, and gets in the way of what it does. We believe future models will combine the two seamlessly,
+thinking on top of their intrinsic understanding, and do better than either alone.</p>
 
 <hr>
 

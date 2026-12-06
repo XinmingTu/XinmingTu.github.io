@@ -3,7 +3,7 @@ Xinming Tu and Xi Fu · December 2026
 TL;DR
 Claude Fable 5.2 and Opus 5.5 learned the PDB format in pretraining. Given the start of a protein backbone, they write the next amino acid's atoms directly, more accurately than looking up similar known fragments, on proteins released after their training. The same coordinates in a plain table, and they fail.
 What they learned is geometry, not memorised files: turn the protein in space, and the answer turns with it.
-The knowledge is local. A whole fold, or how two chains fit together, they recover only where they have seen it.
+What they learned is local. A whole fold, or how two chains fit together, they recover only where they have seen it.
 Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a rotation and a shift, GPT puts a moved chain back as well as a solver.
 Reasoning is a different thing from a model's intrinsic understanding. Where the answer must be worked out, as in the geometry puzzle, thinking longer helps every model. Where the intrinsic understanding already holds the answer, thinking makes it worse: Fable, asked for the next residue, goes from 4.4° without thinking to 37.5° with it, three times worse than looking up fragments.
 
@@ -37,7 +37,7 @@ We sent each of 71 proteins eight times as filed and eight times turned at rando
 
 [Figure: Turning the protein changes the answers no more than asking again] Fable 5.2: each dot is one of 71 proteins, sent 8 times as filed and 8 times turned at random (the turned answers turned back); its position is how far apart those 8 answers are. Black bars: medians. Per protein, turning changes this by +0.3° (95% interval −0.2 to +0.7); as a control, rewriting only the file's serial numbers and B-factors changes it by +0.6° (+0.1 to +0.9). Arrows: beyond 15°.
 
-The knowledge is local
+What they learned is local
 
 The next amino acid is a local question, and local geometry is everywhere in the PDB: every protein has helices, strands and turns. A whole fold is not. We gave models the first 20 amino acids and the full sequence of a protein released after their training, and asked for the rest of the chain.
 

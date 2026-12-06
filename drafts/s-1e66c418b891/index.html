@@ -20,7 +20,7 @@
 they write the next amino acid's atoms directly, more accurately than looking up similar known fragments, on
 proteins released after their training. The same coordinates in a plain table, and they fail.</li>
 <li>What they learned is geometry, not memorised files: turn the protein in space, and the answer turns with it.</li>
-<li>The knowledge is local. A whole fold, or how two chains fit together, they recover only where they have seen
+<li>What they learned is local. A whole fold, or how two chains fit together, they recover only where they have seen
 it.</li>
 <li>Other models understand 3D geometry too, but cannot write it as PDB. Given a 3D-scene format, or asked for a
 rotation and a shift, GPT puts a moved chain back as well as a solver.</li>
@@ -777,7 +777,7 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 
 </details>
 
-<h2 id="local">The knowledge is local</h2>
+<h2 id="local">What they learned is local</h2>
 
 <p>The next amino acid is a local question, and local geometry is everywhere in the PDB: every protein has
 helices, strands and turns. A whole fold is not. We gave models the first 20 amino acids and the full sequence of

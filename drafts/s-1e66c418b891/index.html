@@ -1925,7 +1925,7 @@ function draw() {
   el("text", { x: L + S / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, fill: css("body") }, svg).textContent = "ψ error at low effort, no thinking (log scale)";
   const yl = el("text", { x: 12, y: T + S / 2, "text-anchor": "middle", "font-size": 12, fill: css("body"), transform: `rotate(-90 12 ${T + S / 2})` }, svg);
   yl.textContent = "same case at medium effort (log scale)";
-  D.pts.filter(p => !p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3, fill: css("baseline"), opacity: .45 }, svg));
+  D.pts.filter(p => !p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: css("baseline"), opacity: .25 }, svg));
   D.pts.filter(p => p[2]).forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.8, fill: css("fable"), opacity: .85 }, svg));
   el("text", { x: X(0.33), y: Y(50), "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "above the line: worse at medium";
   el("text", { x: X(150), y: Y(0.45), "text-anchor": "end", "font-size": 12, fill: css("muted"), ...halo }, svg).textContent = "below: better";

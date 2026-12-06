@@ -1322,15 +1322,60 @@ starts right and drifts.</p>
 
 <p>Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to
 put it back, with no clue at all. On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a
-haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 44 complexes released
-after its training it places none, and no other model places more than one. What the models learned holds from one
-amino acid to the next; a whole fold, or how two chains fit, they have to have seen.</p>
+haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it
+places none, and on 44 released after its training none either; no other model places more than two. What the
+models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have to have
+seen.</p>
+
+<figure class="fig" id="dock_blind">
+<style>
+#dock_blind .db-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
+#dock_blind svg { display:block; width:100%; font-family:var(--sans); }
+</style>
+<div class="db-head">No clue at all: chain B moved away and turned, put it back</div>
+<div class="db-chart"><svg></svg></div>
+<figcaption>Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid
+move (<i>R</i>, <i>t</i>). Famous and obscure: 20 complexes each, from before every model's cutoff. New: 44 released
+after it.</figcaption>
+<script>
+(() => {
+const D = {"sets":["Famous","Obscure","New, after every cutoff"],"rows":[{"label":"Fable 5.2","color":"fable","cells":[[10,20],[0,20],[0,44]]},{"label":"GPT-6.2 Astra","color":"astra","cells":[[5,20],[2,20],[1,44]]},{"label":"GPT-6.2 Sol","color":"gpt","cells":[[1,20],[2,20],[1,44]]},{"label":"Muse Spark 1.3","color":"muse","cells":[[1,20],[1,20],[0,44]]},{"label":"Opus 5.5","color":"opus55","cells":[[1,20],[1,20],[0,44]]}]};
+const root = document.getElementById("dock_blind"), box = root.querySelector(".db-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 104 : 124, gap = narrow ? 14 : 26, top = 26, rh = 26;
+  const H = top + D.rows.length * rh + 26, pw = (W - L - gap * 2) / 3;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  D.rows.forEach((r, i) => el("text", { x: L - 10, y: top + i * rh + rh / 2 + 4, "text-anchor": "end", "font-size": 13,
+    fill: css("ink"), "font-weight": i === 0 ? 600 : 400 }, svg).textContent = r.label);
+  D.sets.forEach((s, j) => {
+    const x0 = L + j * (pw + gap), X = v => x0 + v * (pw - 40);
+    el("text", { x: x0, y: 12, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = narrow ? s.split(",")[0] : s;
+    [0, 0.5, 1].forEach(t => {
+      el("line", { x1: X(t), x2: X(t), y1: top - 4, y2: H - 22, stroke: css("line") }, svg);
+      el("text", { x: X(t), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t * 100 + "%";
+    });
+    D.rows.forEach((r, i) => {
+      const [k, n] = r.cells[j], y = top + i * rh + 6;
+      if (k) el("rect", { x: X(0), y, width: X(k / n) - X(0), height: rh - 12, fill: css(r.color), rx: 2 }, svg);
+      el("text", { x: X(k / n) + 5, y: y + rh / 2 - 2, "font-size": 11.5, fill: css("muted") }, svg).textContent = `${k}/${n}`;
+    });
+  });
+}
+draw(); new ResizeObserver(draw).observe(box);
+})();
+</script>
+</figure>
+
 
 <h2 id="other-models">Other models understand 3D geometry</h2>
 
 <p>Every model but these two fails at PDB. Do the others lack 3D geometry, or only the format? To separate the two,
-we turn the docking task into a geometry puzzle that needs no biology: we tell the model four pairs of residues
-that touch in the complex. Four pairs fix where the moved chain must go; a solver that sees only the pairs puts it
+we take the same docking task, where with no clue almost nothing was placed, and turn it into a geometry puzzle
+that needs no biology: we tell the model four pairs of residues that touch in the complex. Four pairs fix where the moved chain must go; a solver that sees only the pairs puts it
 back 90% of the time. This is not docking in the biological sense, and the scores below are not docking
 accuracies.</p>
 

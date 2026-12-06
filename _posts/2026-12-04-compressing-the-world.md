@@ -376,4 +376,4 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 
 </details>
 
-Language models began by compressing what people wrote. Moving right, they compress what instruments measured: sequences, structures, scenes. Past the right end of the spectrum lies what nobody has recorded yet, and there a model has to ask the world and compress each answer with everything else. We call them language models because they started on language. What they are learning to compress is the world.
+Language models began by compressing what people wrote. Moving right, they compress descriptions closer to the world, with less of the work done for them: code, protein sequences, atomic coordinates, and in time the measurements themselves. Past the right end of the spectrum lies what nobody has recorded yet, and there a model has to ask the world and compress each answer with everything else. We call them language models because they started on language. What they are learning to compress is the world.

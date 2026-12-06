@@ -278,13 +278,14 @@ We call them language models because they started on language. But a model can l
     <a href="{{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}">Read the post →</a>
   </details>
   <details>
-    <summary>How Claude reads protein structures</summary>
+    <summary>What frontier models know about protein structure</summary>
     <ul>
-      <li>Claude learned PDB and mmCIF from its training data: Fable 5.2 and Opus 5.5 place the next residue of a protein to within a few degrees, with no reasoning, on proteins released after their cutoff. No other frontier model beats copying the most similar known fragment.</li>
-      <li>What it learned is geometry: rotate the structure and every coordinate in the file changes, yet Fable's error stays at 3.8°.</li>
-      <li>Models that never learned PDB can still use structure written as a 3D scene: docking a split complex, GPT-6.2 Sol goes from 30% to 82% correct, with about five times fewer tokens.</li>
+      <li>Claude Fable 5.2 and Opus 5.5 learned PDB: they continue a protein's PDB file better than copying known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.</li>
+      <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it; a whole fold, or how two chains fit, they get right only if they have seen it.</li>
+      <li>Other models can work out 3D geometry but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.</li>
+      <li>Thinking gets in the way of what was learned: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks.</li>
     </ul>
-    <a href="#">Read the post →</a><!-- placeholder: link to the structure post with Xi Fu -->
+    <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>
 </div>
 
@@ -306,7 +307,7 @@ Language came first. From what people wrote, models learned a great deal about t
 
 Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has begun to move robot arms<d-cite key="decoder2026gpt6"></d-cite>.
 
-Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files from their training data. Given a protein backbone up to some residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), without any reasoning steps, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
+Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files from their training data. Given a protein backbone up to some residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 5.7°), without any reasoning steps, and they still do on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
 {% include compressing-the-world/generations.html %}
 
@@ -315,7 +316,7 @@ What Claude learned is the geometry behind the numbers. Rotate the structure at 
 
 {% include compressing-the-world/rotation.html %}
 
-(The full experiments will be written up separately.)
+(The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
 
 This compression has limits. It generalizes for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>.
 

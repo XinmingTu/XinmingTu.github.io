@@ -285,7 +285,7 @@ We call them language models because they started on language. But a model can l
       <li>Claude Fable 5.2 and Opus 5.5 learned the PDB format: they continue a protein's PDB file better than copying the most similar known fragments, even on proteins newer than their training. Given the same coordinates as a plain table, they fail.</li>
       <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it. They get a whole fold, or how two chains fit, right only if they have seen it. We expect models to learn these too, and argue why below.</li>
       <li>Other models can work out 3D geometry but cannot write PDB files. Given the structure as a 3D scene, a format it can write, GPT-6.2 puts a moved chain back nearly as often as a geometry solver.</li>
-      <li>Thinking gets in the way of what was learned: on 123 cases from new proteins, Fable's error rises from 3.9° to 23.0° when it thinks. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
+      <li>Thinking gets in the way of what was learned: made to think on 123 cases from new proteins, Fable's median error rises from 4.4° to 37.5°. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>
@@ -320,7 +320,7 @@ What Fable learned is the geometry behind the numbers. Rotate the structure at r
 
 (The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
 
-This compression has limits. It generalizes to new proteins only for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: on 123 cases from new proteins, letting Fable think first raises its error on the next residue from 3.9° to 23.0°.
+This compression has limits. It generalizes to new proteins only for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: made to think first on 123 cases from new proteins, Fable's median error on the next residue rises from 4.4° to 37.5°.
 
 ## Why compress more?
 

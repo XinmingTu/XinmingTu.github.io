@@ -128,7 +128,7 @@ Q 19.3 94.1, 20.4 94.1
 
 <script>
 (() => {
-  // On a narrow figure, lay the cards out two by two instead of one wide pile.
+  // On a narrow figure, lay the cards out in a 4 x 4 grid instead of one wide pile.
   const svg = document.querySelector("svg.ctw-col");
   if (!svg) return;
   const cards = [...svg.children].filter((g) => g.tagName === "g" && g.querySelector(":scope > rect.c-card"));
@@ -138,10 +138,10 @@ Q 19.3 94.1, 20.4 94.1
       cards.forEach((g, i) => {
         const r = g.querySelector(":scope > rect"), w = +r.getAttribute("width"), h = +r.getAttribute("height");
         const a = +(orig[i].match(/rotate\(([-\d.]+)/) || [0, 0])[1];
-        const x = 10 + (i % 2) * 165 + (160 - w) / 2, y = 8 + Math.floor(i / 2) * 100 + (96 - h) / 2;
+        const x = 6 + (i % 4) * 156 + (152 - w) / 2, y = 6 + Math.floor(i / 4) * 98 + (94 - h) / 2;
         g.setAttribute("transform", `translate(${x} ${y}) rotate(${a} ${w / 2} ${h / 2})`);
       });
-      svg.setAttribute("viewBox", "0 0 340 812");
+      svg.setAttribute("viewBox", "0 0 630 400");
     } else {
       cards.forEach((g, i) => g.setAttribute("transform", orig[i]));
       svg.setAttribute("viewBox", vb0);

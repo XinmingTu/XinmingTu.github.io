@@ -341,13 +341,13 @@ Which tools a model should keep depends on their kind. A calculator runs exact r
 
 {% include compressing-the-world/foundation.html %}
 
-Nor can thinking replace compression. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, thinking on top of what was learned, and that a model that has compressed more gives its thinking more to build on.
+Nor can thinking replace compression. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on.
 
 ## Where more comes from
 
 Compressing harder can only find what is in the data.
 
-So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from a small part of it. How the data is written matters as much as what it holds: the same coordinates, as a PDB file, a plain table or a 3D scene, teach a model very different amounts.
+So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from a small part of this data. How the data is written matters as much as what it holds: the same coordinates, as a PDB file, a plain table or a 3D scene, get very different results from the same model.
 
 {% include compressing-the-world/beyond-language.html %}
 

@@ -117,16 +117,16 @@ Thinking: the providers return how many thinking tokens a reply used, not the th
 
 Scoring
 
-Next residue: error of the psi angle at residue k, which places residue k+1, median over prompts with a 95% bootstrap interval over proteins; an unreadable reply counts as 180°. Whole chain: lDDT on C-alpha.
+Next residue: error of the ψ angle at residue k, which places residue k+1, median over prompts with a 95% bootstrap interval over proteins; an unreadable reply counts as 180°. Whole chain: lDDT on C-alpha.
 
-Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two solvers use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
+Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two docking solvers (see "The docking task in detail") use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
 
 More on each section
 Next residue in three formats, all models
 
 Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.
 
-[Figure] Psi error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
+[Figure] ψ error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
 
 Turning the protein, every number
 
@@ -140,7 +140,7 @@ One protein's 8 answers in each condition, and every summary with its interval, 
 
 Continuing for 30 amino acids
 
-Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).
+Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues on average (14 on famous proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).
 
 [Figure] Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
 
@@ -164,7 +164,7 @@ The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fa
 
 Every answer form
 
-With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for Fable every form works. USD and Blender are scene formats in the syntax of those programs.
+With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for Fable every form works. USD (Pixar's Universal Scene Description) and Blender's Python scene format are scene formats in the syntax of those programs.
 
 [Figure] Share of placements acceptable (DockQ ≥ 0.23) on 44 dimers released after the cutoff, with four contacts given, by what the model is asked to write. The scene holds C-alpha only (CA) or the full backbone (bb), the same atoms as PDB. A reply with no readable placement counts as a failure.
 
@@ -197,16 +197,16 @@ Backbone angles instead of coordinates
 
 Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and GPT-6.2 Astra about 6°, most others 7 to 9°.
 
-[Figure] Psi error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row, starting with psi). Predicting the next angle from the previous ones needs no geometry. Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments.
+[Figure] ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row, starting with psi). Predicting the next angle from the previous ones needs no geometry. Dot: median over 270 cuts in 90 proteins; line: 95% interval; grey band: copying the ψ after the most similar known fragments.
 
 Open-weight models, with and without an instruction
 
 Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best, Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.3°. GLM 5.3, a thinking-only model, often ran out of output with the instruction and was stopped.
 
-[Figure] Psi error of the next residue for six open-weight models, given the file simply cut (plain text continuation, as in pretraining; first 71 proteins) or with the instruction every other model gets (all 90 proteins). Dot: median over three cuts per protein; line: 95% interval; arrow: off the scale. Grey band: copying the psi after the most similar known fragments, 9.3° on all 90 proteins (9.4° on the first 71). GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.
+[Figure] ψ error of the next residue for six open-weight models, given the file simply cut (plain text continuation, as in pretraining; first 71 proteins) or with the instruction every other model gets (all 90 proteins). Dot: median over three cuts per protein; line: 95% interval; arrow: off the scale. Grey band: copying the ψ after the most similar known fragments, 9.3° on all 90 proteins (9.4° on the first 71). GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.
 
 Questions about two conformers
 
 Shown two conformers of one protein and asked what changed (which loop moved, which domain turned), most models answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best, Fable answers 83% of questions correctly and Opus 5.5 69%. Unlike the next residue, this is not special to the Claude models.
 
-[Figure] Two conformers of one protein, each written as a PDB file and turned on its own (60 pairs). Questions of the form “is residue B or C closer to A?”, where the answer differs between the two conformers. Dot: share answered right, told to answer at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance (median, reasoning included; the answers alone take about 185).
+[Figure] Two conformers of one protein, each written as a PDB file and turned on its own (60 pairs). Questions of the form “is residue Y or Z closer to X?”, where the answer differs between the two conformers. Dot: share answered right, told to answer at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance (median, reasoning included; the answers alone take about 185).

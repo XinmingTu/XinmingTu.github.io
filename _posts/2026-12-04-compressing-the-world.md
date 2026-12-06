@@ -157,6 +157,17 @@ _styles: |
   .ctw-gen-pick { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
   .ctw-gen-pick button { border: 1px solid var(--ctw-line); background: var(--ctw-bg); color: var(--ctw-ink); border-radius: 999px; padding: 2px 12px; font-size: 0.76rem; cursor: pointer; }
   .ctw-gen-pick button.on { background: var(--ctw-accent-soft); border-color: var(--ctw-accent); color: var(--ctw-accent-text); }
+  /* Narrow figure: the band fits the width; type is enlarged and only the current generation is labelled. */
+  .ctw-gen { container-type: inline-size; }
+  @container (max-width: 580px) {
+    .ctw-gen .ctw-gen-lab { font-size: 20px; }
+    .ctw-gen .ctw-gen-name { font-size: 28px; }
+    .ctw-gen .ctw-gen-seq { font-size: 18px; letter-spacing: 0; }
+    .ctw-gen .ctw-gen-seq tspan:nth-child(n+10) { display: none; }
+    .ctw-gen-marks text { font-size: 20px; }
+    .ctw-gen-marks g:not(.now) text { display: none; }
+    .ctw-gen-pick button { padding: 2px 9px; }
+  }
 
 
   /* Figure: a general model against protein language models */

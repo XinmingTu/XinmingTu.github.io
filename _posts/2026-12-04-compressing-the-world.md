@@ -305,7 +305,7 @@ Pretraining compresses whatever data it is given. On the left, it learns compres
 
 Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has begun to move robot arms<d-cite key="decoder2026gpt6"></d-cite>.
+Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6.2 cannot write a PDB file, but give it a protein complex written as a 3D scene, one chain moved away and a few contacts as clues, and it puts the chain back nearly as often as a geometry solver.
 
 Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files from their training data. Given a protein backbone up to some residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 5.7°), without any reasoning steps, and they still do on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
@@ -330,15 +330,15 @@ Such rules come from compression. When data is too large to remember case by cas
 
 {% include compressing-the-world/one-grammar.html %}
 
-Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead. I expect that to change soon, with a general model writing out the coordinates directly.
+Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead, but it has no data a general model lacks. It compresses the same public structures and sequences. The rules of the whole fold are in that data; Fable has not yet compressed it hard enough to find them. We believe a general model will, and will then write out coordinates directly, better than AlphaFold, because it brings in everything else it has learned.
 
 {% include compressing-the-world/foundation.html %}
 
-Thinking does not replace this either. Reasoning step by step works out what a model does not know; it cannot supply a rule the model never compressed, and it should build on what the model has. In Fable today the two do not yet work together, and thinking overrides what it learned. A model that has compressed more gives its reasoning more to build on.
+Thinking does not replace this either. What a model has learned is itself computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can work out what a model does not know, but it cannot supply a rule the model never compressed. In Fable today the second overrides the first. We believe the two will be trained to work together, thinking on top of what was learned, and that a model that has compressed more gives its thinking more to build on.
 
 ## Where more comes from
 
-A model can only compress the data it is given.
+Compressing harder takes a model as far as its data reaches, and no further.
 
 So the first step is to use what already exists, and what exists reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 

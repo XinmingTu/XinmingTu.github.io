@@ -26,7 +26,7 @@ learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-w
 45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
 model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future
-models to combine the two and do better than either).</li>
+models will combine the two and do better than either).</li>
 </ul>
 </aside>
 
@@ -1404,8 +1404,8 @@ would, from their shape, chemistry and co-evolution. Asked for the rigid move,
 a rotation <i>R</i> and a shift <i>t</i>, Fable puts it back acceptably (DockQ ≥ 0.23, the standard threshold for an acceptable pose) in 10 of 20
 well-known complexes, and says why: "This
 looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of
-20 obscure complexes and none of 44 new ones; on those, no other model places more than two. How two chains fit,
-too, they get right only where they have seen it.</p>
+20 obscure complexes and none of 44 new ones; on those, no other model places more than two. As with folding,
+they fit two chains together only when they have seen the complex.</p>
 
 <figure class="fig" id="dock_blind">
 <style>
@@ -1858,7 +1858,7 @@ first, and the global rules are in the same data, and in the measurements behind
 argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>
 
 <p>Other models work out 3D geometry too, but how much of it we see depends on what we ask them to write: a PDB
-file hides most of GPT's geometry, the rigid move shows it.</p>
+file hides most of GPT's geometry; the rigid move shows it.</p>
 
 <p>Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it
 does not know, and gets in the way of what it does. We believe future models will combine the two, thinking on

@@ -1890,7 +1890,7 @@ thinking on top of their intrinsic understanding, and do better than either alon
 
 <h3 class="appendix-group">How we ran it</h3>
 
-<details class="appendix"><summary>Limitations</summary>
+<details class="appendix" open><summary>Limitations</summary>
 <p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
 reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
 come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than
@@ -1898,7 +1898,7 @@ real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for 
 20 to 90 structures leave differences of a few degrees or about ten points within noise.</p>
 </details>
 
-<details class="appendix"><summary>Models and settings</summary>
+<details class="appendix" open><summary>Models and settings</summary>
 <p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark
 1.3; Kimi K3.1 Pro. Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
 reply per prompt, no tools. New proteins were released after 2026-08-01, after every model's training cutoff; their sequences or relatives may have been public earlier.</p>

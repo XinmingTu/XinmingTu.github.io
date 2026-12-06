@@ -318,7 +318,7 @@ What Claude learned is the geometry behind the numbers. Rotate the structure at 
 
 (The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
 
-This compression has limits. It generalizes for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>.
+This compression has limits. It generalizes for local geometry. Asked for a whole chain, Fable does well only when a known relative exists; without one it reaches 0.37 lDDT, against 0.87 for ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: letting Fable think first raises its error on the next residue from 3.9° to 23.0°.
 
 ## Why compress more?
 
@@ -333,6 +333,8 @@ Such rules come from compression. When data is too large to remember case by cas
 Tools come in two kinds. A calculator runs exact rules. A protein language model or a structure predictor is different, because it is itself a compression of one kind of data. A general model that compresses the same data, together with everything else, becomes that tool, and a better one, because it brings in what it learned elsewhere. This has already happened for sequences. Fable predicts the next amino acid of little-studied proteins better than any open protein language model<d-cite key="tu2026bioseq"></d-cite>. For structure, AlphaFold is still well ahead. I expect that to change soon, with a general model writing out the coordinates directly.
 
 {% include compressing-the-world/foundation.html %}
+
+Thinking does not replace this either. Reasoning step by step works out what a model does not know; it cannot supply a rule the model never compressed, and it should build on what the model has. In Fable today the two do not yet work together, and thinking overrides what it learned. A model that has compressed more gives its reasoning more to build on.
 
 ## Where more comes from
 

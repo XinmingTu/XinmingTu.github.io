@@ -1,11 +1,11 @@
 What frontier models know about protein structure
 Xinming Tu and Xi Fu · December 2026
 TL;DR
-Two models learned PDB. Given the start of a protein backbone as a PDB file, Claude Fable 5.2 and Opus 5.5 write the next residue more accurately than copying similar known fragments, even on proteins released after their training. Written as a plain table, the same coordinates defeat them: what they learned is the file format.
-What they learned is geometry. Turn the protein in space, and the answer turns with it; the original file, which a model could have memorised, does no better. A symmetry that structure models build in by hand, these models picked up from data.
-What they learned is local. One residue follows from the last, but a whole fold, or how two chains fit, they get right only where a relative was public before their training. Global structure is not learned yet (we believe it will be).
-Other models can work out 3D geometry, but cannot write PDB. Given four contact pairs and an answer they can write, a 3D scene or a single rigid move, GPT-6.2 puts a moved chain back about as well as a solver. The geometry was there; the format was in the way.
-Thinking is not the same as intrinsic understanding. Where the answer must be worked out, thinking helps. Where the model learned it, thinking gets in the way: on the cases Fable chooses to think about, its next-residue error rises from 3.9° to 23.0°. What a model learned and how it reasons do not yet work together (we expect that to pass).
+Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file better than copying known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.
+What they learned is geometry. Turn the protein, and the answer turns with it.
+What they learned is local. A whole fold, or how two chains fit, they get right only if they have seen it (we believe global structure will follow).
+Other models can work out 3D geometry, but cannot write PDB. Given an answer they can write, GPT-6.2 puts a moved chain back about as well as a solver.
+Thinking is not intrinsic understanding. It helps where the answer must be worked out, and hurts where the model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect the two to work together in time).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 

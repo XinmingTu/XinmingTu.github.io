@@ -43,19 +43,21 @@ The next amino acid is a local question, and local geometry is everywhere in the
 
 [Figure] PDB 9TVB (72 amino acids), new, with no known relative: backbone cartoons, in the frame the model saw.
 
-Fable can continue a whole chain only where it has seen a relative. Where an earlier structure of a relative exists, it does about as well as copying it (lDDT 0.61 against 0.63). Where none exists, as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87): the chain starts right and drifts.
+Fable can continue a whole chain only where it has seen a relative. Where an earlier structure of a relative exists, it does about as well as copying it (lDDT 0.61 against 0.63). Where none exists, as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87): the chain starts right and drifts. What the models learned holds from one amino acid to the next; a whole fold they have to have seen.
 
 [Figure: a known relative exists · · ESMFold 0.84] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored; 3Dmol draws helices and strands from each chain's own backbone.
 
-Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to put it back, with no clue at all; so that writing a long PDB file does not get in the way, the model only gives the rotation and shift. On 20 famous complexes Fable puts it back in 10, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure ones it places none, and on 44 released after its training none either; no other model places more than two. What the models learned holds from one amino acid to the next; a whole fold, or how two chains fit, they have to have seen.
+Other models understand 3D geometry
+
+Every model but these two fails at PDB. Do the others lack 3D geometry, or only the format? To ask, we need a task that tests geometry. We use docking: we take a dimer, move one chain away from the other and turn it, and ask the model to put it back, given up to four pairs of residues that touch in the complex. Below, 9TVB again, now as a dimer.
+
+[Figure] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
+
+With no clue, putting the chain back is a question of memory, not geometry. Asked for just the rotation and shift, Fable puts it back in 10 of 20 famous complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." On 20 obscure complexes it places none, and on 44 released after its training none either; no other model places more than two. Like a whole fold, how two chains fit has to have been seen.
 
 [Figure: No clue at all: chain B moved away and turned, put it back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Famous and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it.
 
-Other models understand 3D geometry
-
-Every model but these two fails at PDB. Do the others lack 3D geometry, or only the format? To separate the two, we take the same docking task and turn it into a geometry puzzle that needs no biology: we tell the model four pairs of residues that touch in the complex. Four pairs fix where the moved chain must go; a solver that sees only the pairs puts it back 90% of the time. This is not docking in the biological sense, and the scores below are not docking accuracies. Below, 9TVB again, now as a dimer.
-
-[Figure] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
+Four pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it back 90% of the time. With them, docking becomes a geometry puzzle that needs no biology. It is not docking in the biological sense, and the scores below are not docking accuracies.
 
 Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains. GPT-6.2 Sol places 30%: in most of the rest it writes no chain at all, only a few residues, or a formula. So we wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from the whole to its parts, chains, then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then setting the pose of one object.
 
@@ -71,13 +73,13 @@ Thinking gets in the way of what was learned
 
 A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it learned in pretraining. Or it can think first: produce a stretch of tokens before the answer and build on them. Everything so far was written directly. Here we let the models think.
 
-At higher reasoning effort the models that learned PDB get worse at the next residue: Fable from 4.4° to 37.5°, Opus 5.5 from 5.9° to 13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline. The geometry puzzle, which has to be worked out, is the control: there every model gets better with more thought.
-
-[Figure] The same three models at low, medium and high reasoning effort. Left, next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
-
-At medium effort Fable decides for itself whether to think, and it thinks on about half the cases. Those cases were not harder: without thinking, at low effort, it got them right to 3.9°. Thinking about them, it misses by 23.0°. On the cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
+Let Fable think, and the same question gets a worse answer. At medium effort it decides for itself whether to think, and it thinks on about half the cases. Those cases were not harder: without thinking, at low effort, it got them right to 3.9°. Thinking about them, it misses by 23.0°. On the cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
 
 [Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). Left, medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; grey, the 66 where it did not, 30 of them worse, as asking the same question twice would give. Right, high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
+
+It depends on what the model knows. Opus 5.5, which also learned PDB, gets worse with thought too, from 5.9° to 13.4°. GPT-6.2 Sol, which never knew the answer, gets better, from 21.1° to 11.1°, and stops at about the baseline. On the geometry puzzle, which has to be worked out, every model gets better with thought.
+
+[Figure] Next residue at low, medium and high reasoning effort: median ψ error over 123 cases on new proteins, PDB, axis flipped so that up is better. Dashed: copying the nearest known fragment. Every reply was readable at every setting.
 
 Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not, thinking is all a model has, and it takes it about as far as looking up similar fragments. Why Fable, thinking hard, ends up far worse than the baseline, we do not know.
 
@@ -133,6 +135,8 @@ Reasoning effort and a hint
 Docking at low, medium and high effort, answering with R and t, and one condition at low effort with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue task go the other way.
 
 For the Claude models, medium effort barely lengthens next-residue replies (about 200 tokens either way) yet already raises the error, so the setting changes how they answer, not only how long they think.
+
+[Figure] The same three models at low, medium and high reasoning effort. Left, next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: copying the nearest known fragment. Right, docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; grey band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
 
 Remembered complexes go another way. With no clue, Fable places half of 20 famous complexes. Given one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it knows, or allowed to think longer, it recovers and does better than with no clue. Twenty complexes per point; read it as a case study.
 

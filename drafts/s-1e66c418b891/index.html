@@ -1320,7 +1320,8 @@ window.__mol.then(() => {
 starts right and drifts.</p>
 
 <p>Complexes look the same. We moved one chain of a dimer away from the other, turned it, and asked the model to
-put it back, with no clue at all.</p>
+put it back, with no clue at all. So that writing a long PDB file does not get in the way, the model only gives
+the rotation and shift that puts chain B back.</p>
 
 <figure class="fig task_dock" id="task_dock">
 <style>
@@ -1902,6 +1903,13 @@ function panel(g, p) {
     el("polyline", { points: s.v.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": main ? 2.6 : 1.8, "stroke-linejoin": "round" }, g);
     s.v.forEach((v, i) => el("circle", { cx: xs(i), cy: ys(v), r: main ? 4 : 3.2, fill: col, stroke: css("bg"), "stroke-width": 1.3 }, g));
   });
+  (p.ends || []).forEach(([k, f]) => {  // first and last value written on the line
+    const s = series[k], col = css(s.key), n = s.v.length - 1, lab = { "font-size": 11.5, "font-weight": 600, fill: col,
+      stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
+    el("text", { x: xs(0) + 2, y: ys(s.v[0]) + (s.v[0] > s.v[1] ? 15 : -8), ...lab }, g).textContent = f(s.v[0]);
+    el("text", { x: xs(n) + 7, y: ys(s.v[n]) + 4, ...lab }, g).textContent = f(s.v[n]);
+  });
+  if (p.worse) el("text", { x: x + 4, y: y + h - 4, "text-anchor": "start", "font-size": 11, fill: css("muted") }, g).textContent = p.worse;
   EFF.forEach((e, i) => {
     const hit = el("rect", { x: xs(i) - (w - 28) / 4, y: y, width: (w - 28) / 2, height: h, fill: "transparent" }, g);
     hit.addEventListener("mousemove", ev => show(ev, `<b>${name || sub}</b> · ${e} effort<br>` + series.map((s, k) => tipRow(k, i)).join("<br>")));
@@ -1939,7 +1947,9 @@ function draw() {
   });
   // next residue: error axis inverted so that up = better, as in the docking panels
   const p = P[2], ysP = v => p.y + Math.min(v, PSI_MAX) / PSI_MAX * ph;
-  panel(svg, { ...p, h: ph, ys: ysP, sub: "median ψ error (flipped: up is better)", name: "Next residue, median ψ error",
+  const kf = N.rows.findIndex(r => r.key === "fable"), kg = N.rows.findIndex(r => r.key === "gpt");
+  panel(svg, { ...p, h: ph, ys: ysP, sub: "median ψ error, drawn so that up is better", name: "Next residue, median ψ error",
+    ends: [[kf, v => v.toFixed(1) + "°"], [kg, v => v.toFixed(1) + "°"]], worse: "larger error ↓",
     ticks: [{ v: 0, label: "0°" }, { v: 20, label: "20°" }, { v: 40, label: "40°", solid: true }],
     series: N.rows.map(r => ({ key: r.key, v: r.cells.map(c => c.median) })),
     ref: { v: N.baseline, label: `nearest fragment ${N.baseline.toFixed(0)}°`, start: true, dy: -6, style: { "stroke-width": 1.4, "stroke-dasharray": "5 4" } },
@@ -3489,5 +3499,9 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 })();
 </script>
 </main>
+<script>
+// the wheel scrolls the page, never zooms a 3D view (pinch, which sends ctrl+wheel, still zooms)
+document.addEventListener("wheel", e => { if (e.target.tagName === "CANVAS" && !e.ctrlKey) e.stopPropagation(); }, { capture: true });
+</script>
 </body>
 </html>

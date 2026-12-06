@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Compressing the World"
-description: "From language to the world, with protein as a case"
+description: "From language to the world, with proteins as a case study"
 date: 2026-12-04
 last_updated: 2026-12-04
 tags: ['AI', 'learning', 'LLM']

@@ -2467,7 +2467,7 @@ every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new p
 <div class="app_continue-chart"><svg></svg><div class="app_continue-tip"></div></div>
 <figcaption>
 Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their
-C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval.
+C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval; an arrow, an interval that runs past 15.
 * GPT-6.2 Sol declined the plain prompt (<span class="app_continue-gpt"></span>); its row uses a prompt asking for a best guess.
 </figcaption>
 <script>
@@ -2483,7 +2483,7 @@ const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS,
 const NSC = Object.fromEntries(DATA.scopes.map(s => [s[0], s]));
 let scope = "all";
 // one scale for every group: the largest interval end, rounded up to 5 residues
-const VM = 5 * Math.ceil(Math.max(...DATA.models.flatMap(m => Object.values(m.est).map(e => e[2]))) / 5);
+const VM = 15;  // every estimate and interval fits except one wide interval on 9 proteins, drawn with an arrow
 
 const gp = Object.values(DATA.plain_gpt);
 root.querySelector(`.${P_}-gpt`).textContent = `with it, ${f1(Math.max(...gp))} residues or fewer on average`;
@@ -2528,8 +2528,10 @@ function draw() {
     DATA.models.forEach((m, j) => {
       const yy = p.plotTop + (j + 0.5) * rowH, [v, lo, hi, med] = m.est[`${p.c}|${scope}`], c = css("--" + m.var), b = BOLD.has(m.name);
       el("line", { x1: p.x(lo), x2: p.x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": b ? 2 : 1.6, "stroke-linecap": "round" });
+      const off = hi > VM, xe = p.x(hi) + (off ? 7 : 0);
+      if (off) el("path", { d: `M${p.x(VM)},${yy - 4} L${p.x(VM) + 7},${yy} L${p.x(VM)},${yy + 4} Z`, fill: c });
       el("circle", { cx: p.x(v), cy: yy, r: b ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
-      el("text", { class: P_ + "-halo", x: p.x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
+      el("text", { class: P_ + "-halo", x: xe + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
       const hit = el("rect", { x: p.x0 - 4, y: yy - rowH / 2, width: p.x(VM) - p.x0 + 30, height: rowH, fill: "transparent" });
       const show = () => {
         tip.innerHTML = `<b>${m.name}</b> · ${p.name}, turned<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +

@@ -310,7 +310,6 @@ Scientific data is following. A protein structure is stored as text in a PDB fil
 
 {% include compressing-the-world/generations.html %}
 
-Which models get there first depends on the domain. GPT leads in 3D space, Claude in proteins.
 
 What Claude learned is the geometry behind the numbers. Rotate the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 

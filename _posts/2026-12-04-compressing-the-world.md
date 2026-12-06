@@ -1,6 +1,6 @@
 ---
 layout: distill
-title: "Compressing the World"
+title: "Compressing the World: From Language to the World"
 description: "Language models started on language. Pretraining is moving into code, protein structures and measurements, where the model has to find more of the structure itself."
 date: 2026-12-04
 last_updated: 2026-12-04
@@ -258,13 +258,13 @@ Language models are said to learn language. But language is only one way to desc
 
 ## A spectrum of descriptions
 
-Take a kitchen. You can describe it with a word, a sentence, a scene file of the kind Blender or three.js reads, or a 3D scan. A protein can be described in the same four ways, by its name, its sequence, a PDB file, or the density map an experiment measures.
+Take a kitchen. You can describe it with a word, a sentence, a scene file for Blender or three.js, or a 3D scan. A protein can be described in the same four ways, by its name, its sequence, a PDB file, or the density map an experiment measures.
 
 {% include compressing-the-world/spectrum.html %}
 
-Reading left to right, each description keeps more. The word says only what the room is for, and the scene file holds enough to draw it. The scan records every surface, along with things a description would drop, such as the angle it was taken from, a cup on the counter and noise in every point. The PDB file is a compression too, a few hundred atoms fitted into a cloud of measured density.
+From left to right in the figure, each description keeps more. The word says only what the room is for, and the scene file holds enough to draw it. The scan records every surface, along with things a description would drop, such as the angle it was taken from, a cup on the counter and noise in every point. The PDB file is a compression too, several hundred atoms fitted into a cloud of measured density.
 
-Reading right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
+Going the other way, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
 Pretraining compresses whatever text it is given. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
@@ -272,15 +272,15 @@ Pretraining compresses whatever text it is given. On the left, it learns compres
 
 Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. Code describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has begun to move robot arms<d-cite key="decoder2026gpt6"></d-cite>.
+Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. GPT-6 has gone furthest here. It reads 3D scenes well enough that it has begun to move robot arms<d-cite key="decoder2026gpt6"></d-cite>.
 
-Data is following. A protein structure reaches text as a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned it from their training data. Shown a protein backbone cut after one residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), with no reasoning, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
+Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files from their training data. Given a protein backbone up to some residue, they place the next residue to within a few degrees (Fable 3.8°, Opus 5.5 6.1°), without any reasoning steps, on proteins released after their training cutoff. No other frontier model beats copying the most similar known fragment.
 
 {% include compressing-the-world/generations.html %}
 
 Which models get there first depends on the domain. GPT leads in 3D space, Claude in proteins.
 
-What Claude learned is the geometry behind the numbers. Turn the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Claude learned is the geometry behind the numbers. Rotate the structure at random and every number in the file changes, into numbers no model has seen. Fable's error stays at 3.8°. Its predictions respect SE(3), the rotations and translations of space: move the structure, and the next residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
@@ -292,7 +292,7 @@ This compression has limits. It covers local geometry, where examples are plenti
 
 The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
 
-A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it spreads over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
+A calculator multiplies without error, and models will keep using one. Still we want a model to understand multiplication: that order does not matter, that it distributes over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
 
 Such rules come from compression. When data is too large to remember case by case, the only way to predict it well is to find what generates it. And when one model compresses many kinds of data together, a rule they share is learned once. A kitchen and a protein live in the same 3D space, and a rotation that turns one turns the other by the same rigid-body mathematics.
 
@@ -308,7 +308,7 @@ The same goes for space. A model that has learned 3D geometry can act in it, whe
 
 What a model can understand is bounded by what it has seen, which is why Fable's grasp of structure stops at local geometry.
 
-So the first step is to use what already exists, and it reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be written as text, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
+So the first step is to use what already exists, and what exists reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be written as text, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 
 {% include compressing-the-world/beyond-language.html %}
 
@@ -321,12 +321,12 @@ Data on the right of the spectrum is noisier than prose. Sequencing reads carry 
 
 Records are still finite. They grow only as fast as people measure, the PDB by about sixteen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>, and they hold what others chose to measure, for their own questions.
 
-Past them, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and because they come from acting, they reveal cause. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to other domains, and a model that understands more asks better questions next.
+Beyond the records, new data has to come from the world itself. An agent acts and the world answers: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, at the places it is least sure<d-cite key="sutton2018reinforcement"></d-cite>, and because they come from acting, they reveal cause. They are compressed together with everything else, so what one answer teaches about chemistry or geometry carries to other domains, and a model that understands more asks better questions next.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why not generate more data?</summary>
 
-A model can write new examples, and tools such as AlphaFold or a simulator can produce many more. They help a model use what is already known, since a predicted structure carries what AlphaFold learned, but they add nothing the model or the tool did not already hold. New information has to come from the world.
+Generated data comes in three kinds. A model's own output holds nothing it did not already know. Another model's output, such as AlphaFold's predicted structures, can pass on what that model learned, but no more. A simulator produces whatever its equations allow. All three help a model use what is already known; none can tell it something the world has not yet been asked.
 
 </details>
 

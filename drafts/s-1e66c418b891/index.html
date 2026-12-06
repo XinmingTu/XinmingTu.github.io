@@ -1906,12 +1906,12 @@ reply per prompt, no tools. New proteins were released after 2026-08-01, after e
 </details>
 
 <details class="appendix"><summary>Scoring</summary>
-<p>Next residue: error of the psi angle at residue <i>k</i>, which places residue <i>k</i>+1, median over prompts
+<p>Next residue: error of the ψ angle at residue <i>k</i>, which places residue <i>k</i>+1, median over prompts
 with a 95% bootstrap interval over proteins; an unreadable reply counts as 180°. Whole chain: lDDT on C-alpha.</p>
 <p>Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error
 of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no
 readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum
-output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two solvers
+output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two docking solvers (see "The docking task in detail")
 use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and,
 among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on
 heterodimers it falls back to the contacts solver.</p>
@@ -1957,9 +1957,9 @@ heterodimers it falls back to the contacts solver.</p>
 <div class="psi-chart"><svg></svg><div class="psi-tip"></div></div>
 <div class="psi-notes" hidden></div>
 <figcaption>
-Psi error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's
+ψ error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's
 C-alpha above each panel). Dot: median over <span class="psi-cuts"></span> cuts in <span class="psi-n"></span> proteins; line: 95% interval;
-grey band: copying the psi after the most similar known fragments. New proteins only: Fable 5.2 <span class="psi-newfable"></span>, baseline <span class="psi-newbase"></span>.
+grey band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 <span class="psi-newfable"></span>, baseline <span class="psi-newbase"></span>.
 </figcaption>
 <script>
 (() => {
@@ -2137,7 +2137,7 @@ function draw() {
   });
   const last = P[P.length - 1];
   el("text", { x: phone ? 0 : P[0].x0, y: last.plotBot + 34, "font-size": 11.5, fill: body },
-     "psi error of the next residue (degrees) · lower is better");
+     "ψ error of the next residue (degrees) · lower is better");
   if (shown) render(shown);
 }
 
@@ -2459,8 +2459,8 @@ draw(); new ResizeObserver(draw).observe(box);
 
 <details class="appendix"><summary>Continuing for 30 amino acids</summary>
 <p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
-counted how many in a row stay within 2 Å of the truth. Fable stays on track longest in mmCIF, about 10 residues
-on average (14 on famous proteins, 7 on new ones); in PDB both Claude models manage about 5; in a coordinate table
+counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues
+on average (14 on famous proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table
 every model drifts at once. The groups are small (9 famous, 20 obscure, 22 new proteins).</p>
 <figure class="fig app_continue" id="app_continue">
 <style>
@@ -2950,7 +2950,7 @@ root.querySelector("figcaption").innerHTML =
 
 <details class="appendix"><summary>Every answer form</summary>
 <p>With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for
-Fable every form works. USD and Blender are scene formats in the syntax of those programs.</p>
+Fable every form works. USD (Pixar's Universal Scene Description) and Blender's Python scene format are scene formats in the syntax of those programs.</p>
 <figure class="fig" id="app_formats">
 <style>
 #app_formats .app_formats-tw { overflow-x: auto; }
@@ -3443,9 +3443,9 @@ GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
 <div class="app_angles-snip"></div>
 <div class="app_angles-chart"><svg></svg><div class="app_angles-tip"></div></div>
 <figcaption>
-Psi error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
+ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
 starting with <b>psi</b>). Predicting the next angle from the previous ones needs no geometry. Dot: median over <span class="app_angles-cuts"></span>
-cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; grey band: copying the psi after the most similar known fragments.
+cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; grey band: copying the ψ after the most similar known fragments.
 </figcaption>
 <script>
 (() => {
@@ -3504,7 +3504,7 @@ function draw() {
     hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
     hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
   });
-  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "psi error of the next residue (degrees) · lower is better");
+  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "ψ error of the next residue (degrees) · lower is better");
 }
 draw();
 let rw = chart.clientWidth;
@@ -3536,9 +3536,9 @@ out of output with the instruction and was stopped.</p>
 <div class="app_openweight-key"></div>
 <div class="app_openweight-chart"><svg></svg><div class="app_openweight-tip"></div></div>
 <figcaption>
-Psi error of the next residue for six open-weight models, given the file simply cut (plain text continuation, as in pretraining;
+ψ error of the next residue for six open-weight models, given the file simply cut (plain text continuation, as in pretraining;
 first <span class="app_openweight-nraw"></span> proteins) or with the instruction every other model gets (all <span class="app_openweight-ninst"></span> proteins).
-Dot: median over three cuts per protein; line: 95% interval; arrow: off the scale. Grey band: copying the psi after the most similar known
+Dot: median over three cuts per protein; line: 95% interval; arrow: off the scale. Grey band: copying the ψ after the most similar known
 fragments, <span class="app_openweight-base"></span>. <span class="app_openweight-glm"></span>
 </figcaption>
 <script>
@@ -3643,7 +3643,7 @@ function draw() {
     });
   });
   el("text", { x: phone ? 0 : P[0].x0, y: Math.max(...P.map(p => p.plotBot)) + 36, "font-size": 11.5, fill: body },
-     "psi error of the next residue (degrees) · lower is better");
+     "ψ error of the next residue (degrees) · lower is better");
 }
 
 draw();
@@ -3681,7 +3681,7 @@ Claude models.</p>
 <div class="app_conformers-chart"><svg></svg><div class="app_conformers-tip"></div></div>
 <figcaption>
 Two conformers of one protein, each written as a PDB file and turned on its own (<span class="app_conformers-pairs"></span> pairs). Questions
-of the form “is residue B or C closer to A?”, where the answer differs between the two conformers. Dot: share answered right, told to answer
+of the form “is residue Y or Z closer to X?”, where the answer differs between the two conformers. Dot: share answered right, told to answer
 at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance
 (median, reasoning included; the answers alone take about 185).
 </figcaption>

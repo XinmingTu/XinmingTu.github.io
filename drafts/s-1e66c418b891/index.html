@@ -1467,8 +1467,7 @@ puts it back 90% of the time. Docking becomes a geometry puzzle that needs no bi
 docking accuracies.</p>
 
 <p>Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains.
-GPT-6.2 Sol places 30% and Astra 45%: in most of the rest Sol writes a few residues, a formula, or nothing, and Astra
-a formula. So we wrote structures
+GPT-6.2 Sol places 30% and Astra 45%: most of their other replies hold no usable chain B (appendix). So we wrote structures
 the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains,
 then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then
 setting the pose of one object.</p>
@@ -1761,7 +1760,7 @@ fig.querySelector(".docking-body").innerHTML = h;
 and code it has learned. It reads PDB well enough to put the chain back; what fails is writing it. Here the models do reason: even at the lowest setting, docking
 replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
 
-<h2 id="thinking">Thinking gets in the way of what was learned</h2>
+<h2 id="thinking">Thinking is not intrinsic understanding</h2>
 
 <p>A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it
 learned in training. Or it can think first: produce a stretch of tokens before the answer and build on them. The
@@ -3015,7 +3014,8 @@ We do accept the requested line wrapped in markdown, preceded by a label, writte
 with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut
 replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB.
 Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with
-only N, or N and CA.</p>
+only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them; we do
+not run model-written code, so these count as failures.</p>
 <figure class="fig" id="app_unread">
 <style>
 #app_unread .app_unread-chart { position: relative; }

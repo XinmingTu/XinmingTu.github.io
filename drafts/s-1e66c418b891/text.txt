@@ -59,7 +59,7 @@ With no contacts, the model has to work out how the two surfaces fit, as a docki
 
 Four contact pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it back 90% of the time. Docking becomes a geometry puzzle that needs no biology, so the scores below are not docking accuracies.
 
-Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains. GPT-6.2 Sol places 30% and Astra 45%: in most of the rest Sol writes a few residues, a formula, or nothing, and Astra a formula. So we wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains, then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then setting the pose of one object.
+Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains. GPT-6.2 Sol places 30% and Astra 45%: most of their other replies hold no usable chain B (appendix). So we wrote structures the way 3D software and SVG describe a scene: not a flat list of atoms, but a hierarchy from whole to parts, chains, then helices and strands, then atoms, each placed in the frame of the one above. Putting the chain back is then setting the pose of one object.
 
 [Figure: The same dimer as a PDB file and as a scene] A real dimer (9TVB) in both formats; hover to read a part. PDB lists atoms one by one, each with absolute x y z. The scene, inspired by Xi Fu’s MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent’s. Our PDB files hold only atom records; a PDB file can also mark helices and strands, but as labels, not as frames.
 
@@ -69,7 +69,7 @@ With the same atoms written this way, GPT-6.2 Sol places 82% and GPT-6.2 Astra 8
 
 GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math and code it has learned. It reads PDB well enough to put the chain back; what fails is writing it. Here the models do reason: even at the lowest setting, docking replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.
 
-Thinking gets in the way of what was learned
+Thinking is not intrinsic understanding
 
 A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it learned in training. Or it can think first: produce a stretch of tokens before the answer and build on them. The next-residue answers so far were written directly. Here we let the models think.
 
@@ -170,7 +170,7 @@ With four pairs on the 44 new dimers, any answer that gives only where B goes wo
 
 Replies we could not read
 
-We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA.
+We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them; we do not run model-written code, so these count as failures.
 
 [Figure] Share of the 176 placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). No unread reply was cut off at the output limit.
 

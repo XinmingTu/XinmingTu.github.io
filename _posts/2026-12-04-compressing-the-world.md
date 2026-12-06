@@ -335,7 +335,7 @@ Tools come in two kinds. A calculator runs exact rules. A protein language model
 
 ## Where more comes from
 
-What a model can understand is bounded by what it has seen, which is why Fable's grasp of structure stops at local geometry.
+A model can only compress the data it is given.
 
 So the first step is to use what already exists, and what exists reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable reading PDB files is what using a little of it looks like.
 

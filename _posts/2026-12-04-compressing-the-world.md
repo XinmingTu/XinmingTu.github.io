@@ -1,7 +1,7 @@
 ---
 layout: distill
-title: "From Language to the World"
-description: "Proteins as a test case"
+title: "Compressing the World"
+description: "From language to the world, with proteins as a test case"
 date: 2026-12-04
 last_updated: 2026-12-04
 tags: ['AI', 'learning', 'LLM']

@@ -18,11 +18,12 @@
 <ul>
 <li><b>Two models learned PDB.</b> Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file better than copying
 known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.</li>
-<li><b>What they learned is geometry.</b> Turn the protein, and the answer turns with it.</li>
-<li><b>What they learned is local.</b> A whole fold, or how two chains fit, they get right only if they have seen it
-(we expect models will learn it; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
-<li><b>Other models can work out 3D geometry, but cannot write PDB.</b> Given an answer they can write, GPT-6.2 puts
-a moved chain back about as well as a solver.</li>
+<li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates, and the predicted residue
+rotates and shifts with them.</li>
+<li><b>What they learned is local.</b> They cannot yet fold a protein they have not seen (we expect models will
+learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
+<li><b>Other models work out 3D geometry too, but cannot write PDB.</b> GPT-6.2 Astra puts a moved chain back in
+45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps where the answer must be worked out, and hurts where the
 model learned it: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we expect future
 models to combine the two and do better than either).</li>
@@ -62,7 +63,7 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
       </div>
       <div class="spectrum-card spectrum-later">
         <div class="spectrum-label">Density map <span class="spectrum-tag">not tested</span></div>
-        <div class="spectrum-body spectrum-density"><div class="spectrum-mol" aria-label="The electron density of ubiquitin as a mesh around its structure. Drag to turn."></div></div>
+        <div class="spectrum-body spectrum-density"><div class="spectrum-mol" aria-label="The electron density of ubiquitin as a mesh around its structure. Drag to rotate."></div></div>
         <div class="spectrum-size spectrum-density-size">a 3D grid of values <span class="spectrum-muted">(simulated)</span></div>
       </div>
     </div>
@@ -172,8 +173,8 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
 
 <p>We give a model the start of a protein backbone as a PDB file and ask it to write the next residue, the next
 amino acid in the chain. The file stops after residue <i>k</i>'s C atom, before its O, which would give the answer
-away. Every structure is turned and moved at random first, so its coordinates appear nowhere on the web. We score
-one backbone angle, ψ (psi), which sets where the next residue goes. The fragment baseline copies what the most
+away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score
+one backbone angle, ψ (psi), which sets where the next residue goes. The <b>fragment baseline</b> copies what the most
 similar short stretches of known proteins do next.</p>
 
 <figure class="fig task_next" id="task_next">
@@ -196,7 +197,7 @@ similar short stretches of known proteins do next.</p>
 </style>
 <p class="task_next-ask"></p>
 <div class="task_next-row"></div>
-<figcaption>Human ASPRV1 (PDB 27JK), released after every model’s cutoff, turned at random; one of three random cuts.</figcaption>
+<figcaption>Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.</figcaption>
 <script>
 (() => {
 const D = /*DATA*/{"kind":"next","ask":"Continue the structure: write the next amino acid.","steps":[{"label":"Given","sub":"amino acids 1 to 115 as a PDB file; the last stops before its O"},{"label":"Fable 5.2 writes","sub":"amino acid 116, and the O it was missing"},{"label":"Scored","sub":"\u03c8, the turn that sets where the next amino acid goes"}],"psi":{"true":122.9,"fable":126.1,"knn":143.8},"err":"3\u00b0","knnErr":"21\u00b0","model":"Fable 5.2"}/*END*/;
@@ -476,7 +477,7 @@ without thinking first. No other model we tested beats the baseline; the best, G
 </style>
 <div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Every structure turned and moved at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -597,7 +598,7 @@ function draw() {
     });
   });
   root.querySelector("figcaption").innerHTML =
-    `Next-residue ψ error, every structure turned at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
+    `Next-residue ψ error, every structure rotated at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
     `interval over proteins. The table has one row per residue ` +
     `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
     `stretches of known proteins.`;
@@ -610,15 +611,15 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 
 <h2 id="geometry">What they learned is geometry</h2>
 
-<p>Every structure above was turned. Would the original file, which is on the web and could have been memorised,
-do better? No: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6°
-turned. The two files below share no coordinates, and Fable places the next residue correctly in both, turned with
-the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: turn and move
-the input, and the output turns and moves with it. Many structure models build this symmetry into their
+<p>PDB files are plain text, and all public: could a model simply recite them? That is why every structure above
+was rotated and shifted. And the original files, which could have been memorised, do no better: on the 49 proteins
+released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with
+the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift
+the input, and the output rotates and shifts with it. Many structure models build this symmetry into their
 architecture; Fable picked it up from data.</p>
 
 <figure class="fig rotation" id="rotation-fig">
-<div class="fig-title">Turned at random, the answer turns with the protein</div>
+<div class="fig-title">Rotated at random, the answer rotates with the protein</div>
 <style>
 #rotation-fig .rotation-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #rotation-fig .rotation-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -645,8 +646,8 @@ architecture; Fable picked it up from data.</p>
     <div class="rotation-text">&nbsp;</div>
   </div>
   <div class="rotation-panel" data-frame="moved">
-    <div class="rotation-head"><b class="rotation-turned">Turned at random</b><span class="rotation-err">&nbsp;</span></div>
-    <div class="rotation-view"><div class="rotation-mol" aria-label="The same protein turned at random, with Fable's next residue"></div></div>
+    <div class="rotation-head"><b class="rotation-rotated">Rotated at random</b><span class="rotation-err">&nbsp;</span></div>
+    <div class="rotation-view"><div class="rotation-mol" aria-label="The same protein rotated at random, with Fable's next residue"></div></div>
     <div class="rotation-text">&nbsp;</div>
   </div>
 </div>
@@ -659,12 +660,12 @@ const root = document.getElementById("rotation-fig");
 const col = n => getComputedStyle(root).getPropertyValue(n).trim();
 const K = D.k, F = D.frames, v = p => ({ x: p[0], y: p[1], z: p[2] });
 const fmt = (line, cls = "rotation-xyz") => `${line.slice(13, 26).replace(/\s+/g, " ").trim().padEnd(13)}<span class="${cls}">${line.slice(30, 54)}</span>`;
-root.querySelector(".rotation-turned").textContent = `Turned at random, ${Math.round(D.angle_deg)}°`;
+root.querySelector(".rotation-rotated").textContent = `Rotated at random, ${Math.round(D.angle_deg)}°`;
 root.querySelector(".rotation-knn").textContent = `· closest known fragment: off by ${F.orig.knn_psi_err.toFixed(1)}°`;
-const med = F.orig.median === F.moved.median ? `${F.orig.median.toFixed(1)}° either way` : `${F.orig.median.toFixed(1)}° as filed and ${F.moved.median.toFixed(1)}° turned`;
+const med = F.orig.median === F.moved.median ? `${F.orig.median.toFixed(1)}° either way` : `${F.orig.median.toFixed(1)}° as filed and ${F.moved.median.toFixed(1)}° rotated`;
 root.querySelector("figcaption").textContent =
   `Human ASPRV1 (PDB ${D.pdb}), released after the training cutoff, cut after residue ${K}. The errors shown are for this case; ` +
-  `over ${F.orig.n_prot} proteins the median is ${med}. Drag either structure to turn it.`;
+  `over ${F.orig.n_prot} proteins the median is ${med}. Drag either structure to rotate it.`;
 const panels = [...root.querySelectorAll(".rotation-panel")];
 panels.forEach(panel => {
   const f = F[panel.dataset.frame];
@@ -710,8 +711,8 @@ window.__mol.then(() => {
 
 
 <details class="appendix"><summary>Checking every protein</summary>
-<p>We sent each of 71 proteins eight times as filed and eight times turned at random, and turned each answer back
-into the original frame. Turning spreads Fable's answers no more than rewriting the file's serial numbers and
+<p>We sent each of 71 proteins eight times as filed and eight times rotated at random, and rotated each answer back
+into the original frame. Rotating spreads Fable's answers no more than rewriting the file's serial numbers and
 B-factors does: the spread grows by 0.3° (95% interval −0.2° to +0.7°) against 0.6° for the rewrite.</p>
 <figure class="fig" id="equiv_strip">
 <style>
@@ -722,12 +723,12 @@ B-factors does: the spread grows by 0.3° (95% interval −0.2° to +0.7°) agai
 #equiv_strip .es-pills button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
 #equiv_strip svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
 </style>
-<div class="es-top"><div class="es-head">Turning the protein changes the answers no more than asking again</div><div class="es-pills"></div></div>
+<div class="es-top"><div class="es-head">Rotating the protein changes the answers no more than asking again</div><div class="es-pills"></div></div>
 <div class="es-chart"><svg></svg></div>
 <figcaption></figcaption>
 <script>
 (() => {
-const D = {"n":71,"rep":8,"models":[{"name":"Fable 5.2","color":"fable","rows":[{"label":"same file, asked 8 times","v":[4.32,7.35,17.43,1.36,0.0,3.01,1.38,4.73,0.0,9.04,3.85,3.27,1.49,3.88,3.6,1.0,6.46,1.38,1.06,1.59,3.21,2.32,5.84,7.94,6.19,1.97,3.51,1.49,10.99,10.04,1.9,2.86,1.3,3.93,4.16,2.68,6.68,2.09,1.5,3.16,3.19,1.5,1.69,1.4,4.06,1.64,0.7,1.17,1.95,1.83,1.56,3.66,1.63,3.33,1.41,0.82,1.56,0.87,3.35,12.1,3.17,1.24,4.81,1.56,1.18,3.25,2.97,1.49,46.09,1.95,3.72],"med":[2.68,1.69,3.25]},{"label":"turned at random, 8 times","v":[7.69,9.33,14.84,2.25,1.64,3.33,3.91,2.63,3.27,20.78,2.21,4.34,2.6,6.73,2.57,2.82,4.8,2.68,1.8,1.39,4.53,1.65,2.07,10.09,0.98,2.43,2.06,2.36,4.98,7.79,2.46,3.18,1.96,3.02,3.18,3.75,7.36,3.37,1.01,3.18,2.95,3.09,1.61,1.04,2.35,0.87,1.22,0.65,1.81,1.38,1.29,3.51,3.31,3.43,1.31,1.6,1.9,1.23,4.67,1.85,3.91,1.81,14.43,3.9,2.76,1.05,2.23,1.77,7.18,1.82,3.26],"med":[2.63,2.23,3.18]}],"diff":[0.32,-0.15,0.66],"text":[0.55,0.13,0.92]},{"name":"Opus 5.5","color":"opus55","rows":[{"label":"same file, asked 8 times","v":[3.16,6.54,8.19,3.78,1.52,2.21,5.79,4.94,3.57,4.51,10.02,14.69,3.14,6.71,5.58,1.26,4.28,4.79,2.91,2.16,4.91,2.66,7.35,12.45,138.4,2.19,2.83,2.12,3.25,3.25,9.71,4.95,2.36,1.59,5.54,6.64,2.72,4.0,17.87,7.08,3.33,2.38,3.69,3.47,2.44,2.76,2.63,3.25,2.78,4.52,4.06,11.16,4.01,2.63,2.37,2.33,3.44,2.0,6.47,4.62,2.8,2.77,26.5,1.06,2.77,3.0,5.11,1.95,5.82,2.64,8.74],"med":[3.47,3.0,4.51]},{"label":"turned at random, 8 times","v":[10.61,7.7,7.09,6.83,5.07,6.86,10.71,10.74,6.98,21.55,5.15,8.61,3.99,7.71,8.24,7.5,6.41,17.71,2.37,3.52,9.58,3.78,6.36,14.1,12.96,4.05,6.27,4.1,11.05,7.36,6.1,6.21,2.64,5.5,5.56,5.2,10.15,2.15,4.5,7.76,4.21,3.91,2.01,1.38,3.84,4.87,5.12,2.21,5.31,3.55,3.93,12.4,3.16,2.65,4.36,6.9,3.63,3.39,6.13,3.36,2.47,1.76,16.42,3.29,1.99,2.25,3.49,4.24,3.97,5.69,7.45],"med":[5.2,4.21,6.27]}],"diff":[1.16,0.03,1.85],"text":[0.95,0.14,1.21]}]};
+const D = {"n":71,"rep":8,"models":[{"name":"Fable 5.2","color":"fable","rows":[{"label":"same file, asked 8 times","v":[4.32,7.35,17.43,1.36,0.0,3.01,1.38,4.73,0.0,9.04,3.85,3.27,1.49,3.88,3.6,1.0,6.46,1.38,1.06,1.59,3.21,2.32,5.84,7.94,6.19,1.97,3.51,1.49,10.99,10.04,1.9,2.86,1.3,3.93,4.16,2.68,6.68,2.09,1.5,3.16,3.19,1.5,1.69,1.4,4.06,1.64,0.7,1.17,1.95,1.83,1.56,3.66,1.63,3.33,1.41,0.82,1.56,0.87,3.35,12.1,3.17,1.24,4.81,1.56,1.18,3.25,2.97,1.49,46.09,1.95,3.72],"med":[2.68,1.69,3.25]},{"label":"rotated at random, 8 times","v":[7.69,9.33,14.84,2.25,1.64,3.33,3.91,2.63,3.27,20.78,2.21,4.34,2.6,6.73,2.57,2.82,4.8,2.68,1.8,1.39,4.53,1.65,2.07,10.09,0.98,2.43,2.06,2.36,4.98,7.79,2.46,3.18,1.96,3.02,3.18,3.75,7.36,3.37,1.01,3.18,2.95,3.09,1.61,1.04,2.35,0.87,1.22,0.65,1.81,1.38,1.29,3.51,3.31,3.43,1.31,1.6,1.9,1.23,4.67,1.85,3.91,1.81,14.43,3.9,2.76,1.05,2.23,1.77,7.18,1.82,3.26],"med":[2.63,2.23,3.18]}],"diff":[0.32,-0.15,0.66],"text":[0.55,0.13,0.92]},{"name":"Opus 5.5","color":"opus55","rows":[{"label":"same file, asked 8 times","v":[3.16,6.54,8.19,3.78,1.52,2.21,5.79,4.94,3.57,4.51,10.02,14.69,3.14,6.71,5.58,1.26,4.28,4.79,2.91,2.16,4.91,2.66,7.35,12.45,138.4,2.19,2.83,2.12,3.25,3.25,9.71,4.95,2.36,1.59,5.54,6.64,2.72,4.0,17.87,7.08,3.33,2.38,3.69,3.47,2.44,2.76,2.63,3.25,2.78,4.52,4.06,11.16,4.01,2.63,2.37,2.33,3.44,2.0,6.47,4.62,2.8,2.77,26.5,1.06,2.77,3.0,5.11,1.95,5.82,2.64,8.74],"med":[3.47,3.0,4.51]},{"label":"rotated at random, 8 times","v":[10.61,7.7,7.09,6.83,5.07,6.86,10.71,10.74,6.98,21.55,5.15,8.61,3.99,7.71,8.24,7.5,6.41,17.71,2.37,3.52,9.58,3.78,6.36,14.1,12.96,4.05,6.27,4.1,11.05,7.36,6.1,6.21,2.64,5.5,5.56,5.2,10.15,2.15,4.5,7.76,4.21,3.91,2.01,1.38,3.84,4.87,5.12,2.21,5.31,3.55,3.93,12.4,3.16,2.65,4.36,6.9,3.63,3.39,6.13,3.36,2.47,1.76,16.42,3.29,1.99,2.25,3.49,4.24,3.97,5.69,7.45],"med":[5.2,4.21,6.27]}],"diff":[1.16,0.03,1.85],"text":[0.95,0.14,1.21]}]};
 const root = document.getElementById("equiv_strip"), box = root.querySelector(".es-chart"), svg = box.querySelector("svg");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -768,9 +769,9 @@ function draw() {
   });
   const [dm, lo, hi] = M.diff, [tm, tlo, thi] = M.text, sg = v => (v >= 0 ? "+" : "\u2212") + (Math.round(Math.abs(v) * 10 + 1e-9) / 10).toFixed(1);
   root.querySelector("figcaption").innerHTML =
-    `${M.name}: each dot is one of ${D.n} proteins, sent ${D.rep} times as filed and ${D.rep} times turned at random ` +
-    `(the turned answers turned back); its position is how far apart those ${D.rep} answers are. Black bars: medians. ` +
-    `Per protein, turning changes this by ${sg(dm)}° (95% interval ${sg(lo)} to ${sg(hi)}); as a control, rewriting only the ` +
+    `${M.name}: each dot is one of ${D.n} proteins, sent ${D.rep} times as filed and ${D.rep} times rotated at random ` +
+    `(the rotated answers rotated back); its position is how far apart those ${D.rep} answers are. Black bars: medians. ` +
+    `Per protein, rotating changes this by ${sg(dm)}° (95% interval ${sg(lo)} to ${sg(hi)}); as a control, rewriting only the ` +
     `file's serial numbers and B-factors changes it by ${sg(tm)}° (${sg(tlo)} to ${sg(thi)}). Arrows: beyond ${XMAX}°.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);
@@ -1074,9 +1075,9 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 <p>Fable continues a whole chain well only where a related protein's structure was public before its training.
 There it does about as well as copying the relative (lDDT, a 0-to-1 score of how well local distances match the
 truth: 0.61 against 0.63, 13 proteins). Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer
-to a single ideal helix (0.23) than to the structure predictor ESMFold (0.87). Small errors per residue add up over
+to a single ideal helix (0.23) than to ESMFold (0.87), a model built to fold proteins. Small errors per residue add up over
 fifty residues, but the ideal helix shows how far that drift goes without any knowledge of the fold. Opus 5.5 is
-lower throughout. A whole fold, these models have to have seen.</p>
+lower throughout.</p>
 
 <figure class="fig" id="chain">
 <div class="fig-title">Fable continues a whole chain well only where a relative was known</div>
@@ -1255,13 +1256,13 @@ window.__mol.then(() => {
 </figure>
 
 
-<h2 id="other-models">Other models can work out 3D geometry</h2>
+<h2 id="other-models">Other models work out 3D geometry too</h2>
 
 <p>No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
 two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer),
-move one away from the other and turn it, and ask the model to put it back, given up to four contact pairs, residues
-whose C-alphas are within 8 Å in the complex. We start with no contacts, where only memory can help, then give four,
-which make it a question of geometry. Below, 9TVB again, now as a dimer.</p>
+move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues
+whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then
+give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.</p>
 
 <figure class="fig task_dock" id="task_dock">
 <div class="fig-title">The task: put chain B back</div>
@@ -1305,7 +1306,7 @@ const css = v => getComputedStyle(root).getPropertyValue(v).trim();
 const C = { A: css("--baseline"), B: css("--body"), line: css("--muted"), shadow: css("--muted"), bg: css("--bg"), ink: css("--ink") };
 const h = (tag, cls, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
 const STEPS = [
-  { key: "Given", btn: "1 · Given", txt: `Chain A, and chain B turned and moved away; ${D.contacts.length} pairs of residues in contact (C-alphas within 8 Å).`, tag: "<b>Given:</b> chain A, chain B moved away, contact pairs" },
+  { key: "Given", btn: "1 · Given", txt: `Chain A, and chain B rotated and moved away; ${D.contacts.length} pairs of residues in contact (C-alphas within 8 Å).`, tag: "<b>Given:</b> chain A, chain B moved away, contact pairs" },
   { key: "The model writes B", btn: "2 · The model writes B", txt: `The model writes chain B’s new coordinates (later, we also ask for just one rigid move: rotate R, shift t). Here, ${D.model}’s ${D.written} C-alpha lines; B glides to the rigid fit of them (within ${D.fit} Å).`, tag: "the model writes chain B’s new coordinates" },
   { key: "Compare", btn: "3 · Compare", txt: `Against the true B (shadow), by DockQ: <span class="task_dock-big" style="color:var(--body)">${D.dockq}</span>acceptable from 0.23; B left where it was given scores ${D.left}.`, tag: "the true B as a shadow" },
 ];
@@ -1398,12 +1399,13 @@ fit(); addEventListener("resize", fit);
 </figure>
 
 
-<p>With no contacts, putting the chain back is a question of memory, not geometry. Asked for the rigid move,
+<p>With no contacts, the model has to work out how the two surfaces fit, as a docking program or AlphaFold-Multimer
+would, from their shape, chemistry and co-evolution. Asked for the rigid move,
 a rotation <i>R</i> and a shift <i>t</i>, Fable puts it back acceptably (DockQ ≥ 0.23, the standard threshold for an acceptable pose) in 10 of 20
 well-known complexes, and says why: "This
 looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of
 20 obscure complexes and none of 44 new ones; on those, no other model places more than two. How two chains fit,
-too, has to have been seen.</p>
+too, they get right only where they have seen it.</p>
 
 <figure class="fig" id="dock_blind">
 <style>
@@ -1763,7 +1765,7 @@ replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
 learned in training. Or it can think first: produce a stretch of tokens before the answer and build on them. The
 next-residue answers so far were written directly. Here we let the models think.</p>
 
-<p>Let Fable think, and the same question gets a worse answer. At medium reasoning effort, an API setting, it
+<p>When Fable thinks, it often answers worse. At medium reasoning effort, an API setting, it
 decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without
 thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not
 think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.</p>
@@ -1840,16 +1842,16 @@ to 13.4°, though its replies barely lengthen, so for Opus the setting, not visi
 (all three models, by effort, in the appendix).</p>
 
 <p>Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not,
-thinking helps, but only up to what copying fragments gives. We do not know why Fable, thinking hard, ends up far
-worse than the baseline.</p>
+thinking helps, but only up to what copying fragments gives.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
 <p>Pretraining has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is
-geometry: it holds on proteins released after their training and turns with the protein, a symmetry no one built in.</p>
+geometry: it holds on proteins released after their training and rotates with the protein, a symmetry no one built in.</p>
 
-<p>What they learned is still local. A whole fold, or how two chains fit, they get right only where they have seen
-it; folding a new protein does not yet generalise. We believe it will. Local geometry is what compression picks up
+<p>What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their
+own; both work only for structures they have seen. We believe this will change, with better training recipes and
+data. Local geometry is what compression picks up
 first, and the global rules are in the same data, and in the measurements behind it, further along the line. We
 argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>
 
@@ -1857,8 +1859,9 @@ argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">
 structures for models, as flat files or as scenes, decides how much of their geometry we see.</p>
 
 <p>Today, what a model learned and how it reasons do not yet work together: thinking helps it work out what it
-does not know, and gets in the way of what it does. We believe future models will combine the two seamlessly,
-thinking on top of their intrinsic understanding, and do better than either alone.</p>
+does not know, and gets in the way of what it does. We believe future models will combine the two, thinking on
+top of their intrinsic understanding, and that a general model that does so will understand structure better than
+any specialised predictor.</p>
 
 <hr>
 
@@ -1912,7 +1915,7 @@ heterodimers it falls back to the contacts solver.</p>
 <h3 class="appendix-group">More on each section</h3>
 
 <details class="appendix"><summary>Next residue in three formats, all models</summary>
-<p>Every model in PDB, mmCIF and a coordinate table, with the same turned coordinates.</p>
+<p>Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.</p>
 <figure class="fig psi" id="psi">
 <style>
 .psi-top { display: flex; justify-content: flex-end; margin-bottom: 2px; }
@@ -1949,7 +1952,7 @@ heterodimers it falls back to the contacts solver.</p>
 <div class="psi-chart"><svg></svg><div class="psi-tip"></div></div>
 <div class="psi-notes" hidden></div>
 <figcaption>
-ψ error of the next residue when a model continues a protein structure, turned and moved at random; the same coordinates written in three texts (one residue's
+ψ error of the next residue when a model continues a protein structure, rotated and shifted at random; the same coordinates written in three texts (one residue's
 C-alpha above each panel). Dot: median over <span class="psi-cuts"></span> cuts in <span class="psi-n"></span> proteins; line: 95% interval;
 grey band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 <span class="psi-newfable"></span>, baseline <span class="psi-newbase"></span>.
 </figcaption>
@@ -2051,7 +2054,7 @@ FM.forEach(f => {
   d.innerHTML = `<div><h4>${fmtName[f]}</h4><p>${ABOUT[f]}</p></div><div></div>`;
   d.lastChild.appendChild(LAYOUT[f]()); notes.appendChild(d);
 });
-notes.insertAdjacentHTML("beforeend", "<p>The geometry is the same in all three; only the text around the numbers changes. (Crambin, turned as in the test.)</p>");
+notes.insertAdjacentHTML("beforeend", "<p>The geometry is the same in all three; only the text around the numbers changes. (Crambin, rotated as in the test.)</p>");
 let notesOpen = false;
 const LINK = () => notesOpen ? "hide the layout ▾" : "see the layout ▸";
 const toggleNotes = () => { notesOpen = !notesOpen; notes.hidden = !notesOpen; draw(); };
@@ -2204,8 +2207,8 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix"><summary>Turning the protein, every number</summary>
-<p>Every model, as filed and turned, on the same 71 proteins: no model does clearly better on the file as filed.</p>
+<details class="appendix"><summary>Rotating the protein, every number</summary>
+<p>Every model, as filed and rotated, on the same 71 proteins: no model does clearly better on the file as filed.</p>
 <figure class="fig" id="asfiled">
 <style>
 #asfiled .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
@@ -2217,10 +2220,10 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </style>
 <div class="dc-head"><span><b>Same proteins, same PDB format</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>The same 71 proteins and cuts, as filed in the PDB and turned and moved at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Turned at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Rotated at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("asfiled");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -2285,9 +2288,9 @@ draw(); new ResizeObserver(draw).observe(box);
 <p>One protein's 8 answers in each condition, and every summary with its interval, for both models.</p>
 <figure class="fig equivariance">
   <div class="equivariance-pills" role="group" aria-label="Model"></div>
-  <div class="equivariance-chart" role="img" aria-label="The 8 answers when the same file is sent again and when the protein is turned at random look alike; over all proteins turning adds almost nothing to how much the answers vary"></div>
+  <div class="equivariance-chart" role="img" aria-label="The 8 answers when the same file is sent again and when the protein is rotated at random look alike; over all proteins rotating adds almost nothing to how much the answers vary"></div>
   <details class="equivariance-more"><summary>show all numbers</summary><div class="equivariance-table"></div></details>
-  <figcaption>Each of <span class="equivariance-n">71</span> proteins was sent 8 times as filed and 8 times turned at random; the model wrote the next residue, and we compare its angle ψ (turned answers turned back). Turning the protein changes the answer no more than asking again.</figcaption>
+  <figcaption>Each of <span class="equivariance-n">71</span> proteins was sent 8 times as filed and 8 times rotated at random; the model wrote the next residue, and we compare its angle ψ (rotated answers rotated back). Rotating the protein changes the answer no more than asking again.</figcaption>
 </figure>
 <style>
   .equivariance-pills { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -2359,7 +2362,7 @@ draw(); new ResizeObserver(draw).observe(box);
     const all = [...psi.orig, ...psi.rot].filter((v) => v != null);
     const lo1 = Math.min(-2, Math.floor((Math.min(...all) - 0.8) / 2) * 2), hi1 = Math.max(2, Math.ceil((Math.max(...all) + 0.8) / 2) * 2);
     const X = (v) => cx + ((v - lo1) / (hi1 - lo1)) * cw;
-    const rows1 = [["orig", "same file, asked 8 times"], ["rot", "turned at random, 8 times"]];
+    const rows1 = [["orig", "same file, asked 8 times"], ["rot", "rotated at random, 8 times"]];
     rows1.forEach(([c, lab]) => {
       y += LH + ROW / 2 + 4;
       label(y, lab, false);
@@ -2386,7 +2389,7 @@ draw(); new ResizeObserver(draw).observe(box);
     const S = D.summary[key], P = D.paired[key].rot_minus_orig;
     const lo2 = Math.min(0, Math.floor(P[1])), hi2 = Math.ceil(Math.max(S.orig_spread_psi[0], S.rot_spread_psi[0], P[2]) + 0.3);
     const B = (v) => cx + ((v - lo2) / (hi2 - lo2)) * cw;
-    const rows2 = [["orig_spread_psi", "same file, asked 8 times"], ["rot_spread_psi", "turned at random, 8 times"]];
+    const rows2 = [["orig_spread_psi", "same file, asked 8 times"], ["rot_spread_psi", "rotated at random, 8 times"]];
     rows2.forEach(([k, lab]) => {
       y += LH + ROW / 2 + 4;
       label(y, lab, false);
@@ -2398,11 +2401,11 @@ draw(); new ResizeObserver(draw).observe(box);
       y += ROW / 2 - 4;
     });
     y += LH + ROW / 2 + 6;
-    label(y, "turning adds, per protein", true);
+    label(y, "rotating adds, per protein", true);
     el(svg, "line", { x1: B(0), x2: B(0), y1: y - ZT, y2: y + 10, class: "equivariance-zero" });
     el(svg, "line", { x1: B(P[1]), x2: B(P[2]), y1: y, y2: y, stroke: color, class: "equivariance-ci" });
     const d = el(svg, "circle", { cx: B(P[0]), cy: y, r: 4.5, fill: color });
-    el(d, "title", {}, `${name}: per protein, turned minus same file, median ${sdeg(P[0])} (95% interval ${sdeg(P[1])} to ${sdeg(P[2])})`);
+    el(d, "title", {}, `${name}: per protein, rotated minus same file, median ${sdeg(P[0])} (95% interval ${sdeg(P[1])} to ${sdeg(P[2])})`);
     el(svg, "text", { x: B(P[2]) + 6, y: y + 4, class: "equivariance-val equivariance-strong" }, sdeg(P[0]));
     y += ROW / 2 - 2;
     y += 14;
@@ -2424,10 +2427,10 @@ draw(); new ResizeObserver(draw).observe(box);
   const rows = [
     ["How much the 8 answers differ (median over proteins)"],
     ["same file, asked 8 times", (m) => ci(D.summary[m].orig_spread_psi)],
-    ["turned at random, 8 times", (m) => ci(D.summary[m].rot_spread_psi)],
+    ["rotated at random, 8 times", (m) => ci(D.summary[m].rot_spread_psi)],
     ["same geometry, file text changed (serial numbers, B-factors)", (m) => ci(D.summary[m].text_spread_psi)],
     ["Change per protein (median)"],
-    ["turned − same file", (m) => ci(D.paired[m].rot_minus_orig, 1)],
+    ["rotated − same file", (m) => ci(D.paired[m].rot_minus_orig, 1)],
     ["text changed − same file", (m) => ci(D.paired[m].text_minus_orig, 1)],
     ["Error of ψ (median over proteins)"],
     ["one answer", (m) => ci(D.summary[m].orig_acc_psi)],
@@ -2439,8 +2442,8 @@ draw(); new ResizeObserver(draw).observe(box);
            : `<tr class="equivariance-group"><td colspan="3">${lab}</td></tr>`;
   });
   h += `</table><p>Brackets: 95% bootstrap intervals over the ${D.n_prot} proteins. "Differ" is the median difference between two of the 8 answers.</p>`;
-  h += `<p>Text changed is a control: the model is not blind to the file's text, since rewriting serial numbers and B-factors alone moves the answers a little. Turning, which rewrites every coordinate, moves them no more than that.</p>`;
-  h += `<p>Averaging the 8 answers barely lowers the error, so the answer is consistently off rather than noisy. Opus 5.5 is less consistent: turning adds ${sdeg(D.paired["claude-opus-5-5"].rot_minus_orig[0])}.</p>`;
+  h += `<p>Text changed is a control: the model is not blind to the file's text, since rewriting serial numbers and B-factors alone moves the answers a little. Rotating, which rewrites every coordinate, moves them no more than that.</p>`;
+  h += `<p>Averaging the 8 answers barely lowers the error, so the answer is consistently off rather than noisy. Opus 5.5 is less consistent: rotating adds ${sdeg(D.paired["claude-opus-5-5"].rot_minus_orig[0])}.</p>`;
   fig.querySelector(".equivariance-table").innerHTML = h;
 
   draw();
@@ -2473,7 +2476,7 @@ every model drifts at once. The groups are small (9 well-known, 20 obscure, 22 n
 <div class="app_continue-top"><div class="app_continue-scope"></div></div>
 <div class="app_continue-chart"><svg></svg><div class="app_continue-tip"></div></div>
 <figcaption>
-Given the first 20 residues of a backbone, turned at random, and asked for the next 30: how many residues in a row from the cut keep their
+Given the first 20 residues of a backbone, rotated at random, and asked for the next 30: how many residues in a row from the cut keep their
 C-alpha within 2 Å of the truth. Dot: mean over <span class="app_continue-n"></span> proteins, one reply each; line: 95% interval; an arrow, an interval that runs past 15.
 * GPT-6.2 Sol declined the plain prompt (<span class="app_continue-gpt"></span>); its row uses a prompt asking for a best guess.
 </figcaption>
@@ -2541,7 +2544,7 @@ function draw() {
       el("text", { class: P_ + "-halo", x: xe + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: b ? ink : muted, "font-weight": b ? 600 : 400 }, f1(v));
       const hit = el("rect", { x: p.x0 - 4, y: yy - rowH / 2, width: p.x(VM) - p.x0 + 30, height: rowH, fill: "transparent" });
       const show = () => {
-        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, turned<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
+        tip.innerHTML = `<b>${m.name}</b> · ${p.name}, rotated<br>mean <b>${f1(v)}</b> residues within 2 Å, 95% interval ${f1(lo)}–${f1(hi)}<br>` +
           `median ${med}; ${NSC[scope][2]} ${scope === "all" ? "" : NSC[scope][1] + " "}proteins`;
         tip.style.opacity = 1; const tw = tip.offsetWidth;
         tip.style.left = Math.min(Math.max(0, p.x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
@@ -2563,7 +2566,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </details>
 
 <details class="appendix"><summary>The docking task in detail</summary>
-<p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B turned at random and
+<p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B rotated at random and
 moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within
 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes
 nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds
@@ -3655,7 +3658,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </details>
 
 <details class="appendix"><summary>Questions about two conformers</summary>
-<p>Shown two conformers of one protein and asked what changed (which loop moved, which domain turned), most models
+<p>Shown two conformers of one protein and asked what changed (which loop moved, which domain rotated), most models
 answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best,
 Fable answers 83% of questions correctly and Opus 5.5 69%. Unlike the next residue, this is not special to the
 Claude models.</p>
@@ -3679,7 +3682,7 @@ Claude models.</p>
 <div class="app_conformers-top"><div class="app_conformers-key"></div><div class="app_conformers-count"></div></div>
 <div class="app_conformers-chart"><svg></svg><div class="app_conformers-tip"></div></div>
 <figcaption>
-Two conformers of one protein, each written as a PDB file and turned on its own (<span class="app_conformers-pairs"></span> pairs). Questions
+Two conformers of one protein, each written as a PDB file and rotated on its own (<span class="app_conformers-pairs"></span> pairs). Questions
 of the form “is residue Y or Z closer to X?”, where the answer differs between the two conformers. Dot: share answered right, told to answer
 at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance
 (median, reasoning included; the answers alone take about 185).

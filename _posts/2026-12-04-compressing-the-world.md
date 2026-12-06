@@ -231,10 +231,17 @@ _styles: |
   .ctw-col .c-mol { color: var(--ctw-ink); }
   html[data-theme='dark'] .ctw-col .c-card { fill: #262a31; stroke: #3a404c; }
 
-  /* Reading note under the lede */
-  d-article .ctw-readfirst { background: var(--ctw-panel); border: 1px solid var(--ctw-line); border-radius: 8px; padding: 0.7rem 1rem; margin: -0.8rem 0 2rem; }
-  d-article .ctw-readfirst p, d-article .ctw-readfirst li { font-size: 0.92rem; line-height: 1.55; margin: 0; }
-  d-article .ctw-readfirst ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  /* Read first: two earlier posts, each with a folded TL;DR */
+  d-article .ctw-readfirst { background: var(--ctw-panel); border: 1px solid var(--ctw-line); border-radius: 8px; padding: 0.7rem 1rem; margin: -0.8rem 0 2rem; font-size: 0.92rem; }
+  d-article .ctw-readfirst p { margin: 0 0 0.3rem; font-size: 0.92rem; color: var(--ctw-muted); }
+  d-article .ctw-readfirst details { margin: 0.25rem 0; }
+  d-article .ctw-readfirst summary { cursor: pointer; color: var(--ctw-ink); font-weight: 500; list-style: none; }
+  d-article .ctw-readfirst summary::-webkit-details-marker { display: none; }
+  d-article .ctw-readfirst summary::before { content: "+ "; color: var(--ctw-accent-text); font-weight: 600; }
+  d-article .ctw-readfirst details[open] summary::before { content: "− "; }
+  d-article .ctw-readfirst ul { margin: 0.4rem 0 0.4rem; padding-left: 1.2rem; }
+  d-article .ctw-readfirst li { font-size: 0.9rem; line-height: 1.5; margin: 0.2rem 0; color: var(--ctw-body); }
+  d-article .ctw-readfirst details a { font-size: 0.88rem; color: var(--ctw-accent-text); }
 
   /* Expandable notes */
   d-article details.ctw-note { margin: -0.4rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid var(--ctw-line); }
@@ -259,11 +266,26 @@ _styles: |
 We call them language models because they started on language. But a model can learn from far more than language: code that draws a room, the sequence of a protein, the coordinates of every atom in it. Pretraining has been moving into that kind of data, and the further it goes, the more structure a model has to find on its own rather than read from what people wrote.
 </div>
 
-<div class="ctw-readfirst" markdown="1">
-Read first:
-
-- [Claude was trained on protein sequences at scale]({{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }})
-- [Protein structure as a language](#) <!-- placeholder: link to the structure post with Xi Fu -->
+<div class="ctw-readfirst" markdown="0">
+  <p>Read first:</p>
+  <details>
+    <summary>Claude was trained on protein sequences at scale</summary>
+    <ul>
+      <li>Given the start of a little-studied bacterial protein, Claude Fable 5.2 and Opus 5.5 predict the next amino acid; on a shuffled copy they cannot. No other model we tested can.</li>
+      <li>Like a protein language model, they do better on larger protein families, including families with no papers at all.</li>
+      <li>Fable 5.2 beats every open protein language model we ran; Opus 5.5 is level with ProtGPT3-10B.</li>
+    </ul>
+    <a href="{{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}">Read the post →</a>
+  </details>
+  <details>
+    <summary>Protein structure as a language</summary>
+    <ul>
+      <li>Claude learned PDB and mmCIF from its training data: Fable 5.2 and Opus 5.5 place the next residue of a protein to within a few degrees, with no reasoning, on proteins released after their cutoff. No other frontier model beats copying the most similar known fragment.</li>
+      <li>What it learned is geometry: rotate the structure and every coordinate in the file changes, yet Fable's error stays at 3.8°.</li>
+      <li>Models that never learned PDB can still use structure written as a 3D scene: docking a split complex, GPT-6.2 Sol goes from 30% to 82% correct, with about five times fewer tokens.</li>
+    </ul>
+    <a href="#">Read the post →</a><!-- placeholder: link to the structure post with Xi Fu -->
+  </details>
 </div>
 
 ## A spectrum of descriptions

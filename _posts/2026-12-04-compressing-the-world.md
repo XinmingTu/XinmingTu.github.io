@@ -336,7 +336,7 @@ From left to right in the figure, each description keeps more. The word says onl
 
 Going from right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
-Pretraining compresses whatever data it is given. Science is full of such compressions: a² + b² = c² stands in for every right triangle anyone could measure. On the left, pretraining learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
+Pretraining compresses whatever data it is given. Science is full of such compressions: Kepler's three laws stand in for every position of the planets that Tycho Brahe recorded. On the left, pretraining learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
 ## Pretraining moves right
 
@@ -384,7 +384,7 @@ So the first step is to use the data we already have, which reaches far beyond l
 <details class="ctw-note" markdown="1">
 <summary>Note: the raw data is messier</summary>
 
-Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. With limited compute, a model learns most from data that is already partly compressed, which is why pretraining moves right one step at a time.
+Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself.
 
 </details>
 

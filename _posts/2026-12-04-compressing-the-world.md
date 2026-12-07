@@ -308,7 +308,7 @@ We call them language models because they started on language. But a model can l
   <details>
     <summary>Claude was trained on protein sequences at scale</summary>
     <ul>
-      <li>Given the start of a little-studied bacterial protein, Claude Fable 5.2 and Opus 5.5 predict the next amino acid; on a shuffled copy they cannot. No other model we tested can.</li>
+      <li>Given the start of a little-studied bacterial protein, Claude Fable 5.2 and Opus 5.5 predict the next amino acid; on a shuffled copy they cannot. No other model we tested comes close.</li>
       <li>Like a protein language model, they do better on larger protein families, including families with no papers at all.</li>
       <li>Fable 5.2 beats every open protein language model we ran; Opus 5.5 is level with ProtGPT3-10B.</li>
     </ul>
@@ -318,9 +318,9 @@ We call them language models because they started on language. But a model can l
     <summary>What frontier models know about protein structure</summary>
     <ul>
       <li>Claude Fable 5.2 and Opus 5.5 learned the PDB format: they continue a protein's PDB file more accurately than a baseline that copies similar known fragments, even on proteins released after their training. Given the same coordinates as a plain table, they fail.</li>
-      <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it. They get a whole fold, or how two chains fit together, right only if they have seen it before. We expect models to learn these too, and argue why below.</li>
+      <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it. They get a whole fold, or how two chains fit together, right only if they have seen it or a close relative before. We expect models to learn these too, and argue why below.</li>
       <li>Other models can work out 3D geometry but write PDB files poorly. When one chain of a complex is moved away and the structure is written as a 3D scene, GPT-6.2 Astra puts it back about as often as a geometry solver.</li>
-      <li>Thinking gets in the way of what was learned: when asked to think first on 123 cases from new proteins, Fable's median error rises from 4.4° to 37.5°. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
+      <li>Thinking gets in the way of what was learned: when asked to think first on 123 cases from new proteins, Fable's median error placing the next residue rises from 4.4° to 37.5°. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>
@@ -336,7 +336,7 @@ From left to right in the figure, each description keeps more. The word says onl
 
 Going from right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
-Pretraining compresses whatever data it is given. A law of science is one such compression: a² + b² = c² stands in for every right triangle anyone could measure. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
+Pretraining compresses whatever data it is given. Science is full of such compressions: a² + b² = c² stands in for every right triangle anyone could measure. On the left, pretraining learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
 ## Pretraining moves right
 
@@ -344,12 +344,12 @@ Language came first. From what people wrote, models learned a great deal about t
 
 Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. Take a two-chain protein complex written as a 3D scene, move one chain away and give a few contacts as clues: GPT-6.2 Astra puts it back 89% of the time, about as often as a geometry solver (90%). GPT-6 Astra has also begun to act in the physical world: in an early benchmark it drove a pair of robot arms through desk tasks, finishing 7 of 100 where a dedicated robot model finished none<d-cite key="decoder2026gpt6"></d-cite>.
 
-Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned to read these files, most likely in pretraining. Given the first part of a protein backbone, they write the coordinates of the next residue directly, without thinking. On the angle that sets where that residue goes, their median error is 3.8° for Fable and 5.7° for Opus 5.5, and 4.4° and 5.9° on proteins released after their training. No other model we tested beats a baseline that copies similar known fragments.
+Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned these files, most likely in pretraining. Given the first part of a protein backbone, they write the coordinates of the next residue directly, without thinking. On the angle that sets where that residue goes, their median error is 3.8° for Fable and 5.7° for Opus 5.5, and 4.4° and 5.9° on proteins released after their training. No other model we tested beats a baseline that copies similar known fragments (9.3°, and 12.1° on the new proteins).
 
 {% include compressing-the-world/generations.html %}
 
 
-What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file turns into numbers no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: turn or move the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file becomes a number no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: turn or move the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
@@ -359,11 +359,11 @@ This compression has limits. It generalizes to new proteins only for local geome
 
 ## Why compress more?
 
-The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
+The latest Claude models can continue a PDB file. Does that matter, when AlphaFold<d-cite key="jumper2021alphafold"></d-cite> predicts structures better?
 
-A calculator multiplies without error, and models will keep using one. Still, we want a model to understand multiplication: that order does not matter, that it distributes over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
+A calculator multiplies without error, and models will keep using one. Still, we want a model to understand multiplication: that order does not matter, that it distributes over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra and physics are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
 
-Such rules come from compression, but not every kind. gzip shortens a PDB file by finding repeated strings, and none of that helps with the next protein. A model compresses data into its weights by learning to predict it, and when there is too much data to memorize case by case, the only way to predict well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and turning either one is the same rigid-body mathematics.
+Such rules come from compression, but not from every kind. gzip shortens a PDB file by finding repeated strings, and none of that helps with the next protein. A model compresses data into its weights by learning to predict it, and when there is too much data to memorize case by case, the only way to predict well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and turning either one is the same rigid-body mathematics.
 
 {% include compressing-the-world/one-grammar.html %}
 
@@ -371,26 +371,26 @@ Not all tools are the same. A calculator runs exact rules. A protein language mo
 
 {% include compressing-the-world/foundation.html %}
 
-Nor can thinking replace compression. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on.
+Thinking cannot replace compression either. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on.
 
 ## What is left to compress
 
 Compressing harder can only find what is in the data.
 
-So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from just a small slice of this data. And how data is represented matters as much as what it holds: the same coordinates, written as a PDB file, a plain table or a 3D scene, get very different results from the same model.
+So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from just a small slice of this data. And how data is represented matters as much as what it holds: the same coordinates, written as a PDB file, a plain table or a 3D scene, can give the same model very different results: as a plain table instead of a PDB file, Fable falls behind the fragment baseline.
 
 {% include compressing-the-world/beyond-language.html %}
 
 <details class="ctw-note" markdown="1">
 <summary>Note: the raw data is messier</summary>
 
-Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. With limited compute, how the data is written decides how much a model learns from it, which is why pretraining moves right a step at a time.
+Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. With limited compute, a model learns most from data that is already partly compressed, which is why pretraining moves right one step at a time.
 
 </details>
 
 But existing records are finite. They grow only as fast as people measure (the PDB adds about seventeen thousand structures a year<d-cite key="rcsb2026growth"></d-cite>), and they hold what others chose to study, for their own questions.
 
-Beyond the records, new data has to come from the world itself. An agent acts and the world answers<d-cite key="sutton2018reinforcement"></d-cite>: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, asked where it is least sure, and because they come from acting, they reveal cause: change one amino acid, measure the protein, and the difference tells you what that amino acid does. When these answers are compressed with everything else, what one of them teaches about chemistry or geometry carries to other domains. And the more a model understands, the better its next questions.
+Beyond the records, new data has to come from the world itself. An agent acts and the world answers<d-cite key="sutton2018reinforcement"></d-cite>: a compiler returns an error, a proof checker accepts or rejects a proof, an experiment returns a measurement. These are answers to the model's own questions, asked where it is least sure, and because they come from acting, they reveal cause: change one amino acid, measure the protein, and the difference tells you what that amino acid does. When these answers are compressed with everything else, what one of them teaches about chemistry or geometry carries to other domains.
 
 <details class="ctw-note" markdown="1">
 <summary>Note: why not generate more data?</summary>

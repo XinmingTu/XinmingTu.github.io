@@ -317,10 +317,10 @@ We call them language models because they started on language. But a model can l
   <details>
     <summary>What frontier models know about protein structure</summary>
     <ul>
-      <li>Claude Fable 5.2 and Opus 5.5 learned the PDB format: they continue a protein's PDB file more accurately than a baseline that copies similar known fragments, even on proteins released after their training. Given the same coordinates as a plain table, they fail.</li>
-      <li>What they learned is geometry, and it is local. Turn the protein and the answer turns with it. They get a whole fold, or how two chains fit together, right only if they have seen it or a close relative before. We expect models to learn these too, and argue why below.</li>
-      <li>Other models can work out 3D geometry but write PDB files poorly. When one chain of a complex is moved away and the structure is written as a 3D scene, GPT-6.2 Astra puts it back about as often as a geometry solver.</li>
-      <li>Thinking gets in the way of what was learned: when asked to think first on 123 cases from new proteins, Fable's median error placing the next residue rises from 4.4° to 37.5°. We expect future models to think on top of what they learned and do better than either alone, and argue why below.</li>
+      <li>Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
+      <li>What they learned is geometry, not text: rotate and shift the coordinates, and the predicted residue rotates and shifts with them. It is also local: they cannot yet fold a protein they have not seen. We believe models will learn this, and argue why below.</li>
+      <li>Other models work out 3D geometry too, but write PDB poorly. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB and 93% when it gives only the rotation and shift.</li>
+      <li>Thinking is not intrinsic understanding. It helps with what a model does not know and gets in the way of what it does: on the 57 of 123 cases where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°. We believe future models will combine the two and do better than either, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>
@@ -342,20 +342,20 @@ Pretraining compresses whatever data it is given. Science is full of such compre
 
 Language came first. From what people wrote, models learned a great deal about the world, but only what people chose to write.
 
-Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, turn and move objects. Take a two-chain protein complex written as a 3D scene, move one chain away and give a few contacts as clues: GPT-6.2 Astra puts it back 89% of the time, about as often as a geometry solver (90%). GPT-6 Astra has also begun to act in the physical world: in an early benchmark it drove a pair of robot arms through desk tasks, finishing 7 of 100 where a dedicated robot model finished none<d-cite key="decoder2026gpt6"></d-cite>.
+Code came next. It describes things precisely enough for a machine to run, and much of it describes space: SVG, three.js, Blender. From it, models learned to place, rotate and move objects. Take a two-chain protein complex written as a 3D scene, move one chain away and give a few contacts as clues: GPT-6.2 Astra puts it back 89% of the time, about as often as a geometry solver (90%). GPT-6 Astra has also begun to act in the physical world: in an early benchmark it drove a pair of robot arms through desk tasks, finishing 7 of 100 where a dedicated robot model finished none<d-cite key="decoder2026gpt6"></d-cite>.
 
 Scientific data is following. A protein structure is stored as text in a PDB file<d-cite key="berman2000pdb"></d-cite>: one line per atom, three coordinates in a frame chosen by whoever solved it. Claude Fable 5.2 and Opus 5.5 learned these files, most likely in pretraining. Given the first part of a protein backbone, they write the coordinates of the next residue directly, without thinking. On the angle that sets where that residue goes, their median error is 3.8° for Fable and 5.7° for Opus 5.5, and 4.4° and 5.9° on proteins released after their training. No other model we tested beats a baseline that copies similar known fragments (9.3°, and 12.1° on the new proteins).
 
 {% include compressing-the-world/generations.html %}
 
 
-What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file becomes a number no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: turn or move the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file becomes a number no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: rotate or shift the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
 
 {% include compressing-the-world/rotation.html %}
 
 (The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
 
-This compression has limits. It generalizes to new proteins only for local geometry. Given the start of a chain and its sequence, Fable writes the rest well only when a related protein's structure was already public; without one it reaches 0.37 lDDT (a 0-to-1 score of agreement with the true structure), against 0.87 for the structure predictor ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: asked to think first on 123 cases from new proteins, Fable's median error on the next residue rises from 4.4° to 37.5°.
+This compression has limits. It generalizes to new proteins only for local geometry. Given the start of a chain and its sequence, Fable writes the rest well only when a related protein's structure was already public; without one it reaches 0.37 lDDT (a 0-to-1 score of agreement with the true structure), against 0.87 for the structure predictor ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: on the 57 of 123 cases from new proteins where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°.
 
 ## Why compress more?
 
@@ -363,7 +363,7 @@ The latest Claude models can continue a PDB file. Does that matter, when AlphaFo
 
 A calculator multiplies without error, and models will keep using one. Still, we want a model to understand multiplication: that order does not matter, that it distributes over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra and physics are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
 
-Such rules come from compression, but not from every kind. gzip shortens a PDB file by finding repeated strings, and none of that helps with the next protein. A model compresses data into its weights by learning to predict it, and when there is too much data to memorize case by case, the only way to predict well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and turning either one is the same rigid-body mathematics.
+Such rules come from compression, but not from every kind. gzip shortens a PDB file by finding repeated strings, and none of that helps with the next protein. A model compresses data into its weights by learning to predict it, and when there is too much data to memorize case by case, the only way to predict well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and rotating either one is the same rigid-body mathematics.
 
 {% include compressing-the-world/one-grammar.html %}
 

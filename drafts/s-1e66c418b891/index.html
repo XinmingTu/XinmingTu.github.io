@@ -1860,8 +1860,7 @@ thinking helps, but only up to what copying fragments gives.</p>
 <h2 id="conclusion">Conclusion</h2>
 
 <p>The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is
-geometry: it holds on proteins released after their training and rotates with the protein. No one built that symmetry in: AlphaFold 2 has it in its architecture, AlphaFold 3 dropped
-it and learns it from randomly rotated training structures, and these models learned it from text.</p>
+geometry: it holds on proteins released after their training and rotates with the protein. Nothing in their architecture guarantees this; they learned it from the data.</p>
 
 <p>What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their
 own; both work only for structures they have seen. We believe this will change, with better training recipes and

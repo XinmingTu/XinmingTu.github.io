@@ -83,7 +83,7 @@ Where a model's intrinsic understanding holds the answer, thinking first gets in
 
 Conclusion
 
-The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein. No one built that symmetry in: AlphaFold 2 has it in its architecture, AlphaFold 3 dropped it and learns it from randomly rotated training structures, and these models learned it from text.
+The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein. Nothing in their architecture guarantees this; they learned it from the data.
 
 What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their own; both work only for structures they have seen. We believe this will change, with better training recipes and data. Local geometry is what compression picks up first, and the global rules are in the same data, and in the measurements behind it, further along the line. We argue why in Compressing the World.
 

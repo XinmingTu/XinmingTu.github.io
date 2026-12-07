@@ -7,7 +7,7 @@ We gave frontier models protein structures as plain-text files, with no tools, a
 Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
 What they learned is local. They cannot yet fold a protein they have not seen (we believe models will learn this; why, in Compressing the World).
-Other models work out 3D geometry too, but cannot write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
+Other models work out 3D geometry too, but write PDB poorly. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
 Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the same cases, Fable's error on the next residue rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
@@ -70,7 +70,7 @@ With the same atoms written this way, in the prompt and in the answer, GPT-6.2 S
 
 [Figure] Share of 44 dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs (DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. Dashed: a solver that only satisfies the contacts.
 
-GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math and code it has learned. It reads PDB well enough to put the chain back; what fails is writing it. Here the models do reason: even at the lowest setting, docking replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.
+GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. Here the models do reason: even at the lowest setting, docking replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.
 
 Thinking is not intrinsic understanding
 

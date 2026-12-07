@@ -25,7 +25,7 @@ their training</span>. Given the same coordinates as a <span class="gl" data-def
 rotates and shifts with them.</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein they have not seen (we believe models will
 learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
-<li><b>Other models work out 3D geometry too, but cannot write PDB.</b> Asked to put one chain of a two-chain complex
+<li><b>Other models work out 3D geometry too, but write PDB poorly.</b> Asked to put one chain of a two-chain complex
 back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93%
 when it gives only the rotation and shift.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps a model with what it does not know, and gets in the way
@@ -1778,7 +1778,7 @@ fig.querySelector(".docking-body").innerHTML = h;
 
 
 <p>GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math
-and code it has learned. It reads PDB well enough to put the chain back; what fails is writing it. Here the models do reason: even at the lowest setting, docking
+and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. Here the models do reason: even at the lowest setting, docking
 replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
 
 <h2 id="thinking">Thinking is not intrinsic understanding</h2>

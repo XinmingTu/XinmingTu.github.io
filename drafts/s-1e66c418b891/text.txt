@@ -26,7 +26,7 @@ Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ 
 
 Write the same coordinates as a plain table instead, one row per residue rather than one labelled line per atom, and both fall behind the baseline: Fable to 12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
-[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure rotated at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates, rounded to 0.01 Å; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
+[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure rotated at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates, rounded to 0.01 Å (which moves backbone angles by about 0.2°); with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
 
 What they learned is geometry, not text
 
@@ -110,7 +110,7 @@ Appendix
 How we ran it
 Limitations
 
-The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Groups of 20 to 90 structures leave differences of a few degrees or about ten points within noise.
+The evidence that these models learned PDB files is behavioural; we have not seen their training data. The plain table differs from PDB in several ways at once (one row per residue, no atom or residue labels, two decimals); we did not test which of them matters. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Groups of 20 to 90 structures leave differences of a few degrees or about ten points within noise.
 
 Models and settings
 

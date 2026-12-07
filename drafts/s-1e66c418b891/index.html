@@ -547,7 +547,8 @@ draw(); new ResizeObserver(draw).observe(box);
 </figure>
 
 
-<p>Write the same coordinates as a plain table, one row per residue, and both fall behind the baseline: Fable to
+<p>Write the same coordinates as a plain table instead, one row per residue rather than one labelled line per
+atom, and both fall behind the baseline: Fable to
 12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works
 almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far
 better on the PDB's own files, which points to having learned them, most likely in pretraining.</p>
@@ -604,7 +605,7 @@ function draw() {
   root.querySelector("figcaption").innerHTML =
     `Next-residue ψ error, every structure rotated at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
     `interval over proteins. The table has one row per residue ` +
-    `with the N, CA and C coordinates; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
+    `with the N, CA and C coordinates, rounded to 0.01 Å; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
     `stretches of known proteins.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);

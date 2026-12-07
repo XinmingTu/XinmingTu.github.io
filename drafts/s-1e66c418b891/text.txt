@@ -1,15 +1,18 @@
 What frontier models know about protein structure
 Xinming Tu and Xi Fu · December 2026
-TL;DR
-Two models learned PDB. Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file better than copying known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.
+SUMMARY
+
+We gave frontier models protein structures as plain-text files, with no tools, and asked them to continue or rearrange them.
+
+Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
 What they learned is local. They cannot yet fold a protein they have not seen (we believe models will learn this; why, in Compressing the World).
-Other models work out 3D geometry too, but cannot write PDB. GPT-6.2 Astra puts a moved chain back in 45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.
-Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
+Other models work out 3D geometry too, but cannot write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
+Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the same cases, Fable's error on the next residue rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
 
-In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
+In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
 
-[Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right keeps more of what an experiment measures and compresses it less: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
+[Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right is more detailed and closer to the real world: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
 
 Two models learned PDB
 
@@ -17,9 +20,9 @@ We give a model the start of a protein backbone as a PDB file and ask it to writ
 
 [Figure: The task: write the next residue] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.
 
-Two models beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer without thinking first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.
+Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer without thinking first. No other model we tested clearly beats the baseline.
 
-[Figure: Only Fable 5.2 and Opus 5.5 beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.
+[Figure: Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given.
 
 Write the same coordinates as a plain table, one row per residue, and both fall behind the baseline: Fable to 12.2° and Opus 5.5 to 71.8°, even with every atom of the PDB file included. mmCIF, the PDB's other format, works almost as well as PDB. The two layouts differ in labels and length, but not in the coordinates; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
@@ -27,7 +30,7 @@ Write the same coordinates as a plain table, one row per residue, and both fall 
 
 What they learned is geometry, not text
 
-PDB files are plain text, and all public: could a model simply recite them? That is why every structure above was rotated and shifted. And the original files, which could have been memorised, do no better: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift the input, and the output rotates and shifts with it. Many structure models build this symmetry into their architecture; Fable picked it up from text.
+PDB files are plain text, and all public: could a model simply recite them? That is why every structure above was rotated and shifted. And the original files, which could have been memorised, do no better: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift the input, and the output rotates and shifts with it. Many structure models build this symmetry into their architecture; Fable picked it up from the data.
 
 [Figure: Rotated at random, the answer rotates with the protein] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The errors shown are for this case; over 71 proteins the median is 3.8° either way. Drag either structure to rotate it.
 
@@ -49,7 +52,7 @@ Fable continues a whole chain well only where a related protein's structure was 
 
 Other models work out 3D geometry too
 
-No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.
+No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.
 
 [Figure: The task: put chain B back] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
 
@@ -132,7 +135,7 @@ Rotating the protein, every number
 
 Every model, as filed and rotated, on the same 71 proteins: no model does clearly better on the file as filed.
 
-[Figure: Same proteins, same PDB format · Error in the next residue's ψ angle, lower is better] The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.
+[Figure: Same proteins, same PDB format · Error in the next residue's ψ angle, lower is better] The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorised the files, the as-filed panel would be better. Dashed: the fragment baseline; faded: not clearly better than it. Arrows: beyond 30°, value given.
 
 One protein's 8 answers in each condition, and every summary with its interval, for both models.
 

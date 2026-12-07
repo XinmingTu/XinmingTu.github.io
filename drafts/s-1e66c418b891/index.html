@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What frontier models know about protein structure</title>
-<link rel="stylesheet" href="base.css?v=1796581426">
+<link rel="stylesheet" href="base.css?v=1796634287">
 </head>
 <body>
 <main>
@@ -14,18 +14,22 @@
 <div class="byline">Xinming Tu and Xi Fu · December 2026</div>
 
 <aside class="tldr">
-<div class="tldr-h">TL;DR</div>
+<div class="tldr-h">Summary</div>
+<p class="tldr-lead">We gave frontier models protein structures as plain-text files, with no tools, and asked them to
+continue or rearrange them.</p>
 <ul>
-<li><b>Two models learned PDB.</b> Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file better than copying
-known fragments, even on proteins newer than their training. As a plain table, the same coordinates defeat them.</li>
+<li><b>Two models learned PDB.</b> Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's
+PDB file clearly better than copying the most similar pieces of known structures, even for structures released after
+their training. Given the same coordinates as a plain table, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates, and the predicted residue
 rotates and shifts with them.</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein they have not seen (we believe models will
 learn this; why, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</li>
-<li><b>Other models work out 3D geometry too, but cannot write PDB.</b> GPT-6.2 Astra puts a moved chain back in
-45% of cases when it writes PDB, and in 93%, about as often as a solver, when it gives only the rigid move.</li>
+<li><b>Other models work out 3D geometry too, but cannot write PDB.</b> Asked to put one chain of a two-chain complex
+back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93%
+when it gives only the rotation and shift.</li>
 <li><b>Thinking is not intrinsic understanding.</b> It helps a model with what it does not know, and gets in the way
-of what it does: on the same cases, Fable's error rises from 3.9° to 23.0° when it thinks (we believe future
+of what it does: on the same cases, Fable's error on the next residue rises from 3.9° to 23.0° when it thinks (we believe future
 models will combine the two and do better than either).</li>
 </ul>
 </aside>
@@ -33,18 +37,18 @@ models will combine the two and do better than either).</li>
 
 <p>In <a href="https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">an earlier post</a> we found that
 the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line
-below, from the chain to the atoms. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as
+below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as
 text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.</p>
 
 <figure class="fig spectrum">
 <div class="fig-title">One protein, written four ways</div>
   <div class="spectrum-wrap">
     <div class="spectrum-axis" aria-hidden="true">
-      <div class="spectrum-end"><b>more compressed</b><small>written for people</small></div>
+      <div class="spectrum-end"><b>more compressed</b><small>more abstract</small></div>
       <div class="spectrum-line"></div>
-      <div class="spectrum-end spectrum-end-right"><b>closer to the world</b><small>measured</small></div>
+      <div class="spectrum-end spectrum-end-right"><b>more detailed</b><small>closer to the real world</small></div>
     </div>
-    <div class="spectrum-mobile" aria-hidden="true"><b>more compressed</b><small>written for people</small></div>
+    <div class="spectrum-mobile" aria-hidden="true"><b>more compressed</b><small>more abstract</small></div>
     <div class="spectrum-cards">
       <div class="spectrum-card">
         <div class="spectrum-label">Name</div>
@@ -67,9 +71,9 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
         <div class="spectrum-size spectrum-density-size">a 3D grid of values <span class="spectrum-muted">(simulated)</span></div>
       </div>
     </div>
-    <div class="spectrum-mobile spectrum-mobile-end" aria-hidden="true"><b>closer to the world</b><small>measured</small></div>
+    <div class="spectrum-mobile spectrum-mobile-end" aria-hidden="true"><b>more detailed</b><small>closer to the real world</small></div>
   </div>
-  <figcaption>One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right keeps more of what an experiment measures and compresses it less: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.</figcaption>
+  <figcaption>One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right is more detailed and closer to the real world: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.</figcaption>
 </figure>
 <style>
   .spectrum-axis { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
@@ -462,9 +466,9 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 </figure>
 
 
-<p>Two models beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°,
+<p>Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°,
 against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1°. They write the answer
-without thinking first. No other model we tested beats the baseline; the best, GPT-6.2 Astra, matches it.</p>
+without thinking first. No other model we tested clearly beats the baseline.</p>
 
 <figure class="fig" id="psi_pdb">
 <style>
@@ -475,9 +479,9 @@ without thinking first. No other model we tested beats the baseline; the best, G
 #psi_pdb .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
   padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
 </style>
-<div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
+<div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: no better than that baseline. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -515,7 +519,7 @@ function draw() {
     D.rows.forEach((r, i) => {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
-      const fade = c.base && v[0] >= c.base[0];
+      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
       const op = fade ? .45 : 1, off = v[0] > D.xmax;
       if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
       if (off) {  // beyond the axis: an arrow at its end, the value beside it
@@ -616,7 +620,7 @@ was rotated and shifted. And the original files, which could have been memorised
 released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with
 the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift
 the input, and the output rotates and shifts with it. Many structure models build this symmetry into their
-architecture; Fable picked it up from text.</p>
+architecture; Fable picked it up from the data.</p>
 
 <figure class="fig rotation" id="rotation-fig">
 <div class="fig-title">Rotated at random, the answer rotates with the protein</div>
@@ -1258,7 +1262,7 @@ window.__mol.then(() => {
 
 <h2 id="other-models">Other models work out 3D geometry too</h2>
 
-<p>No other model beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
+<p>No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
 two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer),
 move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues
 whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then
@@ -2233,7 +2237,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </style>
 <div class="dc-head"><span><b>Same proteins, same PDB format</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorised the files, the as-filed panel would be better. Arrows: beyond 30°, value given.</figcaption>
+<figcaption>The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorised the files, the as-filed panel would be better. Dashed: the fragment baseline; faded: not clearly better than it. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
 const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Rotated at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
@@ -2271,7 +2275,7 @@ function draw() {
     D.rows.forEach((r, i) => {
       const v = r.vals[j]; if (!v) return;
       const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
-      const fade = c.base && v[0] >= c.base[0];
+      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
       const op = fade ? .45 : 1, off = v[0] > D.xmax;
       if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
       if (off) {  // beyond the axis: an arrow at its end, the value beside it

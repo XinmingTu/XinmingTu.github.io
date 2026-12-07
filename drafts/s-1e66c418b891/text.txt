@@ -20,7 +20,7 @@ We give a model the start of a protein backbone as a PDB file (only the backbone
 
 [Figure: The task: write the next residue] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.
 
-Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1° (their sequences, and AlphaFold's predictions for many of them, were public; their measured coordinates were not). They write the answer without thinking first. No other model we tested clearly beats the baseline.
+Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1° (their sequences, and AlphaFold's predictions for many of them, were public; their measured coordinates were not). They write the answer without thinking first. No other model we tested clearly beats the baseline. The gap is largest where the next angle is hardest to guess: outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (by local structure, in the appendix).
 
 [Figure: Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given.
 
@@ -54,11 +54,11 @@ Other models work out 3D geometry too
 
 No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.
 
-[Figure: The task: put chain B back] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here.
+[Figure: The task: put chain B back] PDB 9TVB, a new dimer, as backbone cartoons. B was given 80 Å from A, centre to centre; it is shown nearer here. GPT-6.2 Sol wrote 75 C-alpha lines for B; B moves to the rigid fit of them (within 0.3 Å). Left where it was given, B would score 0.00. Later we also ask for just the rigid move (R, t).
 
 With no contacts, the model has to work out how the two surfaces fit, as a docking program or AlphaFold-Multimer would, from their shape, chemistry and co-evolution. Asked for the rigid move, a rotation R and a shift t, Fable puts it back acceptably (DockQ ≥ 0.23, computed on C-alphas; 0.23 is the usual threshold for an acceptable pose) in 10 of 20 well-known complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes and none of 44 new ones; on those, no other model places more than two. As with folding, they fit two chains together only when they have seen the complex.
 
-[Figure: With no contacts, only remembered complexes are put back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Well-known and obscure: 20 complexes each, from before every model's cutoff. New: 44 released after it. The number above each bar is how many complexes were put back.
+[Figure: With no contacts, only remembered complexes are put back] Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (R, t). Well-known: 20 complexes from before every model's cutoff. New: 44 released after it. The number above each bar is how many complexes were put back.
 
 Four contact pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it back 90% of the time. Docking becomes a geometry puzzle that needs no biology, so the scores below are not docking accuracies.
 
@@ -125,6 +125,15 @@ Next residue: error of the ψ angle at residue k, which places residue k+1, medi
 Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two docking solvers (see "The docking task in detail") use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
 
 More on each section
+Next residue by local structure
+
+Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the backbone angles of the three residues before it (a simple angle rule, not DSSP).
+
+Local structure	Cuts	Fragment baseline	Fable 5.2	Opus 5.5	GPT-6.2 Astra
+Helix	90	4.1	2.5	3.4	4.8
+Strand	67	19.3	5.6	8.5	17.1
+Other (loops, turns)	113	14.9	4.7	7.5	16.1
+All	270	9.3	3.8	5.7	11.8
 Next residue in three formats, all models
 
 Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.

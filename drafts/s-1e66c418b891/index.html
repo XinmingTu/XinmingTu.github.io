@@ -1355,10 +1355,10 @@ const centre = xyz => { const s = [0, 0, 0]; xyz.forEach(r => r[1].forEach((x, i
 const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 // the loop, in ms: [step shown, duration, pose(k) for k in 0..1, contacts shown, shadow shown]
 const LOOP = [
-  [0, 700, () => Btrue(0), false, false],
-  [1, 1400, k => Btrue(ease(k)), true, false],
-  [1, 600, () => Bat(0), true, false],
-  [2, 2800, k => Bat(ease(k)), true, false],
+  [0, 600, () => Btrue(0), false, false],
+  [1, 1600, k => Btrue(ease(k)), true, false],
+  [1, 500, () => Bat(0), true, false],
+  [2, 4000, k => Bat(ease(k)), true, false],
   [3, 1600, () => Bat(1), false, true],
 ];
 const TOTAL = LOOP.reduce((s, x) => s + x[1], 0);

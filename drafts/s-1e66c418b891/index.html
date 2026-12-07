@@ -605,7 +605,7 @@ function draw() {
   root.querySelector("figcaption").innerHTML =
     `Next-residue ψ error, every structure rotated at random, on the ${D.n} proteins sent in all four layouts; median with a 95% ` +
     `interval over proteins. The table has one row per residue ` +
-    `with the N, CA and C coordinates, rounded to 0.01 Å; with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
+    `with the N, CA and C coordinates, rounded to 0.01 Å (which moves backbone angles by about 0.2°); with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar ` +
     `stretches of known proteins.`;
 }
 draw(); new ResizeObserver(() => draw()).observe(box);
@@ -1904,7 +1904,7 @@ any specialised predictor.</p>
 <h3 class="appendix-group">How we ran it</h3>
 
 <details class="appendix" open><summary>Limitations</summary>
-<p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
+<p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. The plain table differs from PDB in several ways at once (one row per residue, no atom or residue labels, two decimals); we did not test which of them matters. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
 reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
 come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than
 real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Groups of

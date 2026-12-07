@@ -336,7 +336,7 @@ From left to right in the figure, each description keeps more. The word says onl
 
 Going from right to left, each step is a compression. Someone decided what mattered and threw the rest away. A word is the end of that process. It packs a whole room into one token, and that works only because every reader has seen a kitchen.
 
-Pretraining compresses whatever data it is given. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
+Pretraining compresses whatever data it is given. A law of science is one such compression: a² + b² = c² stands in for every right triangle anyone could measure. On the left, it learns compressions people have already made. Further right, more of that work falls to the model, which has to find the room in a pile of coordinates.
 
 ## Pretraining moves right
 
@@ -363,7 +363,7 @@ The latest Claude models can read a PDB file. Does that matter, when AlphaFold<d
 
 A calculator multiplies without error, and models will keep using one. Still, we want a model to understand multiplication: that order does not matter, that it distributes over addition, that it scales areas and rates. Those properties reach well beyond multiplication; algebra, physics and every problem that scales are built on them. A calculator returns the product; knowing these properties is what lets a model use multiplication in problems nobody has posed yet.
 
-Such rules come from compression. When there is too much data to memorize case by case, the only way to predict it well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and turning either one is the same rigid-body mathematics.
+Such rules come from compression, but not every kind. gzip shortens a PDB file by finding repeated strings, and none of that helps with the next protein. A model compresses data into its weights by learning to predict it, and when there is too much data to memorize case by case, the only way to predict well is to find the rules that generate it. And when one model compresses many kinds of data together, a rule they share needs to be learned only once. A kitchen and a protein live in the same 3D space, and turning either one is the same rigid-body mathematics.
 
 {% include compressing-the-world/one-grammar.html %}
 
@@ -373,7 +373,7 @@ Not all tools are the same. A calculator runs exact rules. A protein language mo
 
 Nor can thinking replace compression. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on.
 
-## Where more comes from
+## What is left to compress
 
 Compressing harder can only find what is in the data.
 
@@ -384,7 +384,7 @@ So the first step is to use the data we already have, which reaches far beyond l
 <details class="ctw-note" markdown="1">
 <summary>Note: the raw data is messier</summary>
 
-Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself.
+Data on the right of the spectrum is noisier than prose. Sequencing reads carry errors, structures carry the biases of how they were solved, and much of it repeats. Nobody cleaned it for reading. That is also why it is worth compressing: separating signal from noise is the work people did at the left end, and here the model has to do it itself. With limited compute, how the data is written decides how much a model learns from it, which is why pretraining moves right a step at a time.
 
 </details>
 

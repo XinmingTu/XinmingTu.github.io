@@ -11,7 +11,7 @@ Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
 What they learned is local. They cannot yet fold a protein they have not seen (we believe models will learn this; why, in Compressing the World).
 Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
-Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the next residue, where Fable chooses to think, its error rises from 3.9° to 23.0° (we believe future models will combine the two and do better than either).
+Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the next residue, where Fable chooses to think, its error rises from 3.9° to 23.0° (we believe future models will combine the two and do better than either).
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them.
 

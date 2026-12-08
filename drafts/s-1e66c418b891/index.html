@@ -1859,7 +1859,9 @@ thinking helps (on the next residue, only up to about the fragment baseline).</p
 geometry: it holds on proteins released after their training and rotates with the protein. Nothing in their architecture guarantees this; they learned it from the data.</p>
 
 <p>What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their
-own; both work only for structures they have seen. We believe models will improve on this with better training
+own; both work only for structures they have seen. With tools and thinking they get further: as a coding agent with three
+hours, one CPU core and no neural networks, Fable 5.2 folds CASP16 targets to a mean <span class="gl" data-def="A score from 0 to 100 for how much of a predicted structure lies close to the true one.">GDT_TS</span> of 24.1, and 56.9 with sequence and structure
+databases, against 85.4 for AlphaFold 3 (<a href="https://arxiv.org/abs/2612.05675">Dream-Folding-Bench</a>). We believe models will improve on this with better training
 recipes and data. Training a language model amounts to compressing its data, and local geometry is what
 compression picks up first. The global rules are in the same data, and in the measurements behind it, further along the line. We
 argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>

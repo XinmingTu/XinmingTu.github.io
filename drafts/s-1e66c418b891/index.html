@@ -13,7 +13,7 @@
 <h1>Claude was trained on PDB files and learned 3D geometry</h1>
 <p class="subtitle">Given protein structures as plain-text PDB files, with no tools, the latest Claude models write the next
 residue, and their answers rotate with the protein.</p>
-<div class="byline">Xinming Tu and Xi Fu · December 2026</div>
+<div class="byline">Xinming Tu (Phylo) and Xi Fu (Columbia University) · December 2026</div>
 
 <aside class="tldr">
 <div class="tldr-h">Summary</div>
@@ -1692,7 +1692,7 @@ rigid move, for reasons we have not established.</p>
 (() => {
 const DATA = {"models":["gpt-6.2-astra","gpt-6.2-sol","claude-fable-5-2","muse-spark-1.3","claude-opus-5-5"],"rates":{"gpt-6.2-astra":{"pdb":{"0":{"k":0,"acc":0.0,"placed":0.9318,"n":44},"1":{"k":3,"acc":0.0682,"placed":0.8864,"n":44},"2":{"k":14,"acc":0.3182,"placed":0.8409,"n":44},"4":{"k":20,"acc":0.4545,"placed":0.5682,"n":44}},"pdb_rt":{"0":{"k":1,"acc":0.0227,"placed":1.0,"n":44},"1":{"k":9,"acc":0.2045,"placed":1.0,"n":44},"2":{"k":21,"acc":0.4773,"placed":1.0,"n":44},"4":{"k":41,"acc":0.9318,"placed":1.0,"n":44}},"scene":{"0":{"k":2,"acc":0.0455,"placed":1.0,"n":44},"1":{"k":8,"acc":0.1818,"placed":1.0,"n":44},"2":{"k":23,"acc":0.5227,"placed":1.0,"n":44},"4":{"k":39,"acc":0.8864,"placed":1.0,"n":44}}},"gpt-6.2-sol":{"pdb":{"0":{"k":0,"acc":0.0,"placed":0.6364,"n":44},"1":{"k":4,"acc":0.0909,"placed":0.8864,"n":44},"2":{"k":13,"acc":0.2955,"placed":0.6591,"n":44},"4":{"k":13,"acc":0.2955,"placed":0.4318,"n":44}},"pdb_rt":{"0":{"k":1,"acc":0.0227,"placed":1.0,"n":44},"1":{"k":6,"acc":0.1364,"placed":1.0,"n":44},"2":{"k":23,"acc":0.5227,"placed":1.0,"n":44},"4":{"k":37,"acc":0.8409,"placed":0.9773,"n":44}},"scene":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":6,"acc":0.1364,"placed":1.0,"n":44},"2":{"k":20,"acc":0.4545,"placed":1.0,"n":44},"4":{"k":36,"acc":0.8182,"placed":1.0,"n":44}}},"claude-fable-5-2":{"pdb":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":1,"acc":0.0227,"placed":1.0,"n":44},"2":{"k":25,"acc":0.5682,"placed":1.0,"n":44},"4":{"k":39,"acc":0.8864,"placed":1.0,"n":44}},"pdb_rt":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":3,"acc":0.0682,"placed":1.0,"n":44},"2":{"k":29,"acc":0.6591,"placed":1.0,"n":44},"4":{"k":39,"acc":0.8864,"placed":1.0,"n":44}},"scene":{"0":{"k":1,"acc":0.0227,"placed":1.0,"n":44},"1":{"k":9,"acc":0.2045,"placed":1.0,"n":44},"2":{"k":24,"acc":0.5455,"placed":1.0,"n":44},"4":{"k":36,"acc":0.8182,"placed":1.0,"n":44}}},"muse-spark-1.3":{"pdb":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":3,"acc":0.0682,"placed":1.0,"n":44},"2":{"k":15,"acc":0.3409,"placed":1.0,"n":44},"4":{"k":24,"acc":0.5455,"placed":1.0,"n":44}},"pdb_rt":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":2,"acc":0.0455,"placed":1.0,"n":44},"2":{"k":18,"acc":0.4091,"placed":1.0,"n":44},"4":{"k":34,"acc":0.7727,"placed":1.0,"n":44}},"scene":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":4,"acc":0.0909,"placed":1.0,"n":44},"2":{"k":16,"acc":0.3636,"placed":1.0,"n":44},"4":{"k":16,"acc":0.3636,"placed":1.0,"n":44}}},"claude-opus-5-5":{"pdb":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":5,"acc":0.1136,"placed":0.9773,"n":44},"2":{"k":17,"acc":0.3864,"placed":0.9773,"n":44},"4":{"k":20,"acc":0.4545,"placed":1.0,"n":44}},"pdb_rt":{"0":{"k":0,"acc":0.0,"placed":1.0,"n":44},"1":{"k":3,"acc":0.0682,"placed":1.0,"n":44},"2":{"k":6,"acc":0.1364,"placed":1.0,"n":44},"4":{"k":11,"acc":0.25,"placed":1.0,"n":44}},"scene":{"0":{"k":1,"acc":0.0227,"placed":1.0,"n":44},"1":{"k":9,"acc":0.2045,"placed":1.0,"n":44},"2":{"k":18,"acc":0.4091,"placed":1.0,"n":44},"4":{"k":17,"acc":0.3864,"placed":1.0,"n":44}}}},"solver":{"1":0.0627,"2":0.5455,"4":0.8951},"n_complex":44};
 const fig = document.getElementById("docking-fig");
-const css = getComputedStyle(document.documentElement);
+const css = getComputedStyle(document.getElementById("docking-fig"));
 const v = n => css.getPropertyValue(n).trim();
 const NAME = {"claude-fable-5-2": "Fable 5.2", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "muse-spark-1.3": "Muse Spark 1.3", "claude-opus-5-5": "Opus 5.5"};
 const COL = {"claude-fable-5-2": v("--fable"), "gpt-6.2-sol": v("--gpt"), "gpt-6.2-astra": v("--astra"), "muse-spark-1.3": v("--muse"), "claude-opus-5-5": v("--opus55")};
@@ -1875,7 +1875,7 @@ any specialized predictor.</p>
 
 <h2 id="data">Data and code</h2>
 <p>Every prompt, reply, score and the code are in
-<a href="https://github.com/fuxialexander/moleculeSVG/tree/main/results/llm_structure_probe">moleculeSVG/results/llm_structure_probe</a>. If you want to know more than we wrote here, ask your agent to look.</p>
+<a href="https://github.com/xinming-phylo/llm-protein-structure">github.com/xinming-phylo/llm-protein-structure</a>. If you want to know more than we wrote here, ask your agent to look.</p>
 
 <h2 id="citation">Citation</h2>
 
@@ -1884,7 +1884,7 @@ any specialized predictor.</p>
   author = {Tu, Xinming and Fu, Xi},
   year   = {2026},
   month  = {dec},
-  url    = {https://research.phylo.bio/posts/protein-structure/}
+  url    = {https://phylo.bio/research/llm-protein-structure}
 }</code></pre>
 
 <hr>

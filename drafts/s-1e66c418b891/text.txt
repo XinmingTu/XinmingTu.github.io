@@ -2,7 +2,7 @@ Claude was trained on PDB files and learned 3D geometry
 
 Given protein structures as plain-text PDB files, with no tools, the latest Claude models write the next residue, and their answers rotate with the protein.
 
-Xinming Tu and Xi Fu · December 2026
+Xinming Tu (Phylo) and Xi Fu (Columbia University) · December 2026
 SUMMARY
 
 We gave frontier models protein structures as plain-text files, with no tools, and asked them to continue or rearrange them.
@@ -101,7 +101,7 @@ Today, what a model learned and how it thinks still work apart: Fable continues 
 
 Data and code
 
-Every prompt, reply, score and the code are in moleculeSVG/results/llm_structure_probe. If you want to know more than we wrote here, ask your agent to look.
+Every prompt, reply, score and the code are in github.com/xinming-phylo/llm-protein-structure. If you want to know more than we wrote here, ask your agent to look.
 
 Citation
 @misc{tu2026structure,
@@ -109,7 +109,7 @@ Citation
   author = {Tu, Xinming and Fu, Xi},
   year   = {2026},
   month  = {dec},
-  url    = {https://research.phylo.bio/posts/protein-structure/}
+  url    = {https://phylo.bio/research/llm-protein-structure}
 }
 Appendix
 How we ran it

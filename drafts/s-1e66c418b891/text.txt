@@ -10,14 +10,14 @@ We gave frontier models protein structures as plain-text files, with no tools, a
 Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
 What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative (we believe models will learn this; why, in the Discussion).
-Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the next residue, where Fable chooses to think, its error rises from 3.9° to 23.0° (we believe future models will combine the two and do better than either).
+Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the next residue, where Fable chooses to think, its error rises from 3.9° to 23.0°; for GPT-6.2 Sol, which did not know the answer, thinking helps (we believe future models will combine the two and do better than either).
 Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them.
 
 [Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right is more detailed and closer to the real world: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
 
-A model can answer from its intrinsic understanding, what it learned in training; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. What thinking changes, we test once we know what the models learned (why the three differ, in the Discussion).
+A model can answer from its intrinsic understanding, the principles it learned in training, used at once like intuition; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. What thinking changes, we test once we know what the models learned (why the three differ, in the Discussion).
 
 Two models learned PDB
 

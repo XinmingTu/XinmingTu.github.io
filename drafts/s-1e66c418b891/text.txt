@@ -9,15 +9,15 @@ We gave frontier models protein structures as plain-text files, with no tools, a
 
 Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.
 What they learned is geometry, not text. Rotate and shift the coordinates, and the predicted residue rotates and shifts with them.
-What they learned is local. They cannot yet fold a protein they have not seen (we believe models will learn this; why, in Compressing the World).
-Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
+What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative (we believe models will learn this; why, in the Discussion).
 Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the next residue, where Fable chooses to think, its error rises from 3.9° to 23.0° (we believe future models will combine the two and do better than either).
+Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
 
 In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them.
 
 [Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right is more detailed and closer to the real world: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
 
-A model can answer from its intrinsic understanding, what it learned in training; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. What thinking changes, we test at the end (why the three differ, in Compressing the World).
+A model can answer from its intrinsic understanding, what it learned in training; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. What thinking changes, we test once we know what the models learned (why the three differ, in the Discussion).
 
 Two models learned PDB
 
@@ -29,7 +29,7 @@ Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ 
 
 [Figure: Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given. Blue-gray: open-weight models.
 
-The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8. Kimi K3.1 Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a random direction gives 90°).
+The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8 (about 12° as plain continuation of the file, appendix). Kimi K3.1 Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a random direction gives 90°).
 
 Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so the table holds every atom of the PDB file, 11.1° and 20.0°. mmCIF, the PDB's other format, works almost as well as PDB. The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
@@ -39,7 +39,7 @@ What they learned is geometry, not text
 
 PDB files are plain text, and all public: could a model simply recite them? That is why every structure above was rotated and shifted. And the original files, which could have been memorized, do no better: on the 49 proteins released before the models' training, Fable's error is 3.7° as filed and 3.6° rotated. The two files below share no coordinates, and Fable places the next residue correctly in both, rotated with the protein. In the language of structure models, its answers are approximately SE(3)-equivariant: rotate and shift the input, and the output rotates and shifts with it. Many structure models build this symmetry into their architecture; Fable picked it up from the data.
 
-[Figure: Rotated at random, the answer rotates with the protein] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The errors shown are for this case; over 71 proteins the median is 3.8° either way.
+[Figure: Rotated at random, the answer rotates with the protein] Human ASPRV1 (PDB 27JK), released after the training cutoff, cut after residue 115. The errors shown are for this case; over all 71 proteins sent both ways, new ones included, the median is 3.8° either way.
 
 Checking every protein
 
@@ -53,15 +53,27 @@ The next residue is a local question, and local geometry is everywhere in the PD
 
 [Figure: The task: continue the whole chain] PDB 9TVB (72 amino acids), new, with no known relative: backbone cartoons, in the frame the model saw.
 
-Fable continues a whole chain well only where a related protein's structure was public before its training. There it does about as well as copying the relative: 0.61 against 0.63 lDDT (13 proteins). lDDT, from 0 to 1, scores how well the distances to every residue within 15 Å match the truth, so it also scores how parts of the chain pack together. Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87), a model built to fold proteins. Part of the gap is drift that builds up over the rest of the chain, but a single ideal helix, which knows nothing of the fold, already scores 0.23. Opus 5.5 is lower throughout.
+We score whole chains by lDDT, from 0 to 1: how well the distances to every residue within 15 Å match the truth, so it also scores how parts of the chain pack together. Fable continues a whole chain well only where a related protein's structure was public before its training. There it does about as well as copying the relative: 0.61 against 0.63 (13 proteins). Where none was (28 proteins), as for 9TVB above, it falls to 0.37, closer to a single ideal helix (0.23) than to ESMFold (0.87), a model built to fold proteins. Part of the gap is drift that builds up over the rest of the chain. Opus 5.5 is lower throughout.
 
 [Figure: Fable continues a whole chain well only where a relative was known] Each model gets the first 20 residues and the sequence of a protein released after its cutoff, and writes the rest; dots are proteins, the large dot and number the median, the line a 95% bootstrap interval. Below, in each group the protein whose Fable lDDT is nearest the group median (24BT, 9TVB), superposed on the residues that are scored.
 
+Thinking is not intrinsic understanding
+
+So far Fable and Opus 5.5 answered directly, from their intrinsic understanding. Here we let them think first: work it out step by step in words, as a person works through a math problem (what providers call reasoning).
+
+On the next residue, when Fable thinks, it often answers worse. At medium reasoning effort, an API setting, it decides for itself whether to think, and it thinks on 57 of the 123 cases (three cuts in each of the 41 new proteins). Those cases were not harder: without thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
+
+[Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks on this task (y). At medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; gray, the 66 where it did not, 30 of them worse, as asking the same question twice would give. At high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
+
+The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not beat the fragment baseline, gets better with more effort, from 21.1° to 11.1°, and stops at about the baseline. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9° to 13.4°, though its replies, thinking included, stay about 200 tokens long: for Opus the setting itself changes the answer (all three models, by effort, in the appendix).
+
+Where a model's intrinsic understanding holds the answer, more effort gets in the way (for Fable, through thinking); where it does not, thinking helps (on the next residue, only up to about the fragment baseline).
+
 Other models work out 3D geometry too
 
-No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that tests geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.
+No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the two, we need a task that can test geometry alone. We use docking: we take two protein chains bound together (a dimer), move one away from the other and rotate it, and ask the model to put it back, given up to four contact pairs, residues whose C-alphas are within 8 Å in the complex. We start with no contacts, where the model must find the fit itself, then give four, which make it a question of geometry alone. Below, 9TVB again, now as a dimer.
 
-[Figure: The task: docking] PDB 9TVB, a new dimer, as backbone cartoons; the shadow is the true B. B was given 80 Å from A, center to center, and is shown nearer here. GPT-6.2 Sol, given 4 pairs of residues in contact, wrote 75 C-alpha lines for B; B moves to the rigid fit of them (within 0.3 Å). DockQ is acceptable from 0.23; B left where it was given would score 0.00. Later we also ask for just the rigid move (R, t).
+[Figure: The task: docking] PDB 9TVB, a new dimer, as backbone cartoons; the shadow is the true B. B was given 80 Å from A, center to center, and is shown nearer here. GPT-6.2 Sol, given 4 pairs of residues in contact, wrote 75 of B's 76 C-alpha lines; B moves to the rigid fit of them (within 0.3 Å). DockQ is acceptable from 0.23; B left where it was given would score 0.00. Below, we also ask for just the rigid move (R, t).
 
 With no contacts, the model has to work out how the two surfaces fit, as a docking program or AlphaFold-Multimer would, from their shape, chemistry and co-evolution. Asked for the rigid move, a rotation R and a shift t, Fable puts it back acceptably (DockQ ≥ 0.23, computed on C-alphas; 0.23 is the usual threshold for an acceptable pose) in 10 of 20 well-known complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes and none of 44 new ones; on those, no other model places more than two. As with folding, they fit two chains together only when they have seen the complex.
 
@@ -77,31 +89,19 @@ With the same atoms written this way, in the prompt and in the answer, GPT-6.2 S
 
 [Figure] Share of 44 dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs (DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. Dashed: a solver that only satisfies the contacts.
 
-GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. Here the models do think: even at the lowest setting, docking replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.
-
-Thinking is not intrinsic understanding
-
-On the next residue, the models so far answered directly, from their intrinsic understanding. Here we let them think first: work it out step by step in words, as a person works through a math problem (what providers call reasoning).
-
-When Fable thinks, it often answers worse. At medium reasoning effort, an API setting, it decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
-
-[Figure: The same cases get worse when Fable thinks] Fable 5.2, next residue, 123 cases from new proteins, PDB. Each dot is one case: its ψ error with more effort (x) against the same case at low effort, where Fable never thinks (y). At medium effort: red, the 57 cases where Fable chose to think, median 3.9° without thinking and 23.0° with it; gray, the 66 where it did not, 30 of them worse, as asking the same question twice would give. At high effort, where Fable thinks every time: 112 of 123 worse, median 4.4° to 37.5°. Both axes run to 180°, the largest possible error. Dashed: the same error at both settings.
-
-The effect depends on whether the model knew the answer. GPT-6.2 Sol, which did not, gets better with more effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which no model knows in advance, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9° to 13.4°, though its replies, thinking included, stay about 200 tokens long: for Opus the setting itself changes the answer (all three models, by effort, in the appendix).
-
-Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not, thinking helps (on the next residue, only up to about the fragment baseline).
+GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. And here, where no model knows the answer in advance, thinking helps: docking replies include some thinking even at the lowest setting, about 700 tokens for Sol and 1,700 for Fable, and with more effort Fable, Opus 5.5 and Sol all place more chains (appendix).
 
 Conclusion
 
 The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein.
 
-What they learned is still local: they cannot yet fold a new protein, or fit two chains together, unless they have seen it. With code and thinking it is different: coding agents now fold proteins without any neural network (Dream-Folding-Bench), and GPT-6 models design them with reasoning and coding tools (OpenAI).
+What they learned is still local: they cannot yet fold a new protein, or fit two chains together without clues, unless they have seen it or a relative. With code and thinking it is different: coding agents now fold proteins without any neural network (Dream-Folding-Bench), and GPT-6 models design them with reasoning and coding tools (OpenAI).
 
-Other models work out 3D geometry too, but a PDB file hides most of GPT's; the rigid move shows it. And thinking does not yet build on what a model learned: Fable continues a backbone best when it does not think.
+Thinking does not yet build on what a model learned: Fable continues a backbone best when it does not think. Other models work out 3D geometry too, but a PDB file hides much of GPT's; the rigid move shows it.
 
 Discussion
 
-Why geometry. Training a model to predict data compresses it. A rotated PDB file, whose numbers appear nowhere, can be predicted only from geometry, so geometry is what compression finds. A specialist model compresses one kind of data and stops at its edge; a general model compresses them all, and learns once what neighboring kinds share. Local geometry repeats everywhere and is found first; the rules of the whole fold are in the same data, further along.
+Why geometry. Training a model to predict data compresses it. Every PDB file sits in its own arbitrary frame, so its numbers cannot be recalled from other files, only worked out from geometry; geometry is what compression finds. A specialist model compresses one kind of data and stops at its edge; a general model compresses them all, and learns once what neighboring kinds share. Local geometry repeats everywhere and is found first. We believe the rules of the whole fold are in the same data, further along.
 
 [Figure] Specialist models each compress one kind of data and stop at its edge. What neighboring kinds share sits between them, and only a model that spans them all learns it. From Compressing the World.
 

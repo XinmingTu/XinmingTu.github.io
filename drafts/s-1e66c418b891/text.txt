@@ -101,7 +101,7 @@ Thinking does not yet build on what a model learned: Fable continues a backbone 
 
 Discussion
 
-Why geometry. Training a model to predict data compresses it. Every PDB file sits in its own arbitrary frame, so its numbers cannot be recalled from other files, only worked out from geometry; geometry is what compression finds. A specialist model compresses one kind of data and stops at its edge; a general model compresses them all, and learns once what neighboring kinds share. Local geometry repeats everywhere and is found first. We believe the rules of the whole fold are in the same data, to be found at larger scale and with better pretraining data.
+Why geometry. Training a model to predict data compresses it, and a rule that many kinds of data share is learned once. Every PDB file sits in its own arbitrary frame, so its numbers can be worked out only from geometry that holds in any frame: the rotations and shifts of SE(3). The same rules move a room in a 3D scene or a shape in code, and most models we tested have them: they do as well on rotated files as on the originals, and GPT-6.2 Astra puts a moved chain back by its rotation and shift. Fable and Opus 5.5 also compressed PDB files, and apply these rules to the backbone. What they found is local, the short stretches every protein repeats; we believe the rules of the whole fold are in the same data, to be found at larger scale and with better pretraining data.
 
 [Figure] Specialist models each compress one kind of data and stop at its edge. What neighboring kinds share sits between them, and only a model that spans them all learns it. From Compressing the World.
 

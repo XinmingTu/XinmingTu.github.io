@@ -326,19 +326,20 @@ const DRAW = {
     ring(g, last[2].o, C.grey, "2 2");
     last.forEach(a => lab(g, a, C.muted));
     [1, 2].forEach(r => bracket(g, z[3 * r].p[0] - 7, z[3 * r + 2].p[0] + 7, 172, r === 2 ? "one amino acid" : null, C.grey, op(r)));
-    // a PDB file: one line per atom, three numbers each
-    const fx = 40, fy = 10;
-    s(g, "path", { d: `M${fx},${fy} H${fx + 112} L${fx + 122},${fy + 10} V${fy + 66} H${fx} Z M${fx + 112},${fy} V${fy + 10} H${fx + 122}`,
-      fill: "none", stroke: C.grey, "stroke-width": 1, "stroke-linejoin": "round" });
+    // a PDB file: one line per atom, three numbers each; small, just above the faded start of the chain
+    const fx = 22, fy = 40, k = 0.78, F = (x, y) => [fx + k * x, fy + k * y];
+    const fg = s(g, "g", { transform: `translate(${fx},${fy}) scale(${k})` });
+    s(fg, "path", { d: "M0,0 H112 L122,10 V66 H0 Z M112,0 V10 H122", fill: "none", stroke: C.grey, "stroke-width": 1 / k, "stroke-linejoin": "round" });
     ["N", "CA", "C", ""].forEach((nm, j) => {
-      const y = fy + 15 + j * 13;
-      if (nm) text(g, fx + 24, y + 3.5, nm, { size: 9, fill: C.muted, anchor: "end" });
-      [0, 1, 2].forEach(c => s(g, "rect", { x: fx + 30 + c * 27, y: y - 3, width: 23, height: 6, rx: 3, fill: j === 3 ? "none" : C.line }));
+      const y = 15 + j * 13;
+      if (nm) text(fg, 24, y + 3.5, nm, { size: 9 / k, fill: C.muted, anchor: "end" });
+      [0, 1, 2].forEach(c => s(fg, "rect", { x: 30 + c * 27, y: y - 3, width: 23, height: 6, rx: 3, fill: j === 3 ? "none" : C.line }));
     });
-    text(g, fx + 132, fy + 30, "a PDB file:", { size: 10.5, fill: C.muted });
-    text(g, fx + 132, fy + 44, "x y z per atom", { size: 10.5, fill: C.muted });
-    const c = last[2].p;
-    s(g, "path", { d: `M${fx + 111},${fy + 41} C${c[0] - 40},${fy + 60} ${c[0] - 30},${c[1] - 30} ${c[0] - 6},${c[1] - 7}`, fill: "none", stroke: C.grey, "stroke-width": 0.9, "stroke-dasharray": "1.5 2.5" });
+    const [tx0, ty0] = F(130, 26);
+    text(g, tx0, ty0, "a PDB file:", { size: 10.5, fill: C.muted });
+    text(g, tx0, ty0 + 14, "x y z per atom", { size: 10.5, fill: C.muted });
+    const c = last[2].p, [ex, ey] = F(111, 41);
+    s(g, "path", { d: `M${ex},${ey} C${c[0] - 40},${ey + 12} ${c[0] - 30},${c[1] - 30} ${c[0] - 6},${c[1] - 7}`, fill: "none", stroke: C.grey, "stroke-width": 0.9, "stroke-dasharray": "1.5 2.5" });
 
     // the model writes: the next amino acid, and the O it was missing
     g = panels[1]; z = zig(78, 130, 3, 24, 11);
@@ -461,10 +462,17 @@ DRAW[D.kind](panels);
 function fit() {
   const narrow = root.clientWidth < 640;
   root.classList.toggle("narrow", narrow);
-  panels.forEach(svg => {  // on a phone each drawing keeps only its own height
-    if (!narrow || svg.parentNode.classList.contains(P + "3d")) { svg.setAttribute("viewBox", `0 0 ${W} ${H}`); return; }
-    const b = svg.getBBox();
-    svg.setAttribute("viewBox", `0 ${Math.floor(b.y - 6)} ${W} ${Math.ceil(b.height + 12)}`);
+  // side by side, the drawings share the rows they use, so none keeps empty space above or below the others;
+  // on a phone each drawing keeps only its own height
+  const flat = panels.filter(svg => !svg.parentNode.classList.contains(P + "3d"));
+  flat.forEach(svg => svg.setAttribute("viewBox", `0 0 ${W} ${H}`));
+  const bb = flat.map(svg => svg.getBBox());
+  const y0 = Math.min(...bb.map(b => b.y)), y1 = Math.max(...bb.map(b => b.y + b.height));
+  flat.forEach((svg, i) => {
+    const shared = !narrow && flat.length === panels.length;  // only when every drawing is flat (no 3D view to match)
+    const top = narrow ? Math.floor(bb[i].y - 6) : shared ? Math.max(0, Math.floor(y0 - 6)) : 0;
+    const bottom = narrow ? Math.ceil(bb[i].y + bb[i].height + 6) : shared ? Math.min(H, Math.ceil(y1 + 6)) : H;
+    svg.setAttribute("viewBox", `0 ${top} ${W} ${bottom - top}`);
   });
 }
 fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); viewers.forEach(v => { v.resize(); v.render(); }); }, 80); });
@@ -948,19 +956,20 @@ const DRAW = {
     ring(g, last[2].o, C.grey, "2 2");
     last.forEach(a => lab(g, a, C.muted));
     [1, 2].forEach(r => bracket(g, z[3 * r].p[0] - 7, z[3 * r + 2].p[0] + 7, 172, r === 2 ? "one amino acid" : null, C.grey, op(r)));
-    // a PDB file: one line per atom, three numbers each
-    const fx = 40, fy = 10;
-    s(g, "path", { d: `M${fx},${fy} H${fx + 112} L${fx + 122},${fy + 10} V${fy + 66} H${fx} Z M${fx + 112},${fy} V${fy + 10} H${fx + 122}`,
-      fill: "none", stroke: C.grey, "stroke-width": 1, "stroke-linejoin": "round" });
+    // a PDB file: one line per atom, three numbers each; small, just above the faded start of the chain
+    const fx = 22, fy = 40, k = 0.78, F = (x, y) => [fx + k * x, fy + k * y];
+    const fg = s(g, "g", { transform: `translate(${fx},${fy}) scale(${k})` });
+    s(fg, "path", { d: "M0,0 H112 L122,10 V66 H0 Z M112,0 V10 H122", fill: "none", stroke: C.grey, "stroke-width": 1 / k, "stroke-linejoin": "round" });
     ["N", "CA", "C", ""].forEach((nm, j) => {
-      const y = fy + 15 + j * 13;
-      if (nm) text(g, fx + 24, y + 3.5, nm, { size: 9, fill: C.muted, anchor: "end" });
-      [0, 1, 2].forEach(c => s(g, "rect", { x: fx + 30 + c * 27, y: y - 3, width: 23, height: 6, rx: 3, fill: j === 3 ? "none" : C.line }));
+      const y = 15 + j * 13;
+      if (nm) text(fg, 24, y + 3.5, nm, { size: 9 / k, fill: C.muted, anchor: "end" });
+      [0, 1, 2].forEach(c => s(fg, "rect", { x: 30 + c * 27, y: y - 3, width: 23, height: 6, rx: 3, fill: j === 3 ? "none" : C.line }));
     });
-    text(g, fx + 132, fy + 30, "a PDB file:", { size: 10.5, fill: C.muted });
-    text(g, fx + 132, fy + 44, "x y z per atom", { size: 10.5, fill: C.muted });
-    const c = last[2].p;
-    s(g, "path", { d: `M${fx + 111},${fy + 41} C${c[0] - 40},${fy + 60} ${c[0] - 30},${c[1] - 30} ${c[0] - 6},${c[1] - 7}`, fill: "none", stroke: C.grey, "stroke-width": 0.9, "stroke-dasharray": "1.5 2.5" });
+    const [tx0, ty0] = F(130, 26);
+    text(g, tx0, ty0, "a PDB file:", { size: 10.5, fill: C.muted });
+    text(g, tx0, ty0 + 14, "x y z per atom", { size: 10.5, fill: C.muted });
+    const c = last[2].p, [ex, ey] = F(111, 41);
+    s(g, "path", { d: `M${ex},${ey} C${c[0] - 40},${ey + 12} ${c[0] - 30},${c[1] - 30} ${c[0] - 6},${c[1] - 7}`, fill: "none", stroke: C.grey, "stroke-width": 0.9, "stroke-dasharray": "1.5 2.5" });
 
     // the model writes: the next amino acid, and the O it was missing
     g = panels[1]; z = zig(78, 130, 3, 24, 11);
@@ -1083,10 +1092,17 @@ DRAW[D.kind](panels);
 function fit() {
   const narrow = root.clientWidth < 640;
   root.classList.toggle("narrow", narrow);
-  panels.forEach(svg => {  // on a phone each drawing keeps only its own height
-    if (!narrow || svg.parentNode.classList.contains(P + "3d")) { svg.setAttribute("viewBox", `0 0 ${W} ${H}`); return; }
-    const b = svg.getBBox();
-    svg.setAttribute("viewBox", `0 ${Math.floor(b.y - 6)} ${W} ${Math.ceil(b.height + 12)}`);
+  // side by side, the drawings share the rows they use, so none keeps empty space above or below the others;
+  // on a phone each drawing keeps only its own height
+  const flat = panels.filter(svg => !svg.parentNode.classList.contains(P + "3d"));
+  flat.forEach(svg => svg.setAttribute("viewBox", `0 0 ${W} ${H}`));
+  const bb = flat.map(svg => svg.getBBox());
+  const y0 = Math.min(...bb.map(b => b.y)), y1 = Math.max(...bb.map(b => b.y + b.height));
+  flat.forEach((svg, i) => {
+    const shared = !narrow && flat.length === panels.length;  // only when every drawing is flat (no 3D view to match)
+    const top = narrow ? Math.floor(bb[i].y - 6) : shared ? Math.max(0, Math.floor(y0 - 6)) : 0;
+    const bottom = narrow ? Math.ceil(bb[i].y + bb[i].height + 6) : shared ? Math.min(H, Math.ceil(y1 + 6)) : H;
+    svg.setAttribute("viewBox", `0 ${top} ${W} ${bottom - top}`);
   });
 }
 fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); viewers.forEach(v => { v.resize(); v.render(); }); }, 80); });

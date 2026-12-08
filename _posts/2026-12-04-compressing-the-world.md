@@ -231,6 +231,20 @@ _styles: |
 
   /* Figure: specialist models, one general model */
   .ctw-sp { display: block; width: 100%; height: auto; font-family: inherit; }
+  /* Figure: three ways to answer */
+  .ctw-lay { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+  .ctw-lay .lay-edge { stroke: var(--ctw-line); stroke-width: 1; }
+  .ctw-lay .lay-mid { fill: var(--ctw-panel); fill-opacity: 0.92; }
+  .ctw-lay .lay-top { fill: var(--ctw-bg); fill-opacity: 0.94; }
+  .ctw-lay .lay-thread { stroke: var(--ctw-ink); stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round; }
+  .ctw-lay .lay-inkfill { fill: var(--ctw-ink); }
+  .ctw-lay .lay-accfill { fill: var(--ctw-accent); }
+  .ctw-lay .lay-arrow { fill: none; stroke: var(--ctw-accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .ctw-lay .lay-rule { stroke: var(--ctw-line); stroke-width: 1; }
+  .ctw-lay .lay-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .ctw-lay .lay-ink { fill: var(--ctw-ink); } .ctw-lay .lay-acc { fill: var(--ctw-accent-text); } .ctw-lay .lay-on { fill: #ffffff; }
+  .ctw-lay .lay-name { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 20px; fill: var(--ctw-ink); }
+  .ctw-lay .lay-desc { font-size: 11.5px; fill: var(--ctw-muted); }
   .ctw-sp-v { display: none; }
   @media (max-width: 600px) {
     .ctw-sp-h { display: none; } .ctw-sp-v { display: block; max-width: 420px; margin: 0 auto; }
@@ -371,7 +385,9 @@ Not all tools are the same. A calculator runs exact rules. A protein language mo
 
 {% include compressing-the-world/foundation.html %}
 
-Thinking cannot replace compression either. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on.
+Thinking cannot replace compression either. Using what a model has learned is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on. A better model does not choose among these. It answers from what it has learned, thinks where something has to be worked out, and calls a tool where one is exact or stronger, and what it understands decides which.
+
+{% include compressing-the-world/layers.html %}
 
 ## What is left to compress
 

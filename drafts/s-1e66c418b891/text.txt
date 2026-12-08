@@ -76,7 +76,7 @@ GPT does not continue PDB files the way Claude does, so its geometry comes from 
 
 Thinking is not intrinsic understanding
 
-So far the models wrote the next residue directly, from their intrinsic understanding, the way an expert sees an answer at a glance. Here we let them think first (what providers call reasoning): work it out step by step in words, as a person works through a math problem, and then answer. In a sense both are thinking: one internal, in a single pass through the model, the other external, in words it writes and reads back. Here, thinking means the second.
+So far the models answered directly, from their intrinsic understanding. Here we let them think first: work it out step by step in words, as a person works through a math problem (what providers call reasoning).
 
 When Fable thinks, it often answers worse. At medium reasoning effort, an API setting, it decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
 

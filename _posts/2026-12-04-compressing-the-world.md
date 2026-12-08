@@ -329,7 +329,7 @@ We call them language models because they started on language. But a model can l
     <a href="{{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}">Read the post →</a>
   </details>
   <details>
-    <summary>What frontier models know about protein structure</summary>
+    <summary>Claude was trained on PDB files and learned 3D geometry</summary>
     <ul>
       <li>Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
       <li>What they learned is geometry, not text: rotate and shift the coordinates, and the predicted residue rotates and shifts with them. It is also local: they cannot yet fold a protein they have not seen. We believe models will learn this, and argue why below.</li>
@@ -367,7 +367,7 @@ What Fable learned is the geometry behind the numbers. Rotate the structure at r
 
 {% include compressing-the-world/rotation.html %}
 
-(The full experiments are in <a href="/drafts/s-1e66c418b891/">What frontier models know about protein structure</a>.)
+(The full experiments are in <a href="/drafts/s-1e66c418b891/">Claude was trained on PDB files and learned 3D geometry</a>.)
 
 This compression has limits. It generalizes to new proteins only for local geometry. Given the start of a chain and its sequence, Fable writes the rest well only when a related protein's structure was already public; without one it reaches 0.37 lDDT (a 0-to-1 score of agreement with the true structure), against 0.87 for the structure predictor ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: on the 57 of 123 cases from new proteins where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°.
 

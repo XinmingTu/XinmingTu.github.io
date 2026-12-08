@@ -47,6 +47,8 @@ A model's answer to the same question varies a little from one call to the next.
 
 [Figure: Rotating the protein changes the answers no more than asking again] Fable 5.2: each dot is one of 71 proteins, sent 8 times as filed and 8 times rotated at random (the rotated answers rotated back); its position is how far apart those 8 answers are. Black bars: medians. Per protein, rotating changes this by +0.3° (95% interval −0.2 to +0.7); as a control, rewriting only the file's serial numbers and B-factors changes it by +0.6° (+0.1 to +0.9). Arrows: beyond 15°.
 
+Other models do no better on the files as filed either, but their answers do not all rotate with the protein. Sent the same file again, DeepSeek V4.1 Flash and Qwen 3.8 give nearly the same answer; rotated, their answers differ by 13° and 17° more. Opus 5 and GPT-6.2 Astra add about 2°, the older Opus models 4° to 6°, and Kimi K3.1 Pro and Nemotron 3 Ultra over 60°: how far an answer moves with the protein mostly follows how well the model continues PDB files (every model, in the appendix).
+
 What they learned is local
 
 The next residue is a local question, and local geometry is everywhere in the PDB: every protein has helices, strands and turns. A protein's overall 3D shape, its fold, is not. We gave models the first 20 residues and the full sequence of a protein released after their training, and asked for the rest of the chain, 25 residues at a time, each round continuing from the model's own output.
@@ -101,7 +103,7 @@ Thinking does not yet build on what a model learned: Fable continues a backbone 
 
 Discussion
 
-Why geometry. Training a model to predict data compresses it, and a rule that many kinds of data share is learned once. Every PDB file sits in its own arbitrary frame, so its numbers can be worked out only from geometry that holds in any frame: the rotations and shifts of SE(3). The same rules move a room in a 3D scene or a shape in code, and most models we tested have them: they do as well on rotated files as on the originals, and GPT-6.2 Astra puts a moved chain back by its rotation and shift. Fable and Opus 5.5 also compressed PDB files, and apply these rules to the backbone. What they found is local, the short stretches every protein repeats; we believe the rules of the whole fold are in the same data, to be found at larger scale and with better pretraining data.
+Why geometry. Training a model to predict data compresses it, and a rule that many kinds of data share is learned once. Every PDB file sits in its own arbitrary frame, so its numbers can be worked out only from geometry that holds in any frame: the rotations and shifts of SE(3). The same rules move a room in a 3D scene or a shape in code, and other models use them when asked: GPT-6.2 Astra puts a moved chain back by its rotation and shift. They apply them unasked only as far as they compressed PDB files: rotate a file, and Fable's next residue moves with it, as asking again would; DeepSeek's and Qwen's answers differ by 13° to 17° more. What they found is local, the short stretches every protein repeats; we believe the rules of the whole fold are in the same data, to be found at larger scale and with better pretraining data.
 
 [Figure] Specialist models each compress one kind of data and stop at its edge. What neighboring kinds share sits between them, and only a model that spans them all learns it. From Compressing the World.
 
@@ -168,6 +170,10 @@ Every model in PDB, mmCIF and a coordinate table, with the same rotated coordina
 [Figure] ψ error of the next residue when a model continues a protein structure, rotated and shifted at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
 
 Rotating the protein, every number
+
+Every model, 8 times as filed and 8 times rotated, on the same 71 proteins. Gemini 4 Neon's answers to the same file already differ by about 15°, so its small change says little.
+
+[Figure: Fable's answer moves with the protein; open-weight models' answers depend on the frame] Next residue, PDB, 71 proteins. Each protein sent 8 times as filed and rotated at random 8 times (answers rotated back); dot: how much more the 8 ψ answers differ when rotated, median over proteins with a 95% interval. Near 0, the answer moves with the protein; far from 0, it depends on the frame. Gray: the same for a text-only rewrite (serial numbers, B-factors). Right: next-residue ψ error. Muse Spark 1.3 is left out: its answers to the same file already differ by about 96°.
 
 Every model, as filed and rotated, on the same 71 proteins: no model does clearly better on the file as filed.
 

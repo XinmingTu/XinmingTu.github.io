@@ -634,7 +634,7 @@ architecture; Fable picked it up from the data.</p>
 #rotation-fig .rotation-head b { color: var(--ink); font-size: 15px; font-weight: 600; }
 #rotation-fig .rotation-err { color: var(--accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 #rotation-fig .rotation-view { position: relative; height: 240px; overflow: hidden; }
-#rotation-fig .rotation-mol { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+#rotation-fig .rotation-mol { position: absolute; inset: 0; }
 #rotation-fig .rotation-text { background: var(--panel); border-radius: 6px; padding: 8px 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: var(--body); white-space: pre; overflow-x: auto; }
 #rotation-fig .rotation-label { font-family: var(--sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 2px; }
 #rotation-fig .rotation-xyz { color: var(--ink); font-weight: 600; }
@@ -672,7 +672,7 @@ root.querySelector(".rotation-knn").textContent = `· closest known fragment: of
 const med = F.orig.median === F.moved.median ? `${F.orig.median.toFixed(1)}° either way` : `${F.orig.median.toFixed(1)}° as filed and ${F.moved.median.toFixed(1)}° rotated`;
 root.querySelector("figcaption").textContent =
   `Human ASPRV1 (PDB ${D.pdb}), released after the training cutoff, cut after residue ${K}. The errors shown are for this case; ` +
-  `over ${F.orig.n_prot} proteins the median is ${med}. Drag either structure to rotate it.`;
+  `over ${F.orig.n_prot} proteins the median is ${med}.`;
 const panels = [...root.querySelectorAll(".rotation-panel")];
 panels.forEach(panel => {
   const f = F[panel.dataset.frame];
@@ -686,7 +686,7 @@ window.__mol = window.__mol || new Promise(r => { const s = document.createEleme
 window.__mol.then(() => {
   panels.forEach(panel => {
     const fr = panel.dataset.frame, f = F[fr], el = panel.querySelector(".rotation-mol");
-    const viewer = $3Dmol.createViewer(el, { antialias: true, backgroundColor: col("--bg") || "white" });
+    const viewer = $3Dmol.createViewer(el, { antialias: true, nomouse: true, backgroundColor: col("--bg") || "white" });
     viewer.resize();
     const model = viewer.addModel(D.pdb_text, "pdb");
     const hot = col("--accent"), ink = col("--ink");

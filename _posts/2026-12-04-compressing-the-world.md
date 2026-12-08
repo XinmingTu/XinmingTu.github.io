@@ -245,6 +245,7 @@ _styles: |
   .ctw-lay .lay-ink { fill: var(--ctw-ink); } .ctw-lay .lay-acc { fill: var(--ctw-accent-text); } .ctw-lay .lay-on { fill: #ffffff; }
   .ctw-lay .lay-name { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 20px; fill: var(--ctw-ink); }
   .ctw-lay .lay-desc { font-size: 11.5px; fill: var(--ctw-muted); }
+  .ctw-lay .lay-step { font-family: "Source Serif 4", Charter, Georgia, serif; font-style: italic; font-size: 13px; fill: var(--ctw-muted); }
   .ctw-sp-v { display: none; }
   @media (max-width: 600px) {
     .ctw-sp-h { display: none; } .ctw-sp-v { display: block; max-width: 420px; margin: 0 auto; }

@@ -1782,13 +1782,15 @@ fig.querySelector(".docking-body").innerHTML = h;
 
 
 <p>GPT does not continue PDB files the way Claude does, so its geometry comes from elsewhere, likely from the 3D math
-and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. Here the models do reason: even at the lowest setting, docking
-replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
+and code it has learned. It reads PDB well enough to put the chain back; what holds it back is writing it. Here the models do think: even at the lowest setting, docking
+replies include some thinking, about 700 <span class="gl" data-def="The units of text a model reads and writes, each a word or part of a word.">tokens</span> for Sol and 1,700 for Fable.</p>
 
 <h2 id="thinking">Thinking is not intrinsic understanding</h2>
 
-<p>So far the models wrote the next residue directly, from their intrinsic understanding. Here we let them think
-first: produce a stretch of <span class="gl" data-def="The units of text a model reads and writes, each a word or part of a word.">tokens</span> before the answer and build on them.</p>
+<p>So far the models wrote the next residue directly, from their intrinsic understanding, the way an expert sees an
+answer at a glance. Here we let them think first (what providers call reasoning): work it out step by step in words,
+as a person works through a math problem, and then answer. In a sense both are thinking: one internal, in a single
+pass through the model, the other external, in words it writes and reads back. Here, thinking means the second.</p>
 
 <p>When Fable thinks, it often answers worse. At medium <span class="gl" data-def="A setting of the model provider's API (low, medium or high) for how much the model may think before it answers.">reasoning effort</span>, an API setting, it
 decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without
@@ -1912,7 +1914,7 @@ any specialised predictor.</p>
 
 <details class="appendix" open><summary>Limitations</summary>
 <p>The evidence that these models learned PDB files is behavioural; we have not seen their training data. The plain table differs from PDB in several ways at once (one row per residue, no atom or residue labels, two decimals); we did not test which of them matters. Each prompt got one reply, except in the rotation check, which sends each protein eight times. The lowest reasoning setting is not the same for every model: in docking, Opus 5.5 writes no
-reasoning, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
+thinking, GPT-6.2 Sol about 700 tokens and Fable about 1,700. The docking sets are mostly homodimers, the chains
 come without side chains, and the pairs we give are C-alpha pairs within 8 Å, which makes the puzzle easier than
 real docking. DockQ is computed on C-alphas, and its 0.23 threshold was set for the full-atom version. Many of the new
 proteins had an AlphaFold prediction public before the models' training; a model that had memorised those would
@@ -3049,7 +3051,7 @@ root.querySelector("figcaption").innerHTML =
 <details class="appendix"><summary>Replies we could not read</summary>
 <p>We read each answer as asked and count a reply as a failure if the answer is not there in the requested form.
 We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or
-with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut
+with the PDB columns shifted by a space. We never take numbers from a model's thinking. After rerunning cut
 replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB.
 Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with
 only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do

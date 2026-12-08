@@ -12,7 +12,7 @@
     </div>
   </div>
   <div class="ctw-rot2-legend"><span class="ctw-dot-pred"></span>Fable's next residue, written without thinking <span class="ctw-dot-true"></span>the real one <span class="ctw-muted" style="display:inline-block;margin-left:0.6em">closest known fragment: off by 20.9°</span></div>
-  <figcaption>Human ASPRV1 (PDB 27JK<d-cite key="pdb27jk"></d-cite>), released after the training cutoff, cut after residue 115. The two files share no coordinates; Fable puts residue 116 in the right place in both. Error is measured on the psi angle that places the next residue; over 71 proteins the median is 3.8° either way. Drag either structure to rotate it.</figcaption>
+  <figcaption>Human ASPRV1 (PDB 27JK<d-cite key="pdb27jk"></d-cite>), released after the training cutoff, cut after residue 115. The two files share no coordinates; Fable puts residue 116 in the right place in both. Error is measured on the psi angle that places the next residue; over 71 proteins the median is 3.8° either way.</figcaption>
 </figure>
 
 <script>
@@ -34,7 +34,7 @@
         `<div class="ctw-rot2-label">the file ends</div>${f.context_tail.slice(-1).map(fmt).join("\n")}` +
         `<div class="ctw-rot2-label ctw-rot2-label-pred">Fable writes</div>${f.reply.slice(1, 4).map((l) => fmt(l, "ctw-xyz-pred")).join("\n")}`;
       if (!ctwGL) { ctwNoGL(panel.querySelector(".ctw-rot2-mol")); return; }
-      const viewer = $3Dmol.createViewer(panel.querySelector(".ctw-rot2-mol"), { antialias: true });
+      const viewer = $3Dmol.createViewer(panel.querySelector(".ctw-rot2-mol"), { antialias: true, nomouse: true });
       viewer.resize();
       const model = viewer.addModel(D.pdb_text, "pdb");
       let shapes = [], labels = [];

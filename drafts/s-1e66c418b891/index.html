@@ -24,7 +24,8 @@ continue or rearrange them.</p>
 PDB file clearly better than copying the most similar pieces of known structures, even for structures <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
 their training</span>. Given the same coordinates as a <span class="gl" data-def="Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.">plain table</span>, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates of the partial structure, and the predicted <span class="gl" data-def="One amino acid in a protein chain. A protein is a chain of residues.">residue</span>
-rotates and shifts with them, though the model is never told the rotation or shift.</li>
+rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers,
+the open-weight ones most of all, depend on how the protein is turned (<a class="app-ref" href="#app_equiv_all">every model</a>).</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein, or fit two chains together without clues, unless
 they have seen it or a relative (we believe models will learn this; why, in the <a href="#discussion">Discussion</a>).</li>
 <li><b>Thinking is not intrinsic understanding.</b> The two are different, and today they even interfere: once Fable
@@ -574,7 +575,7 @@ random direction gives 90°).</p>
 <p>Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per
 atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so
 the table holds every atom of the PDB file, 11.1° and 20.0°. <span class="gl" data-def="The PDB's main archive format today: the same atoms and coordinates, in a table whose columns are named once at the top. The older PDB format is still widely used.">mmCIF</span>, the PDB's other format, works
-almost as well as PDB. The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far
+almost as well as PDB (<a class="app-ref" href="#psi">all models, in the appendix</a>). The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far
 better on the PDB's own files, which points to having learned them, most likely in pretraining.</p>
 
 <figure class="fig" id="formats_small">
@@ -822,7 +823,7 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 the same file again, DeepSeek V4.1 Flash and Qwen 3.8 give nearly the same answer; rotated, their answers differ by 13°
 and 17° more. Opus 5 and GPT-6.2 Astra add about 2°, the older Opus models 4° to 6°, and Kimi K3.1 Pro and Nemotron 3
 Ultra over 60°: how far an answer moves with the protein mostly follows how well the model continues PDB files
-(<a class="app-ref" href="#app-rotation">every model, in the appendix</a>).</p>
+(<a class="app-ref" href="#app_equiv_all">every model, in the appendix</a>).</p>
 
 <h2 id="local">What they learned is local</h2>
 
@@ -1532,7 +1533,7 @@ would, from their shape, chemistry and <span class="gl" data-def="Residues that 
 a rotation <i>R</i> and a shift <i>t</i>, Fable puts it back acceptably (<span class="gl" data-def="DockQ scores how close a placed chain is to the true complex, from 0 to 1, combining the shared contacts and how far the chain is off. 0.23 and above counts as acceptable.">DockQ ≥ 0.23</span>, computed on C-alphas; 0.23 is the usual threshold for an acceptable pose) in 10 of 20
 well-known complexes, and says why: "This
 looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of
-20 obscure complexes and none of 44 new ones; on those, no other model places more than two. As with folding,
+20 obscure complexes (<a class="app-ref" href="#dock_main">every set, in the appendix</a>) and none of 44 new ones; on those, no other model places more than two. As with folding,
 they fit two chains together only when they have seen the complex.</p>
 
 <figure class="fig" id="dock_blind">
@@ -1781,7 +1782,8 @@ root.querySelector("figcaption").innerHTML = `A real dimer (${D.pdb_id}) in both
 
 
 <p>With the same atoms written this way, in the prompt and in the answer, GPT-6.2 Sol places 82% and GPT-6.2 Astra 89%. Asked for the rigid move
-(<i>R</i>, <i>t</i>) instead, Sol places 84% and Astra 93%, close to the solver. Muse Spark 1.3 also does better
+(<i>R</i>, <i>t</i>) instead, Sol places 84% and Astra 93%, close to the solver
+(<a class="app-ref" href="#app_formats">every answer form, in the appendix</a>). Muse Spark 1.3 also does better
 with the rigid move (77%) than in PDB (55%). Opus 5.5 is the exception: it places 45% in PDB and 25% with the
 rigid move, for reasons we have not established.</p>
 
@@ -1908,7 +1910,8 @@ learned once. Every PDB file sits in its own arbitrary frame, so its numbers can
 holds in any frame: the rotations and shifts of SE(3). The same rules move a room in a 3D scene or a shape in code, and
 other models use them when asked: GPT-6.2 Astra puts a moved chain back by its rotation and shift. They apply them
 unasked only as far as they compressed PDB files: rotate a file, and Fable's next residue moves with it, as asking again
-would; DeepSeek's and Qwen's answers differ by 13° to 17° more. What they found is local, the short stretches every protein repeats; we believe the rules of the whole fold
+would; DeepSeek's and Qwen's answers differ by 13° to 17° more
+(<a class="app-ref" href="#app_equiv_all">appendix</a>). What they found is local, the short stretches every protein repeats; we believe the rules of the whole fold
 are in the same data, to be found at larger scale and with better pretraining data.</p>
 
 <figure class="fig" id="ctw_foundation">
@@ -4094,13 +4097,17 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
     clearTimeout(hide);
     if (cur !== x) { back(); cur = x; mark = document.createComment("peek"); x.replaceWith(mark); peek.replaceChildren(x); resize(); }
     peek.classList.add("on");
-    const r = a.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight;
+    // on the side of the link with more room, never over it; a peek taller than that room scrolls
+    const r = a.getBoundingClientRect(), below = innerHeight - r.bottom - 18, above = r.top - 18, down = below >= above;
+    peek.style.maxHeight = Math.min(innerHeight * 0.72, down ? below : above) + "px";
+    const w = peek.offsetWidth, h = peek.offsetHeight;
     peek.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + "px";
-    peek.style.top = (r.bottom + 10 + h < innerHeight ? r.bottom + 10 : Math.max(8, r.top - h - 10)) + "px";
+    peek.style.top = (down ? r.bottom + 10 : r.top - h - 10) + "px";
   };
   const hover = matchMedia("(hover: hover)").matches;
   document.querySelectorAll("a.app-ref").forEach(a => {
-    const sec = document.querySelector(a.getAttribute("href")), x = sec && sec.querySelector("figure, .ss-wrap");
+    // the link names a figure, or an appendix section (then its first figure or table)
+    const t = document.querySelector(a.getAttribute("href")), x = t && (t.matches("figure, .ss-wrap") ? t : t.querySelector("figure, .ss-wrap"));
     if (!x) return;  // a section with no figure or table: the link jumps as usual
     a.addEventListener("click", e => { e.preventDefault(); if (pinned === a) return close(); pinned = a; show(a, x); });
     if (hover) {

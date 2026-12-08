@@ -1,4 +1,7 @@
-What frontier models know about protein structure
+Claude learned PDB files, and with them local 3D geometry
+
+Given protein structures as plain-text PDB files, with no tools, the latest Claude models write the next residue, and their answers rotate with the protein.
+
 Xinming Tu and Xi Fu · December 2026
 SUMMARY
 
@@ -102,7 +105,7 @@ Every prompt, reply, score and the code are in moleculeSVG/results/llm_structure
 
 Citation
 @misc{tu2026structure,
-  title  = {What frontier models know about protein structure},
+  title  = {Claude learned PDB files, and with them local 3D geometry},
   author = {Tu, Xinming and Fu, Xi},
   year   = {2026},
   month  = {dec},

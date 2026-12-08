@@ -333,7 +333,7 @@ We call them language models because they started on language. But a model can l
     <ul>
       <li>Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
       <li>What they learned is geometry, not text: rotate and shift the coordinates, and the predicted residue rotates and shifts with them. It is also local: they cannot yet fold a protein they have not seen. We believe models will learn this, and argue why below.</li>
-      <li>Other models work out 3D geometry too, but write PDB poorly. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB and 93% when it gives only the rotation and shift.</li>
+      <li>Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB and 93% when it gives only the rotation and shift.</li>
       <li>Thinking is not intrinsic understanding. It helps with what a model does not know and gets in the way of what it does: on the 57 of 123 cases where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°. We believe future models will combine the two and do better than either, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
@@ -393,7 +393,7 @@ Thinking cannot replace compression either. Using what a model has learned, its 
 
 Compressing harder can only find what is in the data.
 
-So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogues. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from just a small slice of this data. And how data is represented matters as much as what it holds: the same coordinates, written as a PDB file, a plain table or a 3D scene, can give the same model very different results: as a plain table instead of a PDB file, Fable falls behind the fragment baseline.
+So the first step is to use the data we already have, which reaches far beyond language: protein sequences and structures, raw sequencing, single cells, molecules, crystals, spectra, 3D scenes, star catalogs. All of it describes the world and can be training data, yet most of it has never been part of pretraining. Fable's grasp of PDB comes from just a small slice of this data. And how data is represented matters as much as what it holds: the same coordinates, written as a PDB file, a plain table or a 3D scene, can give the same model very different results: as a plain table instead of a PDB file, Fable loses its edge over the fragment baseline.
 
 {% include compressing-the-world/beyond-language.html %}
 

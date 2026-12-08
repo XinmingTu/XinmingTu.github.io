@@ -31,7 +31,7 @@ Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ 
 
 Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so the table holds every atom of the PDB file, 11.1° and 20.0°. mmCIF, the PDB's other format, works almost as well as PDB. The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
-[Figure: The same coordinates work as PDB files and fail as a table] Next-residue ψ error, every structure rotated at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates, rounded to 0.01 Å (which moves backbone angles by about 0.2°); with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins.
+[Figure: The same coordinates beat the baseline as PDB files, not as a table] Next-residue ψ error, every structure rotated at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates, rounded to 0.01 Å (which moves backbone angles by about 0.2°); with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins; faded: not clearly better than that. Arrow: beyond 30°, value given.
 
 What they learned is geometry, not text
 

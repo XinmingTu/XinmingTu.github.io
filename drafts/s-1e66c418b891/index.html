@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude was trained on PDB files and learned 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796692591">
+<link rel="stylesheet" href="base.css?v=1796722498">
 </head>
 <body>
 <main>
@@ -20,7 +20,7 @@ residue, and their answers rotate with the protein.</p>
 <p class="tldr-lead">We gave frontier models protein structures as plain-text files, with no tools, and asked them to
 continue or rearrange them.</p>
 <ul>
-<li><b>Two models learned PDB.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); Kimi K3.1 Pro (open-weight); and six more open-weight models in the appendix.">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 continue a protein's
+<li><b>Two models learned PDB.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 continue a protein's
 PDB file clearly better than copying the most similar pieces of known structures, even for structures <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
 their training</span>. Given the same coordinates as a <span class="gl" data-def="Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.">plain table</span>, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates, and the predicted <span class="gl" data-def="One amino acid in a protein chain. A protein is a chain of residues.">residue</span>
@@ -186,7 +186,9 @@ we test at the end (why the three differ, in <a href="https://xinmingtu.cn/blog/
 amino acid in the chain. The file stops after residue <i>k</i>'s C atom, before its O, which lies in one plane with the next residue's N and
 would give the answer away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score
 one backbone angle, <span class="gl" data-def="The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.">ψ (psi)</span>, which sets where the next residue's first atom goes. The <b><span class="gl" data-def="For the last three residues before the cut, find the five most similar stretches of backbone angles in 300 X-ray structures released 2018 to 2021, none related to the test proteins, and copy what comes next.">fragment baseline</span></b> copies what the most
-similar short stretches of known proteins do next.</p>
+similar short stretches of known proteins do next. The file does not say which amino acid comes next, and it hardly needs
+to: ψ is set mostly by the backbone before it, and the next amino acid matters mainly when it is a proline. Told the amino
+acid, Fable and Opus 5.5 change by 0.1° and 0.2° (<a class="app-ref" href="#app-named">appendix</a>).</p>
 
 <figure class="fig task_next" id="task_next">
 <div class="fig-title">The task: write the next residue</div>
@@ -316,18 +318,18 @@ const DRAW = {
       if (a.name === "C") text(g, a.p[0] + 8, a.p[1] + (a.up ? 12 : -5), "C", { size: 9.5, fill: col, op });
       else text(g, a.p[0], a.p[1] + (a.up ? -10 : 18), a.name, { size: 9.5, anchor: "middle", fill: col, op });
     };
-    // given: amino acids fading in from the left; the last ends at C, its O withheld
-    let g = panels[0], z = zig(30, 130, 3, 24, 11);
-    const op = r => [0.18, 0.5, 1][r];
+    // given: the chain so far (its last amino acid ends at C, the O withheld) and, beside it, what a PDB file holds
+    let g = panels[0], z = zig(24, 130, 2, 24, 11);
+    const op = r => [0.5, 1][r];
     z.forEach((a, i) => { if (i) bond(g, z[i - 1].p, a.p, C.grey, Math.min(op(a.res), op(z[i - 1].res))); });
-    z.forEach(a => { if (a.name === "C" && a.res < 2) { bond(g, a.p, a.o, C.grey, op(a.res)); atom(g, a.o, C.grey, op(a.res)); } });
+    bond(g, z[2].p, z[2].o, C.grey, op(0)); atom(g, z[2].o, C.grey, op(0));
     z.forEach(a => atom(g, a.p, C.grey, op(a.res)));
-    const last = z.slice(6);
+    const last = z.slice(3);
     ring(g, last[2].o, C.grey, "2 2");
     last.forEach(a => lab(g, a, C.muted));
-    [1, 2].forEach(r => bracket(g, z[3 * r].p[0] - 7, z[3 * r + 2].p[0] + 7, 172, r === 2 ? "one amino acid" : null, C.grey, op(r)));
-    // a PDB file: one line per atom, three numbers each; small, just above the faded start of the chain
-    const fx = 22, fy = 40, k = 0.78, F = (x, y) => [fx + k * x, fy + k * y];
+    [0, 1].forEach(r => bracket(g, z[3 * r].p[0] - 7, z[3 * r + 2].p[0] + 7, 172, r === 1 ? "one amino acid" : null, C.grey, op(r)));
+    // a PDB file: one line per atom, three numbers each; its rows level with the atoms they hold
+    const fx = 180, fy = 108, k = 0.78, F = (x, y) => [fx + k * x, fy + k * y];
     const fg = s(g, "g", { transform: `translate(${fx},${fy}) scale(${k})` });
     s(fg, "path", { d: "M0,0 H112 L122,10 V66 H0 Z M112,0 V10 H122", fill: "none", stroke: C.grey, "stroke-width": 1 / k, "stroke-linejoin": "round" });
     ["N", "CA", "C", ""].forEach((nm, j) => {
@@ -335,11 +337,11 @@ const DRAW = {
       if (nm) text(fg, 24, y + 3.5, nm, { size: 9 / k, fill: C.muted, anchor: "end" });
       [0, 1, 2].forEach(c => s(fg, "rect", { x: 30 + c * 27, y: y - 3, width: 23, height: 6, rx: 3, fill: j === 3 ? "none" : C.line }));
     });
-    const [tx0, ty0] = F(130, 26);
-    text(g, tx0, ty0, "a PDB file:", { size: 10.5, fill: C.muted });
-    text(g, tx0, ty0 + 14, "x y z per atom", { size: 10.5, fill: C.muted });
-    const c = last[2].p, [ex, ey] = F(111, 41);
-    s(g, "path", { d: `M${ex},${ey} C${c[0] - 40},${ey + 12} ${c[0] - 30},${c[1] - 30} ${c[0] - 6},${c[1] - 7}`, fill: "none", stroke: C.grey, "stroke-width": 0.9, "stroke-dasharray": "1.5 2.5" });
+    const [tx0, ty0] = F(0, 66);
+    text(g, tx0, ty0 + 14, "a PDB file:", { size: 10.5, fill: C.muted });
+    text(g, tx0, ty0 + 28, "x y z per atom", { size: 10.5, fill: C.muted });
+    const c = last[2].p, [ex, ey] = F(-2, 41);
+    bond(g, [c[0] + 8, c[1]], [ex, ey], C.grey, 1, 0.9, "1.5 2.5");
 
     // the model writes: the next amino acid, and the O it was missing
     g = panels[1]; z = zig(78, 130, 3, 24, 11);
@@ -358,7 +360,7 @@ const DRAW = {
     // scored: psi, side view. The CA-C bond is the axis; the next N swings around it on a circle (an ellipse in
     // perspective). Angle 0 = in the plane of N-CA-C on the given N's side (top), increasing toward the reader.
     g = panels[2];
-    const ay = 92, xN = 30, xCA = 74, xC = 140, cx = 168, rx = 24, ry = 54;
+    const ay = 126, xN = 30, xCA = 74, xC = 140, cx = 168, rx = 21, ry = 38;
     const on = a => { const r = a * Math.PI / 180; return [cx + rx * Math.sin(r), ay - ry * Math.cos(r)]; };
     const aT = D.psi.true, aF = D.psi.fable, aK = D.psi.knn;
     s(g, "ellipse", { cx, cy: ay, rx, ry, fill: "none", stroke: C.grey, "stroke-width": 1, "stroke-dasharray": "2 3" });
@@ -370,7 +372,7 @@ const DRAW = {
     const pm = on(aT / 2); text(g, pm[0] + 9, pm[1] + 4, "ψ", { size: 15, fill: C.ink, italic: true });
     bond(g, [cx, ay - ry], [cx, ay], C.line, 1, 1);  // the plane of N-CA-C, seen edge on
     // the given backbone and the bond being turned
-    bond(g, [xN, ay - 34], [xCA, ay], C.grey); bond(g, [xCA, ay], [xC, ay], C.grey, 1, 2.6);
+    bond(g, [xN, ay - 28], [xCA, ay], C.grey); bond(g, [xCA, ay], [xC, ay], C.grey, 1, 2.6);
     // a small turn around the axis
     const tx = (xCA + xC) / 2;
     s(g, "path", { d: `M${tx - 4},${ay - 9} A5,10 0 1 1 ${tx - 4},${ay + 9}`, fill: "none", stroke: C.muted, "stroke-width": 1 });
@@ -380,16 +382,16 @@ const DRAW = {
     bond(g, [xC, ay], on(aT), C.ink, 1, 1);
     bond(g, [xC, ay], on(aF), C.m, 1, BOND);
     atom(g, on(aF), C.m); ring(g, on(aT), C.ink);
-    atom(g, [xN, ay - 34], C.grey); atom(g, [xCA, ay], C.grey); atom(g, [xC, ay], C.grey);
-    text(g, xN, ay - 44, "N", { size: 9.5, anchor: "middle" });
+    atom(g, [xN, ay - 28], C.grey); atom(g, [xCA, ay], C.grey); atom(g, [xC, ay], C.grey);
+    text(g, xN, ay - 38, "N", { size: 9.5, anchor: "middle" });
     text(g, xCA, ay + 18, "CA", { size: 9.5, anchor: "middle" });
     text(g, xC - 2, ay + 18, "C", { size: 9.5, anchor: "middle" });
     const pF = on(aF), pK = on(aK);
     text(g, pF[0] + 14, pF[1] - 2, D.err, { size: 20, fill: C.m });
     text(g, pF[0] + 14, pF[1] + 12, D.model, { size: 10.5, fill: C.muted });
     text(g, pF[0] + 14, pF[1] + 25, "ring: the true N", { size: 10.5, fill: C.muted });
-    text(g, pK[0] - 70, pK[1] + 34, D.knnErr, { size: 20, fill: C.grey });
-    text(g, pK[0] - 70, pK[1] + 48, "closest known fragment", { size: 10.5, fill: C.muted });
+    text(g, pK[0] - 70, pK[1] + 24, D.knnErr, { size: 20, fill: C.grey });
+    text(g, pK[0] - 70, pK[1] + 37, "closest known fragment", { size: 10.5, fill: C.muted });
   },
 
   chain(panels) {
@@ -485,7 +487,7 @@ fit(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1° (their sequences, and AlphaFold's predictions for
 many of them, were public; their measured coordinates were not). They write the answer
 without thinking first. No other model we tested clearly beats the baseline. The gap is largest where the next angle is hardest to guess:
-outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (by local structure, in the appendix).</p>
+outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (<a class="app-ref" href="#app-local">by local structure, in the appendix</a>).</p>
 
 <figure class="fig" id="psi_pdb">
 <style>
@@ -498,10 +500,10 @@ outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (by l
 </style>
 <div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given.</figcaption>
+<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given. Blue-gray: open-weight models.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.4,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.6,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[15.7,12.6,19.9],[18.1,13.0,22.3]]},{"label":"Qwen 3.8","color":"kimi","vals":[[16.8,13.3,21.1],[17.0,12.6,22.1]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"MiniMax M3","color":"kimi","vals":[[37.1,29.4,48.7],[37.3,28.2,55.4]]},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[71.3,58.0,86.3],[65.5,44.7,90.8]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("psi_pdb");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -511,7 +513,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 122 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -563,6 +565,10 @@ draw(); new ResizeObserver(draw).observe(box);
 </script>
 </figure>
 
+
+<p>The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8. Kimi K3.1
+Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a
+random direction gives 90°).</p>
 
 <p>Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per
 atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so
@@ -1499,7 +1505,7 @@ puts it back 90% of the time. Docking becomes a geometry puzzle that needs no bi
 docking accuracies.</p>
 
 <p>Asked to write the moved chain as PDB, over a hundred lines of new coordinates, Fable places 89% of the chains.
-GPT-6.2 Sol places 30% and Astra 45%: most of their other replies decline to rewrite chain B, or give code instead of coordinates (appendix). So we wrote structures
+GPT-6.2 Sol places 30% and Astra 45%: most of their other replies decline to rewrite chain B, or give code instead of coordinates (<a class="app-ref" href="#app-unread">appendix</a>). So we wrote structures
 the way 3D software and <span class="gl" data-def="A text format for vector graphics, in which shapes are grouped and a whole group can be moved at once.">SVG</span> describe a scene: a hierarchy from whole to parts (chains,
 then helices and strands, then atoms), each placed in the <span class="gl" data-def="A local coordinate system: a center and three directions. Each part is written relative to its parent, so moving the parent moves everything inside it.">frame</span> of the one above. Putting the chain back is then
 setting the pose of one object.</p>
@@ -1872,36 +1878,153 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 effort, from 21.1° to 11.1°, and stops at about the fragment baseline; on the geometry puzzle, which no model knows in
 advance, Fable, Opus 5.5 and Sol all get better. Opus 5.5 gets worse on the next residue at higher effort too, from 5.9°
 to 13.4°, though its replies, thinking included, stay about 200 tokens long: for Opus the setting itself changes the answer
-(all three models, by effort, in the appendix).</p>
+(<a class="app-ref" href="#app-effort">all three models, by effort, in the appendix</a>).</p>
 
 <p>Where a model's intrinsic understanding holds the answer, thinking first gets in the way; where it does not,
 thinking helps (on the next residue, only up to about the fragment baseline).</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is
-geometry: it holds on proteins released after their training and rotates with the protein. Nothing in their architecture guarantees this; they learned it from the data.</p>
+<p>The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what
+they learned is geometry: it holds on proteins released after their training and rotates with the protein.</p>
 
-<p>What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their
-own; both work only for structures they have seen. With code and thinking it is different: coding agents now fold proteins without any neural network
+<p>What they learned is still local: they cannot yet fold a new protein, or fit two chains together, unless they have seen
+it. With code and thinking it is different: coding agents now fold proteins without any neural network
 (<a href="https://arxiv.org/abs/2612.05675">Dream-Folding-Bench</a>), and GPT-6 models design them with reasoning and coding tools
-(<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">OpenAI</a>). We believe models will improve on this with better training
-recipes and data. Training a language model amounts to compressing its data, and local geometry is what
-compression picks up first. The global rules are in the same data, and in the measurements behind it, further along the line. We
-argue why in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>
+(<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">OpenAI</a>).</p>
 
-<p>Other models work out 3D geometry too, but how much of it we see depends on what we ask them to write: a PDB
-file hides most of GPT's geometry; the rigid move shows it.</p>
+<p>Other models work out 3D geometry too, but a PDB file hides most of GPT's; the rigid move shows it. And thinking does not
+yet build on what a model learned: Fable continues a backbone best when it does not think.</p>
 
-<p>Today, what a model learned and how it thinks still work apart: Fable continues a backbone best when it does not think. We believe future models will combine the two, thinking on
-top of their intrinsic understanding, and that a general model that does so will understand structure better than
-any specialized predictor.</p>
+<h2 id="discussion">Discussion</h2>
+
+<p><b>Why geometry.</b> Training a model to predict data compresses it. A rotated PDB file, whose numbers appear nowhere,
+can be predicted only from geometry, so geometry is what compression finds. A specialist model compresses one kind of
+data and stops at its edge; a general model compresses them all, and learns once what neighboring kinds share. Local
+geometry repeats everywhere and is found first; the rules of the whole fold are in the same data, further along.</p>
+
+<figure class="fig" id="ctw_foundation">
+<style>
+#ctw_foundation .ctw-lay, #ctw_foundation .ctw-sp { display:block; width:100%; height:auto; overflow:visible; font-family:var(--sans); }
+#ctw_foundation .lay-edge { stroke: var(--line); stroke-width: 1; }
+#ctw_foundation .lay-mid { fill: var(--panel); fill-opacity: 0.92; }
+#ctw_foundation .lay-top { fill: var(--bg); fill-opacity: 0.94; }
+#ctw_foundation .lay-thread { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round; }
+#ctw_foundation .lay-inkfill { fill: var(--ink); }
+#ctw_foundation .lay-accfill { fill: var(--accent); }
+#ctw_foundation .lay-arrow { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+#ctw_foundation .lay-rule { stroke: var(--line); stroke-width: 1; }
+#ctw_foundation .lay-mono { font-family: var(--mono); font-size: 11px; }
+#ctw_foundation .lay-ink { fill: var(--ink); } #ctw_foundation .lay-acc { fill: var(--accent-text); } #ctw_foundation .lay-on { fill: #ffffff; }
+#ctw_foundation .lay-name { font-family: var(--serif); font-style: italic; font-size: 20px; fill: var(--ink); }
+#ctw_foundation .lay-desc { font-size: 11.5px; fill: var(--muted); }
+#ctw_foundation .lay-step { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--muted); }
+#ctw_foundation .ctw-sp-v { display: none; }
+@media (max-width: 600px) {
+  #ctw_foundation .ctw-sp-h { display: none; } #ctw_foundation .ctw-sp-v { display: block; max-width: 420px; margin: 0 auto; }
+  #ctw_foundation .ctw-sp-v .sp-name { font-size: 15px; } #ctw_foundation .ctw-sp-v .sp-shared { font-size: 15px; } #ctw_foundation .ctw-sp-v .sp-gmname { font-size: 14px; }
+  #ctw_foundation .ctw-sp-v .sp-desc { font-size: 16px; } #ctw_foundation .ctw-sp-v .sp-seq { font-size: 12.5px; }
+}
+#ctw_foundation .sp-name { font-size: 10.5px; fill: var(--muted); letter-spacing: 0.01em; }
+#ctw_foundation .sp-own { stroke: var(--muted); stroke-width: 1; }
+#ctw_foundation .sp-hair { stroke: var(--line); stroke-width: 1; }
+#ctw_foundation .sp-shared { font-size: 10.5px; font-style: italic; fill: var(--accent-text); }
+#ctw_foundation .sp-desc { font-family: var(--serif); font-style: italic; font-size: 11px; fill: var(--ink); }
+#ctw_foundation .sp-seq { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.5px; fill: var(--ink); }
+#ctw_foundation .sp-gm { stroke: var(--accent); stroke-width: 1.4; }
+#ctw_foundation .sp-gmname { font-size: 10.5px; fill: var(--accent-text); letter-spacing: 0.01em; }
+</style>
+  <svg class="ctw-sp ctw-sp-h" viewBox="0 0 600 196" role="img" aria-label="Four kinds of data about ubiquitin in a row: a description of what it does, its sequence, its structure, and a 3D scene of a kitchen. Above, four specialist models each span one of them and stop at the gaps. In the gaps sit what neighbors share: function, evolution, geometry. Below, one general model spans all four, gaps included.">
+    <text x="90.0" y="22" text-anchor="middle" class="sp-name">language model</text><line x1="36" y1="32" x2="144" y2="32" class="sp-own"/><text x="86" y="89.8" text-anchor="middle" class="sp-desc">Ubiquitin is a small</text><text x="86" y="103.2" text-anchor="middle" class="sp-desc">protein that tags</text><text x="86" y="116.8" text-anchor="middle" class="sp-desc">others for disposal</text><text x="86" y="130.2" text-anchor="middle" class="sp-desc">by the proteasome.</text><text x="230.0" y="22" text-anchor="middle" class="sp-name">protein language model</text><line x1="176" y1="32" x2="284" y2="32" class="sp-own"/><text x="230" y="78.8" text-anchor="middle" class="sp-seq" opacity="1">MQIFVKTLTGKT</text><text x="230" y="91.2" text-anchor="middle" class="sp-seq" opacity="1">ITLEVEPSDTIE</text><text x="230" y="103.8" text-anchor="middle" class="sp-seq" opacity="1">NVKAKIQDKEGI</text><text x="230" y="116.2" text-anchor="middle" class="sp-seq" opacity="1">PPDQQRLIFAGK</text><text x="230" y="128.8" text-anchor="middle" class="sp-seq" opacity="0.55">QLEDGRTLSDYN</text><text x="230" y="141.2" text-anchor="middle" class="sp-seq" opacity="0.25">IQKESTLHLVLR</text><text x="370.0" y="22" text-anchor="middle" class="sp-name">AlphaFold</text><line x1="316" y1="32" x2="424" y2="32" class="sp-own"/><image href="data:image/png;base64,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" x="332" y="66" width="76" height="71"/><text x="510.0" y="22" text-anchor="middle" class="sp-name">3D scene model</text><line x1="456" y1="32" x2="564" y2="32" class="sp-own"/><g transform="translate(514 107) scale(1.05)"><line x1="-10.2" y1="-4.6" x2="-42.6" y2="16.9" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-4.6" x2="-10.2" y2="-40.0" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-4.6" x2="42.6" y2="8.6" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-42.6" y1="16.9" x2="-42.6" y2="-18.5" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-42.6" y1="16.9" x2="10.2" y2="30.1" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-40.0" x2="-42.6" y2="-18.5" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-40.0" x2="42.6" y2="-26.8" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="42.6" y1="8.6" x2="10.2" y2="30.1" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="42.6" y1="8.6" x2="42.6" y2="-26.8" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="1.7" y1="-1.7" x2="-3.2" y2="1.6" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-1.7" x2="1.7" y2="-14.4" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-1.7" x2="41.3" y2="8.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="1.6" x2="-3.2" y2="-11.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="1.6" x2="36.4" y2="11.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-14.4" x2="-3.2" y2="-11.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-14.4" x2="41.3" y2="-4.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="-11.2" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="8.2" x2="36.4" y2="11.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="8.2" x2="41.3" y2="-4.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="36.4" y1="11.5" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="-4.5" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-15.6" y2="-0.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-10.0" y2="-29.7" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-0.7" y2="-1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-0.4" x2="-15.6" y2="-25.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-0.4" x2="-6.4" y2="1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-29.7" x2="-15.6" y2="-25.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-29.7" x2="-0.7" y2="-27.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-25.9" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-1.9" x2="-6.4" y2="1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-1.9" x2="-0.7" y2="-27.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-6.4" y1="1.9" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-27.4" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="-8.9" y2="18.7" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="-0.8" y2="2.7" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="12.4" y2="16.6" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="18.7" x2="-8.9" y2="8.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="18.7" x2="4.3" y2="22.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="2.7" x2="-8.9" y2="8.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="2.7" x2="12.4" y2="6.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="8.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="16.6" x2="4.3" y2="22.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="16.6" x2="12.4" y2="6.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="4.3" y1="22.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="6.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/></g><line x1="160" y1="50" x2="160" y2="88" class="sp-hair"/><line x1="160" y1="118" x2="160" y2="156" class="sp-hair"/><text x="160" y="107" text-anchor="middle" class="sp-shared">function</text><line x1="300" y1="50" x2="300" y2="88" class="sp-hair"/><line x1="300" y1="118" x2="300" y2="156" class="sp-hair"/><text x="300" y="107" text-anchor="middle" class="sp-shared">evolution</text><line x1="440" y1="50" x2="440" y2="88" class="sp-hair"/><line x1="440" y1="118" x2="440" y2="156" class="sp-hair"/><text x="440" y="107" text-anchor="middle" class="sp-shared">geometry</text><line x1="36" y1="170" x2="564" y2="170" class="sp-gm"/><text x="300" y="188" text-anchor="middle" class="sp-gmname">one general model</text>
+  </svg>
+  <svg class="ctw-sp ctw-sp-v" viewBox="0 0 360 642" role="img" aria-label="The same four kinds of data stacked: a description, a sequence, a structure and a 3D scene, each with its specialist model; between them what neighbors share; one general model spans all four."><text x="40" y="26" class="sp-name">language model</text><line x1="40" y1="34" x2="348" y2="34" class="sp-own"/><text x="196" y="60" text-anchor="middle" class="sp-desc">Ubiquitin is a small</text><text x="196" y="77" text-anchor="middle" class="sp-desc">protein that tags</text><text x="196" y="94" text-anchor="middle" class="sp-desc">others for disposal</text><text x="196" y="111" text-anchor="middle" class="sp-desc">by the proteasome.</text><text x="196" y="154" text-anchor="middle" class="sp-shared">function</text><text x="40" y="184" class="sp-name">protein language model</text><line x1="40" y1="192" x2="348" y2="192" class="sp-own"/><text x="196" y="209" text-anchor="middle" class="sp-seq" opacity="1">MQIFVKTLTGKT</text><text x="196" y="223" text-anchor="middle" class="sp-seq" opacity="1">ITLEVEPSDTIE</text><text x="196" y="237" text-anchor="middle" class="sp-seq" opacity="1">NVKAKIQDKEGI</text><text x="196" y="251" text-anchor="middle" class="sp-seq" opacity="1">PPDQQRLIFAGK</text><text x="196" y="265" text-anchor="middle" class="sp-seq" opacity="0.55">QLEDGRTLSDYN</text><text x="196" y="279" text-anchor="middle" class="sp-seq" opacity="0.25">IQKESTLHLVLR</text><text x="196" y="312" text-anchor="middle" class="sp-shared">evolution</text><text x="40" y="342" class="sp-name">AlphaFold</text><line x1="40" y1="350" x2="348" y2="350" class="sp-own"/><image href="data:image/png;base64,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" x="148" y="354" width="96" height="90"/><text x="196" y="470" text-anchor="middle" class="sp-shared">geometry</text><text x="40" y="500" class="sp-name">3D scene model</text><line x1="40" y1="508" x2="348" y2="508" class="sp-own"/><g transform="translate(196 560) scale(1.2)"><line x1="-10.2" y1="-4.6" x2="-42.6" y2="16.9" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-4.6" x2="-10.2" y2="-40.0" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-4.6" x2="42.6" y2="8.6" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-42.6" y1="16.9" x2="-42.6" y2="-18.5" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-42.6" y1="16.9" x2="10.2" y2="30.1" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-40.0" x2="-42.6" y2="-18.5" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="-10.2" y1="-40.0" x2="42.6" y2="-26.8" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="42.6" y1="8.6" x2="10.2" y2="30.1" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="42.6" y1="8.6" x2="42.6" y2="-26.8" stroke="#a3aab8" stroke-width="1" stroke-opacity="0.5"/><line x1="1.7" y1="-1.7" x2="-3.2" y2="1.6" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-1.7" x2="1.7" y2="-14.4" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-1.7" x2="41.3" y2="8.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="1.6" x2="-3.2" y2="-11.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="1.6" x2="36.4" y2="11.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-14.4" x2="-3.2" y2="-11.2" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="1.7" y1="-14.4" x2="41.3" y2="-4.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-3.2" y1="-11.2" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="8.2" x2="36.4" y2="11.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="8.2" x2="41.3" y2="-4.5" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="36.4" y1="11.5" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="41.3" y1="-4.5" x2="36.4" y2="-1.3" stroke="#4c7fd9" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-15.6" y2="-0.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-10.0" y2="-29.7" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-4.2" x2="-0.7" y2="-1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-0.4" x2="-15.6" y2="-25.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-0.4" x2="-6.4" y2="1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-29.7" x2="-15.6" y2="-25.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-10.0" y1="-29.7" x2="-0.7" y2="-27.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-15.6" y1="-25.9" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-1.9" x2="-6.4" y2="1.9" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-1.9" x2="-0.7" y2="-27.4" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-6.4" y1="1.9" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.7" y1="-27.4" x2="-6.4" y2="-23.6" stroke="#8a63d2" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="-8.9" y2="18.7" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="-0.8" y2="2.7" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="13.3" x2="12.4" y2="16.6" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="18.7" x2="-8.9" y2="8.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="18.7" x2="4.3" y2="22.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="2.7" x2="-8.9" y2="8.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-0.8" y1="2.7" x2="12.4" y2="6.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="-8.9" y1="8.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="16.6" x2="4.3" y2="22.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="16.6" x2="12.4" y2="6.0" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="4.3" y1="22.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/><line x1="12.4" y1="6.0" x2="4.3" y2="11.4" stroke="#d9952b" stroke-width="1.4" stroke-opacity="0.95"/></g><line x1="16" y1="14" x2="16" y2="632" class="sp-gm"/><text transform="translate(10 326.0) rotate(-90)" text-anchor="middle" class="sp-gmname">one general model</text></svg>
+  <figcaption>Specialist models each compress one kind of data and stop at its edge. What neighboring kinds share sits between them, and only a model that spans them all learns it. From Compressing the World.</figcaption>
+</figure>
+
+
+<p><b>Three ways to answer.</b> A model can answer from its intrinsic understanding, principles learned by
+compressing data and used at once, like intuition; think step by step; or call a tool. Exact tools
+stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can
+take in. Thinking works over those principles but cannot replace them. We believe the three will be trained to work
+together, and that a model using each where it fits will beat any one alone.</p>
+
+<figure class="fig" id="ctw_layers">
+<style>
+#ctw_layers .ctw-lay, #ctw_layers .ctw-sp { display:block; width:100%; height:auto; overflow:visible; font-family:var(--sans); }
+#ctw_layers .lay-edge { stroke: var(--line); stroke-width: 1; }
+#ctw_layers .lay-mid { fill: var(--panel); fill-opacity: 0.92; }
+#ctw_layers .lay-top { fill: var(--bg); fill-opacity: 0.94; }
+#ctw_layers .lay-thread { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round; }
+#ctw_layers .lay-inkfill { fill: var(--ink); }
+#ctw_layers .lay-accfill { fill: var(--accent); }
+#ctw_layers .lay-arrow { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+#ctw_layers .lay-rule { stroke: var(--line); stroke-width: 1; }
+#ctw_layers .lay-mono { font-family: var(--mono); font-size: 11px; }
+#ctw_layers .lay-ink { fill: var(--ink); } #ctw_layers .lay-acc { fill: var(--accent-text); } #ctw_layers .lay-on { fill: #ffffff; }
+#ctw_layers .lay-name { font-family: var(--serif); font-style: italic; font-size: 20px; fill: var(--ink); }
+#ctw_layers .lay-desc { font-size: 11.5px; fill: var(--muted); }
+#ctw_layers .lay-step { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--muted); }
+#ctw_layers .ctw-sp-v { display: none; }
+@media (max-width: 600px) {
+  #ctw_layers .ctw-sp-h { display: none; } #ctw_layers .ctw-sp-v { display: block; max-width: 420px; margin: 0 auto; }
+  #ctw_layers .ctw-sp-v .sp-name { font-size: 15px; } #ctw_layers .ctw-sp-v .sp-shared { font-size: 15px; } #ctw_layers .ctw-sp-v .sp-gmname { font-size: 14px; }
+  #ctw_layers .ctw-sp-v .sp-desc { font-size: 16px; } #ctw_layers .ctw-sp-v .sp-seq { font-size: 12.5px; }
+}
+#ctw_layers .sp-name { font-size: 10.5px; fill: var(--muted); letter-spacing: 0.01em; }
+#ctw_layers .sp-own { stroke: var(--muted); stroke-width: 1; }
+#ctw_layers .sp-hair { stroke: var(--line); stroke-width: 1; }
+#ctw_layers .sp-shared { font-size: 10.5px; font-style: italic; fill: var(--accent-text); }
+#ctw_layers .sp-desc { font-family: var(--serif); font-style: italic; font-size: 11px; fill: var(--ink); }
+#ctw_layers .sp-seq { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.5px; fill: var(--ink); }
+#ctw_layers .sp-gm { stroke: var(--accent); stroke-width: 1.4; }
+#ctw_layers .sp-gmname { font-size: 10.5px; fill: var(--accent-text); letter-spacing: 0.01em; }
+</style>
+  <svg class="ctw-lay" viewBox="0 0 640 344" role="img" aria-label="Three stacked planes: tools on top, thinking in the middle, intrinsic understanding at the bottom. A dotted line runs through all three, one answer using each. On the tools plane, a calculator and python stay; alphafold, a learned tool, moves down into the intrinsic understanding plane, where language and sequence already are and structure arrives.">
+    <defs>
+      <linearGradient id="ctw_layers-g0" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0.92"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0.5"/></linearGradient>
+      <marker id="ctw_layers-ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8Z" class="lay-accfill"/></marker>
+    </defs>
+    <path d="M15,270 L175,206 L335,270 L175,334Z" fill="url(#ctw_layers-g0)" class="lay-edge"/>
+    <path d="M15,178 L175,114 L335,178 L175,242Z" class="lay-mid lay-edge"/>
+    <path d="M15,86 L175,22 L335,86 L175,150Z" class="lay-top lay-edge"/>
+    <line x1="175" y1="78" x2="175" y2="274" class="lay-thread"/>
+    <circle cx="175" cy="86" r="3.4" class="lay-inkfill"/><circle cx="175" cy="178" r="3.4" class="lay-inkfill"/><circle cx="175" cy="270" r="3.4" class="lay-inkfill"/>
+    <text x="100" y="90" text-anchor="middle" class="lay-mono lay-ink">calculator</text>
+    <text x="142" y="68" text-anchor="middle" class="lay-mono lay-ink">python</text>
+    <text x="255" y="90" text-anchor="middle" class="lay-mono lay-acc" opacity="0.6">alphafold()</text>
+    <path d="M255,98 C262,150 262,210 248,258" class="lay-arrow" marker-end="url(#ctw_layers-ar)"/>
+    <text x="68" y="274" text-anchor="middle" class="lay-mono lay-on">language</text>
+    <text x="128" y="284" text-anchor="middle" class="lay-mono lay-on">sequence</text>
+    <text x="236" y="284" text-anchor="middle" class="lay-mono lay-on">structure</text>
+    <text x="96" y="172" text-anchor="middle" class="lay-step">suppose…</text>
+    <text x="112" y="193" text-anchor="middle" class="lay-step">…so, hence</text>
+    <line x1="335" y1="86" x2="372" y2="86" class="lay-rule"/>
+    <line x1="335" y1="178" x2="372" y2="178" class="lay-rule"/>
+    <line x1="335" y1="270" x2="372" y2="270" class="lay-rule"/>
+    <text x="384" y="82" class="lay-name">tools</text>
+    <text x="384" y="100" class="lay-desc">outside the model. Exact ones stay;</text>
+    <text x="384" y="116" class="lay-desc">learned ones move into the weights</text>
+    <text x="384" y="174" class="lay-name">thinking</text>
+    <text x="384" y="192" class="lay-desc">reasoning step by step, in words,</text>
+    <text x="384" y="208" class="lay-desc">over what the model already knows</text>
+    <text x="384" y="266" class="lay-name">intrinsic understanding</text>
+    <text x="384" y="284" class="lay-desc">principles learned by compressing data,</text>
+    <text x="384" y="300" class="lay-desc">used at once, like intuition</text>
+  </svg>
+  <figcaption>Three ways a model can answer; one answer can use all three. Exact tools stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can take in. From Compressing the World.</figcaption>
+</figure>
+
+
+<p>The longer argument is in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>.</p>
 
 <hr>
 
 <h2 id="data">Data and code</h2>
 <p>Every prompt, reply, score and the code are in
 <a href="https://github.com/xinming-phylo/llm-protein-structure">github.com/xinming-phylo/llm-protein-structure</a>. If you want to know more than we wrote here, ask your agent to look.</p>
+
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>We thank Bozitao Zhong for comments on a draft.</p>
 
 <h2 id="citation">Citation</h2>
 
@@ -1950,7 +2073,7 @@ heterodimers it falls back to the contacts solver.</p>
 
 <h3 class="appendix-group">More on each section</h3>
 
-<details class="appendix"><summary>Next residue by local structure</summary>
+<details class="appendix" id="app-local"><summary>Next residue by local structure</summary>
 <p>Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest
 outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the
 backbone angles of the three residues before it (a simple angle rule, not DSSP).</p>
@@ -1961,6 +2084,76 @@ backbone angles of the three residues before it (a simple angle rule, not DSSP).
 <tr><td>Other (loops, turns)</td><td>113</td><td>14.9</td><td>4.7</td><td>7.5</td><td>16.1</td></tr>
 <tr><td>All</td><td>270</td><td>9.3</td><td>3.8</td><td>5.7</td><td>11.8</td></tr>
 </table></div>
+</details>
+
+<details class="appendix" id="app-named"><summary>Naming the next amino acid</summary>
+<p>ψ belongs to residue <i>k</i>, whose amino acid is already in the file. The next amino acid matters mainly when it is a
+proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall.
+Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates
+already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which
+we do not score. We reran the PDB cases with the prompt naming it (“then write residue <i>k</i>+1, which is GLU”), and
+gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline
+from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.</p>
+<figure class="fig" id="app_named">
+<style>
+#app_named .an-head { font-size:13.5px; font-weight:600; color:var(--ink); margin:0 0 6px; }
+#app_named svg { display:block; width:100%; font-family:var(--sans); overflow:visible; }
+</style>
+<div class="an-head">Told the next amino acid, no model clearly improves</div>
+<div class="an-chart"><svg></svg></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const D = {"n":81,"base":[[9.4,7.3,12.7],[8.9,6.8,11.0]],"rows":[{"label":"Fable 5.2","color":"fable","plain":[4.0,3.3,4.9],"named":[4.1,3.2,4.9]},{"label":"Opus 5.5","color":"opus55","plain":[5.9,4.6,6.9],"named":[6.1,5.1,7.1]},{"label":"Opus 5","color":"opus5","plain":[9.9,8.1,12.7],"named":[9.3,8.1,12.6]},{"label":"GPT-6.2 Astra","color":"astra","plain":[11.3,7.6,13.9],"named":[16.1,12.4,18.4]},{"label":"Gemini 4 Carbon","color":"carbon","plain":[11.4,8.9,13.8],"named":[12.5,9.7,15.8]},{"label":"Opus 4.7","color":"opus47","plain":[13.0,10.8,15.6],"named":[14.7,11.6,17.9]},{"label":"Opus 4.8","color":"opus48","plain":[13.6,10.6,16.4],"named":[14.9,9.9,18.0]},{"label":"DeepSeek V4.1 Flash","color":"kimi","plain":[15.3,12.4,19.1],"named":[14.4,11.6,17.6]},{"label":"Qwen 3.8","color":"kimi","plain":[16.7,12.8,20.7],"named":[18.1,14.1,23.9]},{"label":"GPT-6.2 Sol","color":"gpt","plain":[19.5,16.4,23.6],"named":[21.4,15.4,30.0]},{"label":"Gemini 4 Neon","color":"neon","plain":[28.3,24.7,33.1],"named":[27.6,23.9,33.9]},{"label":"MiniMax M3","color":"kimi","plain":[39.4,34.0,55.4],"named":[31.0,26.4,41.4]},{"label":"Nemotron 3 Ultra","color":"kimi","plain":[69.4,57.6,86.7],"named":[63.0,51.4,77.9]},{"label":"Muse Spark 1.3","color":"muse","plain":[74.6,64.0,88.9],"named":[83.9,72.7,96.6]},{"label":"Kimi K3.1 Pro","color":"kimi","plain":[82.6,73.3,90.6],"named":[80.9,76.0,89.7]}]};
+const root = document.getElementById("app_named"), box = root.querySelector(".an-chart"), svg = box.querySelector("svg");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const XMAX = 30, TICKS = [0, 10, 20, 30];  // beyond 30 degrees, an arrow and the values
+const halo = () => ({ stroke: css("bg"), "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" });
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560, L = narrow ? 134 : 150, R = narrow ? 74 : 84, rh = 26, top = 40;
+  const H = top + D.rows.length * rh + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const X = v => L + Math.min(v, XMAX) / XMAX * (W - L - R);
+  TICKS.forEach(t => {
+    el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 26, stroke: css("line") }, svg);
+    el("text", { x: X(t), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "°";
+  });
+  const [b0, b1] = D.base.map(v => v[0]);
+  el("line", { x1: X(b1), x2: X(b1), y1: top - 10, y2: H - 26, stroke: css("baseline"), "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(b1) + 4, y: top - 14, "font-size": 11, fill: css("muted") }, svg).textContent = `baseline ${b0}° → ${b1}°`;
+  // key: open, not told; filled, told
+  el("circle", { cx: 6, cy: 6, r: 4.5, fill: css("bg"), stroke: css("muted"), "stroke-width": 1.5 }, svg);
+  el("text", { x: 15, y: 10, "font-size": 11.5, fill: css("muted") }, svg).textContent = "not told";
+  el("circle", { cx: 80, cy: 6, r: 4.5, fill: css("muted") }, svg);
+  el("text", { x: 89, y: 10, "font-size": 11.5, fill: css("muted") }, svg).textContent = "told the next amino acid";
+  D.rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2, col = css(r.color), [p, n] = [r.plain[0], r.named[0]];
+    el("text", { x: L - 12, y: y + 4, "text-anchor": "end", "font-size": narrow ? 11.5 : 12.5, fill: css("ink") }, svg).textContent = r.label;
+    el("line", { x1: X(r.named[1]), x2: X(r.named[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: .35 }, svg);
+    if (p > XMAX && n > XMAX) {
+      const e = X(XMAX);
+      el("path", { d: `M${e - 8},${y - 5} L${e},${y} L${e - 8},${y + 5} Z`, fill: col }, svg);
+    } else {
+      el("line", { x1: X(p), x2: X(n), y1: y, y2: y, stroke: col, "stroke-width": 1.4 }, svg);
+      el("circle", { cx: X(p), cy: y, r: 4.5, fill: css("bg"), stroke: col, "stroke-width": 1.5 }, svg);
+      el("circle", { cx: X(n), cy: y, r: 4.5, fill: col }, svg);
+    }
+    el("text", { x: W - R + (narrow ? 6 : 10), y: y + 4, "font-size": narrow ? 10.5 : 11.5, fill: css("muted") }, svg).textContent = `${p.toFixed(1)} → ${n.toFixed(1)}`;
+  });
+  root.querySelector("figcaption").innerHTML =
+    `Next-residue ψ error, PDB, every structure rotated, on the ${D.n} obscure and new proteins; median over the same cuts with ` +
+    `the prompt naming no amino acid (open) and naming the next one, such as “which is GLU” (filled); bar: 95% interval over proteins ` +
+    `for the named prompt. Values in degrees on the right. Dashed: the fragment baseline, searching only stretches followed by the ` +
+    `same amino acid. Arrow: beyond 30°.`;
+}
+draw(); new ResizeObserver(() => draw()).observe(box);
+})();
+</script>
+</figure>
+
 </details>
 
 <details class="appendix"><summary>Next residue in three formats, all models</summary>
@@ -2272,7 +2465,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 <figcaption>The same 71 proteins and cuts, as filed in the PDB and rotated and shifted at random. If a model had memorized the files, the as-filed panel would be better. Dashed: the fragment baseline; faded: not clearly better than it. Arrows: beyond 30°, value given.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Rotated at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.5]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.3]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,16.0],[11.8,9.9,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.9],[12.9,9.1,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.3],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.4,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,30.0],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,31.0],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,61.5,94.6],[76.7,63.6,89.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,82.3],[84.7,74.4,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const D = {"cols":[{"title":"As filed","base":[9.4,7.6,12.8]},{"title":"Rotated at random","base":[9.4,7.6,12.8]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.1,4.5],[3.8,3.2,4.8]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[6.7,5.8,7.9],[6.1,4.8,7.2]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[11.2,9.1,13.0],[10.8,9.1,13.6]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[12.4,11.0,15.7],[11.8,9.6,14.4]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,8.3,13.8],[12.9,9.0,16.1]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.8,11.5,15.4],[13.5,11.2,15.6]]},{"label":"Opus 4.8","color":"opus48","vals":[[13.1,10.6,16.9],[14.6,11.1,18.0]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[24.1,17.3,29.8],[20.3,17.8,23.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.5,23.8,30.6],[28.2,23.3,33.3]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[73.7,62.8,94.6],[76.7,65.2,87.2]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[67.8,54.8,85.7],[84.7,75.1,91.9]]}],"left":130,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("asfiled");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -2282,7 +2475,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 122 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -3055,7 +3248,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix"><summary>Replies we could not read</summary>
+<details class="appendix" id="app-unread"><summary>Replies we could not read</summary>
 <p>We read each answer as asked and count a reply as a failure if the answer is not there in the requested form.
 We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or
 with the PDB columns shifted by a space. We never take numbers from a model's thinking. After rerunning cut
@@ -3216,7 +3409,7 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<details class="appendix"><summary>Reasoning effort and a hint</summary>
+<details class="appendix" id="app-effort"><summary>Reasoning effort and a hint</summary>
 <p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
 with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue
 task go the other way.</p>
@@ -3838,6 +4031,43 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
     el.addEventListener("click", e => { e.stopPropagation(); if (open) { hide(); open = false; } else show(el); });
   });
   document.addEventListener("click", hide); addEventListener("scroll", () => cur && show(cur), { passive: true });
+})();
+</script>
+<script>
+// appendix references: hovering (or tapping) shows that section's figure or table beside the link, a click pins it.
+// The figure itself moves into the peek and back, so it is drawn at the peek's width and stays interactive.
+(() => {
+  const first = document.querySelector("details.appendix");
+  if (!first) return;
+  const peek = document.createElement("div"); peek.className = "app-peek";
+  first.parentNode.appendChild(peek);  // inside the article, so its styles apply
+  let cur = null, mark = null, pinned = null, hide;
+  const resize = () => dispatchEvent(new Event("resize"));
+  const back = () => { if (cur) { mark.replaceWith(cur); cur = null; resize(); } };
+  const close = () => { peek.classList.remove("on"); pinned = null; back(); };
+  const show = (a, x) => {
+    clearTimeout(hide);
+    if (cur !== x) { back(); cur = x; mark = document.createComment("peek"); x.replaceWith(mark); peek.replaceChildren(x); resize(); }
+    peek.classList.add("on");
+    const r = a.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight;
+    peek.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + "px";
+    peek.style.top = (r.bottom + 10 + h < innerHeight ? r.bottom + 10 : Math.max(8, r.top - h - 10)) + "px";
+  };
+  const hover = matchMedia("(hover: hover)").matches;
+  document.querySelectorAll("a.app-ref").forEach(a => {
+    const sec = document.querySelector(a.getAttribute("href")), x = sec && sec.querySelector("figure, .ss-wrap");
+    if (!x) return;  // a section with no figure or table: the link jumps as usual
+    a.addEventListener("click", e => { e.preventDefault(); if (pinned === a) return close(); pinned = a; show(a, x); });
+    if (hover) {
+      a.addEventListener("mouseenter", () => { if (!pinned) show(a, x); });
+      a.addEventListener("mouseleave", () => { if (!pinned) hide = setTimeout(close, 150); });
+    }
+  });
+  peek.addEventListener("mouseenter", () => clearTimeout(hide));
+  peek.addEventListener("mouseleave", () => { if (!pinned) close(); });
+  document.addEventListener("click", e => { if (pinned && !peek.contains(e.target) && !e.target.closest("a.app-ref")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  addEventListener("scroll", () => { if (!pinned) close(); }, { passive: true });
 })();
 </script>
 <script>

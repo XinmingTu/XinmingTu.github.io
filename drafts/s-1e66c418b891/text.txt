@@ -21,13 +21,15 @@ A model can answer from its intrinsic understanding, what it learned in training
 
 Two models learned PDB
 
-We give a model the start of a protein backbone as a PDB file (only the backbone atom lines, with no header or protein name) and ask it to write the next residue, the next amino acid in the chain. The file stops after residue k's C atom, before its O, which lies in one plane with the next residue's N and would give the answer away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score one backbone angle, ψ (psi), which sets where the next residue's first atom goes. The fragment baseline copies what the most similar short stretches of known proteins do next.
+We give a model the start of a protein backbone as a PDB file (only the backbone atom lines, with no header or protein name) and ask it to write the next residue, the next amino acid in the chain. The file stops after residue k's C atom, before its O, which lies in one plane with the next residue's N and would give the answer away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score one backbone angle, ψ (psi), which sets where the next residue's first atom goes. The fragment baseline copies what the most similar short stretches of known proteins do next. The file does not say which amino acid comes next, and it hardly needs to: ψ is set mostly by the backbone before it, and the next amino acid matters mainly when it is a proline. Told the amino acid, Fable and Opus 5.5 change by 0.1° and 0.2° (appendix).
 
 [Figure: The task: write the next residue] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.
 
 Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ error of 3.8° and Opus 5.5 of 5.7°, against 9.3°; on proteins released after their training, 4.4° and 5.9° against 12.1° (their sequences, and AlphaFold's predictions for many of them, were public; their measured coordinates were not). They write the answer without thinking first. No other model we tested clearly beats the baseline. The gap is largest where the next angle is hardest to guess: outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (by local structure, in the appendix).
 
-[Figure: Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given.
+[Figure: Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline · Error in the next residue's ψ angle, lower is better] Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given. Blue-gray: open-weight models.
+
+The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8. Kimi K3.1 Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a random direction gives 90°).
 
 Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so the table holds every atom of the PDB file, 11.1° and 20.0°. mmCIF, the PDB's other format, works almost as well as PDB. The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
@@ -91,17 +93,31 @@ Where a model's intrinsic understanding holds the answer, thinking first gets in
 
 Conclusion
 
-The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein. Nothing in their architecture guarantees this; they learned it from the data.
+The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein.
 
-What they learned is still local. They cannot yet fold a new protein, let alone fit two chains together on their own; both work only for structures they have seen. With code and thinking it is different: coding agents now fold proteins without any neural network (Dream-Folding-Bench), and GPT-6 models design them with reasoning and coding tools (OpenAI). We believe models will improve on this with better training recipes and data. Training a language model amounts to compressing its data, and local geometry is what compression picks up first. The global rules are in the same data, and in the measurements behind it, further along the line. We argue why in Compressing the World.
+What they learned is still local: they cannot yet fold a new protein, or fit two chains together, unless they have seen it. With code and thinking it is different: coding agents now fold proteins without any neural network (Dream-Folding-Bench), and GPT-6 models design them with reasoning and coding tools (OpenAI).
 
-Other models work out 3D geometry too, but how much of it we see depends on what we ask them to write: a PDB file hides most of GPT's geometry; the rigid move shows it.
+Other models work out 3D geometry too, but a PDB file hides most of GPT's; the rigid move shows it. And thinking does not yet build on what a model learned: Fable continues a backbone best when it does not think.
 
-Today, what a model learned and how it thinks still work apart: Fable continues a backbone best when it does not think. We believe future models will combine the two, thinking on top of their intrinsic understanding, and that a general model that does so will understand structure better than any specialized predictor.
+Discussion
+
+Why geometry. Training a model to predict data compresses it. A rotated PDB file, whose numbers appear nowhere, can be predicted only from geometry, so geometry is what compression finds. A specialist model compresses one kind of data and stops at its edge; a general model compresses them all, and learns once what neighboring kinds share. Local geometry repeats everywhere and is found first; the rules of the whole fold are in the same data, further along.
+
+[Figure] Specialist models each compress one kind of data and stop at its edge. What neighboring kinds share sits between them, and only a model that spans them all learns it. From Compressing the World.
+
+Three ways to answer. A model can answer from its intrinsic understanding, principles learned by compressing data and used at once, like intuition; think step by step; or call a tool. Exact tools stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can take in. Thinking works over those principles but cannot replace them. We believe the three will be trained to work together, and that a model using each where it fits will beat any one alone.
+
+[Figure] Three ways a model can answer; one answer can use all three. Exact tools stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can take in. From Compressing the World.
+
+The longer argument is in Compressing the World.
 
 Data and code
 
 Every prompt, reply, score and the code are in github.com/xinming-phylo/llm-protein-structure. If you want to know more than we wrote here, ask your agent to look.
+
+Acknowledgments
+
+We thank Bozitao Zhong for comments on a draft.
 
 Citation
 @misc{tu2026structure,
@@ -139,6 +155,12 @@ Helix	90	4.1	2.5	3.4	4.8
 Strand	67	19.3	5.6	8.5	17.1
 Other (loops, turns)	113	14.9	4.7	7.5	16.1
 All	270	9.3	3.8	5.7	11.8
+Naming the next amino acid
+
+ψ belongs to residue k, whose amino acid is already in the file. The next amino acid matters mainly when it is a proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall. Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which we do not score. We reran the PDB cases with the prompt naming it (“then write residue k+1, which is GLU”), and gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.
+
+[Figure: Told the next amino acid, no model clearly improves] Next-residue ψ error, PDB, every structure rotated, on the 81 obscure and new proteins; median over the same cuts with the prompt naming no amino acid (open) and naming the next one, such as “which is GLU” (filled); bar: 95% interval over proteins for the named prompt. Values in degrees on the right. Dashed: the fragment baseline, searching only stretches followed by the same amino acid. Arrow: beyond 30°.
+
 Next residue in three formats, all models
 
 Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.

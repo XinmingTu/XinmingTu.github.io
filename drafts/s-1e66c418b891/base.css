@@ -77,3 +77,14 @@ h2[id] { scroll-margin-top: 16px; }
 .ss-wrap { overflow-x: auto; }
 .ss-table th:first-child, .ss-table td:first-child { text-align: left; }
 .ss-table tr:last-child td { font-weight: 600; color: var(--ink); }
+
+/* appendix references: hover or tap shows that section's figure or table beside the link */
+a.app-ref { color: inherit; text-decoration: underline dotted var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.app-ref:hover { text-decoration-color: var(--ink); }
+.app-peek { position: fixed; z-index: 60; width: min(720px, 92vw); max-height: 72vh; overflow: auto; padding: 14px 16px 6px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+  opacity: 0; pointer-events: none; transition: opacity .12s; }
+.app-peek.on { opacity: 1; pointer-events: auto; }
+.app-peek figure.fig { margin: 0; }
+.app-peek .ss-table { margin: 0 0 8px; }
+.app-peek figcaption { display: none; }

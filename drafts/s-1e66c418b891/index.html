@@ -38,7 +38,7 @@ models will combine the two and do better than either).</li>
 <p>In <a href="https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">an earlier post</a> we found that
 the latest Claude models learned protein sequences in <span class="gl" data-def="The first and largest stage of training a language model: learning to predict the next piece of text over a very large collection of documents.">pretraining</span>. Here we go one step further along the line
 below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as
-text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.</p>
+text: one line per atom, three coordinates each. We asked frontier models to read and write them.</p>
 
 <figure class="fig spectrum">
 <div class="fig-title">One protein, written four ways</div>
@@ -172,6 +172,10 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
 })();
 </script>
 
+
+<p>A model can answer from its intrinsic understanding, what it learned in training; it can think first; or it can
+call a tool. Given a tool, it could simply run a structure predictor, so we give it none; what thinking changes, we
+test at the end (why the three differ, in <a href="https://xinmingtu.cn/blog/preview/compressing-the-world/">Compressing the World</a>).</p>
 
 <h2 id="learned-pdb">Two models learned PDB</h2>
 
@@ -1783,9 +1787,8 @@ replies include some thinking, about 700 tokens for Sol and 1,700 for Fable.</p>
 
 <h2 id="thinking">Thinking is not intrinsic understanding</h2>
 
-<p>A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it
-learned in training. Or it can think first: produce a stretch of <span class="gl" data-def="The units of text a model reads and writes, each a word or part of a word.">tokens</span> before the answer and build on them. The
-next-residue answers so far were written directly. Here we let the models think.</p>
+<p>So far the models wrote the next residue directly, from their intrinsic understanding. Here we let them think
+first: produce a stretch of <span class="gl" data-def="The units of text a model reads and writes, each a word or part of a word.">tokens</span> before the answer and build on them.</p>
 
 <p>When Fable thinks, it often answers worse. At medium <span class="gl" data-def="A setting of the model provider's API (low, medium or high) for how much the model may think before it answers.">reasoning effort</span>, an API setting, it
 decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without
@@ -3049,7 +3052,7 @@ We do accept the requested line wrapped in markdown, preceded by a label, writte
 with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut
 replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB.
 Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with
-only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them; we do
+only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do
 not run model-written code, so these count as failures.</p>
 <figure class="fig" id="app_unread">
 <style>

@@ -10,9 +10,11 @@ What they learned is local. They cannot yet fold a protein they have not seen (w
 Other models work out 3D geometry too, but write PDB poorly. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93% when it gives only the rotation and shift.
 Thinking is not intrinsic understanding. It helps a model with what it does not know, and gets in the way of what it does: on the same cases, Fable's error on the next residue rises from 3.9° to 23.0° when it thinks (we believe future models will combine the two and do better than either).
 
-In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them, with no tools.
+In an earlier post we found that the latest Claude models learned protein sequences in pretraining. Here we go one step further along the line below. The Protein Data Bank (PDB) holds more than 200,000 structures, all public, as text: one line per atom, three coordinates each. We asked frontier models to read and write them.
 
 [Figure: One protein, written four ways] One protein, ubiquitin (PDB 1UBQ), written four ways. Each step to the right is more detailed and closer to the real world: the atoms of a PDB file are fitted into a density map like this one (here simulated from the atoms). Language models learned names long ago, and the latest Claude models learned sequences. This post tests the next step, the PDB file; the density map, faded, we do not test.
+
+A model can answer from its intrinsic understanding, what it learned in training; it can think first; or it can call a tool. Given a tool, it could simply run a structure predictor, so we give it none; what thinking changes, we test at the end (why the three differ, in Compressing the World).
 
 Two models learned PDB
 
@@ -74,7 +76,7 @@ GPT does not continue PDB files the way Claude does, so its geometry comes from 
 
 Thinking is not intrinsic understanding
 
-A model can answer in two ways. It can write the answer directly, from its intrinsic understanding, what it learned in training. Or it can think first: produce a stretch of tokens before the answer and build on them. The next-residue answers so far were written directly. Here we let the models think.
+So far the models wrote the next residue directly, from their intrinsic understanding. Here we let them think first: produce a stretch of tokens before the answer and build on them.
 
 When Fable thinks, it often answers worse. At medium reasoning effort, an API setting, it decides for itself whether to think, and it thinks on 57 of the 123 cases. Those cases were not harder: without thinking, at low effort, its median error on them was 3.9°. With thinking, 23.0°. On the 66 cases where it did not think, nothing changes. At high effort it thinks every time, and 112 of the 123 cases get worse.
 
@@ -182,7 +184,7 @@ With four pairs on the 44 new dimers, any answer that gives only where B goes wo
 
 Replies we could not read
 
-We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them; we do not run model-written code, so these count as failures.
+We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's reasoning. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do not run model-written code, so these count as failures.
 
 [Figure] Share of the 176 placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). No unread reply was cut off at the output limit.
 

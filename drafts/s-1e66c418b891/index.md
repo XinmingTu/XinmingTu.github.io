@@ -269,7 +269,7 @@ Every prompt, reply, score and the code are in [github.com/phylobio/llm-protein-
 
 ## Acknowledgments
 
-We thank Bozitao Zhong, Jiarui Lu, Kexin Huang and Yuanhao Qu for reading the draft and for their comments.
+We thank Leo Tianlai Chen, our co-author on the earlier post on protein sequences, and Bozitao Zhong, Jiarui Lu, Kexin Huang and Yuanhao Qu for reading the draft and for their comments.
 
 ## Citation
 

@@ -329,12 +329,13 @@ We call them language models because they started on language. But a model can l
   <details>
     <summary>Claude was trained on PDB files and learned 3D geometry</summary>
     <ul>
-      <li>Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
-      <li>What they learned is geometry, not text: rotate and shift the coordinates, and the predicted residue rotates and shifts with them. It is also local: they cannot yet fold a protein they have not seen. We believe models will learn this, and argue why below.</li>
-      <li>Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB and 93% when it gives only the rotation and shift.</li>
-      <li>Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the 57 of 123 cases where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°. We believe future models will combine the two and do better than either, and argue why below.</li>
+      <li>Two models predict the next residue's coordinates. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
+      <li>What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately SE(3)-equivariant. Other models do this less well, the open-weight ones least.</li>
+      <li>What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative. We believe models will learn this, and argue why below.</li>
+      <li>Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped. We believe future models will combine the two.</li>
+      <li>Other models work out 3D geometry too, but often don't write PDB. Putting one chain of a complex back in place, GPT models do far better giving only the rotation and shift than rewriting the chain.</li>
     </ul>
-    <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
+    <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- the draft until https://phylo.bio/research/llm-protein-structure is live; then swap here and below -->
   </details>
 </div>
 

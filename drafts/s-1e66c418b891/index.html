@@ -11,8 +11,8 @@
 <main>
 
 <h1>Claude was trained on PDB files and learned 3D geometry</h1>
-<p class="subtitle">Given protein structures as plain-text PDB files, with no tools, the latest Claude models write the next
-residue, and their answers rotate with the protein.</p>
+<p class="subtitle">Given protein structures as plain-text PDB files, with no tools, the latest Claude models predict the next
+residue's coordinates, and their answers rotate with the protein.</p>
 <div class="byline">Xinming Tu (Phylo) and Xi Fu (Columbia University) · December 2026</div>
 
 <aside class="tldr">
@@ -205,7 +205,7 @@ similar short stretches of known proteins do next (<a class="app-ref" href="#tas
 </style>
 <p class="task_next-ask"></p>
 <div class="task_next-row"></div>
-<figcaption>Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.</figcaption>
+<figcaption>Human ASPRV1 (PDB 27JK), released after every model's cutoff, rotated at random; one of three random cuts.</figcaption>
 <script>
 (() => {
 const D = /*DATA*/{"kind":"next","ask":"Continue the structure: write the next amino acid.","steps":[{"label":"Given","sub":"amino acids 1 to 115 as a PDB file; the last stops before its O"},{"label":"Fable 5.2 writes","sub":"amino acid 116, and the O it was missing"},{"label":"Scored","sub":"\u03c8, from the coordinates it wrote: where the next amino acid goes"}],"psi":{"true":122.9,"fable":126.1,"knn":143.8},"err":"3\u00b0","knnErr":"21\u00b0","model":"Fable 5.2"}/*END*/;
@@ -566,10 +566,10 @@ draw(); new ResizeObserver(draw).observe(box);
 </figure>
 
 
-<p>The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8 (about 12° as plain continuation of the
-file, <a class="app-ref" href="#app-openweight">appendix</a>). Kimi K3.1
+<p>The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8 (14°); continuing the file as plain
+text, without our instruction, they reach about 12° (<a class="app-ref" href="#app-openweight">appendix</a>). Kimi K3.1
 Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a
-random direction gives 90°).</p>
+random direction gives 90°). MiniMax M3 falls between, at 37°.</p>
 
 <p>Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per
 atom (<a class="app-ref" href="#three-layouts">the three layouts</a>), and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so
@@ -700,7 +700,7 @@ root.querySelector(".rotation-rotated").textContent = `Rotated at random, ${Math
 root.querySelector(".rotation-knn").textContent = `· closest known fragment: off by ${F.orig.knn_psi_err.toFixed(1)}°`;
 const med = F.orig.median === F.moved.median ? `${F.orig.median.toFixed(1)}° either way` : `${F.orig.median.toFixed(1)}° as filed and ${F.moved.median.toFixed(1)}° rotated`;
 root.querySelector("figcaption").textContent =
-  `Human ASPRV1 (PDB ${D.pdb}), released after the training cutoff, cut after residue ${K}. The errors shown are for this case; ` +
+  `Human ASPRV1 (PDB ${D.pdb}), released after every model's cutoff, cut after residue ${K}. The errors shown are for this case; ` +
   `over all ${F.orig.n_prot} proteins sent both ways, new ones included, the median is ${med}.`;
 const panels = [...root.querySelectorAll(".rotation-panel")];
 panels.forEach(panel => {
@@ -1713,7 +1713,7 @@ function drawScene() {
   const comp = s(svgS, "rect", { x: cx, y: cy, width: W - 1, height: ch, rx: 7, fill: "none", stroke: C.grey, "stroke-width": 1 });
   axes(svgS, cx + 10, cy + 20, 12, C.ink);
   text(svgS, cx + 28, cy + 18, "complex", { size: 11.5, fill: C.ink, weight: 500 });
-  text(svgS, W - 10, cy + 18, "each placed in its parent’s frame", { size: 10.5, fill: C.muted, anchor: "end" });
+  text(svgS, W - 10, cy + 18, "each placed in its parent's frame", { size: 10.5, fill: C.muted, anchor: "end" });
   hover(comp, ev => show(ev, "the scene opens with its chains table", S.head.join("\n")));
   chains.forEach((c, k) => {
     const isB = c.id === "B", x = narrow ? pad : pad + k * (cw + pad), y = top + (narrow && k ? hA + pad : 0), h = isB ? hB : hA;
@@ -1721,7 +1721,7 @@ function drawScene() {
     axes(svgS, x + 9, y + 19, 11, C.ink, 1.3);
     text(svgS, x + 26, y + 17, `chain ${c.id}`, { size: 11.5, fill: C.ink, weight: 500 });
     text(svgS, x + cw - 8, y + 17, `${c.elements.length} elements`, { size: 10.5, fill: C.muted, anchor: "end" });
-    hover(box, ev => show(ev, `chain ${c.id}’s frame: one row of the chains table`, isB ? S.b_text : S.a_row));
+    hover(box, ev => show(ev, `chain ${c.id}'s frame: one row of the chains table`, isB ? S.b_text : S.a_row));
     const more = c.elements.length - SHOW;
     text(svgS, x + 8 + SHOW * (ew + 6) + (cw - 16 - SHOW * (ew + 6)) / 2, y + 28 + eh / 2 + 4, `+${more} more`, { size: 10, fill: C.muted, anchor: "middle" });
     c.elements.slice(0, SHOW).forEach((e, i) => {
@@ -1732,7 +1732,7 @@ function drawScene() {
       // its atoms (C-alphas), placed in the element's frame
       const n = c.n_res[i];
       for (let j = 0; j < n; j++) s(svgS, "circle", { cx: ex + 5 + (j % per) * 4.2, cy: ey + 21 + Math.floor(j / per) * 4.4, r: 1.25, fill: C.grey });
-      hover(eb, ev => show(ev, `a ${{ H: "helix", E: "strand", L: "loop" }[type]}: its frame in chain ${c.id}’s frame, then ${n} atom${n > 1 ? "s" : ""} in its own`, e));
+      hover(eb, ev => show(ev, `a ${{ H: "helix", E: "strand", L: "loop" }[type]}: its frame in chain ${c.id}'s frame, then ${n} atom${n > 1 ? "s" : ""} in its own`, e));
     });
   });
   }
@@ -1775,7 +1775,7 @@ document.fonts && document.fonts.ready.then(draw);
 
 
 root.querySelector("figcaption").innerHTML = `A real dimer (${D.pdb_id}) in both formats; hover to read a part. PDB lists atoms one by one, each with
-  absolute x y z. The scene, inspired by Xi Fu’s MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent’s. Our PDB files hold only atom records; a PDB file can also mark
+  absolute x y z. The scene, inspired by Xi Fu's MoleculeSVG, goes from the whole to its parts, each object in its own frame placed in its parent's. Our PDB files hold only atom records; a PDB file can also mark
   helices and strands, but as labels, not as frames.`;
 })();
 </script>
@@ -1868,7 +1868,7 @@ new ResizeObserver(() => { if (box.clientWidth !== lastW) { lastW = box.clientWi
 fig.querySelector("figcaption").innerHTML =
   `Share of ${DATA.n_complex} dimers released after every model's cutoff where the model put chain B back acceptably from 4 contact pairs ` +
   `(DockQ ≥ 0.23). Same task, three answer forms: rewrite chain B's coordinates in PDB; from the same PDB input, give only the rotation and ` +
-  `translation (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. ` +
+  `shift (R, t); or edit chain B's one frame row in a scene file with the same content. A reply with no usable chain B counts as a miss; in PDB that is 43% of GPT-6.2 Astra's replies and 57% of Sol's (appendix). The number above each bar is the share, in percent. ` +
   `Dashed: a solver that only satisfies the contacts.`;
 
 // expander: every number
@@ -2115,7 +2115,7 @@ will be trained to work together.</p>
     <text x="384" y="284" class="lay-desc">principles learned by compressing data,</text>
     <text x="384" y="300" class="lay-desc">used at once, like intuition</text>
   </svg>
-  <figcaption>Three ways a model can answer; one answer can use all three. Exact tools stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can take in. From Compressing the World.</figcaption>
+  <figcaption>Three ways a model can answer; one answer can use all three. From Compressing the World.</figcaption>
 </figure>
 
 
@@ -2161,7 +2161,8 @@ continue whole chains far better than it does (0.37 where no relative was public
 
 <details class="appendix" open><summary>Models and settings</summary>
 <p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark
-1.3; Kimi K3.1 Pro. Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
+1.3; and the open-weight DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3, Nemotron 3 Ultra and GLM 5.3 (stopped
+partway; see the open-weight appendix). Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
 reply per prompt, no tools. New proteins were released after 2026-08-01, after every model's training cutoff; their sequences or relatives may have been public earlier.</p>
 <p>Thinking: the providers return how many thinking tokens a reply used, not the thinking itself. We know whether and how long a model thought, not what it thought.</p>
 </details>
@@ -2386,7 +2387,7 @@ const rangeBox = root.querySelector(".psi-range");
 });
 
 // always shown under each panel title; the button opens a small drawing of how each format lays out one atom
-const DESC = { pdb: "one line per atom", cif: "the PDB’s current format", table: "N, CA, C per amino acid" };
+const DESC = { pdb: "one line per atom", cif: "the PDB's current format", table: "N, CA, C per amino acid" };
 const ABOUT = {
   pdb: "One line per atom, every value in fixed character columns: the PDB's original format.",
   cif: "The PDB's current format: a header names the columns, then one line of values per atom, separated by spaces.",
@@ -3176,7 +3177,7 @@ and high effort, against both solvers.</p>
 <div class="dock_main-top"><div class="dock_main-key"></div><button class="pill dock_main-others">+ GPT-6.2 Sol, Opus 5.5</button></div>
 <div class="dock_main-chart"><svg></svg><div class="dock_main-tip"></div></div>
 <details class="dock_main-more"><summary>show all numbers</summary><div class="dock_main-tw"></div></details>
-<figcaption>Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a translation t)
+<figcaption>Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a shift t)
 that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released
 after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Gray marks: a solver
 that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold
@@ -4089,7 +4090,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 <details class="appendix" id="app-openweight"><summary>Open-weight models, with and without an instruction</summary>
 <p>Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain
 continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best,
-Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.3°. GLM 5.3, a thinking-only model, often ran
+Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.4°. GLM 5.3, a thinking-only model, often ran
 out of output with the instruction and was stopped.</p>
 <figure class="fig" id="app_openweight">
 <style>

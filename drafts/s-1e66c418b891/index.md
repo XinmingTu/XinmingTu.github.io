@@ -6,6 +6,30 @@
 
 Xinming Tu (Phylo) and Xi Fu (Columbia University) · December 2026
 
+## Glossary
+
+- **Of the models we tested**: Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).
+- **released after their training**: After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.
+- **plain table**: Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.
+- **residue**: One amino acid in a protein chain. A protein is a chain of residues.
+- **backbone**: The repeating chain of atoms (N, C-alpha, C) that runs through every protein; each amino acid's side chain hangs off it.
+- **ψ (psi)**: The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.
+- **fragment baseline**: For the last three residues before the cut, find the five most similar stretches of backbone angles in 300 X-ray structures released 2018 to 2021, none related to the test proteins, and copy what comes next.
+- **mmCIF**: The PDB's main archive format today: the same atoms and coordinates, in a table whose columns are named once at the top. The older PDB format is still widely used.
+- **as filed**: With the coordinates exactly as the authors deposited them in the PDB.
+- **serial numbers and B-factors**: Two columns with no geometry: a running atom number, and the B-factor, how smeared out each atom's position is from thermal motion and disorder.
+- **helices, strands and turns**: Secondary structure: the common local shapes of a chain. Helices are coils, strands are extended stretches that pair up into sheets, turns are the bends between them.
+- **ideal helix**: A perfectly regular helix built from textbook geometry: what a model gets with no knowledge of the fold.
+- **reasoning effort**: A setting of the model provider's API (low, medium or high) for how much the model may think before it answers.
+- **C-alphas**: The central carbon atom of each amino acid, where its side chain attaches. There is one per residue, so the C-alphas trace the chain.
+- **8 Å**: Ångström: 0.1 nanometre. A bond between two carbon atoms is about 1.5 Å long.
+- **AlphaFold-Multimer**: The version of AlphaFold that predicts complexes of several chains.
+- **co-evolution**: Residues that touch tend to mutate together over evolution; such paired changes across many related sequences are a main source of contact information for AlphaFold.
+- **DockQ ≥ 0.23**: DockQ scores how close a placed chain is to the true complex, from 0 to 1, combining the shared contacts and how far the chain is off. 0.23 and above counts as acceptable.
+- **SVG**: A text format for vector graphics, in which shapes are grouped and a whole group can be moved at once.
+- **frame**: A local coordinate system: a center and three directions. Each part is written relative to its parent, so moving the parent moves everything inside it.
+- **tokens**: The units of text a model reads and writes, each a word or part of a word.
+
 Summary
 
 We gave frontier models partial protein structures as plain-text PDB files, with no tools, and asked them to predict the next residue's coordinates.
@@ -681,27 +705,3 @@ Data:
 ```json
 {"base":[9.3,7.5,12.5],"n":90,"cuts":270,"snip":{"head":"res aa phi N-CA-C psi omega CA-C-N C-N-CA","rows":["21 T -52.7 109.7 136.3 178.2 116.5 118.4","22 P -57.0 110.0"]},"models":[{"lab":"Anthropic","name":"Fable 5.2","var":"fable","est":[6.2,5.0,7.5],"unp":0},{"lab":"Anthropic","name":"Opus 5.5","var":"opus55","est":[8.1,6.7,10.6],"unp":0},{"lab":"Anthropic","name":"Opus 5","var":"opus5","est":[9.2,7.1,13.4],"unp":0},{"lab":"Anthropic","name":"Opus 4.8","var":"opus48","est":[8.4,6.5,10.8],"unp":0},{"lab":"Anthropic","name":"Opus 4.7","var":"opus47","est":[8.8,6.4,11.5],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Astra","var":"astra","est":[6.3,4.9,8.6],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Sol","var":"gpt","est":[7.9,5.4,10.6],"unp":0},{"lab":"Google","name":"Gemini 4 Carbon","var":"carbon","est":[7.6,6.0,9.1],"unp":0},{"lab":"Google","name":"Gemini 4 Neon","var":"neon","est":[6.9,5.7,9.6],"unp":0},{"lab":"Meta","name":"Muse Spark 1.3","var":"muse","est":[11.0,8.9,14.2],"unp":18},{"lab":"Open-weight","name":"Kimi K3.1 Pro","var":"kimi","est":[10.2,7.7,15.0],"unp":8}]}
 ```
-
-## Glossary
-
-- **Of the models we tested**: Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).
-- **released after their training**: After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.
-- **plain table**: Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.
-- **residue**: One amino acid in a protein chain. A protein is a chain of residues.
-- **backbone**: The repeating chain of atoms (N, C-alpha, C) that runs through every protein; each amino acid's side chain hangs off it.
-- **ψ (psi)**: The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.
-- **fragment baseline**: For the last three residues before the cut, find the five most similar stretches of backbone angles in 300 X-ray structures released 2018 to 2021, none related to the test proteins, and copy what comes next.
-- **mmCIF**: The PDB's main archive format today: the same atoms and coordinates, in a table whose columns are named once at the top. The older PDB format is still widely used.
-- **as filed**: With the coordinates exactly as the authors deposited them in the PDB.
-- **serial numbers and B-factors**: Two columns with no geometry: a running atom number, and the B-factor, how smeared out each atom's position is from thermal motion and disorder.
-- **helices, strands and turns**: Secondary structure: the common local shapes of a chain. Helices are coils, strands are extended stretches that pair up into sheets, turns are the bends between them.
-- **ideal helix**: A perfectly regular helix built from textbook geometry: what a model gets with no knowledge of the fold.
-- **reasoning effort**: A setting of the model provider's API (low, medium or high) for how much the model may think before it answers.
-- **C-alphas**: The central carbon atom of each amino acid, where its side chain attaches. There is one per residue, so the C-alphas trace the chain.
-- **8 Å**: Ångström: 0.1 nanometre. A bond between two carbon atoms is about 1.5 Å long.
-- **AlphaFold-Multimer**: The version of AlphaFold that predicts complexes of several chains.
-- **co-evolution**: Residues that touch tend to mutate together over evolution; such paired changes across many related sequences are a main source of contact information for AlphaFold.
-- **DockQ ≥ 0.23**: DockQ scores how close a placed chain is to the true complex, from 0 to 1, combining the shared contacts and how far the chain is off. 0.23 and above counts as acceptable.
-- **SVG**: A text format for vector graphics, in which shapes are grouped and a whole group can be moved at once.
-- **frame**: A local coordinate system: a center and three directions. Each part is written relative to its parent, so moving the parent moves everything inside it.
-- **tokens**: The units of text a model reads and writes, each a word or part of a word.

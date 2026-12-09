@@ -28,13 +28,10 @@ rotates and shifts with them, though the model is never told the rotation or shi
 the open-weight ones most of all, depend on how the protein is turned (<a class="app-ref" href="#app_equiv_all">every model</a>).</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein, or fit two chains together without clues, unless
 they have seen it or a relative (we believe models will learn this; why, in the <a href="#discussion">Discussion</a>).</li>
-<li><b>Thinking is not intrinsic understanding.</b> The two are different, and today they even interfere: once Fable
-starts thinking, it overrides what it already knows. On the next residue, where Fable chooses to think, its error rises from
-3.9° to 23.0°; for GPT-6.2 Sol, which did not know the answer, thinking helps (we believe future
-models will combine the two and do better than either).</li>
-<li><b>Other models work out 3D geometry too, but often don't write PDB.</b> Asked to put one chain of a two-chain complex
-back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB, and 93%
-when it gives only the rotation and shift.</li>
+<li><b>Thinking is not intrinsic understanding.</b> Today the two even interfere: when Fable thinks, its next residue
+gets much worse, while a model that did not know the answer is helped (we believe future models will combine the two).</li>
+<li><b>Other models work out 3D geometry too, but often don't write PDB.</b> Putting one chain of a complex back in place,
+GPT models do far better giving only the rotation and shift than rewriting the chain.</li>
 </ul>
 </aside>
 

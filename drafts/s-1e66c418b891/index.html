@@ -4332,7 +4332,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
   const nav = document.querySelector("nav.toc"), ol = nav && nav.querySelector("ol");
   if (!ol) return;
   const skip = new Set(["acknowledgments", "citation"]);
-  const heads = [...document.querySelectorAll("main > h2[id]")].filter(h => !skip.has(h.id));
+  const heads = [...nav.parentElement.querySelectorAll(":scope > h2[id]")].filter(h => !skip.has(h.id));  // the article's own headings, on either site
   const links = heads.map(h => { const li = document.createElement("li"), a = document.createElement("a");
     a.href = "#" + h.id; a.textContent = h.dataset.toc || h.textContent; li.appendChild(a); ol.appendChild(li); return a; });
   let frame = 0;

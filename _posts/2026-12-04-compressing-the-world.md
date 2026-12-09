@@ -3,7 +3,7 @@ layout: distill
 title: "Compressing the World"
 description: "From language to the world, with proteins as a case study"
 date: 2026-12-04
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 tags: ['AI', 'learning', 'LLM']
 categories: blog
 permalink: /blog/preview/compressing-the-world/
@@ -335,7 +335,7 @@ We call them language models because they started on language. But a model can l
       <li>Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file clearly better than copying the most similar pieces of known structures, even for structures released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
       <li>What they learned is geometry, not text: rotate and shift the coordinates, and the predicted residue rotates and shifts with them. It is also local: they cannot yet fold a protein they have not seen. We believe models will learn this, and argue why below.</li>
       <li>Other models work out 3D geometry too, but often don't write PDB. Asked to put one chain of a two-chain complex back in place, given four residue pairs in contact, GPT-6.2 Astra succeeds 45% of the time when it writes PDB and 93% when it gives only the rotation and shift.</li>
-      <li>Thinking is not intrinsic understanding. It helps with what a model does not know and gets in the way of what it does: on the 57 of 123 cases where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°. We believe future models will combine the two and do better than either, and argue why below.</li>
+      <li>Thinking is not intrinsic understanding. The two are different, and today they even interfere: once Fable starts thinking, it overrides what it already knows. On the 57 of 123 cases where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°. We believe future models will combine the two and do better than either, and argue why below.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- draft URL; swap for the published one -->
   </details>
@@ -386,7 +386,7 @@ Not all tools are the same. A calculator runs exact rules. A protein language mo
 
 {% include compressing-the-world/foundation.html %}
 
-Thinking cannot replace compression either. Using what a model has learned, its intrinsic understanding, is also computation, done inside its weights in a single pass; thinking is computation done in words, step by step. Thinking can derive new facts from rules the model already has, but it cannot supply a rule the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, the weights supplying what was learned and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on. A better model does not choose among these. It answers from what it has learned, thinks where something has to be worked out, and calls a tool where one is exact or stronger, and what it understands decides which.
+Thinking cannot replace compression either. A model's intrinsic understanding is the principles it learned by compressing data, used at once, like intuition; thinking is computation done in words, step by step. Thinking can derive new facts from those principles, but it cannot supply one the model never compressed. In Fable today, thinking overrides what the model learned. We believe the two will be trained to work together, intrinsic understanding supplying the principles and thinking working out the rest, and that a model that has compressed more gives its thinking more to build on. A better model does not choose among these. It answers from what it has learned, thinks where something has to be worked out, and calls a tool where one is exact or stronger.
 
 {% include compressing-the-world/layers.html %}
 

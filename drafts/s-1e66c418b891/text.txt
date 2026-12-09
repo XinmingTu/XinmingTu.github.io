@@ -7,7 +7,7 @@ SUMMARY
 
 We gave frontier models protein structures as plain-text files, with no tools, and asked them to continue or rearrange them.
 
-Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 write the next residue of a PDB file clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.
+Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file by one residue clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.
 What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers, the open-weight ones most of all, depend on how the protein is turned (every model).
 What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative (we believe models will learn this; why, in the Discussion).
 Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped (we believe future models will combine the two).

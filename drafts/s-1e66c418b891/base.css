@@ -88,3 +88,7 @@ a.app-ref:hover { text-decoration-color: var(--ink); }
 .app-peek figure.fig { margin: 0; }
 .app-peek .ss-table { margin: 0 0 8px; }
 .app-peek figcaption { display: none; }
+.app-peek .peek-note p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+pre.layouts { font-size: 12px; line-height: 1.75; padding: 10px 12px; margin: 0 0 8px; white-space: pre; }
+pre.layouts b { font-weight: 600; color: var(--muted); }
+.peek-note p.note-cap { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); }

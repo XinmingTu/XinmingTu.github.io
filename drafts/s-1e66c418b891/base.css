@@ -89,6 +89,10 @@ a.app-ref:hover { text-decoration-color: var(--ink); }
 .app-peek .ss-table { margin: 0 0 8px; }
 .app-peek figcaption { display: none; }
 .app-peek .peek-note p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
-pre.layouts { font-size: 12px; line-height: 1.75; padding: 10px 12px; margin: 0 0 8px; white-space: pre; }
-pre.layouts b { font-weight: 600; color: var(--muted); }
+pre.layouts { font-size: 11px; line-height: 1.6; padding: 8px 10px; margin: 2px 0 8px; white-space: pre; }
+.layouts3 > div > b { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink); }
+@media (min-width: 1200px) {
+  .app-peek.wide { width: min(1180px, 96vw); }
+  .app-peek.wide .layouts3 { display: grid; grid-template-columns: repeat(3, max-content); gap: 14px; align-items: start; }
+}
 .peek-note p.note-cap { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); }

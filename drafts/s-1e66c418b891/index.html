@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude was trained on PDB files and learned 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796804273">
+<link rel="stylesheet" href="base.css?v=1796807205">
 </head>
 <body>
 <main>
@@ -519,12 +519,11 @@ function draw() {
   cols.forEach((c, j) => {
     const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (cols.length > 1) {  // each panel on its own light card, so two panels never read as one chart
-      const [cx, cw] = narrow ? [0, W] : [x0 - 14, pw + 26];
-      el("rect", { x: cx, y: 0, width: cw, height: H0 - 4, rx: 8, fill: css("panel") }, g);
-    }
     if (narrow || !j) labels(g);
-    el("text", { x: x0, y: 18, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
       el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
@@ -2251,12 +2250,11 @@ function draw() {
   cols.forEach((c, j) => {
     const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (cols.length > 1) {  // each panel on its own light card, so two panels never read as one chart
-      const [cx, cw] = narrow ? [0, W] : [x0 - 14, pw + 26];
-      el("rect", { x: cx, y: 0, width: cw, height: H0 - 4, rx: 8, fill: css("panel") }, g);
-    }
     if (narrow || !j) labels(g);
-    el("text", { x: x0, y: 18, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
       el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
@@ -2642,12 +2640,11 @@ function draw() {
   cols.forEach((c, j) => {
     const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (cols.length > 1) {  // each panel on its own light card, so two panels never read as one chart
-      const [cx, cw] = narrow ? [0, W] : [x0 - 14, pw + 26];
-      el("rect", { x: cx, y: 0, width: cw, height: H0 - 4, rx: 8, fill: css("panel") }, g);
-    }
     if (narrow || !j) labels(g);
-    el("text", { x: x0, y: 18, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
       el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
@@ -2723,12 +2720,11 @@ function draw() {
   cols.forEach((c, j) => {
     const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (cols.length > 1) {  // each panel on its own light card, so two panels never read as one chart
-      const [cx, cw] = narrow ? [0, W] : [x0 - 14, pw + 26];
-      el("rect", { x: cx, y: 0, width: cw, height: H0 - 4, rx: 8, fill: css("panel") }, g);
-    }
     if (narrow || !j) labels(g);
-    el("text", { x: x0, y: 18, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
       el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
@@ -4041,12 +4037,11 @@ function draw() {
   cols.forEach((c, j) => {
     const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (cols.length > 1) {  // each panel on its own light card, so two panels never read as one chart
-      const [cx, cw] = narrow ? [0, W] : [x0 - 14, pw + 26];
-      el("rect", { x: cx, y: 0, width: cw, height: H0 - 4, rx: 8, fill: css("panel") }, g);
-    }
     if (narrow || !j) labels(g);
-    el("text", { x: x0, y: 18, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+    el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
       el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
@@ -4233,12 +4228,18 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
   const resize = () => dispatchEvent(new Event("resize"));
   const back = () => { if (cur) { mark.replaceWith(cur); cur = null; resize(); } };
   const close = () => { peek.classList.remove("on"); pinned = null; back(); };
-  const show = (a, x) => {
+  const show = (a, x, pin) => {
     clearTimeout(hide);
     if (cur !== x) { back(); cur = x; mark = document.createComment("peek"); x.replaceWith(mark); peek.replaceChildren(x); resize(); }
     peek.classList.toggle("wide", x.classList.contains("wide"));  // side-by-side columns get more width
     peek.classList.add("on");
-    // on the side of the link with more room, never over it; a peek taller than that room scrolls
+    if (pin) {  // clicked: the whole figure, in the middle of the screen
+      peek.style.maxHeight = innerHeight * 0.9 + "px";
+      const w = peek.offsetWidth, h = peek.offsetHeight;
+      peek.style.left = (innerWidth - w) / 2 + "px"; peek.style.top = (innerHeight - h) / 2 + "px";
+      return;
+    }
+    // hovered: on the side of the link with more room, never over it; a peek taller than that room scrolls
     const r = a.getBoundingClientRect(), below = innerHeight - r.bottom - 18, above = r.top - 18, down = below >= above;
     peek.style.maxHeight = Math.min(innerHeight * 0.72, down ? below : above) + "px";
     const w = peek.offsetWidth, h = peek.offsetHeight;
@@ -4250,7 +4251,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
     // the link names a figure, or an appendix section (then its first figure or table)
     const t = document.querySelector(a.getAttribute("href")), x = t && (t.matches("figure, .ss-wrap, .peek-note") ? t : t.querySelector("figure, .ss-wrap"));
     if (!x) return;  // a section with no figure or table: the link jumps as usual
-    a.addEventListener("click", e => { e.preventDefault(); if (pinned === a) return close(); pinned = a; show(a, x); });
+    a.addEventListener("click", e => { e.preventDefault(); if (pinned === a) return close(); pinned = a; show(a, x, true); });
     if (hover) {
       a.addEventListener("mouseenter", () => { if (!pinned) show(a, x); });
       a.addEventListener("mouseleave", () => { if (!pinned) hide = setTimeout(close, 150); });

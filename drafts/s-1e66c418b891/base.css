@@ -53,8 +53,8 @@ pre code { background: none; padding: 0; }
 /* only where it fits beside the widest figures (800px); the column moves right by half the contents' width, so the two
    together sit centred (relative, not a transform: a transform would make the fixed contents scroll with it) */
 @media (min-width: 1240px) {
-  main { position: relative; left: 110px; }
-  .toc { display: block; position: fixed; top: 64px; left: calc(50% - 400px - 40px - 160px + 110px); width: 160px;
+  main { position: relative; left: 70px; }
+  .toc { display: block; position: fixed; top: 64px; left: calc(50% - 400px - 40px - 160px + 70px); width: 160px;
     font-family: var(--sans); font-size: 13px; line-height: 1.4; }
   .toc .toc-h { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .toc ol { list-style: none; margin: 10px 0 0; padding: 0; border-left: 1px solid var(--line); }

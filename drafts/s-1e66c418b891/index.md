@@ -190,17 +190,7 @@ Data:
 {"A":"(coordinates for the drawing, 6,548 characters, omitted)","namesA":["MET","GLY","ALA","ALA","ARG","ARG","ILE","ASP","PRO","THR","GLN","PRO","TYR","VAL","LYS","LYS","LYS","ASN","ILE","ILE","ASN","PHE","THR","VAL","ALA","THR","GLU","ASN","THR","HIS","ILE","HIS","LEU","ALA","ASP","GLY","GLN","SER","PHE","PRO","VAL","LEU","LYS","GLY","GLU","ILE","ILE","ALA","THR","ASP","GLN","GLN","GLY","ASN","GLN","PHE","VAL","GLU","LEU","GLU","LYS","ASN","LEU","ASP","ASP","TYR","VAL","PRO","VAL","LYS","LYS","SER"],"B":"(coordinates for the drawing, 6,797 characters, omitted)","namesB":["MET","GLY","ALA","ALA","ARG","ARG","ILE","ASP","PRO","THR","GLN","PRO","TYR","VAL","LYS","LYS","LYS","ASN","ILE","ILE","ASN","PHE","THR","VAL","ALA","THR","GLU","ASN","THR","HIS","ILE","HIS","LEU","ALA","ASP","GLY","GLN","SER","PHE","PRO","VAL","LEU","LYS","GLY","GLU","ILE","ILE","ALA","THR","ASP","GLN","GLN","GLY","ASN","GLN","PHE","VAL","GLU","LEU","GLU","LYS","ASN","LEU","ASP","ASP","TYR","VAL","PRO","VAL","LYS","LYS","SER","SER","LEU","TYR","GLU"],"Btrue":"(coordinates for the drawing, 6,840 characters, omitted)","start":[75.46,0.0,1.58],"end":[7.55,0.17,-0.45],"axis":[0.24,0.93,0.28],"angle":111.28,"ctrue":[7.11,0.0,-1.49],"rA":32.2,"rB":32.8,"axisT":[0.23132,0.94986,0.21037],"angleT":134.372,"model":"GPT-6.2 Sol","dockq":"0.48","left":"0.00","fit":"0.3","written":75,"nB":76}
 ```
 
-With no contacts, the model has to work out how the two surfaces fit, as a docking program or AlphaFold-Multimer would, from their shape, chemistry and co-evolution. Asked for the rigid move, a rotation *R* and a shift *t*, Fable puts it back acceptably (DockQ ≥ 0.23, computed on C-alphas; 0.23 is the usual threshold for an acceptable pose) in 10 of 20 well-known complexes, and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes (every set, in the appendix) and none of 44 new ones; on those, no other model places more than two. As with folding, they fit two chains together only when they have seen the complex.
-
-**Figure: With no contacts, only remembered complexes are put back** (`dock_blind`)
-
-Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (*R*, *t*). Well-known: 20 complexes from before every model's cutoff. New: 44 released after it. The number above each bar is how many complexes were put back.
-
-Data:
-
-```json
-{"sets":["Well-known","New, after every cutoff"],"rows":[{"label":"Fable 5.2","color":"fable","cells":[[10,20],[0,44]]},{"label":"GPT-6.2 Astra","color":"astra","cells":[[5,20],[1,44]]},{"label":"GPT-6.2 Sol","color":"gpt","cells":[[1,20],[1,44]]},{"label":"Muse Spark 1.3","color":"muse","cells":[[1,20],[0,44]]},{"label":"Opus 5.5","color":"opus55","cells":[[1,20],[0,44]]}]}
-```
+With no contacts, the model has to work out how the two surfaces fit, as a docking program or AlphaFold-Multimer would, from their shape, chemistry and co-evolution. Asked for the rigid move, a rotation *R* and a shift *t*, Fable puts it back acceptably (DockQ ≥ 0.23, computed on C-alphas; 0.23 is the usual threshold for an acceptable pose) in 10 of 20 well-known complexes (figure), and says why: "This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer." It places none of 20 obscure complexes (every set, in the appendix) and none of 44 new ones; on those, no other model places more than two. As with folding, they fit two chains together only when they have seen the complex.
 
 Four contact pairs change that: they fix where the moved chain must go, and a solver that sees only the pairs puts it back 90% of the time. Docking becomes a geometry puzzle that needs no biology, so the scores below are not docking accuracies.
 
@@ -539,6 +529,20 @@ Data:
 ```
 
 ### Docking
+
+#### Docking with no contacts
+
+With no contacts, only complexes the model has seen are put back: Fable places 10 of 20 well-known complexes and none of the 44 new ones.
+
+**Figure: With no contacts, only remembered complexes are put back** (`dock_blind`)
+
+Share of complexes where the model put chain B back acceptably (DockQ ≥ 0.23), answering with the rigid move (*R*, *t*). Well-known: 20 complexes from before every model's cutoff. New: 44 released after it. The number above each bar is how many complexes were put back.
+
+Data:
+
+```json
+{"sets":["Well-known","New, after every cutoff"],"rows":[{"label":"Fable 5.2","color":"fable","cells":[[10,20],[0,44]]},{"label":"GPT-6.2 Astra","color":"astra","cells":[[5,20],[1,44]]},{"label":"GPT-6.2 Sol","color":"gpt","cells":[[1,20],[1,44]]},{"label":"Muse Spark 1.3","color":"muse","cells":[[1,20],[0,44]]},{"label":"Opus 5.5","color":"opus55","cells":[[1,20],[0,44]]}]}
+```
 
 #### Docking by set, contacts and reasoning effort
 

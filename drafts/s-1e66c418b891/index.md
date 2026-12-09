@@ -265,7 +265,7 @@ AlphaFold 3 is itself a compression of the PDB and related data. We believe noth
 
 ## Data and code
 
-Every prompt, reply, score and the code are in [github.com/xinming-phylo/llm-protein-structure](https://github.com/xinming-phylo/llm-protein-structure). If you want to know more than we wrote here, ask your agent to look. For agents, this page is also [Markdown](https://phylo.bio/research/index.md), with every figure's numbers.
+Every prompt, reply, score and the code are in [github.com/phylobio/llm-protein-structure](https://github.com/phylobio/llm-protein-structure). If you want to know more than we wrote here, ask your agent to look. For agents, this page is also [Markdown](https://phylo.bio/research/index.md), with every figure's numbers.
 
 ## Acknowledgments
 

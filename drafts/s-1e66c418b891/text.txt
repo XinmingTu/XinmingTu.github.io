@@ -119,7 +119,7 @@ Every prompt, reply, score and the code are in github.com/xinming-phylo/llm-prot
 
 Acknowledgments
 
-We thank Bozitao Zhong and Jiarui Lu for comments on a draft.
+We thank Bozitao Zhong, Jiarui Lu, Kexin Huang and Yuanhao Qu for comments on a draft.
 
 Citation
 @misc{tu2026structure,

@@ -97,7 +97,7 @@ Conclusion
 
 The pretraining of frontier models has reached atomic coordinates. Two Claude models learned the PDB format, and what they learned is geometry: it holds on proteins released after their training and rotates with the protein.
 
-What they learned is still local: they cannot yet fold a new protein, or fit two chains together without clues, unless they have seen it or a relative. With code and thinking, models already fold and design proteins (Dream-Folding-Bench, OpenAI).
+What they learned is still local: they cannot yet fold a new protein, or fit two chains together without clues, unless they have seen it or a relative. Protein work with Dream-Folding-Bench and OpenAI's GPT-6 uses reasoning and tool calls, a different question from ours.
 
 Thinking does not yet build on what a model learned: Fable continues a backbone best when it does not think. Other models work out 3D geometry too, but a PDB file hides much of GPT's; the rigid move shows it.
 

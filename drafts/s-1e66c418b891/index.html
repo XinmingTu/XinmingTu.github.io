@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude was trained on PDB files and learned 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796722498">
+<link rel="stylesheet" href="base.css?v=1796804123">
 </head>
 <body>
 <main>
@@ -17,15 +17,14 @@ residue, and their answers rotate with the protein.</p>
 
 <aside class="tldr">
 <div class="tldr-h">Summary</div>
-<p class="tldr-lead">We gave frontier models protein structures as plain-text files, with no tools, and asked them to
-continue or rearrange them.</p>
+<p class="tldr-lead">We gave frontier models partial protein structures as plain-text PDB files, with no tools, and asked them to
+predict the next residue's coordinates.</p>
 <ul>
-<li><b>Two models learned PDB.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 continue a protein's
-PDB file by one residue clearly better than copying the most similar pieces of known structures, even for proteins <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
+<li><b>Two models predict the next residue.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
 their training</span>. Given the same coordinates as a <span class="gl" data-def="Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.">plain table</span>, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates of the partial structure, and the predicted <span class="gl" data-def="One amino acid in a protein chain. A protein is a chain of residues.">residue</span>
-rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers,
-the open-weight ones most of all, depend on how the protein is turned (<a class="app-ref" href="#app_equiv_all">every model</a>).</li>
+rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately
+SE(3)-equivariant. Other models do this less well, the open-weight ones least (<a class="app-ref" href="#app_equiv_all">every model</a>).</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein, or fit two chains together without clues, unless
 they have seen it or a relative (we believe models will learn this; why, in the <a href="#discussion">Discussion</a>).</li>
 <li><b>Thinking is not intrinsic understanding.</b> Today the two even interfere: when Fable thinks, its next residue
@@ -178,15 +177,13 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
 intuition; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. We first test
 what the models learned, then what thinking changes (why the three differ, in the <a href="#discussion">Discussion</a>).</p>
 
-<h2 id="learned-pdb">Two models learned PDB</h2>
+<h2 id="learned-pdb">Two models predict the next residue</h2>
 
-<p>We give a model the start of a protein <span class="gl" data-def="The repeating chain of atoms (N, C-alpha, C) that runs through every protein; each amino acid's side chain hangs off it.">backbone</span> as a PDB file (only the backbone atom lines, with no header or protein name) and ask it to write the next residue, the next
-amino acid in the chain. The file stops after residue <i>k</i>'s C atom, before its O, which shares the peptide plane with the next residue's N and
-would give the answer away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score
-one backbone angle, <span class="gl" data-def="The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.">ψ (psi)</span>, which sets where the next residue's first atom goes. The <b><span class="gl" data-def="For the last three residues before the cut, find the five most similar stretches of backbone angles in 300 X-ray structures released 2018 to 2021, none related to the test proteins, and copy what comes next.">fragment baseline</span></b> copies what the most
-similar short stretches of known proteins do next. The file does not say which amino acid comes next, and it hardly needs
-to: ψ is set mostly by the backbone before it, and the next amino acid matters mainly when it is a proline. Told the amino
-acid, Fable and Opus 5.5 change by 0.1° and 0.2° (<a class="app-ref" href="#app-named">appendix</a>).</p>
+<p>We give a model the start of a protein <span class="gl" data-def="The repeating chain of atoms (N, C-alpha, C) that runs through every protein; each amino acid's side chain hangs off it.">backbone</span> as a PDB file and ask it to write the next residue's coordinates. We score them by one
+angle, <span class="gl" data-def="The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.">ψ (psi)</span>, computed from those coordinates: it sets where the next residue goes, and stays the same however the
+protein is rotated or shifted (SE(3)-invariant). Every structure is rotated and shifted at random first, so its coordinates
+appear nowhere on the web. The <b><span class="gl" data-def="For the last three residues before the cut, find the five most similar stretches of backbone angles in 300 X-ray structures released 2018 to 2021, none related to the test proteins, and copy what comes next.">fragment baseline</span></b> copies what the most
+similar short stretches of known proteins do next (<a class="app-ref" href="#task-detail">the task in detail</a>).</p>
 
 <figure class="fig task_next" id="task_next">
 <div class="fig-title">The task: write the next residue</div>
@@ -211,7 +208,7 @@ acid, Fable and Opus 5.5 change by 0.1° and 0.2° (<a class="app-ref" href="#ap
 <figcaption>Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.</figcaption>
 <script>
 (() => {
-const D = /*DATA*/{"kind":"next","ask":"Continue the structure: write the next amino acid.","steps":[{"label":"Given","sub":"amino acids 1 to 115 as a PDB file; the last stops before its O"},{"label":"Fable 5.2 writes","sub":"amino acid 116, and the O it was missing"},{"label":"Scored","sub":"\u03c8, the turn that sets where the next amino acid goes"}],"psi":{"true":122.9,"fable":126.1,"knn":143.8},"err":"3\u00b0","knnErr":"21\u00b0","model":"Fable 5.2"}/*END*/;
+const D = /*DATA*/{"kind":"next","ask":"Continue the structure: write the next amino acid.","steps":[{"label":"Given","sub":"amino acids 1 to 115 as a PDB file; the last stops before its O"},{"label":"Fable 5.2 writes","sub":"amino acid 116, and the O it was missing"},{"label":"Scored","sub":"\u03c8, from the coordinates it wrote: where the next amino acid goes"}],"psi":{"true":122.9,"fable":126.1,"knn":143.8},"err":"3\u00b0","knnErr":"21\u00b0","model":"Fable 5.2"}/*END*/;
 const root = document.getElementById("task_next"), P = "task_next-", NS = "http://www.w3.org/2000/svg";
 const css = v => getComputedStyle(root).getPropertyValue(v).trim();
 const C = { ink: css("--ink"), muted: css("--muted"), grey: css("--baseline"), line: css("--line"), panel: css("--panel"), bg: css("--bg"), m: css("--fable") };
@@ -511,7 +508,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 48, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -523,6 +520,10 @@ function draw() {
     const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
     if (narrow || !j) labels(g);
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (j) {  // a divider between panels: a faint rule, vertical side by side, horizontal when stacked
+      const d = narrow ? { x1: 0, x2: W, y1: -8, y2: -8 } : { x1: x0 - gap / 2, x2: x0 - gap / 2, y1: 0, y2: H0 - 6 };
+      el("line", { ...d, stroke: css("muted"), "stroke-opacity": .35 }, g);
+    }
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
@@ -570,7 +571,7 @@ Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nea
 random direction gives 90°).</p>
 
 <p>Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per
-atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so
+atom (<a class="app-ref" href="#three-layouts">the three layouts</a>), and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so
 the table holds every atom of the PDB file, 11.1° and 20.0°. <span class="gl" data-def="The PDB's main archive format today: the same atoms and coordinates, in a table whose columns are named once at the top. The older PDB format is still widely used.">mmCIF</span>, the PDB's other format, works
 almost as well as PDB (<a class="app-ref" href="#psi">all models, in the appendix</a>). The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far
 better on the PDB's own files, which points to having learned them, most likely in pretraining.</p>
@@ -1209,7 +1210,7 @@ function draw() {
     el("line", { x1: x(t), x2: x(t), y1: 0, y2: y, stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
     el("text", { x: x(t), y: y + 14, "text-anchor": "middle", "font-size": 11.5, fill: css("muted") }, svg).textContent = t === 0 || t === 1 ? t : t.toFixed(2);
   });
-  el("text", { x: x(0.5), y: y + 31, "text-anchor": "middle", "font-size": 12, fill: css("muted") }, svg).textContent = "lDDT of the whole chain (1 = the true structure)";
+  el("text", { x: x(0.5), y: y + 31, "text-anchor": "middle", "font-size": 12, fill: css("muted") }, svg).textContent = "lDDT of the whole chain, higher is better (1 = the true structure)";
   let i = 0; y = 0;
   X.groups.forEach(g => {
     y += gh;
@@ -2084,21 +2085,18 @@ heterodimers it falls back to the contacts solver.</p>
 
 <h3 class="appendix-group">More on each section</h3>
 
-<details class="appendix" id="app-local"><summary>Next residue by local structure</summary>
-<p>Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest
-outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the
-backbone angles of the three residues before it (a simple angle rule, not DSSP).</p>
-<div class="ss-wrap"><table class="ss-table">
-<tr><th>Local structure</th><th>Cuts</th><th>Fragment baseline</th><th>Fable 5.2</th><th>Opus 5.5</th><th>GPT-6.2 Astra</th></tr>
-<tr><td>Helix</td><td>90</td><td>4.1</td><td>2.5</td><td>3.4</td><td>4.8</td></tr>
-<tr><td>Strand</td><td>67</td><td>19.3</td><td>5.6</td><td>8.5</td><td>17.1</td></tr>
-<tr><td>Other (loops, turns)</td><td>113</td><td>14.9</td><td>4.7</td><td>7.5</td><td>16.1</td></tr>
-<tr><td>All</td><td>270</td><td>9.3</td><td>3.8</td><td>5.7</td><td>11.8</td></tr>
-</table></div>
-</details>
-
-<details class="appendix" id="app-named"><summary>Naming the next amino acid</summary>
-<p>ψ belongs to residue <i>k</i>, whose amino acid is already in the file. The next amino acid matters mainly when it is a
+<details class="appendix" id="app-named"><summary>The next-residue task in detail</summary>
+<div class="peek-note" id="task-detail"><p>The file holds only the backbone atom lines (N, CA, C and O), with no header or protein name. It stops after residue
+<i>k</i>'s C atom, before its O: that O lies in one plane with the next residue's N and would give the answer away. The model
+writes residue <i>k</i>+1; ψ of residue <i>k</i> is computed from the N it writes. Bond lengths and angles are nearly fixed,
+so ψ is the one real choice in where that N goes. Naming the next amino acid changes Fable's and Opus 5.5's median error by
+0.1° and 0.2°.</p></div>
+<div class="peek-note" id="three-layouts"><pre class="layouts"><b>PDB  </b>  ATOM      9  N   CYS A   3      13.488  11.241   8.417  1.00  5.24           N
+<b>mmCIF</b>  ATOM 9 N N . CYS A 1 3 ? 13.488 11.241 8.417 1.00 5.24 ? 3 CYS A N 1
+<b>table</b>  3 C 13.49 11.24 8.42 13.66 10.71 9.79 12.27 10.43 10.32</pre>
+<p class="note-cap">The same residue, Cys 3 of crambin (PDB 1CRN). PDB and mmCIF write one labeled line per atom (here its N);
+the table writes one row per residue, with N, CA and C.</p></div>
+<p>The file does not say which amino acid comes next, and it hardly needs to. ψ belongs to residue <i>k</i>, whose amino acid is already in the file. The next amino acid matters mainly when it is a
 proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall.
 Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates
 already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which
@@ -2129,7 +2127,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 48, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -2141,6 +2139,10 @@ function draw() {
     const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
     if (narrow || !j) labels(g);
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (j) {  // a divider between panels: a faint rule, vertical side by side, horizontal when stacked
+      const d = narrow ? { x1: 0, x2: W, y1: -8, y2: -8 } : { x1: x0 - gap / 2, x2: x0 - gap / 2, y1: 0, y2: H0 - 6 };
+      el("line", { ...d, stroke: css("muted"), "stroke-opacity": .35 }, g);
+    }
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
@@ -2181,6 +2183,19 @@ draw(); new ResizeObserver(draw).observe(box);
 </script>
 </figure>
 
+</details>
+
+<details class="appendix" id="app-local"><summary>Next residue by local structure</summary>
+<p>Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest
+outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the
+backbone angles of the three residues before it (a simple angle rule, not DSSP).</p>
+<div class="ss-wrap"><table class="ss-table">
+<tr><th>Local structure</th><th>Cuts</th><th>Fragment baseline</th><th>Fable 5.2</th><th>Opus 5.5</th><th>GPT-6.2 Astra</th></tr>
+<tr><td>Helix</td><td>90</td><td>4.1</td><td>2.5</td><td>3.4</td><td>4.8</td></tr>
+<tr><td>Strand</td><td>67</td><td>19.3</td><td>5.6</td><td>8.5</td><td>17.1</td></tr>
+<tr><td>Other (loops, turns)</td><td>113</td><td>14.9</td><td>4.7</td><td>7.5</td><td>16.1</td></tr>
+<tr><td>All</td><td>270</td><td>9.3</td><td>3.8</td><td>5.7</td><td>11.8</td></tr>
+</table></div>
 </details>
 
 <details class="appendix"><summary>Next residue in three formats, all models</summary>
@@ -2503,7 +2518,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 48, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -2515,6 +2530,10 @@ function draw() {
     const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
     if (narrow || !j) labels(g);
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (j) {  // a divider between panels: a faint rule, vertical side by side, horizontal when stacked
+      const d = narrow ? { x1: 0, x2: W, y1: -8, y2: -8 } : { x1: x0 - gap / 2, x2: x0 - gap / 2, y1: 0, y2: H0 - 6 };
+      el("line", { ...d, stroke: css("muted"), "stroke-opacity": .35 }, g);
+    }
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
@@ -2580,7 +2599,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 48, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -2592,6 +2611,10 @@ function draw() {
     const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
     if (narrow || !j) labels(g);
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (j) {  // a divider between panels: a faint rule, vertical side by side, horizontal when stacked
+      const d = narrow ? { x1: 0, x2: W, y1: -8, y2: -8 } : { x1: x0 - gap / 2, x2: x0 - gap / 2, y1: 0, y2: H0 - 6 };
+      el("line", { ...d, stroke: css("muted"), "stroke-opacity": .35 }, g);
+    }
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
@@ -3894,7 +3917,7 @@ function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
   const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 28, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
+  const L = narrow ? 150 : D.left, gap = 48, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length : H0;
   const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   const labels = g => D.rows.forEach((r, i) => {
@@ -3906,6 +3929,10 @@ function draw() {
     const g = narrow ? el("g", { transform: `translate(0,${j * H0})` }, svg) : svg;
     if (narrow || !j) labels(g);
     const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (j) {  // a divider between panels: a faint rule, vertical side by side, horizontal when stacked
+      const d = narrow ? { x1: 0, x2: W, y1: -8, y2: -8 } : { x1: x0 - gap / 2, x2: x0 - gap / 2, y1: 0, y2: H0 - 6 };
+      el("line", { ...d, stroke: css("muted"), "stroke-opacity": .35 }, g);
+    }
     el("text", { x: x0, y: 14, "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
     D.ticks.forEach(t => {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
@@ -4107,7 +4134,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
   const hover = matchMedia("(hover: hover)").matches;
   document.querySelectorAll("a.app-ref").forEach(a => {
     // the link names a figure, or an appendix section (then its first figure or table)
-    const t = document.querySelector(a.getAttribute("href")), x = t && (t.matches("figure, .ss-wrap") ? t : t.querySelector("figure, .ss-wrap"));
+    const t = document.querySelector(a.getAttribute("href")), x = t && (t.matches("figure, .ss-wrap, .peek-note") ? t : t.querySelector("figure, .ss-wrap"));
     if (!x) return;  // a section with no figure or table: the link jumps as usual
     a.addEventListener("click", e => { e.preventDefault(); if (pinned === a) return close(); pinned = a; show(a, x); });
     if (hover) {

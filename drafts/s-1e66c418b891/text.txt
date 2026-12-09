@@ -5,10 +5,10 @@ Given protein structures as plain-text PDB files, with no tools, the latest Clau
 Xinming Tu (Phylo) and Xi Fu (Columbia University) · December 2026
 SUMMARY
 
-We gave frontier models protein structures as plain-text files, with no tools, and asked them to continue or rearrange them.
+We gave frontier models partial protein structures as plain-text PDB files, with no tools, and asked them to predict the next residue's coordinates.
 
-Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file by one residue clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.
-What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers, the open-weight ones most of all, depend on how the protein is turned (every model).
+Two models predict the next residue. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.
+What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately SE(3)-equivariant. Other models do this less well, the open-weight ones least (every model).
 What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative (we believe models will learn this; why, in the Discussion).
 Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped (we believe future models will combine the two).
 Other models work out 3D geometry too, but often don't write PDB. Putting one chain of a complex back in place, GPT models do far better giving only the rotation and shift than rewriting the chain.
@@ -19,9 +19,9 @@ In an earlier post we found that the latest Claude models learned protein sequen
 
 A model can answer from its intrinsic understanding, the principles it learned in training, used at once like intuition; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. We first test what the models learned, then what thinking changes (why the three differ, in the Discussion).
 
-Two models learned PDB
+Two models predict the next residue
 
-We give a model the start of a protein backbone as a PDB file (only the backbone atom lines, with no header or protein name) and ask it to write the next residue, the next amino acid in the chain. The file stops after residue k's C atom, before its O, which shares the peptide plane with the next residue's N and would give the answer away. Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. We score one backbone angle, ψ (psi), which sets where the next residue's first atom goes. The fragment baseline copies what the most similar short stretches of known proteins do next. The file does not say which amino acid comes next, and it hardly needs to: ψ is set mostly by the backbone before it, and the next amino acid matters mainly when it is a proline. Told the amino acid, Fable and Opus 5.5 change by 0.1° and 0.2° (appendix).
+We give a model the start of a protein backbone as a PDB file and ask it to write the next residue's coordinates. We score them by one angle, ψ (psi), computed from those coordinates: it sets where the next residue goes, and stays the same however the protein is rotated or shifted (SE(3)-invariant). Every structure is rotated and shifted at random first, so its coordinates appear nowhere on the web. The fragment baseline copies what the most similar short stretches of known proteins do next (the task in detail).
 
 [Figure: The task: write the next residue] Human ASPRV1 (PDB 27JK), released after every model’s cutoff, rotated at random; one of three random cuts.
 
@@ -31,7 +31,7 @@ Two models clearly beat the fragment baseline. Claude Fable 5.2 has a median ψ 
 
 The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8 (about 12° as plain continuation of the file, appendix). Kimi K3.1 Pro and Nemotron 3 Ultra write a sound bond, 1.33 Å long, but point it in a nearly random direction (85° and 71°; a random direction gives 90°).
 
-Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per atom, and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so the table holds every atom of the PDB file, 11.1° and 20.0°. mmCIF, the PDB's other format, works almost as well as PDB (all models, in the appendix). The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
+Write the same coordinates as a plain table instead, one row per residue rather than one labeled line per atom (the three layouts), and both lose their edge over the baseline: Fable 12.2° and Opus 5.5 71.8°; with the O atoms added back, so the table holds every atom of the PDB file, 11.1° and 20.0°. mmCIF, the PDB's other format, works almost as well as PDB (all models, in the appendix). The table holds the same coordinates (to 0.01 Å) in a different layout; these models do far better on the PDB's own files, which points to having learned them, most likely in pretraining.
 
 [Figure: The same coordinates beat the baseline as PDB files, not as a table] Next-residue ψ error, every structure rotated at random, on the 71 proteins sent in all four layouts; median with a 95% interval over proteins. The table has one row per residue with the N, CA and C coordinates, rounded to 0.01 Å (which moves backbone angles by about 0.2°); with O atoms it holds exactly the atoms of the PDB file. Dashed: copying the most similar stretches of known proteins; faded: not clearly better than that. Arrow: beyond 30°, value given.
 
@@ -148,6 +148,20 @@ Next residue: error of the ψ angle at residue k, which places residue k+1, medi
 Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two docking solvers (see "The docking task in detail") use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
 
 More on each section
+The next-residue task in detail
+
+The file holds only the backbone atom lines (N, CA, C and O), with no header or protein name. It stops after residue k's C atom, before its O: that O lies in one plane with the next residue's N and would give the answer away. The model writes residue k+1; ψ of residue k is computed from the N it writes. Bond lengths and angles are nearly fixed, so ψ is the one real choice in where that N goes. Naming the next amino acid changes Fable's and Opus 5.5's median error by 0.1° and 0.2°.
+
+PDB    ATOM      9  N   CYS A   3      13.488  11.241   8.417  1.00  5.24           N
+mmCIF  ATOM 9 N N . CYS A 1 3 ? 13.488 11.241 8.417 1.00 5.24 ? 3 CYS A N 1
+table  3 C 13.49 11.24 8.42 13.66 10.71 9.79 12.27 10.43 10.32
+
+The same residue, Cys 3 of crambin (PDB 1CRN). PDB and mmCIF write one labeled line per atom (here its N); the table writes one row per residue, with N, CA and C.
+
+The file does not say which amino acid comes next, and it hardly needs to. ψ belongs to residue k, whose amino acid is already in the file. The next amino acid matters mainly when it is a proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall. Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which we do not score. We reran the PDB cases with the prompt naming it (“then write residue k+1, which is GLU”), and gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.
+
+[Figure: Told the next amino acid, no model clearly improves · Error in the next residue's ψ angle, lower is better] The same 243 cuts of the 81 obscure and new proteins, PDB, every structure rotated, with the prompt naming no amino acid and naming the next one (“…then write residue k+1, which is GLU”). Median with a 95% interval over proteins. Dashed: the fragment baseline, which in the right panel searches only stretches followed by the named amino acid. Faded: not clearly better than the baseline. Arrows: beyond 30°, value given.
+
 Next residue by local structure
 
 Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the backbone angles of the three residues before it (a simple angle rule, not DSSP).
@@ -157,12 +171,6 @@ Helix	90	4.1	2.5	3.4	4.8
 Strand	67	19.3	5.6	8.5	17.1
 Other (loops, turns)	113	14.9	4.7	7.5	16.1
 All	270	9.3	3.8	5.7	11.8
-Naming the next amino acid
-
-ψ belongs to residue k, whose amino acid is already in the file. The next amino acid matters mainly when it is a proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall. Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which we do not score. We reran the PDB cases with the prompt naming it (“then write residue k+1, which is GLU”), and gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.
-
-[Figure: Told the next amino acid, no model clearly improves · Error in the next residue's ψ angle, lower is better] The same 243 cuts of the 81 obscure and new proteins, PDB, every structure rotated, with the prompt naming no amino acid and naming the next one (“…then write residue k+1, which is GLU”). Median with a 95% interval over proteins. Dashed: the fragment baseline, which in the right panel searches only stretches followed by the named amino acid. Faded: not clearly better than the baseline. Arrows: beyond 30°, value given.
-
 Next residue in three formats, all models
 
 Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.

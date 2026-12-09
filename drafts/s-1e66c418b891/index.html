@@ -12,10 +12,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude was trained on PDB files and learned 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796814388">
+<link rel="stylesheet" href="base.css?v=1796844174">
 </head>
 <body>
 <main>
+<nav class="toc" aria-label="On this page"><div class="toc-h">Contents</div><ol></ol></nav>
 
 <h1>Claude was trained on PDB files and learned 3D geometry</h1>
 <p class="subtitle">Given protein structures as plain-text PDB files, with no tools, the latest Claude models predict the next
@@ -184,7 +185,7 @@ text: one line per atom, three coordinates each. We asked frontier models to rea
 intuition; it can think first; or it can call a tool. Given a tool, a model could simply run a structure predictor, so we give it none. We first test
 what the models learned, then what thinking changes (why the three differ, in the <a href="#discussion">Discussion</a>).</p>
 
-<h2 id="learned-pdb">Two models predict the next residue</h2>
+<h2 id="learned-pdb" data-toc="Two models predict the next residue">Two models predict the next residue</h2>
 
 <p>We give a model the start of a protein <span class="gl" data-def="The repeating chain of atoms (N, C-alpha, C) that runs through every protein; each amino acid's side chain hangs off it.">backbone</span> as a PDB file and ask it to write the next residue's coordinates. We score them by one
 angle, <span class="gl" data-def="The twist about the bond between a residue's C-alpha and C atoms. With the residue's own atoms, it fixes where the next residue's N atom goes.">ψ (psi)</span>, computed from those coordinates: it sets where the next residue goes, and stays the same however the
@@ -652,7 +653,7 @@ draw(); new ResizeObserver(() => draw()).observe(box);
 </figure>
 
 
-<h2 id="geometry">What they learned is geometry, not text</h2>
+<h2 id="geometry" data-toc="Geometry, not text">What they learned is geometry, not text</h2>
 
 <p>PDB files are plain text, and all public: could a model simply recite them? That is why every structure above
 was rotated and shifted. And the original files, which could have been memorized, do no better: on the 49 proteins
@@ -831,7 +832,7 @@ and 17° more. Opus 5 and GPT-6.2 Astra add about 2°, the older Opus models 4°
 Ultra over 60°: how far an answer moves with the protein mostly follows how well the model continues PDB files
 (every model, in the appendix: <a class="app-ref" href="#app_equiv_all">how far answers move</a>, <a class="app-ref" href="#app_equiv_err">their error</a>).</p>
 
-<h2 id="local">What they learned is local</h2>
+<h2 id="local" data-toc="What they learned is local">What they learned is local</h2>
 
 <p>The next residue is a local question, and local geometry is everywhere in the PDB: every protein has <span class="gl" data-def="Secondary structure: the common local shapes of a chain. Helices are coils, strands are extended stretches that pair up into sheets, turns are the bends between them.">helices,
 strands and turns</span>. A protein's overall 3D shape, its fold, is not. We gave models the first 20 residues and the full
@@ -1315,7 +1316,7 @@ window.__mol.then(() => {
 </figure>
 
 
-<h2 id="thinking">Thinking is not intrinsic understanding</h2>
+<h2 id="thinking" data-toc="Thinking">Thinking is not intrinsic understanding</h2>
 
 <p>So far Fable and Opus 5.5 answered directly, from their intrinsic understanding. Here we let them think first: work it
 out step by step in words, as a person works through a math problem (what providers call reasoning).</p>
@@ -1400,7 +1401,7 @@ to 13.4°, though its replies, thinking included, stay about 200 tokens long: fo
 <p>Where a model's intrinsic understanding holds the answer, more effort gets in the way (for Fable, through thinking);
 where it does not, thinking helps (on the next residue, only up to about the fragment baseline).</p>
 
-<h2 id="other-models">Other models work out 3D geometry too</h2>
+<h2 id="other-models" data-toc="Other models">Other models work out 3D geometry too</h2>
 
 <p>No other model clearly beats the fragment baseline in PDB. Do they lack 3D geometry, or only the format? To separate the
 two, we need a task that can test geometry alone. We use docking: we take two protein chains bound together (a dimer),
@@ -2078,7 +2079,7 @@ model, compressing the same data and much more, from predicting structures bette
 
 <hr>
 
-<h2 id="data">Data and code</h2>
+<h2 id="data" data-toc="Data and code">Data and code</h2>
 <p>Every prompt, reply, score and the code are in
 <a href="https://github.com/xinming-phylo/llm-protein-structure">github.com/xinming-phylo/llm-protein-structure</a>. If you want to know more than we wrote here, ask your agent to look. For agents, this page is also
 <a href="index.md">Markdown</a>, with every figure's numbers.</p>
@@ -4325,6 +4326,22 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 
 </main>
+<script>
+// the contents on the left (wide screens): the sections, the one being read marked
+(() => {
+  const nav = document.querySelector("nav.toc"), ol = nav && nav.querySelector("ol");
+  if (!ol) return;
+  const skip = new Set(["acknowledgments", "citation"]);
+  const heads = [...document.querySelectorAll("main > h2[id]")].filter(h => !skip.has(h.id));
+  const links = heads.map(h => { const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.dataset.toc || h.textContent; li.appendChild(a); ol.appendChild(li); return a; });
+  let frame = 0;
+  const mark = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => {
+    let on = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 120) on = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === on)); }); };
+  addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
+})();
+</script>
 <script>
 // glossary: dotted terms explain themselves on hover, focus or tap
 (() => {

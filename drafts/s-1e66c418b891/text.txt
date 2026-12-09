@@ -111,7 +111,7 @@ Three ways to answer. Intrinsic understanding is those rules, used at once, like
 
 [Figure] Three ways a model can answer; one answer can use all three. Exact tools stay outside the model; a learned tool, such as a structure predictor, is a compression of data that a general model can take in. From Compressing the World.
 
-The longer argument is in Compressing the World.
+AlphaFold 3 is itself a compression of the PDB and related data. We believe nothing in principle stops a general model, compressing the same data and much more, from predicting structures better than it. The longer argument is in Compressing the World.
 
 Data and code
 

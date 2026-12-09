@@ -47,7 +47,7 @@ A model's answer to the same question varies a little from one call to the next.
 
 [Figure: Rotating the protein changes the answers no more than asking again] Fable 5.2: each dot is one of 71 proteins, sent 8 times as filed and 8 times rotated at random (the rotated answers rotated back); its position is how far apart those 8 answers are. Black bars: medians. Per protein, rotating changes this by +0.3° (95% interval −0.2 to +0.7); as a control, rewriting only the file's serial numbers and B-factors changes it by +0.6° (+0.1 to +0.9). Arrows: beyond 15°.
 
-Other models do no better on the files as filed either, but their answers do not all rotate with the protein. Sent the same file again, DeepSeek V4.1 Flash and Qwen 3.8 give nearly the same answer; rotated, their answers differ by 13° and 17° more. Opus 5 and GPT-6.2 Astra add about 2°, the older Opus models 4° to 6°, and Kimi K3.1 Pro and Nemotron 3 Ultra over 60°: how far an answer moves with the protein mostly follows how well the model continues PDB files (every model, in the appendix).
+Other models do no better on the files as filed either, but their answers do not all rotate with the protein. Sent the same file again, DeepSeek V4.1 Flash and Qwen 3.8 give nearly the same answer; rotated, their answers differ by 13° and 17° more. Opus 5 and GPT-6.2 Astra add about 2°, the older Opus models 4° to 6°, and Kimi K3.1 Pro and Nemotron 3 Ultra over 60°: how far an answer moves with the protein mostly follows how well the model continues PDB files (every model, in the appendix: how far answers move, their error).
 
 What they learned is local
 
@@ -205,7 +205,9 @@ Rotating the protein, every number
 
 Every model, 8 times as filed and 8 times rotated, on the same 71 proteins. Gemini 4 Neon's answers to the same file already differ by about 15°, so its small change says little.
 
-[Figure: Fable's answer moves with the protein; open-weight models' answers depend on the frame · ψ, degrees, lower is better] Next residue, PDB, the first cut of each of 71 proteins. Extra spread: each protein sent 8 times as filed and rotated at random 8 times (answers rotated back); how much more the 8 answers differ when rotated, median over proteins with a 95% interval. Near 0, the answer moves with the protein; far from 0, it depends on the frame. Rewriting only the text (serial numbers, B-factors) changes this by less than 3° for every model. Next-residue error: the error of the answers to the file as filed. Gemini 4 Neon's answers to the same file already differ by about 15°; Muse Spark 1.3, whose answers differ by about 96°, is left out. Arrows: beyond 30°, value given.
+[Figure: Fable's answer moves with the protein; open-weight models' answers depend on the frame · Extra spread of ψ when rotated, degrees; near 0, the answer moves with the protein] Next residue, PDB, the first cut of each of 71 proteins, each sent 8 times as filed and rotated at random 8 times (answers rotated back): how much more the 8 answers differ when rotated, median over proteins with a 95% interval. Far from 0, the answer depends on the frame. Rewriting only the text (serial numbers, B-factors) changes this by less than 3° for every model. Gemini 4 Neon's answers to the same file already differ by about 15°; Muse Spark 1.3, whose answers differ by about 96°, is left out. Arrows: beyond 30°, value given.
+
+[Figure: In the same order, the error mostly rises with the extra spread · Error in the next residue's ψ angle, files as filed, lower is better] The same 71 proteins and answers as the extra spread, the files as filed; rows in that figure's order. Median over proteins with a 95% interval. Arrows: beyond 30°, value given.
 
 Every model, as filed and rotated, on the same 71 proteins: no model does clearly better on the file as filed.
 

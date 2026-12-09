@@ -85,7 +85,7 @@ a.app-ref:hover { text-decoration-color: var(--ink); }
   background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
   opacity: 0; pointer-events: none; transition: opacity .12s; }
 .app-peek.on { opacity: 1; pointer-events: auto; }
-.app-peek figure.fig { margin: 0; }
+.app-peek figure.fig { margin: 0; width: auto; }  /* drawn at the peek's width, never the wide-screen figure width */
 .app-peek .ss-table { margin: 0 0 8px; }
 .app-peek figcaption { display: none; }
 .app-peek .peek-note p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }

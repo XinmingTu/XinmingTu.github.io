@@ -147,7 +147,28 @@ Next residue: error of the ψ angle at residue k, which places residue k+1, medi
 
 Docking: DockQ computed on C-alphas, from the fraction of native contacts kept (C-alphas within 8 Å), the error of B's interface residues and the error of all of B, with A fixed. Acceptable at 0.23 or above. A reply with no readable placement counts as a failure. Replies cut at our output limit were rerun once at the model's maximum output; one still cut at the maximum counts as a failure (one reply in all, Fable at high effort). The two docking solvers (see "The docking task in detail") use the same pairs as the prompts. The symmetry solver places B as a 180° rotation of A about a free axis and, among poses that satisfy the pairs without clashes, picks the one with the most contacts between the chains; on heterodimers it falls back to the contacts solver.
 
-More on each section
+Next residue
+Next residue by local structure
+
+Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the backbone angles of the three residues before it (a simple angle rule, not DSSP).
+
+Local structure	Cuts	Fragment baseline	Fable 5.2	Opus 5.5	GPT-6.2 Astra
+Helix	90	4.1	2.5	3.4	4.8
+Strand	67	19.3	5.6	8.5	17.1
+Other (loops, turns)	113	14.9	4.7	7.5	16.1
+All	270	9.3	3.8	5.7	11.8
+Next residue in three formats, all models
+
+Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.
+
+[Figure] ψ error of the next residue when a model continues a protein structure, rotated and shifted at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
+
+Open-weight models, with and without an instruction
+
+Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best, Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.4°. GLM 5.3, a thinking-only model, often ran out of output with the instruction and was stopped.
+
+[Figure: Continuing the file as in pretraining helps, but no open-weight model beats the baseline · Error in the next residue's ψ angle, PDB, lower is better] Plain continuation: the cut file alone, continued as plain text, as in pretraining (first 71 proteins). With the instruction: the same instruction every other model gets (all 90 proteins); Fable 5.2 for reference. Median over three cuts per protein with a 95% interval. Dashed: the fragment baseline on each set; faded: not clearly better than it. Arrows: beyond 30°, value given. mmCIF gives the same picture. GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.
+
 The next-residue task in detail
 
 The file holds only the backbone atom lines (N, CA, C and O), with no header or protein name. It stops after residue k's C atom, before its O: that O lies in one plane with the next residue's N and would give the answer away. The model writes residue k+1; ψ of residue k is computed from the N it writes. Bond lengths and angles are nearly fixed, so ψ is the one real choice in where that N goes. Naming the next amino acid changes Fable's and Opus 5.5's median error by 0.1° and 0.2°.
@@ -186,21 +207,7 @@ The file does not say which amino acid comes next, and it hardly needs to. ψ be
 
 [Figure: Told the next amino acid, no model clearly improves · Error in the next residue's ψ angle, lower is better] The same 243 cuts of the 81 obscure and new proteins, PDB, every structure rotated, with the prompt naming no amino acid and naming the next one (“…then write residue k+1, which is GLU”). Median with a 95% interval over proteins. Dashed: the fragment baseline, which in the right panel searches only stretches followed by the named amino acid. Faded: not clearly better than the baseline. Arrows: beyond 30°, value given.
 
-Next residue by local structure
-
-Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest outside them. Median ψ error in degrees, PDB, every structure rotated, 90 proteins; each cut is classed by the backbone angles of the three residues before it (a simple angle rule, not DSSP).
-
-Local structure	Cuts	Fragment baseline	Fable 5.2	Opus 5.5	GPT-6.2 Astra
-Helix	90	4.1	2.5	3.4	4.8
-Strand	67	19.3	5.6	8.5	17.1
-Other (loops, turns)	113	14.9	4.7	7.5	16.1
-All	270	9.3	3.8	5.7	11.8
-Next residue in three formats, all models
-
-Every model in PDB, mmCIF and a coordinate table, with the same rotated coordinates.
-
-[Figure] ψ error of the next residue when a model continues a protein structure, rotated and shifted at random; the same coordinates written in three texts (one residue's C-alpha above each panel). Dot: median over 270 cuts in 90 proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments. New proteins only: Fable 5.2 4.4°, baseline 12.1°.
-
+Rotating the protein
 Rotating the protein, every number
 
 Every model, 8 times as filed and 8 times rotated, on the same 71 proteins. Gemini 4 Neon's answers to the same file already differ by about 15°, so its small change says little.
@@ -217,29 +224,32 @@ One protein's 8 answers in each condition, and every summary with its interval, 
 
 [Figure] Each of 71 proteins was sent 8 times as filed and 8 times rotated at random; the model wrote the next residue, and we compare its angle ψ (rotated answers rotated back). Rotating the protein changes the answer no more than asking again.
 
+Whole chains
 Continuing for 30 amino acids
 
 Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues on average (14 on well-known proteins, 7 on new ones), although for a single residue PDB and mmCIF are close; in PDB both Claude models manage about 5; in a coordinate table every model drifts at once. The groups are small (9 well-known, 20 obscure, 22 new proteins).
 
 [Figure] Given the first 20 residues of a backbone, rotated at random, and asked for the next 30: how many residues in a row from the cut keep their C-alpha within 2 Å of the truth. Dot: mean over 51 proteins, one reply each; line: 95% interval; an arrow, an interval that runs past 15. * GPT-6.2 Sol declined the plain prompt (with it, 0.1 residues or fewer on average); its row uses a prompt asking for a best guess.
 
-The docking task in detail
+Thinking
+Reasoning effort and a hint
 
-We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B rotated at random and moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20 well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the given pairs without clashes; the other also assumes two-fold symmetry.
+Docking at low, medium and high effort, answering with R and t, and one condition at low effort with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue task go the other way.
 
+On the next-residue task, Opus 5.5's replies stay about 200 tokens long at every setting, yet its error rises from 5.9° to 13.4° at high effort, so for Opus the setting changes how it answers, not only how long it thinks. Fable's median reply barely lengthens at medium effort either, but only because it thinks on 57 of the 123 cases; on those its error rises from 3.9° to 23.0°.
+
+[Figure] The same three models at low, medium and high reasoning effort. Next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: the fragment baseline. Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; gray band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
+
+Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20). Twenty complexes per point; read it as a case study.
+
+[Figure] Fable 5.2 docks chain B back onto chain A for 20 well-known complexes, answering with the rigid move (R, t). With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.
+
+Docking
 Docking by set, contacts and reasoning effort
 
 All docking results with the answer given as R, t, for the well-known, obscure and new sets, at low and high effort, against both solvers.
 
 [Figure] Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a shift t) that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Gray marks: a solver that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.
-
-Docking with chain B rewritten in PDB
-
-The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known complexes this way; with contacts, the GPT models lag because many replies contain no chain B.
-
-[Figure] Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.
-
-[Figure] 44 dimers released after the cutoff; chain B is given in PDB, moved off chain A, and the model writes it back in PDB; acceptable: DockQ ≥ 0.23. Gray: a solver that uses only the given contacts (not run at 0 contacts, drawn as 0).
 
 Every answer form
 
@@ -253,39 +263,33 @@ We read each answer as asked and count a reply as a failure if the answer is not
 
 [Figure] Share of the 176 placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). No unread reply was cut off at the output limit.
 
+Docking with chain B rewritten in PDB
+
+The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known complexes this way; with contacts, the GPT models lag because many replies contain no chain B.
+
+[Figure] Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.
+
+[Figure] 44 dimers released after the cutoff; chain B is given in PDB, moved off chain A, and the model writes it back in PDB; acceptable: DockQ ≥ 0.23. Gray: a solver that uses only the given contacts (not run at 0 contacts, drawn as 0).
+
 Docking with side chains
 
 The rigid-move version again with every heavy atom, side chains included, on the 44 new dimers. It doubles the input (about 100,000 tokens per prompt) and changes almost nothing.
 
 [Figure] Share of placements acceptable (DockQ ≥ 0.23) on 44 dimers released after the cutoff, when the model is given full-atom chains (with side chains) or backbone only, and answers with the rigid move R, t. GPT-6.2 Astra has no side-chain run.
 
-Reasoning effort and a hint
+The docking task in detail
 
-Docking at low, medium and high effort, answering with R and t, and one condition at low effort with a sentence asking the model to use what it knows about such complexes. The same settings on the next-residue task go the other way.
-
-On the next-residue task, Opus 5.5's replies stay about 200 tokens long at every setting, yet its error rises from 5.9° to 13.4° at high effort, so for Opus the setting changes how it answers, not only how long it thinks. Fable's median reply barely lengthens at medium effort either, but only because it thinks on 57 of the 123 cases; on those its error rises from 3.9° to 23.0°.
-
-[Figure] The same three models at low, medium and high reasoning effort. Next residue: write residue k+1 given the chain up to k; median ψ error over 123 cases on new proteins, axis flipped so that up is better; dashed: the fragment baseline. Docking: put chain B back onto chain A, given one or four true contacts, answering with the rigid move (R, t); 44 new dimers per point, acceptable = DockQ ≥ 0.23; gray band: a solver that uses only the contacts. Replies cut at our output limit were rerun at the model's maximum.
-
-Remembered complexes behave differently. With no contacts, Fable places half of 20 well-known complexes. Given one contact pair at low effort it places fewer: it works with the pair and guesses the rest. Reminded to use what it knows, it gets back to half; at medium and high effort it does better than with no contacts (11 and 13 of 20). Twenty complexes per point; read it as a case study.
-
-[Figure] Fable 5.2 docks chain B back onto chain A for 20 well-known complexes, answering with the rigid move (R, t). With no contacts it recalls many of them. Given one true contact at low effort, it places B to satisfy that contact and guesses the orientation. A sentence asking it to use what it knows about the complex (hint), or more reasoning effort, brings the recalled pose back. Acceptable: DockQ ≥ 0.23.
+We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B rotated at random and moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within 8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds 44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20 well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the given pairs without clashes; the other also assumes two-fold symmetry.
 
 Other experiments
-Backbone angles instead of coordinates
-
-Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and GPT-6.2 Astra about 6°, most others 7 to 9°.
-
-[Figure] ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row, starting with psi). Predicting the next angle from the previous ones needs no geometry. Dot: median over 270 cuts in 90 proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments.
-
-Open-weight models, with and without an instruction
-
-Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best, Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.4°. GLM 5.3, a thinking-only model, often ran out of output with the instruction and was stopped.
-
-[Figure: Continuing the file as in pretraining helps, but no open-weight model beats the baseline · Error in the next residue's ψ angle, PDB, lower is better] Plain continuation: the cut file alone, continued as plain text, as in pretraining (first 71 proteins). With the instruction: the same instruction every other model gets (all 90 proteins); Fable 5.2 for reference. Median over three cuts per protein with a 95% interval. Dashed: the fragment baseline on each set; faded: not clearly better than it. Arrows: beyond 30°, value given. mmCIF gives the same picture. GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.
-
 Questions about two conformers
 
 Shown two conformers of one protein and asked what changed (which loop moved, which domain rotated), most models answer correctly when allowed to calculate. Asked to answer at a glance, Gemini 4 Carbon and GPT-6.2 Sol do best, Fable answers 83% of questions correctly and Opus 5.5 69%. Unlike the next residue, this is not special to the Claude models.
 
 [Figure] Two conformers of one protein, each written as a PDB file and rotated on its own (60 pairs). Questions of the form “is residue Y or Z closer to X?”, where the answer differs between the two conformers. Dot: share answered right, told to answer at a glance without calculating; faint ring: allowed to calculate; line: 95% interval over pairs. Right: tokens written per prompt at a glance (median, reasoning included; the answers alone take about 185).
+
+Backbone angles instead of coordinates
+
+Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and GPT-6.2 Astra about 6°, most others 7 to 9°.
+
+[Figure] ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row, starting with psi). Predicting the next angle from the previous ones needs no geometry. Dot: median over 270 cuts in 90 proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments.

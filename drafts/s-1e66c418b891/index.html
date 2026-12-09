@@ -2159,7 +2159,7 @@ continue whole chains far better than it does (0.37 where no relative was public
 20 to 90 structures leave differences of a few degrees or about ten points within noise.</p>
 </details>
 
-<details class="appendix" open><summary>Models and settings</summary>
+<details class="appendix"><summary>Models and settings</summary>
 <p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark
 1.3; and the open-weight DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3, Nemotron 3 Ultra and GLM 5.3 (stopped
 partway; see the open-weight appendix). Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
@@ -2179,127 +2179,7 @@ among poses that satisfy the pairs without clashes, picks the one with the most 
 heterodimers it falls back to the contacts solver.</p>
 </details>
 
-<h3 class="appendix-group">More on each section</h3>
-
-<details class="appendix" id="app-named"><summary>The next-residue task in detail</summary>
-<div class="peek-note" id="task-detail"><p>The file holds only the backbone atom lines (N, CA, C and O), with no header or protein name. It stops after residue
-<i>k</i>'s C atom, before its O: that O lies in one plane with the next residue's N and would give the answer away. The model
-writes residue <i>k</i>+1; ψ of residue <i>k</i> is computed from the N it writes. Bond lengths and angles are nearly fixed,
-so ψ is the one real choice in where that N goes. Naming the next amino acid changes Fable's and Opus 5.5's median error by
-0.1° and 0.2°.</p></div>
-<div class="peek-note wide" id="three-layouts"><div class="layouts3"><div><b>PDB</b><pre class="layouts">ATOM      1  N   THR A   1      17.047  14.099   3.625 …
-ATOM      2  CA  THR A   1      16.967  12.784   4.338 …
-ATOM      3  C   THR A   1      15.685  12.755   5.133 …
-ATOM      4  O   THR A   1      15.268  13.825   5.594 …
-ATOM      5  N   THR A   2      15.115  11.555   5.265 …
-ATOM      6  CA  THR A   2      13.856  11.469   6.066 …
-ATOM      7  C   THR A   2      14.164  10.785   7.379 …
-ATOM      8  O   THR A   2      14.993   9.862   7.443 …</pre></div><div><b>mmCIF</b><pre class="layouts">loop_
-_atom_site.group_PDB
-_atom_site.id
-_atom_site.type_symbol
-… (21 columns in all)
-ATOM 1 N N . THR A 1 1 ? 17.047 14.099 3.625 …
-ATOM 2 C CA . THR A 1 1 ? 16.967 12.784 4.338 …
-ATOM 3 C C . THR A 1 1 ? 15.685 12.755 5.133 …
-ATOM 4 O O . THR A 1 1 ? 15.268 13.825 5.594 …
-ATOM 5 N N . THR A 1 2 ? 15.115 11.555 5.265 …
-ATOM 6 C CA . THR A 1 2 ? 13.856 11.469 6.066 …
-ATOM 7 C C . THR A 1 2 ? 14.164 10.785 7.379 …
-ATOM 8 O O . THR A 1 2 ? 14.993 9.862 7.443 …</pre></div><div><b>our table</b><pre class="layouts">res aa N_x N_y N_z CA_x CA_y CA_z C_x C_y C_z
-1 T 17.05 14.10 3.62 16.97 12.78 4.34 15.69 12.76 5.13
-2 T 15.12 11.55 5.26 13.86 11.47 6.07 14.16 10.79 7.38</pre></div></div>
-<p class="note-cap">The first two residues of crambin (PDB 1CRN), lines cut after the coordinates. PDB and mmCIF write one labeled
-line per atom, four per residue; mmCIF names its columns once at the top. The table writes one row per residue, with N, CA and C.</p></div>
-<p>The file does not say which amino acid comes next, and it hardly needs to. ψ belongs to residue <i>k</i>, whose amino acid is already in the file. The next amino acid matters mainly when it is a
-proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall.
-Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates
-already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which
-we do not score. We reran the PDB cases with the prompt naming it (“then write residue <i>k</i>+1, which is GLU”), and
-gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline
-from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.</p>
-<figure class="fig" id="app_named">
-<style>
-#app_named .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
-#app_named .dc-head b { color:var(--ink); font-weight:600; }
-#app_named .dc-chart { position:relative; }
-#app_named svg { display:block; width:100%; overflow:visible; font-family:var(--sans); }
-#app_named .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
-  padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
-</style>
-<div class="dc-head"><span><b>Told the next amino acid, no model clearly improves</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
-<div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>The same 243 cuts of the 81 obscure and new proteins, PDB, every structure rotated, with the prompt naming no amino acid and naming the next one (“…then write residue <i>k</i>+1, which is GLU”). Median with a 95% interval over proteins. Dashed: the fragment baseline, which in the right panel searches only stretches followed by the named amino acid. Faded: not clearly better than the baseline. Arrows: beyond 30°, value given.</figcaption>
-<script>
-(() => {
-const D = {"cols":[{"title":"Not told","base":[9.4,7.3,12.7]},{"title":"Told the next amino acid","base":[8.9,6.8,11.0]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[4.0,3.3,4.9],[4.1,3.2,4.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.9,4.6,6.9],[6.1,5.1,7.1]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[9.9,8.1,12.7],[9.3,8.1,12.6]],"bold":false},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,7.6,13.9],[16.1,12.4,18.4]],"bold":false},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.4,8.9,13.8],[12.5,9.7,15.8]],"bold":false},{"label":"Opus 4.7","color":"opus47","vals":[[13.0,10.8,15.6],[14.7,11.6,17.9]],"bold":false},{"label":"Opus 4.8","color":"opus48","vals":[[13.6,10.6,16.4],[14.9,9.9,18.0]],"bold":false},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[15.3,12.4,19.1],[14.4,11.6,17.6]],"bold":false},{"label":"Qwen 3.8","color":"kimi","vals":[[16.7,12.8,20.7],[18.1,14.1,23.9]],"bold":false},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[19.5,16.4,23.6],[21.4,15.4,30.0]],"bold":false},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.3,24.7,33.1],[27.6,23.9,33.9]],"bold":false},{"label":"MiniMax M3","color":"kimi","vals":[[39.4,34.0,55.4],[31.0,26.4,41.4]],"bold":false},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[69.4,57.6,86.7],[63.0,51.4,77.9]],"bold":false},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.6,64.0,88.9],[83.9,72.7,96.6]],"bold":false},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[82.6,73.3,90.6],[80.9,76.0,89.7]],"bold":false}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
-const root = document.getElementById("app_named");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dc-tip");
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560;
-  const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 64, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length + 14 * (cols.length - 1) : H0;  // stacked: 14 px between cards
-  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const labels = g => D.rows.forEach((r, i) => {
-    const y = top + i * rh + rh / 2;
-    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
-    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
-  });
-  cols.forEach((c, j) => {
-    const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
-    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (narrow || !j) labels(g);
-    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
-    if (cols.length > 1) {  // one panel: the figure's own head names it
-      el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
-      el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
-    }
-    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
-    D.ticks.forEach(t => {
-      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
-      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
-    });
-    if (c.base) {
-      const [b] = c.base;
-      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
-      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
-    }
-    D.rows.forEach((r, i) => {
-      const v = r.vals[j]; if (!v) return;
-      const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
-      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
-      const op = fade ? .45 : 1, off = v[0] > D.xmax;
-      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
-      if (off) {  // beyond the axis: an arrow at its end, the value beside it
-        const e = x0 + pw;
-        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
-        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "° →";
-      } else {
-        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
-        const right = v[2] < D.xmax * 0.8;
-        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "°";
-      }
-      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
-      hit.addEventListener("mousemove", e => {
-        const b = box.getBoundingClientRect();
-        tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
-        tip.style.left = Math.min(e.clientX - b.left + 12, W - 220) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; tip.style.opacity = 1;
-      });
-      hit.addEventListener("mouseleave", () => tip.style.opacity = 0);
-    });
-  });
-}
-draw(); new ResizeObserver(draw).observe(box);
-})();
-</script>
-</figure>
-
-</details>
+<h3 class="appendix-group">Next residue</h3>
 
 <details class="appendix" id="app-local"><summary>Next residue by local structure</summary>
 <p>Helices are easy: the next ψ is almost always near −45°. The models' lead over the fragment baseline is largest
@@ -2606,6 +2486,216 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 </figure>
 
 </details>
+
+<details class="appendix" id="app-openweight"><summary>Open-weight models, with and without an instruction</summary>
+<p>Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain
+continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best,
+Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.4°. GLM 5.3, a thinking-only model, often ran
+out of output with the instruction and was stopped.</p>
+<figure class="fig" id="app_openweight">
+<style>
+#app_openweight .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
+#app_openweight .dc-head b { color:var(--ink); font-weight:600; }
+#app_openweight .dc-chart { position:relative; }
+#app_openweight svg { display:block; width:100%; overflow:visible; font-family:var(--sans); }
+#app_openweight .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
+  padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
+</style>
+<div class="dc-head"><span><b>Continuing the file as in pretraining helps, but no open-weight model beats the baseline</b></span><span>Error in the next residue's ψ angle, PDB, lower is better</span></div>
+<div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
+<figcaption>Plain continuation: the cut file alone, continued as plain text, as in pretraining (first 71 proteins). With the instruction: the same instruction every other model gets (all 90 proteins); Fable 5.2 for reference. Median over three cuts per protein with a 95% interval. Dashed: the fragment baseline on each set; faded: not clearly better than it. Arrows: beyond 30°, value given. mmCIF gives the same picture. GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.</figcaption>
+<script>
+(() => {
+const D = {"cols":[{"title":"Plain continuation","base":[9.4,7.6,12.7]},{"title":"With the instruction","base":[9.3,7.5,12.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[null,[3.8,3.3,4.6]],"bold":true},{"label":"Qwen 3.8","color":"kimi","vals":[[11.6,9.2,14.7],[16.8,13.4,20.9]]},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[12.5,8.9,15.4],[15.7,12.6,19.6]]},{"label":"MiniMax M3","color":"kimi","vals":[[15.1,11.3,20.4],[37.1,29.4,49.8]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[48.7,42.3,55.5],[84.7,74.8,91.7]]},{"label":"GLM 5.3","color":"kimi","vals":[[62.8,45.6,74.8],null]},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[67.3,55.4,80.2],[71.3,58.1,86.1]]}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const root = document.getElementById("app_openweight");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dc-tip");
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560;
+  const cols = D.cols;  // stacked on narrow screens
+  const L = narrow ? 150 : D.left, gap = 64, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length + 14 * (cols.length - 1) : H0;  // stacked: 14 px between cards
+  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const labels = g => D.rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2;
+    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
+    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
+  });
+  cols.forEach((c, j) => {
+    const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
+    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (narrow || !j) labels(g);
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    if (cols.length > 1) {  // one panel: the figure's own head names it
+      el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+      el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    }
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
+    D.ticks.forEach(t => {
+      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
+      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
+    });
+    if (c.base) {
+      const [b] = c.base;
+      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
+      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
+    }
+    D.rows.forEach((r, i) => {
+      const v = r.vals[j]; if (!v) return;
+      const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
+      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
+      const op = fade ? .45 : 1, off = v[0] > D.xmax;
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
+      if (off) {  // beyond the axis: an arrow at its end, the value beside it
+        const e = x0 + pw;
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "° →";
+      } else {
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
+        const right = v[2] < D.xmax * 0.8;
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "°";
+      }
+      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
+      hit.addEventListener("mousemove", e => {
+        const b = box.getBoundingClientRect();
+        tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
+        tip.style.left = Math.min(e.clientX - b.left + 12, W - 220) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; tip.style.opacity = 1;
+      });
+      hit.addEventListener("mouseleave", () => tip.style.opacity = 0);
+    });
+  });
+}
+draw(); new ResizeObserver(draw).observe(box);
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix" id="app-named"><summary>The next-residue task in detail</summary>
+<div class="peek-note" id="task-detail"><p>The file holds only the backbone atom lines (N, CA, C and O), with no header or protein name. It stops after residue
+<i>k</i>'s C atom, before its O: that O lies in one plane with the next residue's N and would give the answer away. The model
+writes residue <i>k</i>+1; ψ of residue <i>k</i> is computed from the N it writes. Bond lengths and angles are nearly fixed,
+so ψ is the one real choice in where that N goes. Naming the next amino acid changes Fable's and Opus 5.5's median error by
+0.1° and 0.2°.</p></div>
+<div class="peek-note wide" id="three-layouts"><div class="layouts3"><div><b>PDB</b><pre class="layouts">ATOM      1  N   THR A   1      17.047  14.099   3.625 …
+ATOM      2  CA  THR A   1      16.967  12.784   4.338 …
+ATOM      3  C   THR A   1      15.685  12.755   5.133 …
+ATOM      4  O   THR A   1      15.268  13.825   5.594 …
+ATOM      5  N   THR A   2      15.115  11.555   5.265 …
+ATOM      6  CA  THR A   2      13.856  11.469   6.066 …
+ATOM      7  C   THR A   2      14.164  10.785   7.379 …
+ATOM      8  O   THR A   2      14.993   9.862   7.443 …</pre></div><div><b>mmCIF</b><pre class="layouts">loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+… (21 columns in all)
+ATOM 1 N N . THR A 1 1 ? 17.047 14.099 3.625 …
+ATOM 2 C CA . THR A 1 1 ? 16.967 12.784 4.338 …
+ATOM 3 C C . THR A 1 1 ? 15.685 12.755 5.133 …
+ATOM 4 O O . THR A 1 1 ? 15.268 13.825 5.594 …
+ATOM 5 N N . THR A 1 2 ? 15.115 11.555 5.265 …
+ATOM 6 C CA . THR A 1 2 ? 13.856 11.469 6.066 …
+ATOM 7 C C . THR A 1 2 ? 14.164 10.785 7.379 …
+ATOM 8 O O . THR A 1 2 ? 14.993 9.862 7.443 …</pre></div><div><b>our table</b><pre class="layouts">res aa N_x N_y N_z CA_x CA_y CA_z C_x C_y C_z
+1 T 17.05 14.10 3.62 16.97 12.78 4.34 15.69 12.76 5.13
+2 T 15.12 11.55 5.26 13.86 11.47 6.07 14.16 10.79 7.38</pre></div></div>
+<p class="note-cap">The first two residues of crambin (PDB 1CRN), lines cut after the coordinates. PDB and mmCIF write one labeled
+line per atom, four per residue; mmCIF names its columns once at the top. The table writes one row per residue, with N, CA and C.</p></div>
+<p>The file does not say which amino acid comes next, and it hardly needs to. ψ belongs to residue <i>k</i>, whose amino acid is already in the file. The next amino acid matters mainly when it is a
+proline: in our 300 reference chains, the residue before a proline takes a helical ψ 4% of the time, against 44% overall.
+Other amino acids shift it far less, and mostly through whether the stretch is a helix or a strand, which the coordinates
+already show. What the next amino acid does set is that residue's own φ (a glycine's is positive 62% of the time), which
+we do not score. We reran the PDB cases with the prompt naming it (“then write residue <i>k</i>+1, which is GLU”), and
+gave the fragment baseline the same information: it searches only stretches followed by that amino acid. On the obscure and new proteins, Fable goes from 4.0° to 4.1°, Opus 5.5 from 5.9° to 6.1° and the baseline
+from 9.4° to 8.9°. No model clearly improves; GPT-6.2 Astra gets worse, from 11.3° to 16.1°.</p>
+<figure class="fig" id="app_named">
+<style>
+#app_named .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
+#app_named .dc-head b { color:var(--ink); font-weight:600; }
+#app_named .dc-chart { position:relative; }
+#app_named svg { display:block; width:100%; overflow:visible; font-family:var(--sans); }
+#app_named .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
+  padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
+</style>
+<div class="dc-head"><span><b>Told the next amino acid, no model clearly improves</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
+<div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
+<figcaption>The same 243 cuts of the 81 obscure and new proteins, PDB, every structure rotated, with the prompt naming no amino acid and naming the next one (“…then write residue <i>k</i>+1, which is GLU”). Median with a 95% interval over proteins. Dashed: the fragment baseline, which in the right panel searches only stretches followed by the named amino acid. Faded: not clearly better than the baseline. Arrows: beyond 30°, value given.</figcaption>
+<script>
+(() => {
+const D = {"cols":[{"title":"Not told","base":[9.4,7.3,12.7]},{"title":"Told the next amino acid","base":[8.9,6.8,11.0]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[4.0,3.3,4.9],[4.1,3.2,4.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.9,4.6,6.9],[6.1,5.1,7.1]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[9.9,8.1,12.7],[9.3,8.1,12.6]],"bold":false},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.3,7.6,13.9],[16.1,12.4,18.4]],"bold":false},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.4,8.9,13.8],[12.5,9.7,15.8]],"bold":false},{"label":"Opus 4.7","color":"opus47","vals":[[13.0,10.8,15.6],[14.7,11.6,17.9]],"bold":false},{"label":"Opus 4.8","color":"opus48","vals":[[13.6,10.6,16.4],[14.9,9.9,18.0]],"bold":false},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[15.3,12.4,19.1],[14.4,11.6,17.6]],"bold":false},{"label":"Qwen 3.8","color":"kimi","vals":[[16.7,12.8,20.7],[18.1,14.1,23.9]],"bold":false},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[19.5,16.4,23.6],[21.4,15.4,30.0]],"bold":false},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.3,24.7,33.1],[27.6,23.9,33.9]],"bold":false},{"label":"MiniMax M3","color":"kimi","vals":[[39.4,34.0,55.4],[31.0,26.4,41.4]],"bold":false},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[69.4,57.6,86.7],[63.0,51.4,77.9]],"bold":false},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.6,64.0,88.9],[83.9,72.7,96.6]],"bold":false},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[82.6,73.3,90.6],[80.9,76.0,89.7]],"bold":false}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const root = document.getElementById("app_named");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dc-tip");
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560;
+  const cols = D.cols;  // stacked on narrow screens
+  const L = narrow ? 150 : D.left, gap = 64, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length + 14 * (cols.length - 1) : H0;  // stacked: 14 px between cards
+  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const labels = g => D.rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2;
+    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
+    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
+  });
+  cols.forEach((c, j) => {
+    const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
+    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
+    if (narrow || !j) labels(g);
+    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
+    if (cols.length > 1) {  // one panel: the figure's own head names it
+      el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
+      el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
+    }
+    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
+    D.ticks.forEach(t => {
+      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
+      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
+    });
+    if (c.base) {
+      const [b] = c.base;
+      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
+      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
+    }
+    D.rows.forEach((r, i) => {
+      const v = r.vals[j]; if (!v) return;
+      const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
+      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
+      const op = fade ? .45 : 1, off = v[0] > D.xmax;
+      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
+      if (off) {  // beyond the axis: an arrow at its end, the value beside it
+        const e = x0 + pw;
+        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
+        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "° →";
+      } else {
+        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
+        const right = v[2] < D.xmax * 0.8;
+        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "°";
+      }
+      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
+      hit.addEventListener("mousemove", e => {
+        const b = box.getBoundingClientRect();
+        tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
+        tip.style.left = Math.min(e.clientX - b.left + 12, W - 220) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; tip.style.opacity = 1;
+      });
+      hit.addEventListener("mouseleave", () => tip.style.opacity = 0);
+    });
+  });
+}
+draw(); new ResizeObserver(draw).observe(box);
+})();
+</script>
+</figure>
+
+</details>
+
+<h3 class="appendix-group">Rotating the protein</h3>
 
 <details class="appendix" id="app-rotation"><summary>Rotating the protein, every number</summary>
 <p>Every model, 8 times as filed and 8 times rotated, on the same 71 proteins. Gemini 4 Neon's answers to the same file
@@ -3023,6 +3113,8 @@ draw(); new ResizeObserver(draw).observe(box);
 
 </details>
 
+<h3 class="appendix-group">Whole chains</h3>
+
 <details class="appendix"><summary>Continuing for 30 amino acids</summary>
 <p>Between one amino acid and a whole chain, we gave models the first 20 residues and asked for the next 30, then
 counted how many in a row stay within 2 Å of the truth. Over this longer stretch Fable stays on track longest in mmCIF, about 10 residues
@@ -3134,607 +3226,7 @@ new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidt
 
 </details>
 
-<details class="appendix"><summary>The docking task in detail</summary>
-<p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B rotated at random and
-moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within
-8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes
-nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds
-44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20
-well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the
-given pairs without clashes; the other also assumes two-fold symmetry.</p>
-</details>
-
-<details class="appendix"><summary>Docking by set, contacts and reasoning effort</summary>
-<p>All docking results with the answer given as <i>R</i>, <i>t</i>, for the well-known, obscure and new sets, at low
-and high effort, against both solvers.</p>
-<figure class="fig" id="dock_main">
-<style>
-#dock_main .dock_main-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 4px; }
-#dock_main .dock_main-key { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 12.5px; color: var(--body); }
-#dock_main .dock_main-key span { display: inline-flex; align-items: center; gap: 6px; }
-#dock_main .dock_main-key svg { display: block; }
-#dock_main button.dock_main-others { font-size: 12px; padding: 2px 10px; }
-#dock_main .dock_main-chart { position: relative; }
-#dock_main .dock_main-chart > svg { display: block; width: 100%; overflow: visible; }
-#dock_main .dock_main-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.45; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-#dock_main .dock_main-m { color: var(--muted); }
-#dock_main details.dock_main-more { margin-top: 4px; font-size: 12.5px; }
-#dock_main .dock_main-more summary { cursor: pointer; color: var(--muted); list-style: none; }
-#dock_main .dock_main-more summary::-webkit-details-marker { display: none; }
-#dock_main .dock_main-more summary::after { content: " ▸"; }
-#dock_main .dock_main-more[open] summary::after { content: " ▾"; }
-#dock_main .dock_main-tw { overflow-x: auto; margin-top: 6px; }
-#dock_main table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
-#dock_main th, #dock_main td { padding: 2px 5px; text-align: right; border-bottom: 1px solid var(--line); }
-#dock_main th { font-weight: 500; color: var(--muted); }
-#dock_main td small { color: var(--muted); font-size: 11px; }
-#dock_main .dock_main-l { text-align: left; padding-left: 0; color: var(--ink); }
-#dock_main tr.dock_main-sec td { color: var(--muted); padding-top: 12px; text-align: left; padding-left: 0; border-bottom: none; }
-#dock_main th.dock_main-g { text-align: center; color: var(--ink); border-bottom: none; }
-#dock_main .dock_main-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; white-space: normal; }
-</style>
-<div class="dock_main-top"><div class="dock_main-key"></div><button class="pill dock_main-others">+ GPT-6.2 Sol, Opus 5.5</button></div>
-<div class="dock_main-chart"><svg></svg><div class="dock_main-tip"></div></div>
-<details class="dock_main-more"><summary>show all numbers</summary><div class="dock_main-tw"></div></details>
-<figcaption>Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a shift t)
-that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released
-after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Gray marks: a solver
-that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold
-symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a
-single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.</figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"hints":[0,1,4],"tiers":[{"key":"famous","label":"well-known","n":20,"homo":10,"c2":6,"co":[null,6.503,92.128],"sym":[null,13.281,77.735],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":50.0,"ok":10},{"pct":25.0,"ok":5},{"pct":100.0,"ok":20}],"low+hint":[{"pct":60.0,"ok":12},{"pct":50.0,"ok":10},null],"medium":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":15.0,"ok":3},{"pct":20.0,"ok":4}],"low+hint":[{"pct":15.0,"ok":3},{"pct":20.0,"ok":4},null],"medium":[null,{"pct":40.0,"ok":8},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":5.0,"ok":1},{"pct":10.0,"ok":2},{"pct":90.0,"ok":18}],"low+hint":[{"pct":15.0,"ok":3},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":50.0,"ok":10},{"pct":100.0,"ok":20}],"high":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}]}}]},{"key":"obscure","label":"obscure","n":20,"homo":20,"c2":15,"co":[null,7.189,92.558],"sym":[null,30.0,90.0],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":10.0,"ok":2},{"pct":85.0,"ok":17}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":5.0,"ok":1},{"pct":90.0,"ok":18}],"high":[null,{"pct":40.0,"ok":8},{"pct":100.0,"ok":20}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":5.0,"ok":1},{"pct":20.0,"ok":4}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":15.0,"ok":3},{"pct":80.0,"ok":16}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":10.0,"ok":2},{"pct":25.0,"ok":5},{"pct":95.0,"ok":19}],"low+hint":[{"pct":5.0,"ok":1},{"pct":30.0,"ok":6},null],"medium":[null,{"pct":60.0,"ok":12},{"pct":95.0,"ok":19}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}}]},{"key":"new","label":"new","n":44,"homo":40,"c2":30,"co":[null,6.269,89.511],"sym":[null,31.986,81.736],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":88.636,"ok":39}],"low+hint":[{"pct":0.0,"ok":0},{"pct":9.091,"ok":4},null],"medium":[null,{"pct":13.636,"ok":6},{"pct":88.636,"ok":39}],"high":[null,{"pct":43.182,"ok":19},{"pct":93.182,"ok":41}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":25.0,"ok":11}],"low+hint":[{"pct":2.273,"ok":1},{"pct":2.273,"ok":1},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":81.818,"ok":36}],"high":[null,{"pct":29.545,"ok":13},{"pct":93.182,"ok":41}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":2.273,"ok":1},{"pct":13.636,"ok":6},{"pct":84.091,"ok":37}],"low+hint":[{"pct":0.0,"ok":0},{"pct":22.727,"ok":10},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":90.909,"ok":40}],"high":[null,{"pct":38.636,"ok":17},{"pct":93.182,"ok":41}]}}]}]}/*END*/;
-const root = document.getElementById("dock_main");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".dock_main-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dock_main-tip");
-const btn = root.querySelector(".dock_main-others");
-const H = X.hints, pc = v => Math.round(v) + "%";
-let others = false;
-const ICON = {
-  low: c => `<svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="${c}" stroke-width="2.4"/><circle cx="11" cy="5" r="3.6" fill="${c}"/></svg>`,
-  high: c => `<svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 2.5"/><circle cx="11" cy="5" r="3.4" fill="${css("bg")}" stroke="${c}" stroke-width="1.8"/></svg>`,
-  co: () => `<svg width="22" height="10"><line x1="3" x2="19" y1="5" y2="5" stroke="${css("baseline")}" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/></svg>`,
-  sym: () => `<svg width="22" height="10"><line x1="3" x2="19" y1="5" y2="5" stroke="${css("muted")}" stroke-width="2.4"/></svg>`,
-};
-function key() {
-  const f = css("fable");
-  root.querySelector(".dock_main-key").innerHTML =
-    `<span>${ICON.low(f)}Fable 5.2, low effort</span><span>${ICON.high(f)}high effort</span>` +
-    `<span>${ICON.co()}solver: contacts only</span><span>${ICON.sym()}solver: contacts + symmetry</span>`;
-}
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 14; if (x + w > r.width) x = e.clientX - r.left - w - 14;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, e.clientY - r.top - 90) + "px";
-}
-const halo = { stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
-function panel(T, p, narrow) {
-  const { x, y, w, h } = p, g = el("g", {}, svg);
-  const xs = i => x + 16 + i * (w - 32) / 2, ys = v => y + h - v / 100 * h;
-  const head = el("text", { x, y: y - 12, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, g);
-  head.textContent = T.key === "new" ? "new" : T.label;
-  el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, head).textContent =
-    T.key === "new" ? ` · after cutoff, n = ${T.n}` : ` · n = ${T.n}`;
-  [0, 50, 100].forEach(v => {
-    el("line", { x1: x, x2: x + w, y1: ys(v), y2: ys(v), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": v ? "2 3" : "" }, g);
-    if (p.first || narrow) el("text", { x: x - 5, y: ys(v) + 4, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, g).textContent = v === 100 ? "100%" : v;
-  });
-  H.forEach((hn, i) => el("text", { x: xs(i), y: y + h + 15, "text-anchor": "middle", "font-size": 11.5, fill: css("body") }, g).textContent = hn);
-  if (p.first || narrow) el("text", { x: xs(1), y: y + h + 30, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = "contacts given";
-  // solvers: short bars at 1 and 4 contacts
-  const bw = Math.min(17, (w - 32) / 8);
-  [1, 2].forEach(i => {
-    el("line", { x1: xs(i) - bw, x2: xs(i) + bw, y1: ys(T.co[i]), y2: ys(T.co[i]), stroke: css("baseline"), "stroke-opacity": 0.5, "stroke-width": 6, "stroke-linecap": "round" }, g);
-    el("line", { x1: xs(i) - bw, x2: xs(i) + bw, y1: ys(T.sym[i]), y2: ys(T.sym[i]), stroke: css("muted"), "stroke-width": 2.4 }, g);
-  });
-  // models: secondary first (lighter), Fable on top
-  const ms = T.models.filter(m => m.key === "fable" || others);
-  [...ms].sort((a, b) => (a.key === "fable") - (b.key === "fable")).forEach(m => {
-    const main = m.key === "fable", col = css(m.key), op = main ? 1 : 0.75;
-    const lo = m.cells.low.map(c => c.pct), hi = m.cells.high;
-    el("polyline", { points: lo.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": op, "stroke-width": main ? 2.6 : 1.6, "stroke-linejoin": "round" }, g);
-    el("polyline", { points: [1, 2].map(i => `${xs(i)},${ys(hi[i].pct)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": op, "stroke-width": main ? 1.7 : 1.2, "stroke-dasharray": "4 3" }, g);
-    lo.forEach((v, i) => el("circle", { cx: xs(i), cy: ys(v), r: main ? 4 : 3, fill: col, "fill-opacity": op, stroke: css("bg"), "stroke-width": 1.3 }, g));
-    [1, 2].forEach(i => el("circle", { cx: xs(i), cy: ys(hi[i].pct), r: main ? 4 : 3, fill: css("bg"), stroke: col, "stroke-opacity": op, "stroke-width": main ? 2 : 1.5 }, g));
-    if (!main) return;
-    // value labels at 0 and 1 contact
-    const lab = (cx, cy, s, anchor, dy, bold) => el("text", { x: cx, y: cy + dy, "text-anchor": anchor, "font-size": 11.5, "font-weight": bold ? 600 : 400, fill: col, ...halo }, g).textContent = s;
-    lab(xs(0) + 7, ys(lo[0]), pc(lo[0]), "start", -7, true);
-    lab(xs(1) - (lo[1] < 12 ? 7 : 21), ys(lo[1]), pc(lo[1]), "end", lo[1] < 12 ? -6 : 14, true);
-    lab(xs(1) - 8, ys(hi[1].pct), pc(hi[1].pct), "end", 4, false);
-  });
-  // hover columns
-  H.forEach((hn, i) => {
-    const hit = el("rect", { x: xs(i) - (w - 32) / 4, y, width: (w - 32) / 2, height: h, fill: "transparent" }, g);
-    hit.addEventListener("mousemove", ev => {
-      const rows = ms.map(m => {
-        const c = m.cells;
-        return `<span style="color:var(--${m.key})">●</span> ${m.label}: low ${pc(c.low[i].pct)}` + (c.high[i] ? ` · high ${pc(c.high[i].pct)}` : "");
-      });
-      if (i) rows.push(`<span class="dock_main-m">solver: contacts only ${pc(T.co[i])} · + symmetry ${pc(T.sym[i])}</span>`);
-      show(ev, `<b>${T.label}</b> · ${hn} contact${hn === 1 ? "" : "s"}<br>` + rows.join("<br>"));
-    });
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560;
-  const L = 34, head = 26;
-  let P, Ht;
-  if (!narrow) {
-    const gap = 26, ph = 200, pw = (W - L - 2 * gap - 4) / 3;
-    P = [0, 1, 2].map(i => ({ x: L + i * (pw + gap), y: head, w: pw, h: ph, first: i === 0 }));
-    Ht = head + ph + 36;
-  } else {
-    const ph = 120, step = ph + 30 + head + 20;
-    P = [0, 1, 2].map(i => ({ x: L, y: head + i * step, w: W - L - 4, h: ph, first: i === 0 }));
-    Ht = P[2].y + ph + 36;
-  }
-  svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`); svg.setAttribute("height", Ht);
-  X.tiers.forEach((T, i) => panel(T, P[i], narrow));
-}
-function table() {
-  const C = ["low", "low+hint", "medium", "high"];
-  const cellH = (c, n) => c ? `${pc(c.pct)} <small>${c.ok}/${n}</small>` : `<small>–</small>`;
-  let s = `<table><tr><th></th>` + X.tiers.map(T => `<th class="dock_main-g" colspan="3">${T.label} (n = ${T.n})</th>`).join("") + `</tr>`;
-  s += `<tr><th class="dock_main-l" style="color:var(--muted)">contacts</th>` + X.tiers.map(() => H.map(h => `<th>${h}</th>`).join("")).join("") + `</tr>`;
-  X.tiers[0].models.forEach((m, k) => {
-    s += `<tr class="dock_main-sec"><td colspan="10"><span style="color:var(--${m.key})">●</span> ${m.label}</td></tr>`;
-    C.forEach(c => {
-      s += `<tr><td class="dock_main-l">${c === "low+hint" ? "low + hint" : c} effort</td>` +
-        X.tiers.map(T => T.models[k].cells[c].map(x => `<td>${cellH(x, T.n)}</td>`).join("")).join("") + `</tr>`;
-    });
-  });
-  s += `<tr class="dock_main-sec"><td colspan="10">Solvers (mean share acceptable)</td></tr>`;
-  [["co", "contacts only"], ["sym", "contacts + symmetry"]].forEach(([k, lab]) => {
-    s += `<tr><td class="dock_main-l">${lab}</td>` + X.tiers.map(T => T[k].map(v => `<td>${v == null ? "<small>–</small>" : pc(v)}</td>`).join("")).join("") + `</tr>`;
-  });
-  s += `</table><p class="dock_main-note">% of complexes placed acceptably (DockQ ≥ 0.23), k/n complexes. Low + hint: low effort plus one
-    sentence asking the model to use what it knows about the complex. Contacts only: the share of the solver's solutions that are
-    acceptable (the chance level of a pick among them). Contacts + symmetry: homodimers placed as an exact 2-fold rotation,
-    picking the solution with the most buried interface; heterodimers use the contacts-only solver; no kept solution counts as a
-    miss. Homodimers: well-known ${X.tiers[0].homo}/20 (${X.tiers[0].c2} natively 2-fold), obscure ${X.tiers[1].homo}/20 (${X.tiers[1].c2}),
-    new ${X.tiers[2].homo}/44 (${X.tiers[2].c2}).</p>`;
-  root.querySelector(".dock_main-tw").innerHTML = s;
-}
-btn.addEventListener("click", () => {
-  others = !others; btn.classList.toggle("on", others);
-  const k = root.querySelector(".dock_main-key");
-  k.querySelectorAll(".dock_main-x").forEach(e => e.remove());
-  if (others) k.insertAdjacentHTML("beforeend", ["gpt", "opus55"].map((c, i) => `<span class="dock_main-x">${ICON.low(css(c))}${["GPT-6.2 Sol", "Opus 5.5"][i]}</span>`).join(""));
-  draw();
-});
-key(); table(); draw();
-let rw; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimationFrame(draw); }).observe(box);
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix"><summary>Docking with chain B rewritten in PDB</summary>
-<p>The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known
-complexes this way; with contacts, the GPT models lag because many replies contain no chain B.</p>
-<figure class="fig" id="memory">
-<style>
-#memory .memory-chart { position: relative; }
-#memory .memory-chart svg { display: block; width: 100%; overflow: visible; }
-#memory .memory-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-#memory .memory-tip .memory-m { color: var(--muted); }
-#memory details.memory-more { margin-top: 6px; font-size: 13px; color: var(--body); }
-#memory .memory-more summary { cursor: pointer; color: var(--muted); list-style: none; font-size: 12.5px; }
-#memory .memory-more summary::-webkit-details-marker { display: none; }
-#memory .memory-more summary::after { content: " ▸"; }
-#memory .memory-more[open] summary::after { content: " ▾"; }
-#memory .memory-more p { margin: 8px 0; line-height: 1.5; }
-#memory .memory-q { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 14px; align-items: start; font-size: 12.5px; line-height: 1.45; }
-#memory .memory-q .memory-h { color: var(--muted); font-size: 12px; }
-#memory .memory-q .memory-n { color: var(--ink); font-weight: 600; font-size: 12px; white-space: nowrap; }
-#memory .memory-q blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); color: var(--body); font-style: italic; }
-#memory .memory-q .memory-d { display: block; font-style: normal; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
-#memory .memory-q .memory-d b { color: var(--fable); font-weight: 600; }
-@media (max-width: 560px) { #memory .memory-q { grid-template-columns: 1fr; } #memory .memory-q .memory-h { display: none; }
-  #memory .memory-q blockquote::before { content: attr(data-c); display: block; font-style: normal; color: var(--muted); font-size: 11.5px; } }
-</style>
-<div class="memory-chart"><svg></svg><div class="memory-tip"></div></div>
-<details class="memory-more"><summary>What happens with one contact</summary><div class="memory-body"></div></details>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"tiers":["Well-known","Obscure","New"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":30.0,"ok":6,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":25.0,"ok":5,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]}],"pooled":{"0":{"ok":27,"n":80},"1":{"ok":18,"n":80}},"single":{"0":{"ok":6,"n":20},"1":{"ok":3,"n":20}},"quotes":[{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":0,"text":"Chain A looks like a papain-family cysteine protease (catalytic Cys42 and His174) and chain B like a cystatin-type inhibitor, so I docked chain B by hand as a rigid body with its inhibitory wedge in the active-site cleft.","dockq":0.42},{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":1,"text":"Only the stated contact (A 84 – B 3) is satisfied by construction","dockq":0.04},{"pdb":"2HBC","name":"hemoglobin α/β","contacts":0,"text":"This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer.","dockq":0.32},{"pdb":"2HBC","name":"hemoglobin α/β","contacts":1,"text":"This puts B 119 CA about 6 Å from A 111 CA, with the bulk of chain B pointing away from chain A's centre. The relative orientation is a crude guess","dockq":0.05}]}/*END*/;
-const root = document.getElementById("memory");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".memory-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".memory-tip");
-const NOTE = { Obscure: "2018–21", New: "after the cutoff" };
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 520;
-  const L = narrow ? 102 : 116, top = 58, T = 20, rh = 30, gap = narrow ? 12 : 26, H = top + X.rows.length * rh + 4;
-  const cw = (W - L) / 3, tw = cw - gap - (narrow ? 26 : 34), MAX = 60;
-  const x0 = i => L + i * cw, xv = (i, v) => x0(i) + v / MAX * tw;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  el("text", { x: 0, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = "PDB in → chain B rewritten in PDB · no contacts given";
-  X.tiers.forEach((t, i) => {
-    const n = X.rows[0].cells[i].n;
-    const lab = el("text", { x: x0(i), y: 13 + T, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg);
-    lab.textContent = t;
-    if (!narrow) el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, lab).textContent = ` · ${n}`;
-    const note = narrow ? `n = ${n}` : NOTE[t];  // narrow: only the count, on the second line
-    if (note) el("text", { x: x0(i), y: 27 + T, "font-size": 11, fill: css("muted") }, svg).textContent = note;
-    if (!narrow) el("text", { x: x0(i) + tw, y: 27 + T, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, svg).textContent = `${MAX}%`;
-  });
-  X.rows.forEach((m, mi) => {
-    const y = top + mi * rh + rh / 2, col = css(m.key), main = mi === 0;
-    el("text", { x: L - 12, y: y + 4, "text-anchor": "end", "font-size": narrow ? 11.5 : 12.5, "font-weight": main ? 600 : 400, fill: main ? css("ink") : css("body") }, svg).textContent = m.label;
-    m.cells.forEach((c, i) => {
-      el("line", { x1: x0(i), x2: x0(i) + tw, y1: y, y2: y, stroke: css("line"), "stroke-width": 1.5, "stroke-linecap": "round" }, svg);
-      const pop = main && i === 0;
-      el("line", { x1: x0(i), x2: xv(i, c.pct), y1: y, y2: y, stroke: col, "stroke-width": pop ? 3 : 2, "stroke-linecap": "round" }, svg);
-      el("circle", { cx: xv(i, c.pct), cy: y, r: pop ? 6.5 : 4, fill: col, stroke: css("bg"), "stroke-width": 1.5 }, svg);
-      const above = narrow && c.pct > MAX / 2;
-      el("text", { x: above ? xv(i, c.pct) : xv(i, c.pct) + (pop ? 11 : 8), y: above ? y - 10 : y + 4, "text-anchor": above ? "middle" : "start", "font-size": pop ? 13 : 11.5, "font-weight": pop ? 600 : 400, fill: pop ? css("ink") : css("muted") }, svg).textContent = Math.round(c.pct) + "%";
-      const hit = el("rect", { x: x0(i), y: y - rh / 2, width: cw - gap, height: rh, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", e => {
-        tip.innerHTML = `<b>${m.label}</b> · ${X.tiers[i]}<br>${Math.round(c.pct)}% acceptable <span class="memory-m">(${c.ok}/${c.n})</span>`; tip.style.opacity = 1;
-        const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-        let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
-        tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 46) + "px";
-      });
-      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-    });
-  });
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-
-const P = X.pooled, S = X.single, pc = o => Math.round(100 * o.ok / o.n) + "%";
-const byPdb = {}; X.quotes.forEach(q => { (byPdb[q.pdb] = byPdb[q.pdb] || { name: q.name })[q.contacts] = q; });
-root.querySelector(".memory-body").innerHTML =
-  `<p>Given one true contact, Fable docks well-known complexes less often, not more: ${pc(S["0"])} → ${pc(S["1"])} in PDB (${S["0"].ok} → ${S["1"].ok} of ${S["0"].n}), ` +
-  `and ${P["0"].ok} → ${P["1"].ok} of ${P["0"].n} across the four answer formats. With no contact it places B from the complex it recognises; one contact ` +
-  `fixes a point but not the orientation, and the recalled pose gives way to a guess around that point. Excerpts of its replies:</p>` +
-  `<div class="memory-q"><span></span><span class="memory-h">no contacts</span><span class="memory-h">1 contact</span>` +
-  Object.entries(byPdb).map(([pdb, g]) => `<span class="memory-n">${pdb}<br><span style="font-weight:400;color:var(--muted)">${g.name}</span></span>` +
-    [0, 1].map(h => `<blockquote data-c="${pdb}, ${h ? "1 contact" : "no contacts"}">“${g[h].text}${/[.!?]$/.test(g[h].text) ? "" : "…"}”<span class="memory-d">DockQ <b style="color:${g[h].dockq >= 0.23 ? "var(--fable)" : "var(--muted)"}">${g[h].dockq.toFixed(2)}</b>${g[h].dockq >= 0.23 ? " · acceptable" : ""}</span></blockquote>`).join("")).join("") +
-  `</div>`;
-
-root.querySelector("figcaption").innerHTML =
-  `Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. ` +
-  `Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.`;
-})();
-</script>
-</figure>
-
-<figure class="fig" id="contacts">
-<style>
-#contacts .contacts-chart { position: relative; }
-#contacts .contacts-chart svg { display: block; width: 100%; overflow: visible; }
-#contacts .contacts-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-#contacts .contacts-tip .contacts-m { color: var(--muted); }
-#contacts details.contacts-more { margin-top: 6px; font-size: 12.5px; }
-#contacts .contacts-more summary { cursor: pointer; color: var(--muted); list-style: none; }
-#contacts .contacts-more summary::-webkit-details-marker { display: none; }
-#contacts .contacts-more summary::after { content: " ▸"; }
-#contacts .contacts-more[open] summary::after { content: " ▾"; }
-#contacts .contacts-tw { overflow-x: auto; margin-top: 6px; }
-#contacts table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
-#contacts th, #contacts td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); }
-#contacts th { font-weight: 500; color: var(--muted); }
-#contacts .contacts-l { text-align: left; padding-left: 0; color: var(--ink); }
-#contacts tr.contacts-sec td { color: var(--muted); padding-top: 10px; text-align: left; padding-left: 0; border-bottom: none; }
-</style>
-<div class="contacts-chart"><svg></svg><div class="contacts-tip"></div></div>
-<details class="contacts-more"><summary>show all numbers</summary><div class="contacts-tw"></div></details>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"hints":[0,1,2,4],"pdb":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":2.273,"ok":1,"n":44},{"pct":56.818,"ok":25,"n":44},{"pct":88.636,"ok":39,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":31.818,"ok":14,"n":44},{"pct":45.455,"ok":20,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":9.091,"ok":4,"n":44},{"pct":29.545,"ok":13,"n":44},{"pct":29.545,"ok":13,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":34.091,"ok":15,"n":44},{"pct":54.545,"ok":24,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":11.364,"ok":5,"n":44},{"pct":38.636,"ok":17,"n":44},{"pct":45.455,"ok":20,"n":44}]}],"pdb_pose":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":65.909,"ok":29,"n":44},{"pct":88.636,"ok":39,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":20.455,"ok":9,"n":44},{"pct":47.727,"ok":21,"n":44},{"pct":93.182,"ok":41,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":13.636,"ok":6,"n":44},{"pct":52.273,"ok":23,"n":44},{"pct":84.091,"ok":37,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":40.909,"ok":18,"n":44},{"pct":77.273,"ok":34,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":13.636,"ok":6,"n":44},{"pct":25.0,"ok":11,"n":44}]}],"full":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":15.909,"ok":7,"n":44},{"pct":61.364,"ok":27,"n":44},{"pct":90.909,"ok":40,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":56.818,"ok":25,"n":44},{"pct":84.091,"ok":37,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":9.091,"ok":4,"n":44},{"pct":40.909,"ok":18,"n":44},{"pct":72.727,"ok":32,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":27.273,"ok":12,"n":44}]}],"solver":{"n":44,"pct":[null,6.269,54.552,89.511]}}/*END*/;
-const root = document.getElementById("contacts");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".contacts-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".contacts-tip");
-const SUB = ["nothing", "a point", "an axis", "locked"];
-const solver = X.solver.pct.map(v => v === null ? 0 : v);  // no solver run at 0 contacts: nothing to solve, drawn as 0
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 48) + "px";
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 520;
-  const L = 38, R = narrow ? 122 : 190, top = narrow ? 30 : 10, ch = narrow ? 170 : 180, H = top + ch + (narrow ? 54 : 40);
-  const xs = i => L + 16 + i * (W - L - R - 32) / 3, ys = v => top + ch - v / 100 * ch;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  [0, 50, 100].forEach(t => {
-    el("line", { x1: L, x2: W - R + 10, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
-    el("text", { x: L - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
-  });
-  X.hints.forEach((h, i) => {
-    if (narrow && i === 0) el("text", { x: (L + W - R) / 2, y: top + ch + 48, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = "contact pairs given";
-    el("text", { x: xs(i), y: top + ch + 16, "text-anchor": "middle", "font-size": 12, fill: css("ink") }, svg).textContent = narrow ? `${h}` : `${h} contact${h === 1 ? "" : "s"}`;
-    el("text", { x: xs(i), y: top + ch + 31, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = SUB[i];
-  });
-  // solver: thick light grey
-  el("polyline", { points: solver.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: css("baseline"), "stroke-opacity": 0.4, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-  solver.forEach((v, i) => {
-    const hit = el("circle", { cx: xs(i), cy: ys(v), r: 9, fill: "transparent" }, svg);
-    hit.addEventListener("mousemove", e => show(e, `<b>Solver</b>, contacts only · ${X.hints[i]} contacts<br>${X.solver.pct[i] === null ? "not run (nothing to solve), drawn as 0" : Math.round(v) + "% of its solutions acceptable"}`));
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-  el("text", { x: xs(3) - 10, y: ys(solver[3]) - 10, "text-anchor": "end", "font-size": narrow ? 11 : 12, fill: css("muted") }, svg)
-    .textContent = narrow ? "solver" : "solver (uses only the contacts)";
-  el("text", { x: narrow ? 0 : L + 6, y: narrow ? 11 : ys(100) + 18, "font-size": 11.5, fill: css("muted") }, svg).textContent = "PDB in → chain B rewritten in PDB";
-  // labels at the right end, nudged apart
-  const items = X.pdb.map((m, mi) => ({ mi, y: ys(m.cells[3].pct), label: `${m.label} ${Math.round(m.cells[3].pct)}%` }));
-  items.sort((a, b) => a.y - b.y);
-  for (let i = 1; i < items.length; i++) items[i].y = Math.max(items[i].y, items[i - 1].y + 13);
-  items.forEach(it => {
-    const main = it.mi === 0;
-    el("text", { x: xs(3) + 12, y: it.y + 4, "font-size": narrow ? 11 : 12, "font-weight": main ? 600 : 400,
-      fill: it.mi < 0 ? css("muted") : main ? css("ink") : css("body") }, svg).textContent = it.label;
-  });
-  [...X.pdb.keys()].reverse().forEach(mi => {
-    const m = X.pdb[mi], col = css(m.key), main = mi === 0;
-    el("polyline", { points: m.cells.map((c, i) => `${xs(i)},${ys(c.pct)}`).join(" "), fill: "none", stroke: col, "stroke-width": main ? 2.6 : 1.6, "stroke-linejoin": "round" }, svg);
-    m.cells.forEach((c, i) => {
-      el("circle", { cx: xs(i), cy: ys(c.pct), r: main ? 4 : 3, fill: col, stroke: css("bg"), "stroke-width": 1.5 }, svg);
-      const hit = el("circle", { cx: xs(i), cy: ys(c.pct), r: 8, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${X.hints[i]} contacts<br>${Math.round(c.pct)}% acceptable <span class="contacts-m">(${c.ok}/${c.n})</span>`));
-      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-    });
-  });
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-
-const head = `<tr><th class="contacts-l">acceptable (k/n)</th>${X.hints.map(h => `<th>${h} contact${h === 1 ? "" : "s"}</th>`).join("")}</tr>`;
-const body = rs => rs.map(m => `<tr><td class="contacts-l">${m.label}</td>${m.cells.map(c => `<td>${Math.round(c.pct)}% (${c.ok}/${c.n})</td>`).join("")}</tr>`).join("");
-root.querySelector(".contacts-tw").innerHTML = `<table>${head}` +
-  `<tr class="contacts-sec"><td colspan="5">PDB in, chain B rewritten in PDB (plotted)</td></tr>${body(X.pdb)}` +
-  `<tr><td class="contacts-l">Solver, contacts only</td>${X.solver.pct.map(v => `<td>${v === null ? "not run" : Math.round(v) + "%"}</td>`).join("")}</tr>` +
-  `<tr class="contacts-sec"><td colspan="5">for reference: only R, t asked (backbone in)</td></tr>${body(X.pdb_pose)}` +
-  `<tr class="contacts-sec"><td colspan="5">for reference: with side chains, R, t asked</td></tr>${body(X.full)}</table>`;
-
-root.querySelector("figcaption").innerHTML =
-  `${X.pdb[0].cells[0].n} dimers released after the cutoff; chain B is given in PDB, moved off chain A, and the model writes it back in PDB; acceptable: DockQ ≥ 0.23. ` +
-  `Gray: a solver that uses only the given contacts (not run at 0 contacts, drawn as 0).`;
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix"><summary>Every answer form</summary>
-<p>With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for
-Fable every form works. USD (Pixar's Universal Scene Description) and Blender's Python scene format are scene formats in the syntax of those programs.</p>
-<figure class="fig" id="app_formats">
-<style>
-#app_formats .app_formats-tw { overflow-x: auto; }
-#app_formats table { border-collapse: separate; border-spacing: 3px; font-size: 13px; color: var(--ink); width: 100%; max-width: 600px; table-layout: fixed; }
-#app_formats th { font-weight: 400; color: var(--muted); font-size: 12px; line-height: 1.25; text-align: center; vertical-align: bottom; padding: 0 2px 3px; }
-#app_formats th.app_formats-grp { border-bottom: 1px solid var(--line); padding-bottom: 3px; font-size: 11.5px; }
-#app_formats td { text-align: center; padding: 4px 0; border-radius: 3px; }
-#app_formats td.app_formats-l { text-align: left; padding-left: 0; white-space: nowrap; width: 116px; }
-#app_formats th.app_formats-l { width: 116px; }
-#app_formats td.app_formats-gap, #app_formats th.app_formats-gap { width: 6px; padding: 0; }
-#app_formats td.app_formats-na { color: var(--muted); }
-#app_formats .app_formats-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-#app_formats .app_formats-short { display: none; }
-#app_formats .app_formats-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
-@media (max-width: 560px) {
-  #app_formats table { font-size: 12px; border-spacing: 2px; }
-  #app_formats th { font-size: 10.5px; }
-  #app_formats td.app_formats-l, #app_formats th.app_formats-l { width: 88px; }
-  #app_formats td.app_formats-l { font-size: 11.5px; }
-  #app_formats .app_formats-long { display: none; }
-  #app_formats .app_formats-short { display: inline; }
-  #app_formats .app_formats-dot { display: none; }
-}
-</style>
-<div class="app_formats-tw"></div>
-<div class="app_formats-note"></div>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"forms":["pdb","rt","scene","scene_bb","usd","blender"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"ok":39,"n":44},{"ok":39,"n":44},{"ok":40,"n":44},{"ok":36,"n":44},{"ok":37,"n":44},{"ok":36,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"ok":20,"n":44},{"ok":41,"n":44},{"ok":39,"n":44},{"ok":39,"n":44},{"ok":37,"n":44},{"ok":38,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"ok":13,"n":44},{"ok":37,"n":44},{"ok":36,"n":44},{"ok":36,"n":44},{"ok":32,"n":44},{"ok":29,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"ok":24,"n":44},{"ok":34,"n":44},{"ok":30,"n":44},{"ok":16,"n":44},{"ok":16,"n":44},{"ok":13,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"ok":20,"n":44},{"ok":11,"n":44},{"ok":22,"n":44},{"ok":17,"n":44},{"ok":9,"n":44},{"ok":11,"n":44}]}],"solver":89.511}/*END*/;
-const root = document.getElementById("app_formats");
-const HEAD = { pdb: ["rewrite as PDB", "PDB"], rt: ["R, t", "R, t"], scene: ["scene, C&#8209;alpha", "scene CA"], scene_bb: ["scene, backbone", "scene bb"],
-  usd: ["USD", "USD"], blender: ["Blender", "Blender"] };
-const hd = f => `<span class="app_formats-long">${HEAD[f][0]}</span><span class="app_formats-short">${HEAD[f][1]}</span>`;
-const cell = c => {
-  if (c === null) return `<td class="app_formats-na" title="no run">—</td>`;
-  const v = 100 * c.ok / c.n;
-  return `<td style="background: color-mix(in srgb, var(--accent) ${Math.round(v * 0.5)}%, var(--bg))" title="${c.ok} of ${c.n} acceptable">${Math.round(v)}%</td>`;
-};
-const [first, ...rest] = X.forms;
-root.querySelector(".app_formats-tw").innerHTML = `<table>
-<tr><th class="app_formats-l"></th><th></th><th class="app_formats-gap"></th><th class="app_formats-grp" colspan="${rest.length}">give only where chain B goes</th></tr>
-<tr><th class="app_formats-l"></th><th>${hd(first)}</th><th class="app_formats-gap"></th>${rest.map(f => `<th>${hd(f)}</th>`).join("")}</tr>
-${X.rows.map(r => `<tr><td class="app_formats-l"><span class="app_formats-dot" style="background: var(--${r.key})"></span>${r.label}</td>${cell(r.cells[0])}<td class="app_formats-gap"></td>${r.cells.slice(1).map(cell).join("")}</tr>`).join("\n")}
-</table>`;
-root.querySelector(".app_formats-note").textContent = `A solver that uses only the four contacts: ${Math.round(X.solver)}%.`;
-root.querySelector("figcaption").innerHTML =
-  `Share of placements acceptable (DockQ ≥ 0.23) on ${X.rows[0].cells[0].n} dimers released after the cutoff, with four contacts given, by what the model is asked to write. ` +
-  `The scene holds C-alpha only (CA) or the full backbone (bb), the same atoms as PDB. A reply with no readable placement counts as a failure.`;
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix" id="app-unread"><summary>Replies we could not read</summary>
-<p>We read each answer as asked and count a reply as a failure if the answer is not there in the requested form.
-We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or
-with the PDB columns shifted by a space. We never take numbers from a model's thinking. After rerunning cut
-replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB.
-Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with
-only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do
-not run model-written code, so these count as failures.</p>
-<figure class="fig" id="app_unread">
-<style>
-#app_unread .app_unread-chart { position: relative; }
-#app_unread .app_unread-chart svg { display: block; width: 100%; overflow: visible; }
-#app_unread .app_unread-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-</style>
-<div class="app_unread-chart"><svg></svg><div class="app_unread-tip"></div></div>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"classes":["cut","formula","few","none"],"rows":[{"label":"Fable 5.2","key":"fable","n":176,"pdb":{"cut":0,"formula":0,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"GPT-6.2 Astra","key":"astra","n":176,"pdb":{"cut":0,"formula":34,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"GPT-6.2 Sol","key":"gpt","n":176,"pdb":{"cut":0,"formula":25,"few":15,"none":21},"other":{"rt":{"k":1,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"Muse Spark 1.3","key":"muse","n":176,"pdb":{"cut":0,"formula":0,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"Opus 5.5","key":"opus55","n":176,"pdb":{"cut":0,"formula":0,"few":2,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":1,"n":176},"scene_bb":{"k":0,"n":176}}}]}/*END*/;
-const root = document.getElementById("app_unread");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".app_unread-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".app_unread-tip");
-const NAME = { cut: "cut off at the output limit", formula: "gave the move as a formula or script", few: "wrote only a few residues", none: "wrote no chain B (mostly declined)" };
-const STYLE = { cut: ["muted", 1], formula: ["accent", 1], few: ["accent", 0.42], none: ["baseline", 0.75] };
-const total = r => X.classes.reduce((s, c) => s + r.pdb[c], 0);
-const used = X.classes.filter(c => X.rows.some(r => r.pdb[c] > 0));
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 44) + "px";
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, narrow = W < 560;
-  const lab = narrow ? 96 : 112, right = narrow ? 118 : 230, bh = 16, rowH = 28;
-  svg.setAttribute("viewBox", `0 0 ${W} 400`); svg.setAttribute("height", 400);  // provisional, so text can be measured
-  let lx = 0, ly = 12;
-  used.forEach(c => {
-    const t0 = el("text", { "font-size": 12 }, svg); t0.textContent = NAME[c];
-    const w = 15 + t0.getComputedTextLength() + 16; t0.remove();
-    if (lx > 0 && lx + w - 16 > W) { lx = 0; ly += 18; }
-    el("rect", { x: lx, y: ly - 9, width: 10, height: 10, fill: css(STYLE[c][0]), "fill-opacity": STYLE[c][1] }, svg);
-    el("text", { x: lx + 15, y: ly, "font-size": 12, fill: css("body") }, svg).textContent = NAME[c];
-    lx += w;
-  });
-  const top = ly + 32, x0 = lab, x1 = W - right, xs = v => x0 + v / 50 * (x1 - x0), H = top + X.rows.length * rowH + 16;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  el("text", { x: x0, y: top - 10, "font-size": 11.5, fill: css("muted") }, svg).textContent = narrow ? "rewrite as PDB: not read" : "rewrite chain B as PDB: no placement read";
-  const cw = narrow ? 38 : 70, cx = j => W - (2 - j) * cw;  // right edges of the three contrast columns
-  (narrow ? ["R, t", "CA", "bb"] : ["R, t", "scene CA", "scene bb"]).forEach((h, j) =>
-    el("text", { x: cx(j), y: top - 10, "text-anchor": "end", "font-size": 11.5, fill: css("muted") }, svg).textContent = h);
-  [0, 25, 50].forEach(t => {
-    el("line", { x1: xs(t), x2: xs(t), y1: top - 2, y2: top + X.rows.length * rowH - 8, stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
-    el("text", { x: xs(t), y: top + X.rows.length * rowH + 6, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
-  });
-  X.rows.forEach((r, i) => {
-    const y = top + i * rowH, tot = total(r);
-    el("text", { x: 0, y: y + bh / 2 + 4, "font-size": narrow ? 12 : 12.5, fill: css("ink") }, svg).textContent = r.label;
-    let v = 0;
-    X.classes.forEach(c => {
-      const k = r.pdb[c]; if (!k) return;
-      const a = xs(100 * v / r.n), b = xs(100 * (v + k) / r.n); v += k;
-      const rc = el("rect", { x: a, y, width: b - a, height: bh, fill: css(STYLE[c][0]), "fill-opacity": STYLE[c][1] }, svg);
-      rc.addEventListener("mousemove", e => show(e, `<b>${r.label}</b>, PDB<br>${NAME[c]}: ${k} of ${r.n}`));
-      rc.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-    });
-    el("text", { x: xs(100 * tot / r.n) + 6, y: y + bh / 2 + 4, "font-size": 12, fill: tot ? css("ink") : css("muted") }, svg)
-      .textContent = `${Math.round(100 * tot / r.n)}%` + (tot && !narrow ? ` (${tot}/${r.n})` : "");
-    const o = r.other, f = q => q === null ? "—" : `${Math.round(100 * q.k / q.n)}%`;
-    [o.rt, o.scene, o.scene_bb].forEach((q, j) =>
-      el("text", { x: cx(j), y: y + bh / 2 + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = f(q));
-  });
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-const cut = X.rows.reduce((s, r) => s + r.pdb.cut, 0);
-root.querySelector("figcaption").innerHTML =
-  `Share of the ${X.rows[0].n} placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, ` +
-  `split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). ` +
-  (cut ? "" : "No unread reply was cut off at the output limit. ");
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix"><summary>Docking with side chains</summary>
-<p>The rigid-move version again with every heavy atom, side chains included, on the 44 new dimers. It doubles the
-input (about 100,000 tokens per prompt) and changes almost nothing.</p>
-<figure class="fig" id="app_sidechains">
-<style>
-#app_sidechains .app_sidechains-chart { position: relative; }
-#app_sidechains .app_sidechains-chart svg { display: block; width: 100%; overflow: visible; }
-#app_sidechains .app_sidechains-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
-  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
-</style>
-<div class="app_sidechains-chart"><svg></svg><div class="app_sidechains-tip"></div></div>
-<figcaption></figcaption>
-<script>
-(() => {
-const X = /*DATA*/{"hints":[0,1,2,4],"n":44,"rows":[{"label":"Fable 5.2","key":"fable","full":[1,7,27,40],"bb":[0,3,29,39]},{"label":"GPT-6.2 Sol","key":"gpt","full":[0,2,25,37],"bb":[1,6,23,37]},{"label":"Muse Spark 1.3","key":"muse","full":[0,4,18,32],"bb":[0,2,18,34]},{"label":"Opus 5.5","key":"opus55","full":[0,2,3,12],"bb":[0,3,6,11]}],"missing":["GPT-6.2 Astra"]}/*END*/;
-const root = document.getElementById("app_sidechains");
-const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const box = root.querySelector(".app_sidechains-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".app_sidechains-tip");
-const pct = k => 100 * k / X.n;
-function show(e, html) {
-  tip.innerHTML = html; tip.style.opacity = 1;
-  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
-  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
-  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 44) + "px";
-}
-function draw() {
-  svg.innerHTML = "";
-  const W = box.clientWidth, cols = W < 560 ? 2 : 4, rowsN = Math.ceil(X.rows.length / cols);
-  const L = 40, gap = cols === 2 ? 22 : 26, head = 20, ph = cols === 2 ? 100 : 104, foot = 34, legend = 22;
-  const pw = (W - L - gap * (cols - 1)) / cols, H = legend + rowsN * (head + ph + foot);
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  // legend: line styles
-  const lg = (x, dash, w, label) => {
-    el("line", { x1: x, x2: x + 22, y1: 9, y2: 9, stroke: css("ink"), "stroke-width": w, "stroke-dasharray": dash, "stroke-opacity": dash ? 0.55 : 1 }, svg);
-    const t = el("text", { x: x + 28, y: 13, "font-size": 12, fill: css("body") }, svg); t.textContent = label; return x + 28 + t.getComputedTextLength() + 18;
-  };
-  lg(lg(L, "", 2, "with side chains"), "3 3", 1.6, "backbone only");
-  X.rows.forEach((m, i) => {
-    const c = i % cols, r = Math.floor(i / cols);
-    const x0 = L + c * (pw + gap), y0 = legend + r * (head + ph + foot) + head;
-    const xs = j => x0 + 8 + j * (pw - 16) / 3, ys = v => y0 + ph - v / 100 * ph, col = css(m.key);
-    el("text", { x: x0, y: y0 - 8, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = m.label;
-    [0, 50, 100].forEach(t => {
-      el("line", { x1: x0, x2: x0 + pw, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
-      if (c === 0) el("text", { x: x0 - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
-    });
-    X.hints.forEach((h, j) => el("text", { x: xs(j), y: y0 + ph + 15, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = h);
-    el("text", { x: x0 + pw / 2, y: y0 + ph + 28, "text-anchor": "middle", "font-size": 10.5, fill: css("muted") }, svg).textContent = "contacts given";
-    el("polyline", { points: m.bb.map((k, j) => `${xs(j)},${ys(pct(k))}`).join(" "), fill: "none", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.6, "stroke-dasharray": "3 3" }, svg);
-    el("polyline", { points: m.full.map((k, j) => `${xs(j)},${ys(pct(k))}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
-    m.full.forEach((k, j) => {
-      el("circle", { cx: xs(j), cy: ys(pct(k)), r: 2.8, fill: col, stroke: css("bg"), "stroke-width": 1.2 }, svg);
-      const hit = el("rect", { x: xs(j) - (pw - 16) / 6, y: y0, width: (pw - 16) / 3, height: ph, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${X.hints[j]} contact${X.hints[j] === 1 ? "" : "s"}<br>with side chains ${Math.round(pct(k))}% (${k}/${X.n})<br>backbone only ${Math.round(pct(m.bb[j]))}% (${m.bb[j]}/${X.n})`));
-      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-    });
-  });
-}
-draw();
-let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
-root.querySelector("figcaption").innerHTML =
-  `Share of placements acceptable (DockQ ≥ 0.23) on ${X.n} dimers released after the cutoff, when the model is given full-atom chains (with side chains) or backbone only, ` +
-  `and answers with the rigid move R, t. ${X.missing.join(", ")} has no side-chain run.`;
-})();
-</script>
-</figure>
-
-</details>
+<h3 class="appendix-group">Thinking</h3>
 
 <details class="appendix" id="app-effort"><summary>Reasoning effort and a hint</summary>
 <p>Docking at low, medium and high effort, answering with <i>R</i> and <i>t</i>, and one condition at low effort
@@ -3994,186 +3486,611 @@ root.querySelector("figcaption").innerHTML =
 
 </details>
 
-<h3 class="appendix-group">Other experiments</h3>
+<h3 class="appendix-group">Docking</h3>
 
-<details class="appendix"><summary>Backbone angles instead of coordinates</summary>
-<p>Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from
-the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and
-GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
-<figure class="fig app_angles" id="app_angles">
+<details class="appendix"><summary>Docking by set, contacts and reasoning effort</summary>
+<p>All docking results with the answer given as <i>R</i>, <i>t</i>, for the well-known, obscure and new sets, at low
+and high effort, against both solvers.</p>
+<figure class="fig" id="dock_main">
 <style>
-.app_angles-snip { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; white-space: pre; overflow-x: auto; }
-.app_angles-snip b { color: var(--accent-text); font-weight: 600; }
-.app_angles-chart { position: relative; }
-.app_angles-chart svg { display: block; overflow: visible; }
-.app_angles-chart text { font-family: var(--sans); }
-.app_angles-chart text.app_angles-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
-.app_angles-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
-  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
-.app_angles-tip b { color: var(--ink); font-weight: 600; }
+#dock_main .dock_main-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 4px; }
+#dock_main .dock_main-key { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 12.5px; color: var(--body); }
+#dock_main .dock_main-key span { display: inline-flex; align-items: center; gap: 6px; }
+#dock_main .dock_main-key svg { display: block; }
+#dock_main button.dock_main-others { font-size: 12px; padding: 2px 10px; }
+#dock_main .dock_main-chart { position: relative; }
+#dock_main .dock_main-chart > svg { display: block; width: 100%; overflow: visible; }
+#dock_main .dock_main-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.45; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+#dock_main .dock_main-m { color: var(--muted); }
+#dock_main details.dock_main-more { margin-top: 4px; font-size: 12.5px; }
+#dock_main .dock_main-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+#dock_main .dock_main-more summary::-webkit-details-marker { display: none; }
+#dock_main .dock_main-more summary::after { content: " ▸"; }
+#dock_main .dock_main-more[open] summary::after { content: " ▾"; }
+#dock_main .dock_main-tw { overflow-x: auto; margin-top: 6px; }
+#dock_main table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
+#dock_main th, #dock_main td { padding: 2px 5px; text-align: right; border-bottom: 1px solid var(--line); }
+#dock_main th { font-weight: 500; color: var(--muted); }
+#dock_main td small { color: var(--muted); font-size: 11px; }
+#dock_main .dock_main-l { text-align: left; padding-left: 0; color: var(--ink); }
+#dock_main tr.dock_main-sec td { color: var(--muted); padding-top: 12px; text-align: left; padding-left: 0; border-bottom: none; }
+#dock_main th.dock_main-g { text-align: center; color: var(--ink); border-bottom: none; }
+#dock_main .dock_main-note { color: var(--muted); margin: 6px 0 0; font-size: 12px; line-height: 1.5; white-space: normal; }
 </style>
-<div class="app_angles-snip"></div>
-<div class="app_angles-chart"><svg></svg><div class="app_angles-tip"></div></div>
-<figcaption>
-ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
-starting with <b>psi</b>). Predicting the next angle from the previous ones needs no geometry. Dot: median over <span class="app_angles-cuts"></span>
-cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments.
-</figcaption>
+<div class="dock_main-top"><div class="dock_main-key"></div><button class="pill dock_main-others">+ GPT-6.2 Sol, Opus 5.5</button></div>
+<div class="dock_main-chart"><svg></svg><div class="dock_main-tip"></div></div>
+<details class="dock_main-more"><summary>show all numbers</summary><div class="dock_main-tw"></div></details>
+<figcaption>Chain B is moved away from chain A; the model answers with the rigid move (a rotation R and a shift t)
+that puts B back. Acceptable: DockQ ≥ 0.23. Well-known and obscure complexes are older; the 44 new dimers were released
+after every model's cutoff (n = 20, 20, 44; in well-known and obscure one complex is 5 points). Gray marks: a solver
+that only satisfies the given contacts without clashes, and one that also assumes a homodimer is exactly 2-fold
+symmetric (40 of the 44 new dimers are homodimers, 30 of them natively 2-fold), which pins the pose from a
+single contact. A reply cut off at our token limit was rerun at the model's maximum; still cut counts as a failure.</figcaption>
 <script>
 (() => {
-const DATA = {"base":[9.3,7.5,12.5],"n":90,"cuts":270,"snip":{"head":"res aa phi N-CA-C psi omega CA-C-N C-N-CA","rows":["21 T -52.7 109.7 136.3 178.2 116.5 118.4","22 P -57.0 110.0"]},"models":[{"lab":"Anthropic","name":"Fable 5.2","var":"fable","est":[6.2,5.0,7.5],"unp":0},{"lab":"Anthropic","name":"Opus 5.5","var":"opus55","est":[8.1,6.7,10.6],"unp":0},{"lab":"Anthropic","name":"Opus 5","var":"opus5","est":[9.2,7.1,13.4],"unp":0},{"lab":"Anthropic","name":"Opus 4.8","var":"opus48","est":[8.4,6.5,10.8],"unp":0},{"lab":"Anthropic","name":"Opus 4.7","var":"opus47","est":[8.8,6.4,11.5],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Astra","var":"astra","est":[6.3,4.9,8.6],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Sol","var":"gpt","est":[7.9,5.4,10.6],"unp":0},{"lab":"Google","name":"Gemini 4 Carbon","var":"carbon","est":[7.6,6.0,9.1],"unp":0},{"lab":"Google","name":"Gemini 4 Neon","var":"neon","est":[6.9,5.7,9.6],"unp":0},{"lab":"Meta","name":"Muse Spark 1.3","var":"muse","est":[11.0,8.9,14.2],"unp":18},{"lab":"Open-weight","name":"Kimi K3.1 Pro","var":"kimi","est":[10.2,7.7,15.0],"unp":8}]};
-const root = document.getElementById("app_angles");
-const svg = root.querySelector("svg"), tip = root.querySelector(".app_angles-tip"), chart = root.querySelector(".app_angles-chart");
-const NS = "http://www.w3.org/2000/svg", P_ = "app_angles", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
-const SHORT = { "GPT-6.2 Sol": "GPT Sol", "GPT-6.2 Astra": "GPT Astra", "Gemini 4 Carbon": "Gem. Carbon", "Gemini 4 Neon": "Gem. Neon", "Muse Spark 1.3": "Muse Spark", "Kimi K3.1 Pro": "Kimi K3.1" };
-const VM = 5 * Math.ceil(Math.max(DATA.base[2], ...DATA.models.map(m => m.est[2])) / 5);
-const css = v => getComputedStyle(root).getPropertyValue(v).trim();
-const f1 = v => v.toFixed(1);
-const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; };
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-root.querySelector(`.${P_}-cuts`).textContent = DATA.cuts;
-root.querySelector(`.${P_}-n`).textContent = DATA.n;
-{ const [r1, r2] = DATA.snip.rows;
-  root.querySelector(`.${P_}-snip`).innerHTML = `${esc(DATA.snip.head)}\n…\n${esc(r1)}\n${esc(r2)} <b>psi ?</b>`; }
-
-let W = 0, H = 0, phone = false;
-function draw() {
-  W = chart.clientWidth; phone = W < 600;
-  const LW = phone ? 82 : 132, ARW = 40, rowH = phone ? 20 : 21, labH = phone ? 6 : 17;
-  const R = []; let y = 0, lab = null;
-  DATA.models.forEach(m => {
-    if (m.lab !== lab) { if (lab !== null) y += 4; R.push({ head: m.lab, y }); y += labH; lab = m.lab; }
-    R.push({ m, y: y + rowH / 2 }); y += rowH;
-  });
-  const top = 4, bot = top + y + 4, x = v => LW + (Math.min(v, VM) / VM) * (W - LW - ARW);
-  H = bot + 44;
-  svg.innerHTML = "";
-  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const muted = css("--muted"), ink = css("--ink"), body = css("--body"), line = css("--line");
-  const [b, blo, bhi] = DATA.base;
-  el("rect", { x: x(blo), y: top, width: x(bhi) - x(blo), height: bot - top, fill: css("--baseline"), opacity: 0.25 });
-  for (let v = 0; v <= VM; v += 5) {
-    el("line", { x1: x(v), x2: x(v), y1: top, y2: bot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
-    el("text", { x: x(v), y: bot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, v + "°");
-  }
-  el("line", { x1: x(b), x2: x(b), y1: top, y2: bot, stroke: muted, "stroke-width": 1, "stroke-dasharray": "3 3" });
-  el("text", { class: P_ + "-halo", x: x(bhi) + 3, y: top + 9, "font-size": 10, fill: muted }, `baseline ${f1(b)}°`);
-  R.forEach(row => {
-    if (row.head) { if (!phone) el("text", { x: 0, y: top + row.y + 11, "font-size": 9.5, fill: muted, "letter-spacing": "0.06em", "font-weight": 600 }, row.head.toUpperCase()); return; }
-    const m = row.m, yy = top + row.y, c = css("--" + m.var), bo = BOLD.has(m.name), [v, lo, hi] = m.est;
-    el("text", { x: 0, y: yy + 4, "font-size": phone ? 11 : 12.5, fill: bo ? ink : body, "font-weight": bo ? 600 : 400 }, phone ? (SHORT[m.name] || m.name) : m.name);
-    el("line", { x1: x(lo), x2: x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": bo ? 2 : 1.6, "stroke-linecap": "round" });
-    el("circle", { cx: x(v), cy: yy, r: bo ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
-    el("text", { class: P_ + "-halo", x: x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: bo ? ink : muted, "font-weight": bo ? 600 : 400 }, f1(v) + "°");
-    const hit = el("rect", { x: 0, y: yy - 9, width: W, height: 18, fill: "transparent" });
-    const show = () => {
-      tip.innerHTML = `<b>${m.name}</b> · angle table<br>median error <b>${f1(v)}°</b>, 95% interval ${f1(lo)}–${f1(hi)}°<br>baseline ${f1(b)}°; ${DATA.n} proteins, ${DATA.cuts} cuts` +
-        (m.unp ? `<br>${m.unp} replies unreadable (counted as 180°)` : "");
-      tip.style.opacity = 1; const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(0, x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
-    };
-    hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
-    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
-  });
-  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "ψ error of the next residue (degrees) · lower is better");
-}
-draw();
-let rw = chart.clientWidth;
-new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
-})();
-</script>
-</figure>
-
-</details>
-
-<details class="appendix" id="app-openweight"><summary>Open-weight models, with and without an instruction</summary>
-<p>Six open-weight models on the next-residue task, with the same instruction as the other models, and as plain
-continuation of the cut file, as in pretraining. Continuation mostly helps, but none beats the baseline: the best,
-Qwen 3.8 and DeepSeek V4.1 Flash, reach about 12° in PDB against 9.4°. GLM 5.3, a thinking-only model, often ran
-out of output with the instruction and was stopped.</p>
-<figure class="fig" id="app_openweight">
-<style>
-#app_openweight .dc-head { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 6px; }
-#app_openweight .dc-head b { color:var(--ink); font-weight:600; }
-#app_openweight .dc-chart { position:relative; }
-#app_openweight svg { display:block; width:100%; overflow:visible; font-family:var(--sans); }
-#app_openweight .dc-tip { position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line); border-radius:4px;
-  padding:4px 8px; font-size:12px; line-height:1.4; color:var(--ink); width:max-content; opacity:0; transition:opacity .1s; z-index:2; }
-</style>
-<div class="dc-head"><span><b>Continuing the file as in pretraining helps, but no open-weight model beats the baseline</b></span><span>Error in the next residue's ψ angle, PDB, lower is better</span></div>
-<div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Plain continuation: the cut file alone, continued as plain text, as in pretraining (first 71 proteins). With the instruction: the same instruction every other model gets (all 90 proteins); Fable 5.2 for reference. Median over three cuts per protein with a 95% interval. Dashed: the fragment baseline on each set; faded: not clearly better than it. Arrows: beyond 30°, value given. mmCIF gives the same picture. GLM 5.3 with the instruction was stopped after 5 proteins: a thinking-only model, it used up its 8,000-token output before answering in 24 of 60 replies.</figcaption>
-<script>
-(() => {
-const D = {"cols":[{"title":"Plain continuation","base":[9.4,7.6,12.7]},{"title":"With the instruction","base":[9.3,7.5,12.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[null,[3.8,3.3,4.6]],"bold":true},{"label":"Qwen 3.8","color":"kimi","vals":[[11.6,9.2,14.7],[16.8,13.4,20.9]]},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[12.5,8.9,15.4],[15.7,12.6,19.6]]},{"label":"MiniMax M3","color":"kimi","vals":[[15.1,11.3,20.4],[37.1,29.4,49.8]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[48.7,42.3,55.5],[84.7,74.8,91.7]]},{"label":"GLM 5.3","color":"kimi","vals":[[62.8,45.6,74.8],null]},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[67.3,55.4,80.2],[71.3,58.1,86.1]]}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
-const root = document.getElementById("app_openweight");
+const X = /*DATA*/{"hints":[0,1,4],"tiers":[{"key":"famous","label":"well-known","n":20,"homo":10,"c2":6,"co":[null,6.503,92.128],"sym":[null,13.281,77.735],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":50.0,"ok":10},{"pct":25.0,"ok":5},{"pct":100.0,"ok":20}],"low+hint":[{"pct":60.0,"ok":12},{"pct":50.0,"ok":10},null],"medium":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":15.0,"ok":3},{"pct":20.0,"ok":4}],"low+hint":[{"pct":15.0,"ok":3},{"pct":20.0,"ok":4},null],"medium":[null,{"pct":40.0,"ok":8},{"pct":95.0,"ok":19}],"high":[null,{"pct":65.0,"ok":13},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":5.0,"ok":1},{"pct":10.0,"ok":2},{"pct":90.0,"ok":18}],"low+hint":[{"pct":15.0,"ok":3},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":50.0,"ok":10},{"pct":100.0,"ok":20}],"high":[null,{"pct":55.0,"ok":11},{"pct":95.0,"ok":19}]}}]},{"key":"obscure","label":"obscure","n":20,"homo":20,"c2":15,"co":[null,7.189,92.558],"sym":[null,30.0,90.0],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":10.0,"ok":2},{"pct":85.0,"ok":17}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":5.0,"ok":1},{"pct":90.0,"ok":18}],"high":[null,{"pct":40.0,"ok":8},{"pct":100.0,"ok":20}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":5.0,"ok":1},{"pct":5.0,"ok":1},{"pct":20.0,"ok":4}],"low+hint":[{"pct":0.0,"ok":0},{"pct":5.0,"ok":1},null],"medium":[null,{"pct":15.0,"ok":3},{"pct":80.0,"ok":16}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":10.0,"ok":2},{"pct":25.0,"ok":5},{"pct":95.0,"ok":19}],"low+hint":[{"pct":5.0,"ok":1},{"pct":30.0,"ok":6},null],"medium":[null,{"pct":60.0,"ok":12},{"pct":95.0,"ok":19}],"high":[null,{"pct":20.0,"ok":4},{"pct":95.0,"ok":19}]}}]},{"key":"new","label":"new","n":44,"homo":40,"c2":30,"co":[null,6.269,89.511],"sym":[null,31.986,81.736],"models":[{"label":"Fable 5.2","key":"fable","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":88.636,"ok":39}],"low+hint":[{"pct":0.0,"ok":0},{"pct":9.091,"ok":4},null],"medium":[null,{"pct":13.636,"ok":6},{"pct":88.636,"ok":39}],"high":[null,{"pct":43.182,"ok":19},{"pct":93.182,"ok":41}]}},{"label":"Opus 5.5","key":"opus55","cells":{"low":[{"pct":0.0,"ok":0},{"pct":6.818,"ok":3},{"pct":25.0,"ok":11}],"low+hint":[{"pct":2.273,"ok":1},{"pct":2.273,"ok":1},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":81.818,"ok":36}],"high":[null,{"pct":29.545,"ok":13},{"pct":93.182,"ok":41}]}},{"label":"GPT-6.2 Sol","key":"gpt","cells":{"low":[{"pct":2.273,"ok":1},{"pct":13.636,"ok":6},{"pct":84.091,"ok":37}],"low+hint":[{"pct":0.0,"ok":0},{"pct":22.727,"ok":10},null],"medium":[null,{"pct":25.0,"ok":11},{"pct":90.909,"ok":40}],"high":[null,{"pct":38.636,"ok":17},{"pct":93.182,"ok":41}]}}]}]}/*END*/;
+const root = document.getElementById("dock_main");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
-const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const box = root.querySelector(".dc-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dc-tip");
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".dock_main-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".dock_main-tip");
+const btn = root.querySelector(".dock_main-others");
+const H = X.hints, pc = v => Math.round(v) + "%";
+let others = false;
+const ICON = {
+  low: c => `<svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="${c}" stroke-width="2.4"/><circle cx="11" cy="5" r="3.6" fill="${c}"/></svg>`,
+  high: c => `<svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 2.5"/><circle cx="11" cy="5" r="3.4" fill="${css("bg")}" stroke="${c}" stroke-width="1.8"/></svg>`,
+  co: () => `<svg width="22" height="10"><line x1="3" x2="19" y1="5" y2="5" stroke="${css("baseline")}" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/></svg>`,
+  sym: () => `<svg width="22" height="10"><line x1="3" x2="19" y1="5" y2="5" stroke="${css("muted")}" stroke-width="2.4"/></svg>`,
+};
+function key() {
+  const f = css("fable");
+  root.querySelector(".dock_main-key").innerHTML =
+    `<span>${ICON.low(f)}Fable 5.2, low effort</span><span>${ICON.high(f)}high effort</span>` +
+    `<span>${ICON.co()}solver: contacts only</span><span>${ICON.sym()}solver: contacts + symmetry</span>`;
+}
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 14; if (x + w > r.width) x = e.clientX - r.left - w - 14;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, e.clientY - r.top - 90) + "px";
+}
+const halo = { stroke: css("bg"), "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
+function panel(T, p, narrow) {
+  const { x, y, w, h } = p, g = el("g", {}, svg);
+  const xs = i => x + 16 + i * (w - 32) / 2, ys = v => y + h - v / 100 * h;
+  const head = el("text", { x, y: y - 12, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, g);
+  head.textContent = T.key === "new" ? "new" : T.label;
+  el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, head).textContent =
+    T.key === "new" ? ` · after cutoff, n = ${T.n}` : ` · n = ${T.n}`;
+  [0, 50, 100].forEach(v => {
+    el("line", { x1: x, x2: x + w, y1: ys(v), y2: ys(v), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": v ? "2 3" : "" }, g);
+    if (p.first || narrow) el("text", { x: x - 5, y: ys(v) + 4, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, g).textContent = v === 100 ? "100%" : v;
+  });
+  H.forEach((hn, i) => el("text", { x: xs(i), y: y + h + 15, "text-anchor": "middle", "font-size": 11.5, fill: css("body") }, g).textContent = hn);
+  if (p.first || narrow) el("text", { x: xs(1), y: y + h + 30, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = "contacts given";
+  // solvers: short bars at 1 and 4 contacts
+  const bw = Math.min(17, (w - 32) / 8);
+  [1, 2].forEach(i => {
+    el("line", { x1: xs(i) - bw, x2: xs(i) + bw, y1: ys(T.co[i]), y2: ys(T.co[i]), stroke: css("baseline"), "stroke-opacity": 0.5, "stroke-width": 6, "stroke-linecap": "round" }, g);
+    el("line", { x1: xs(i) - bw, x2: xs(i) + bw, y1: ys(T.sym[i]), y2: ys(T.sym[i]), stroke: css("muted"), "stroke-width": 2.4 }, g);
+  });
+  // models: secondary first (lighter), Fable on top
+  const ms = T.models.filter(m => m.key === "fable" || others);
+  [...ms].sort((a, b) => (a.key === "fable") - (b.key === "fable")).forEach(m => {
+    const main = m.key === "fable", col = css(m.key), op = main ? 1 : 0.75;
+    const lo = m.cells.low.map(c => c.pct), hi = m.cells.high;
+    el("polyline", { points: lo.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": op, "stroke-width": main ? 2.6 : 1.6, "stroke-linejoin": "round" }, g);
+    el("polyline", { points: [1, 2].map(i => `${xs(i)},${ys(hi[i].pct)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": op, "stroke-width": main ? 1.7 : 1.2, "stroke-dasharray": "4 3" }, g);
+    lo.forEach((v, i) => el("circle", { cx: xs(i), cy: ys(v), r: main ? 4 : 3, fill: col, "fill-opacity": op, stroke: css("bg"), "stroke-width": 1.3 }, g));
+    [1, 2].forEach(i => el("circle", { cx: xs(i), cy: ys(hi[i].pct), r: main ? 4 : 3, fill: css("bg"), stroke: col, "stroke-opacity": op, "stroke-width": main ? 2 : 1.5 }, g));
+    if (!main) return;
+    // value labels at 0 and 1 contact
+    const lab = (cx, cy, s, anchor, dy, bold) => el("text", { x: cx, y: cy + dy, "text-anchor": anchor, "font-size": 11.5, "font-weight": bold ? 600 : 400, fill: col, ...halo }, g).textContent = s;
+    lab(xs(0) + 7, ys(lo[0]), pc(lo[0]), "start", -7, true);
+    lab(xs(1) - (lo[1] < 12 ? 7 : 21), ys(lo[1]), pc(lo[1]), "end", lo[1] < 12 ? -6 : 14, true);
+    lab(xs(1) - 8, ys(hi[1].pct), pc(hi[1].pct), "end", 4, false);
+  });
+  // hover columns
+  H.forEach((hn, i) => {
+    const hit = el("rect", { x: xs(i) - (w - 32) / 4, y, width: (w - 32) / 2, height: h, fill: "transparent" }, g);
+    hit.addEventListener("mousemove", ev => {
+      const rows = ms.map(m => {
+        const c = m.cells;
+        return `<span style="color:var(--${m.key})">●</span> ${m.label}: low ${pc(c.low[i].pct)}` + (c.high[i] ? ` · high ${pc(c.high[i].pct)}` : "");
+      });
+      if (i) rows.push(`<span class="dock_main-m">solver: contacts only ${pc(T.co[i])} · + symmetry ${pc(T.sym[i])}</span>`);
+      show(ev, `<b>${T.label}</b> · ${hn} contact${hn === 1 ? "" : "s"}<br>` + rows.join("<br>"));
+    });
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+  });
+}
 function draw() {
   svg.innerHTML = "";
   const W = box.clientWidth, narrow = W < 560;
-  const cols = D.cols;  // stacked on narrow screens
-  const L = narrow ? 150 : D.left, gap = 64, top = 44, rh = D.rowh, H0 = top + D.rows.length * rh + 30, H = narrow ? H0 * cols.length + 14 * (cols.length - 1) : H0;  // stacked: 14 px between cards
-  const pw = narrow ? W - L - 10 : (W - L - gap * (cols.length - 1) - 10) / cols.length;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const labels = g => D.rows.forEach((r, i) => {
-    const y = top + i * rh + rh / 2;
-    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: css("line") }, g);
-    el("text", { x: L - 10, y: y + 4, "text-anchor": "end", "font-size": 13, fill: css("ink"), "font-weight": r.bold ? 600 : 400 }, g).textContent = r.label;
-  });
-  cols.forEach((c, j) => {
-    const g = narrow ? el("g", { transform: `translate(0,${j * (H0 + 14)})` }, svg) : svg;
-    const x0 = narrow ? L : L + j * (pw + gap), X = v => x0 + Math.min(v, D.xmax) / D.xmax * pw;
-    if (narrow || !j) labels(g);
-    // each panel its own title, centered over a rule that spans it, and its own axis line: two panels, not one chart
-    if (cols.length > 1) {  // one panel: the figure's own head names it
-      el("text", { x: x0 + pw / 2, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: css("ink") }, g).textContent = c.title;
-      el("line", { x1: x0, x2: x0 + pw, y1: 22, y2: 22, stroke: css("ink"), "stroke-opacity": .35 }, g);
-    }
-    el("line", { x1: x0, x2: x0 + pw, y1: H0 - 26, y2: H0 - 26, stroke: css("muted"), "stroke-opacity": .6 }, g);
-    D.ticks.forEach(t => {
-      el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H0 - 26, stroke: css("line") }, g);
-      el("text", { x: X(t), y: H0 - 10, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, g).textContent = t + "°";
-    });
-    if (c.base) {
-      const [b] = c.base;
-      el("line", { x1: X(b), x2: X(b), y1: top - 6, y2: H0 - 26, stroke: css("baseline"), "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
-      el("text", { x: X(b) + 4, y: top - 10, "font-size": 11, fill: css("muted") }, g).textContent = `baseline ${b}°`;
-    }
-    D.rows.forEach((r, i) => {
-      const v = r.vals[j]; if (!v) return;
-      const y = top + i * rh + rh / 2, col = css(r.color) || css("ink");
-      const fade = c.base && v[2] >= c.base[0];  // clearly better only if the whole interval is below the baseline
-      const op = fade ? .45 : 1, off = v[0] > D.xmax;
-      if (v[1] < D.xmax) el("line", { x1: X(v[1]), x2: X(v[2]), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: op }, g);
-      if (off) {  // beyond the axis: an arrow at its end, the value beside it
-        const e = x0 + pw;
-        el("path", { d: `M${e - 9},${y - 6} L${e},${y} L${e - 9},${y + 6} Z`, fill: col, opacity: op }, g);
-        el("text", { x: e - 13, y: y + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "° →";
-      } else {
-        el("circle", { cx: X(v[0]), cy: y, r: 5.5, fill: col, opacity: op }, g);
-        const right = v[2] < D.xmax * 0.8;
-        el("text", { x: right ? X(v[2]) + 6 : X(v[1]) - 6, y: y + 4, "text-anchor": right ? "start" : "end", "font-size": 12, fill: css("muted") }, g).textContent = v[0].toFixed(1) + "°";
-      }
-      const hit = el("rect", { x: x0, y: y - rh / 2, width: pw, height: rh, fill: "transparent" }, g);
-      hit.addEventListener("mousemove", e => {
-        const b = box.getBoundingClientRect();
-        tip.innerHTML = `<b>${r.label}</b>, ${c.title}<br>median ${v[0]}° (95% ${v[1]}–${v[2]}°)`;
-        tip.style.left = Math.min(e.clientX - b.left + 12, W - 220) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; tip.style.opacity = 1;
-      });
-      hit.addEventListener("mouseleave", () => tip.style.opacity = 0);
-    });
-  });
+  const L = 34, head = 26;
+  let P, Ht;
+  if (!narrow) {
+    const gap = 26, ph = 200, pw = (W - L - 2 * gap - 4) / 3;
+    P = [0, 1, 2].map(i => ({ x: L + i * (pw + gap), y: head, w: pw, h: ph, first: i === 0 }));
+    Ht = head + ph + 36;
+  } else {
+    const ph = 120, step = ph + 30 + head + 20;
+    P = [0, 1, 2].map(i => ({ x: L, y: head + i * step, w: W - L - 4, h: ph, first: i === 0 }));
+    Ht = P[2].y + ph + 36;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`); svg.setAttribute("height", Ht);
+  X.tiers.forEach((T, i) => panel(T, P[i], narrow));
 }
-draw(); new ResizeObserver(draw).observe(box);
+function table() {
+  const C = ["low", "low+hint", "medium", "high"];
+  const cellH = (c, n) => c ? `${pc(c.pct)} <small>${c.ok}/${n}</small>` : `<small>–</small>`;
+  let s = `<table><tr><th></th>` + X.tiers.map(T => `<th class="dock_main-g" colspan="3">${T.label} (n = ${T.n})</th>`).join("") + `</tr>`;
+  s += `<tr><th class="dock_main-l" style="color:var(--muted)">contacts</th>` + X.tiers.map(() => H.map(h => `<th>${h}</th>`).join("")).join("") + `</tr>`;
+  X.tiers[0].models.forEach((m, k) => {
+    s += `<tr class="dock_main-sec"><td colspan="10"><span style="color:var(--${m.key})">●</span> ${m.label}</td></tr>`;
+    C.forEach(c => {
+      s += `<tr><td class="dock_main-l">${c === "low+hint" ? "low + hint" : c} effort</td>` +
+        X.tiers.map(T => T.models[k].cells[c].map(x => `<td>${cellH(x, T.n)}</td>`).join("")).join("") + `</tr>`;
+    });
+  });
+  s += `<tr class="dock_main-sec"><td colspan="10">Solvers (mean share acceptable)</td></tr>`;
+  [["co", "contacts only"], ["sym", "contacts + symmetry"]].forEach(([k, lab]) => {
+    s += `<tr><td class="dock_main-l">${lab}</td>` + X.tiers.map(T => T[k].map(v => `<td>${v == null ? "<small>–</small>" : pc(v)}</td>`).join("")).join("") + `</tr>`;
+  });
+  s += `</table><p class="dock_main-note">% of complexes placed acceptably (DockQ ≥ 0.23), k/n complexes. Low + hint: low effort plus one
+    sentence asking the model to use what it knows about the complex. Contacts only: the share of the solver's solutions that are
+    acceptable (the chance level of a pick among them). Contacts + symmetry: homodimers placed as an exact 2-fold rotation,
+    picking the solution with the most buried interface; heterodimers use the contacts-only solver; no kept solution counts as a
+    miss. Homodimers: well-known ${X.tiers[0].homo}/20 (${X.tiers[0].c2} natively 2-fold), obscure ${X.tiers[1].homo}/20 (${X.tiers[1].c2}),
+    new ${X.tiers[2].homo}/44 (${X.tiers[2].c2}).</p>`;
+  root.querySelector(".dock_main-tw").innerHTML = s;
+}
+btn.addEventListener("click", () => {
+  others = !others; btn.classList.toggle("on", others);
+  const k = root.querySelector(".dock_main-key");
+  k.querySelectorAll(".dock_main-x").forEach(e => e.remove());
+  if (others) k.insertAdjacentHTML("beforeend", ["gpt", "opus55"].map((c, i) => `<span class="dock_main-x">${ICON.low(css(c))}${["GPT-6.2 Sol", "Opus 5.5"][i]}</span>`).join(""));
+  draw();
+});
+key(); table(); draw();
+let rw; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimationFrame(draw); }).observe(box);
 })();
 </script>
 </figure>
 
 </details>
+
+<details class="appendix"><summary>Every answer form</summary>
+<p>With four pairs on the 44 new dimers, any answer that gives only where B goes works for the GPT models; for
+Fable every form works. USD (Pixar's Universal Scene Description) and Blender's Python scene format are scene formats in the syntax of those programs.</p>
+<figure class="fig" id="app_formats">
+<style>
+#app_formats .app_formats-tw { overflow-x: auto; }
+#app_formats table { border-collapse: separate; border-spacing: 3px; font-size: 13px; color: var(--ink); width: 100%; max-width: 600px; table-layout: fixed; }
+#app_formats th { font-weight: 400; color: var(--muted); font-size: 12px; line-height: 1.25; text-align: center; vertical-align: bottom; padding: 0 2px 3px; }
+#app_formats th.app_formats-grp { border-bottom: 1px solid var(--line); padding-bottom: 3px; font-size: 11.5px; }
+#app_formats td { text-align: center; padding: 4px 0; border-radius: 3px; }
+#app_formats td.app_formats-l { text-align: left; padding-left: 0; white-space: nowrap; width: 116px; }
+#app_formats th.app_formats-l { width: 116px; }
+#app_formats td.app_formats-gap, #app_formats th.app_formats-gap { width: 6px; padding: 0; }
+#app_formats td.app_formats-na { color: var(--muted); }
+#app_formats .app_formats-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+#app_formats .app_formats-short { display: none; }
+#app_formats .app_formats-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 560px) {
+  #app_formats table { font-size: 12px; border-spacing: 2px; }
+  #app_formats th { font-size: 10.5px; }
+  #app_formats td.app_formats-l, #app_formats th.app_formats-l { width: 88px; }
+  #app_formats td.app_formats-l { font-size: 11.5px; }
+  #app_formats .app_formats-long { display: none; }
+  #app_formats .app_formats-short { display: inline; }
+  #app_formats .app_formats-dot { display: none; }
+}
+</style>
+<div class="app_formats-tw"></div>
+<div class="app_formats-note"></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"forms":["pdb","rt","scene","scene_bb","usd","blender"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"ok":39,"n":44},{"ok":39,"n":44},{"ok":40,"n":44},{"ok":36,"n":44},{"ok":37,"n":44},{"ok":36,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"ok":20,"n":44},{"ok":41,"n":44},{"ok":39,"n":44},{"ok":39,"n":44},{"ok":37,"n":44},{"ok":38,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"ok":13,"n":44},{"ok":37,"n":44},{"ok":36,"n":44},{"ok":36,"n":44},{"ok":32,"n":44},{"ok":29,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"ok":24,"n":44},{"ok":34,"n":44},{"ok":30,"n":44},{"ok":16,"n":44},{"ok":16,"n":44},{"ok":13,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"ok":20,"n":44},{"ok":11,"n":44},{"ok":22,"n":44},{"ok":17,"n":44},{"ok":9,"n":44},{"ok":11,"n":44}]}],"solver":89.511}/*END*/;
+const root = document.getElementById("app_formats");
+const HEAD = { pdb: ["rewrite as PDB", "PDB"], rt: ["R, t", "R, t"], scene: ["scene, C&#8209;alpha", "scene CA"], scene_bb: ["scene, backbone", "scene bb"],
+  usd: ["USD", "USD"], blender: ["Blender", "Blender"] };
+const hd = f => `<span class="app_formats-long">${HEAD[f][0]}</span><span class="app_formats-short">${HEAD[f][1]}</span>`;
+const cell = c => {
+  if (c === null) return `<td class="app_formats-na" title="no run">—</td>`;
+  const v = 100 * c.ok / c.n;
+  return `<td style="background: color-mix(in srgb, var(--accent) ${Math.round(v * 0.5)}%, var(--bg))" title="${c.ok} of ${c.n} acceptable">${Math.round(v)}%</td>`;
+};
+const [first, ...rest] = X.forms;
+root.querySelector(".app_formats-tw").innerHTML = `<table>
+<tr><th class="app_formats-l"></th><th></th><th class="app_formats-gap"></th><th class="app_formats-grp" colspan="${rest.length}">give only where chain B goes</th></tr>
+<tr><th class="app_formats-l"></th><th>${hd(first)}</th><th class="app_formats-gap"></th>${rest.map(f => `<th>${hd(f)}</th>`).join("")}</tr>
+${X.rows.map(r => `<tr><td class="app_formats-l"><span class="app_formats-dot" style="background: var(--${r.key})"></span>${r.label}</td>${cell(r.cells[0])}<td class="app_formats-gap"></td>${r.cells.slice(1).map(cell).join("")}</tr>`).join("\n")}
+</table>`;
+root.querySelector(".app_formats-note").textContent = `A solver that uses only the four contacts: ${Math.round(X.solver)}%.`;
+root.querySelector("figcaption").innerHTML =
+  `Share of placements acceptable (DockQ ≥ 0.23) on ${X.rows[0].cells[0].n} dimers released after the cutoff, with four contacts given, by what the model is asked to write. ` +
+  `The scene holds C-alpha only (CA) or the full backbone (bb), the same atoms as PDB. A reply with no readable placement counts as a failure.`;
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix" id="app-unread"><summary>Replies we could not read</summary>
+<p>We read each answer as asked and count a reply as a failure if the answer is not there in the requested form.
+We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or
+with the PDB columns shifted by a space. We never take numbers from a model's thinking. After rerunning cut
+replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB.
+Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with
+only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do
+not run model-written code, so these count as failures.</p>
+<figure class="fig" id="app_unread">
+<style>
+#app_unread .app_unread-chart { position: relative; }
+#app_unread .app_unread-chart svg { display: block; width: 100%; overflow: visible; }
+#app_unread .app_unread-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+</style>
+<div class="app_unread-chart"><svg></svg><div class="app_unread-tip"></div></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"classes":["cut","formula","few","none"],"rows":[{"label":"Fable 5.2","key":"fable","n":176,"pdb":{"cut":0,"formula":0,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"GPT-6.2 Astra","key":"astra","n":176,"pdb":{"cut":0,"formula":34,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"GPT-6.2 Sol","key":"gpt","n":176,"pdb":{"cut":0,"formula":25,"few":15,"none":21},"other":{"rt":{"k":1,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"Muse Spark 1.3","key":"muse","n":176,"pdb":{"cut":0,"formula":0,"few":0,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":0,"n":176},"scene_bb":{"k":0,"n":176}}},{"label":"Opus 5.5","key":"opus55","n":176,"pdb":{"cut":0,"formula":0,"few":2,"none":0},"other":{"rt":{"k":0,"n":176},"scene":{"k":1,"n":176},"scene_bb":{"k":0,"n":176}}}]}/*END*/;
+const root = document.getElementById("app_unread");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".app_unread-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".app_unread-tip");
+const NAME = { cut: "cut off at the output limit", formula: "gave the move as a formula or script", few: "wrote only a few residues", none: "wrote no chain B (mostly declined)" };
+const STYLE = { cut: ["muted", 1], formula: ["accent", 1], few: ["accent", 0.42], none: ["baseline", 0.75] };
+const total = r => X.classes.reduce((s, c) => s + r.pdb[c], 0);
+const used = X.classes.filter(c => X.rows.some(r => r.pdb[c] > 0));
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 44) + "px";
+}
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 560;
+  const lab = narrow ? 96 : 112, right = narrow ? 118 : 230, bh = 16, rowH = 28;
+  svg.setAttribute("viewBox", `0 0 ${W} 400`); svg.setAttribute("height", 400);  // provisional, so text can be measured
+  let lx = 0, ly = 12;
+  used.forEach(c => {
+    const t0 = el("text", { "font-size": 12 }, svg); t0.textContent = NAME[c];
+    const w = 15 + t0.getComputedTextLength() + 16; t0.remove();
+    if (lx > 0 && lx + w - 16 > W) { lx = 0; ly += 18; }
+    el("rect", { x: lx, y: ly - 9, width: 10, height: 10, fill: css(STYLE[c][0]), "fill-opacity": STYLE[c][1] }, svg);
+    el("text", { x: lx + 15, y: ly, "font-size": 12, fill: css("body") }, svg).textContent = NAME[c];
+    lx += w;
+  });
+  const top = ly + 32, x0 = lab, x1 = W - right, xs = v => x0 + v / 50 * (x1 - x0), H = top + X.rows.length * rowH + 16;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  el("text", { x: x0, y: top - 10, "font-size": 11.5, fill: css("muted") }, svg).textContent = narrow ? "rewrite as PDB: not read" : "rewrite chain B as PDB: no placement read";
+  const cw = narrow ? 38 : 70, cx = j => W - (2 - j) * cw;  // right edges of the three contrast columns
+  (narrow ? ["R, t", "CA", "bb"] : ["R, t", "scene CA", "scene bb"]).forEach((h, j) =>
+    el("text", { x: cx(j), y: top - 10, "text-anchor": "end", "font-size": 11.5, fill: css("muted") }, svg).textContent = h);
+  [0, 25, 50].forEach(t => {
+    el("line", { x1: xs(t), x2: xs(t), y1: top - 2, y2: top + X.rows.length * rowH - 8, stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
+    el("text", { x: xs(t), y: top + X.rows.length * rowH + 6, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
+  });
+  X.rows.forEach((r, i) => {
+    const y = top + i * rowH, tot = total(r);
+    el("text", { x: 0, y: y + bh / 2 + 4, "font-size": narrow ? 12 : 12.5, fill: css("ink") }, svg).textContent = r.label;
+    let v = 0;
+    X.classes.forEach(c => {
+      const k = r.pdb[c]; if (!k) return;
+      const a = xs(100 * v / r.n), b = xs(100 * (v + k) / r.n); v += k;
+      const rc = el("rect", { x: a, y, width: b - a, height: bh, fill: css(STYLE[c][0]), "fill-opacity": STYLE[c][1] }, svg);
+      rc.addEventListener("mousemove", e => show(e, `<b>${r.label}</b>, PDB<br>${NAME[c]}: ${k} of ${r.n}`));
+      rc.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    });
+    el("text", { x: xs(100 * tot / r.n) + 6, y: y + bh / 2 + 4, "font-size": 12, fill: tot ? css("ink") : css("muted") }, svg)
+      .textContent = `${Math.round(100 * tot / r.n)}%` + (tot && !narrow ? ` (${tot}/${r.n})` : "");
+    const o = r.other, f = q => q === null ? "—" : `${Math.round(100 * q.k / q.n)}%`;
+    [o.rt, o.scene, o.scene_bb].forEach((q, j) =>
+      el("text", { x: cx(j), y: y + bh / 2 + 4, "text-anchor": "end", "font-size": 12, fill: css("muted") }, svg).textContent = f(q));
+  });
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+const cut = X.rows.reduce((s, r) => s + r.pdb.cut, 0);
+root.querySelector("figcaption").innerHTML =
+  `Share of the ${X.rows[0].n} placements per model (44 dimers released after the cutoff; 0, 1, 2 or 4 contacts) from which no placement could be read, ` +
+  `split by what the reply wrote instead of chain B's records. Right: the same share when the model answers with the rigid move R, t, or as a scene with C-alpha only (CA) or the full backbone (bb). ` +
+  (cut ? "" : "No unread reply was cut off at the output limit. ");
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix"><summary>Docking with chain B rewritten in PDB</summary>
+<p>The same experiment with the natural answer: chain B rewritten as PDB. Blind, Fable places 6 of 20 well-known
+complexes this way; with contacts, the GPT models lag because many replies contain no chain B.</p>
+<figure class="fig" id="memory">
+<style>
+#memory .memory-chart { position: relative; }
+#memory .memory-chart svg { display: block; width: 100%; overflow: visible; }
+#memory .memory-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+#memory .memory-tip .memory-m { color: var(--muted); }
+#memory details.memory-more { margin-top: 6px; font-size: 13px; color: var(--body); }
+#memory .memory-more summary { cursor: pointer; color: var(--muted); list-style: none; font-size: 12.5px; }
+#memory .memory-more summary::-webkit-details-marker { display: none; }
+#memory .memory-more summary::after { content: " ▸"; }
+#memory .memory-more[open] summary::after { content: " ▾"; }
+#memory .memory-more p { margin: 8px 0; line-height: 1.5; }
+#memory .memory-q { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 14px; align-items: start; font-size: 12.5px; line-height: 1.45; }
+#memory .memory-q .memory-h { color: var(--muted); font-size: 12px; }
+#memory .memory-q .memory-n { color: var(--ink); font-weight: 600; font-size: 12px; white-space: nowrap; }
+#memory .memory-q blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); color: var(--body); font-style: italic; }
+#memory .memory-q .memory-d { display: block; font-style: normal; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+#memory .memory-q .memory-d b { color: var(--fable); font-weight: 600; }
+@media (max-width: 560px) { #memory .memory-q { grid-template-columns: 1fr; } #memory .memory-q .memory-h { display: none; }
+  #memory .memory-q blockquote::before { content: attr(data-c); display: block; font-style: normal; color: var(--muted); font-size: 11.5px; } }
+</style>
+<div class="memory-chart"><svg></svg><div class="memory-tip"></div></div>
+<details class="memory-more"><summary>What happens with one contact</summary><div class="memory-body"></div></details>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"tiers":["Well-known","Obscure","New"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":30.0,"ok":6,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":25.0,"ok":5,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":20},{"pct":5.0,"ok":1,"n":20},{"pct":0.0,"ok":0,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":10.0,"ok":2,"n":20},{"pct":0.0,"ok":0,"n":20},{"pct":0.0,"ok":0,"n":44}]}],"pooled":{"0":{"ok":27,"n":80},"1":{"ok":18,"n":80}},"single":{"0":{"ok":6,"n":20},"1":{"ok":3,"n":20}},"quotes":[{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":0,"text":"Chain A looks like a papain-family cysteine protease (catalytic Cys42 and His174) and chain B like a cystatin-type inhibitor, so I docked chain B by hand as a rigid body with its inhibitory wedge in the active-site cleft.","dockq":0.42},{"pdb":"1YVB","name":"papain-like protease–cystatin","contacts":1,"text":"Only the stated contact (A 84 – B 3) is satisfied by construction","dockq":0.04},{"pdb":"2HBC","name":"hemoglobin α/β","contacts":0,"text":"This looks like a haemoglobin α chain (A) and β chain (B), so I placed chain B to form the α1β1 dimer.","dockq":0.32},{"pdb":"2HBC","name":"hemoglobin α/β","contacts":1,"text":"This puts B 119 CA about 6 Å from A 111 CA, with the bulk of chain B pointing away from chain A's centre. The relative orientation is a crude guess","dockq":0.05}]}/*END*/;
+const root = document.getElementById("memory");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".memory-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".memory-tip");
+const NOTE = { Obscure: "2018–21", New: "after the cutoff" };
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 520;
+  const L = narrow ? 102 : 116, top = 58, T = 20, rh = 30, gap = narrow ? 12 : 26, H = top + X.rows.length * rh + 4;
+  const cw = (W - L) / 3, tw = cw - gap - (narrow ? 26 : 34), MAX = 60;
+  const x0 = i => L + i * cw, xv = (i, v) => x0(i) + v / MAX * tw;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  el("text", { x: 0, y: 11, "font-size": 11.5, fill: css("muted") }, svg).textContent = "PDB in → chain B rewritten in PDB · no contacts given";
+  X.tiers.forEach((t, i) => {
+    const n = X.rows[0].cells[i].n;
+    const lab = el("text", { x: x0(i), y: 13 + T, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg);
+    lab.textContent = t;
+    if (!narrow) el("tspan", { "font-weight": 400, fill: css("muted"), "font-size": 11.5 }, lab).textContent = ` · ${n}`;
+    const note = narrow ? `n = ${n}` : NOTE[t];  // narrow: only the count, on the second line
+    if (note) el("text", { x: x0(i), y: 27 + T, "font-size": 11, fill: css("muted") }, svg).textContent = note;
+    if (!narrow) el("text", { x: x0(i) + tw, y: 27 + T, "text-anchor": "end", "font-size": 10.5, fill: css("muted") }, svg).textContent = `${MAX}%`;
+  });
+  X.rows.forEach((m, mi) => {
+    const y = top + mi * rh + rh / 2, col = css(m.key), main = mi === 0;
+    el("text", { x: L - 12, y: y + 4, "text-anchor": "end", "font-size": narrow ? 11.5 : 12.5, "font-weight": main ? 600 : 400, fill: main ? css("ink") : css("body") }, svg).textContent = m.label;
+    m.cells.forEach((c, i) => {
+      el("line", { x1: x0(i), x2: x0(i) + tw, y1: y, y2: y, stroke: css("line"), "stroke-width": 1.5, "stroke-linecap": "round" }, svg);
+      const pop = main && i === 0;
+      el("line", { x1: x0(i), x2: xv(i, c.pct), y1: y, y2: y, stroke: col, "stroke-width": pop ? 3 : 2, "stroke-linecap": "round" }, svg);
+      el("circle", { cx: xv(i, c.pct), cy: y, r: pop ? 6.5 : 4, fill: col, stroke: css("bg"), "stroke-width": 1.5 }, svg);
+      const above = narrow && c.pct > MAX / 2;
+      el("text", { x: above ? xv(i, c.pct) : xv(i, c.pct) + (pop ? 11 : 8), y: above ? y - 10 : y + 4, "text-anchor": above ? "middle" : "start", "font-size": pop ? 13 : 11.5, "font-weight": pop ? 600 : 400, fill: pop ? css("ink") : css("muted") }, svg).textContent = Math.round(c.pct) + "%";
+      const hit = el("rect", { x: x0(i), y: y - rh / 2, width: cw - gap, height: rh, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => {
+        tip.innerHTML = `<b>${m.label}</b> · ${X.tiers[i]}<br>${Math.round(c.pct)}% acceptable <span class="memory-m">(${c.ok}/${c.n})</span>`; tip.style.opacity = 1;
+        const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+        let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
+        tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 46) + "px";
+      });
+      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    });
+  });
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+
+const P = X.pooled, S = X.single, pc = o => Math.round(100 * o.ok / o.n) + "%";
+const byPdb = {}; X.quotes.forEach(q => { (byPdb[q.pdb] = byPdb[q.pdb] || { name: q.name })[q.contacts] = q; });
+root.querySelector(".memory-body").innerHTML =
+  `<p>Given one true contact, Fable docks well-known complexes less often, not more: ${pc(S["0"])} → ${pc(S["1"])} in PDB (${S["0"].ok} → ${S["1"].ok} of ${S["0"].n}), ` +
+  `and ${P["0"].ok} → ${P["1"].ok} of ${P["0"].n} across the four answer formats. With no contact it places B from the complex it recognises; one contact ` +
+  `fixes a point but not the orientation, and the recalled pose gives way to a guess around that point. Excerpts of its replies:</p>` +
+  `<div class="memory-q"><span></span><span class="memory-h">no contacts</span><span class="memory-h">1 contact</span>` +
+  Object.entries(byPdb).map(([pdb, g]) => `<span class="memory-n">${pdb}<br><span style="font-weight:400;color:var(--muted)">${g.name}</span></span>` +
+    [0, 1].map(h => `<blockquote data-c="${pdb}, ${h ? "1 contact" : "no contacts"}">“${g[h].text}${/[.!?]$/.test(g[h].text) ? "" : "…"}”<span class="memory-d">DockQ <b style="color:${g[h].dockq >= 0.23 ? "var(--fable)" : "var(--muted)"}">${g[h].dockq.toFixed(2)}</b>${g[h].dockq >= 0.23 ? " · acceptable" : ""}</span></blockquote>`).join("")).join("") +
+  `</div>`;
+
+root.querySelector("figcaption").innerHTML =
+  `Blind docking: chain B, given in PDB, has been moved off chain A with no contacts given; the model writes it back in PDB. ` +
+  `Share placed acceptably (DockQ ≥ 0.23) on a 0–60% scale; n = dimers per tier.`;
+})();
+</script>
+</figure>
+
+<figure class="fig" id="contacts">
+<style>
+#contacts .contacts-chart { position: relative; }
+#contacts .contacts-chart svg { display: block; width: 100%; overflow: visible; }
+#contacts .contacts-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+#contacts .contacts-tip .contacts-m { color: var(--muted); }
+#contacts details.contacts-more { margin-top: 6px; font-size: 12.5px; }
+#contacts .contacts-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+#contacts .contacts-more summary::-webkit-details-marker { display: none; }
+#contacts .contacts-more summary::after { content: " ▸"; }
+#contacts .contacts-more[open] summary::after { content: " ▾"; }
+#contacts .contacts-tw { overflow-x: auto; margin-top: 6px; }
+#contacts table { border-collapse: collapse; font-size: 12px; white-space: nowrap; color: var(--body); }
+#contacts th, #contacts td { padding: 2px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+#contacts th { font-weight: 500; color: var(--muted); }
+#contacts .contacts-l { text-align: left; padding-left: 0; color: var(--ink); }
+#contacts tr.contacts-sec td { color: var(--muted); padding-top: 10px; text-align: left; padding-left: 0; border-bottom: none; }
+</style>
+<div class="contacts-chart"><svg></svg><div class="contacts-tip"></div></div>
+<details class="contacts-more"><summary>show all numbers</summary><div class="contacts-tw"></div></details>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"hints":[0,1,2,4],"pdb":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":2.273,"ok":1,"n":44},{"pct":56.818,"ok":25,"n":44},{"pct":88.636,"ok":39,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":31.818,"ok":14,"n":44},{"pct":45.455,"ok":20,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":9.091,"ok":4,"n":44},{"pct":29.545,"ok":13,"n":44},{"pct":29.545,"ok":13,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":34.091,"ok":15,"n":44},{"pct":54.545,"ok":24,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":11.364,"ok":5,"n":44},{"pct":38.636,"ok":17,"n":44},{"pct":45.455,"ok":20,"n":44}]}],"pdb_pose":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":65.909,"ok":29,"n":44},{"pct":88.636,"ok":39,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":20.455,"ok":9,"n":44},{"pct":47.727,"ok":21,"n":44},{"pct":93.182,"ok":41,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":13.636,"ok":6,"n":44},{"pct":52.273,"ok":23,"n":44},{"pct":84.091,"ok":37,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":40.909,"ok":18,"n":44},{"pct":77.273,"ok":34,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":13.636,"ok":6,"n":44},{"pct":25.0,"ok":11,"n":44}]}],"full":[{"label":"Fable 5.2","key":"fable","cells":[{"pct":2.273,"ok":1,"n":44},{"pct":15.909,"ok":7,"n":44},{"pct":61.364,"ok":27,"n":44},{"pct":90.909,"ok":40,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":56.818,"ok":25,"n":44},{"pct":84.091,"ok":37,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":9.091,"ok":4,"n":44},{"pct":40.909,"ok":18,"n":44},{"pct":72.727,"ok":32,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"pct":0.0,"ok":0,"n":44},{"pct":4.545,"ok":2,"n":44},{"pct":6.818,"ok":3,"n":44},{"pct":27.273,"ok":12,"n":44}]}],"solver":{"n":44,"pct":[null,6.269,54.552,89.511]}}/*END*/;
+const root = document.getElementById("contacts");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".contacts-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".contacts-tip");
+const SUB = ["nothing", "a point", "an axis", "locked"];
+const solver = X.solver.pct.map(v => v === null ? 0 : v);  // no solver run at 0 contacts: nothing to solve, drawn as 0
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 48) + "px";
+}
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, narrow = W < 520;
+  const L = 38, R = narrow ? 122 : 190, top = narrow ? 30 : 10, ch = narrow ? 170 : 180, H = top + ch + (narrow ? 54 : 40);
+  const xs = i => L + 16 + i * (W - L - R - 32) / 3, ys = v => top + ch - v / 100 * ch;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  [0, 50, 100].forEach(t => {
+    el("line", { x1: L, x2: W - R + 10, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
+    el("text", { x: L - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
+  });
+  X.hints.forEach((h, i) => {
+    if (narrow && i === 0) el("text", { x: (L + W - R) / 2, y: top + ch + 48, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = "contact pairs given";
+    el("text", { x: xs(i), y: top + ch + 16, "text-anchor": "middle", "font-size": 12, fill: css("ink") }, svg).textContent = narrow ? `${h}` : `${h} contact${h === 1 ? "" : "s"}`;
+    el("text", { x: xs(i), y: top + ch + 31, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = SUB[i];
+  });
+  // solver: thick light grey
+  el("polyline", { points: solver.map((v, i) => `${xs(i)},${ys(v)}`).join(" "), fill: "none", stroke: css("baseline"), "stroke-opacity": 0.4, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  solver.forEach((v, i) => {
+    const hit = el("circle", { cx: xs(i), cy: ys(v), r: 9, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => show(e, `<b>Solver</b>, contacts only · ${X.hints[i]} contacts<br>${X.solver.pct[i] === null ? "not run (nothing to solve), drawn as 0" : Math.round(v) + "% of its solutions acceptable"}`));
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+  });
+  el("text", { x: xs(3) - 10, y: ys(solver[3]) - 10, "text-anchor": "end", "font-size": narrow ? 11 : 12, fill: css("muted") }, svg)
+    .textContent = narrow ? "solver" : "solver (uses only the contacts)";
+  el("text", { x: narrow ? 0 : L + 6, y: narrow ? 11 : ys(100) + 18, "font-size": 11.5, fill: css("muted") }, svg).textContent = "PDB in → chain B rewritten in PDB";
+  // labels at the right end, nudged apart
+  const items = X.pdb.map((m, mi) => ({ mi, y: ys(m.cells[3].pct), label: `${m.label} ${Math.round(m.cells[3].pct)}%` }));
+  items.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < items.length; i++) items[i].y = Math.max(items[i].y, items[i - 1].y + 13);
+  items.forEach(it => {
+    const main = it.mi === 0;
+    el("text", { x: xs(3) + 12, y: it.y + 4, "font-size": narrow ? 11 : 12, "font-weight": main ? 600 : 400,
+      fill: it.mi < 0 ? css("muted") : main ? css("ink") : css("body") }, svg).textContent = it.label;
+  });
+  [...X.pdb.keys()].reverse().forEach(mi => {
+    const m = X.pdb[mi], col = css(m.key), main = mi === 0;
+    el("polyline", { points: m.cells.map((c, i) => `${xs(i)},${ys(c.pct)}`).join(" "), fill: "none", stroke: col, "stroke-width": main ? 2.6 : 1.6, "stroke-linejoin": "round" }, svg);
+    m.cells.forEach((c, i) => {
+      el("circle", { cx: xs(i), cy: ys(c.pct), r: main ? 4 : 3, fill: col, stroke: css("bg"), "stroke-width": 1.5 }, svg);
+      const hit = el("circle", { cx: xs(i), cy: ys(c.pct), r: 8, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${X.hints[i]} contacts<br>${Math.round(c.pct)}% acceptable <span class="contacts-m">(${c.ok}/${c.n})</span>`));
+      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    });
+  });
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+
+const head = `<tr><th class="contacts-l">acceptable (k/n)</th>${X.hints.map(h => `<th>${h} contact${h === 1 ? "" : "s"}</th>`).join("")}</tr>`;
+const body = rs => rs.map(m => `<tr><td class="contacts-l">${m.label}</td>${m.cells.map(c => `<td>${Math.round(c.pct)}% (${c.ok}/${c.n})</td>`).join("")}</tr>`).join("");
+root.querySelector(".contacts-tw").innerHTML = `<table>${head}` +
+  `<tr class="contacts-sec"><td colspan="5">PDB in, chain B rewritten in PDB (plotted)</td></tr>${body(X.pdb)}` +
+  `<tr><td class="contacts-l">Solver, contacts only</td>${X.solver.pct.map(v => `<td>${v === null ? "not run" : Math.round(v) + "%"}</td>`).join("")}</tr>` +
+  `<tr class="contacts-sec"><td colspan="5">for reference: only R, t asked (backbone in)</td></tr>${body(X.pdb_pose)}` +
+  `<tr class="contacts-sec"><td colspan="5">for reference: with side chains, R, t asked</td></tr>${body(X.full)}</table>`;
+
+root.querySelector("figcaption").innerHTML =
+  `${X.pdb[0].cells[0].n} dimers released after the cutoff; chain B is given in PDB, moved off chain A, and the model writes it back in PDB; acceptable: DockQ ≥ 0.23. ` +
+  `Gray: a solver that uses only the given contacts (not run at 0 contacts, drawn as 0).`;
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix"><summary>Docking with side chains</summary>
+<p>The rigid-move version again with every heavy atom, side chains included, on the 44 new dimers. It doubles the
+input (about 100,000 tokens per prompt) and changes almost nothing.</p>
+<figure class="fig" id="app_sidechains">
+<style>
+#app_sidechains .app_sidechains-chart { position: relative; }
+#app_sidechains .app_sidechains-chart svg { display: block; width: 100%; overflow: visible; }
+#app_sidechains .app_sidechains-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; color: var(--ink); width: max-content; opacity: 0; transition: opacity .1s; z-index: 2; }
+</style>
+<div class="app_sidechains-chart"><svg></svg><div class="app_sidechains-tip"></div></div>
+<figcaption></figcaption>
+<script>
+(() => {
+const X = /*DATA*/{"hints":[0,1,2,4],"n":44,"rows":[{"label":"Fable 5.2","key":"fable","full":[1,7,27,40],"bb":[0,3,29,39]},{"label":"GPT-6.2 Sol","key":"gpt","full":[0,2,25,37],"bb":[1,6,23,37]},{"label":"Muse Spark 1.3","key":"muse","full":[0,4,18,32],"bb":[0,2,18,34]},{"label":"Opus 5.5","key":"opus55","full":[0,2,3,12],"bb":[0,3,6,11]}],"missing":["GPT-6.2 Astra"]}/*END*/;
+const root = document.getElementById("app_sidechains");
+const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const box = root.querySelector(".app_sidechains-chart"), svg = box.querySelector("svg"), tip = box.querySelector(".app_sidechains-tip");
+const pct = k => 100 * k / X.n;
+function show(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = box.getBoundingClientRect(), w = tip.offsetWidth;
+  let x = e.clientX - r.left + 12; if (x + w > r.width) x = e.clientX - r.left - w - 12;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = (e.clientY - r.top - 44) + "px";
+}
+function draw() {
+  svg.innerHTML = "";
+  const W = box.clientWidth, cols = W < 560 ? 2 : 4, rowsN = Math.ceil(X.rows.length / cols);
+  const L = 40, gap = cols === 2 ? 22 : 26, head = 20, ph = cols === 2 ? 100 : 104, foot = 34, legend = 22;
+  const pw = (W - L - gap * (cols - 1)) / cols, H = legend + rowsN * (head + ph + foot);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  // legend: line styles
+  const lg = (x, dash, w, label) => {
+    el("line", { x1: x, x2: x + 22, y1: 9, y2: 9, stroke: css("ink"), "stroke-width": w, "stroke-dasharray": dash, "stroke-opacity": dash ? 0.55 : 1 }, svg);
+    const t = el("text", { x: x + 28, y: 13, "font-size": 12, fill: css("body") }, svg); t.textContent = label; return x + 28 + t.getComputedTextLength() + 18;
+  };
+  lg(lg(L, "", 2, "with side chains"), "3 3", 1.6, "backbone only");
+  X.rows.forEach((m, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const x0 = L + c * (pw + gap), y0 = legend + r * (head + ph + foot) + head;
+    const xs = j => x0 + 8 + j * (pw - 16) / 3, ys = v => y0 + ph - v / 100 * ph, col = css(m.key);
+    el("text", { x: x0, y: y0 - 8, "font-size": 12.5, "font-weight": 600, fill: css("ink") }, svg).textContent = m.label;
+    [0, 50, 100].forEach(t => {
+      el("line", { x1: x0, x2: x0 + pw, y1: ys(t), y2: ys(t), stroke: css("line"), "stroke-width": 1, "stroke-dasharray": t ? "2 3" : "" }, svg);
+      if (c === 0) el("text", { x: x0 - 6, y: ys(t) + 4, "text-anchor": "end", "font-size": 11, fill: css("muted") }, svg).textContent = t + "%";
+    });
+    X.hints.forEach((h, j) => el("text", { x: xs(j), y: y0 + ph + 15, "text-anchor": "middle", "font-size": 11, fill: css("muted") }, svg).textContent = h);
+    el("text", { x: x0 + pw / 2, y: y0 + ph + 28, "text-anchor": "middle", "font-size": 10.5, fill: css("muted") }, svg).textContent = "contacts given";
+    el("polyline", { points: m.bb.map((k, j) => `${xs(j)},${ys(pct(k))}`).join(" "), fill: "none", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.6, "stroke-dasharray": "3 3" }, svg);
+    el("polyline", { points: m.full.map((k, j) => `${xs(j)},${ys(pct(k))}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    m.full.forEach((k, j) => {
+      el("circle", { cx: xs(j), cy: ys(pct(k)), r: 2.8, fill: col, stroke: css("bg"), "stroke-width": 1.2 }, svg);
+      const hit = el("rect", { x: xs(j) - (pw - 16) / 6, y: y0, width: (pw - 16) / 3, height: ph, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => show(e, `<b>${m.label}</b> · ${X.hints[j]} contact${X.hints[j] === 1 ? "" : "s"}<br>with side chains ${Math.round(pct(k))}% (${k}/${X.n})<br>backbone only ${Math.round(pct(m.bb[j]))}% (${m.bb[j]}/${X.n})`));
+      hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    });
+  });
+}
+draw();
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 80); });
+root.querySelector("figcaption").innerHTML =
+  `Share of placements acceptable (DockQ ≥ 0.23) on ${X.n} dimers released after the cutoff, when the model is given full-atom chains (with side chains) or backbone only, ` +
+  `and answers with the rigid move R, t. ${X.missing.join(", ")} has no side-chain run.`;
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix"><summary>The docking task in detail</summary>
+<p>We take a dimer and give the model both chains as backbones (N, CA, C, O), with chain B rotated at random and
+moved away from chain A. We give it 0, 1, 2 or 4 pairs of residues, one on each chain, whose C-alphas are within
+8 Å in the complex, picked at random across the interface. Each pair pins down more of the move: none fixes
+nothing, one fixes a point that B can still spin around, two fix an axis, four lock B in place. The new set holds
+44 dimers released after every model's cutoff, 40 of them two copies of the same chain; the old sets hold 20
+well-known and 20 obscure complexes. Two solvers see only what the model sees: one finds a pose that satisfies the
+given pairs without clashes; the other also assumes two-fold symmetry.</p>
+</details>
+
+<h3 class="appendix-group">Other experiments</h3>
 
 <details class="appendix"><summary>Questions about two conformers</summary>
 <p>Shown two conformers of one protein and asked what changed (which loop moved, which domain rotated), most models
@@ -4270,6 +4187,97 @@ function draw() {
   });
   el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body },
      count === "each" ? "share of answers right · higher is better" : "share of questions right in both conformers · higher is better");
+}
+draw();
+let rw = chart.clientWidth;
+new ResizeObserver(() => { if (chart.clientWidth !== rw) { rw = chart.clientWidth; draw(); } }).observe(chart);
+})();
+</script>
+</figure>
+
+</details>
+
+<details class="appendix"><summary>Backbone angles instead of coordinates</summary>
+<p>Written as a table of backbone angles instead of coordinates, the task becomes predicting the next angle from
+the previous ones, which needs no geometry. Then most models do a little better than the baseline: Fable and
+GPT-6.2 Astra about 6°, most others 7 to 9°.</p>
+<figure class="fig app_angles" id="app_angles">
+<style>
+.app_angles-snip { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; white-space: pre; overflow-x: auto; }
+.app_angles-snip b { color: var(--accent-text); font-weight: 600; }
+.app_angles-chart { position: relative; }
+.app_angles-chart svg { display: block; overflow: visible; }
+.app_angles-chart text { font-family: var(--sans); }
+.app_angles-chart text.app_angles-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.app_angles-tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
+  font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; opacity: 0; z-index: 2; }
+.app_angles-tip b { color: var(--ink); font-weight: 600; }
+</style>
+<div class="app_angles-snip"></div>
+<div class="app_angles-chart"><svg></svg><div class="app_angles-tip"></div></div>
+<figcaption>
+ψ error of the next residue when the structure is written as backbone angles (above: the end of a prompt; the model completes the open row,
+starting with <b>psi</b>). Predicting the next angle from the previous ones needs no geometry. Dot: median over <span class="app_angles-cuts"></span>
+cuts in <span class="app_angles-n"></span> proteins; line: 95% interval; gray band: copying the ψ after the most similar known fragments.
+</figcaption>
+<script>
+(() => {
+const DATA = {"base":[9.3,7.5,12.5],"n":90,"cuts":270,"snip":{"head":"res aa phi N-CA-C psi omega CA-C-N C-N-CA","rows":["21 T -52.7 109.7 136.3 178.2 116.5 118.4","22 P -57.0 110.0"]},"models":[{"lab":"Anthropic","name":"Fable 5.2","var":"fable","est":[6.2,5.0,7.5],"unp":0},{"lab":"Anthropic","name":"Opus 5.5","var":"opus55","est":[8.1,6.7,10.6],"unp":0},{"lab":"Anthropic","name":"Opus 5","var":"opus5","est":[9.2,7.1,13.4],"unp":0},{"lab":"Anthropic","name":"Opus 4.8","var":"opus48","est":[8.4,6.5,10.8],"unp":0},{"lab":"Anthropic","name":"Opus 4.7","var":"opus47","est":[8.8,6.4,11.5],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Astra","var":"astra","est":[6.3,4.9,8.6],"unp":0},{"lab":"OpenAI","name":"GPT-6.2 Sol","var":"gpt","est":[7.9,5.4,10.6],"unp":0},{"lab":"Google","name":"Gemini 4 Carbon","var":"carbon","est":[7.6,6.0,9.1],"unp":0},{"lab":"Google","name":"Gemini 4 Neon","var":"neon","est":[6.9,5.7,9.6],"unp":0},{"lab":"Meta","name":"Muse Spark 1.3","var":"muse","est":[11.0,8.9,14.2],"unp":18},{"lab":"Open-weight","name":"Kimi K3.1 Pro","var":"kimi","est":[10.2,7.7,15.0],"unp":8}]};
+const root = document.getElementById("app_angles");
+const svg = root.querySelector("svg"), tip = root.querySelector(".app_angles-tip"), chart = root.querySelector(".app_angles-chart");
+const NS = "http://www.w3.org/2000/svg", P_ = "app_angles", BOLD = new Set(["Fable 5.2", "Opus 5.5"]);
+const SHORT = { "GPT-6.2 Sol": "GPT Sol", "GPT-6.2 Astra": "GPT Astra", "Gemini 4 Carbon": "Gem. Carbon", "Gemini 4 Neon": "Gem. Neon", "Muse Spark 1.3": "Muse Spark", "Kimi K3.1 Pro": "Kimi K3.1" };
+const VM = 5 * Math.ceil(Math.max(DATA.base[2], ...DATA.models.map(m => m.est[2])) / 5);
+const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+const f1 = v => v.toFixed(1);
+const el = (tag, attrs, txt, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+root.querySelector(`.${P_}-cuts`).textContent = DATA.cuts;
+root.querySelector(`.${P_}-n`).textContent = DATA.n;
+{ const [r1, r2] = DATA.snip.rows;
+  root.querySelector(`.${P_}-snip`).innerHTML = `${esc(DATA.snip.head)}\n…\n${esc(r1)}\n${esc(r2)} <b>psi ?</b>`; }
+
+let W = 0, H = 0, phone = false;
+function draw() {
+  W = chart.clientWidth; phone = W < 600;
+  const LW = phone ? 82 : 132, ARW = 40, rowH = phone ? 20 : 21, labH = phone ? 6 : 17;
+  const R = []; let y = 0, lab = null;
+  DATA.models.forEach(m => {
+    if (m.lab !== lab) { if (lab !== null) y += 4; R.push({ head: m.lab, y }); y += labH; lab = m.lab; }
+    R.push({ m, y: y + rowH / 2 }); y += rowH;
+  });
+  const top = 4, bot = top + y + 4, x = v => LW + (Math.min(v, VM) / VM) * (W - LW - ARW);
+  H = bot + 44;
+  svg.innerHTML = "";
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const muted = css("--muted"), ink = css("--ink"), body = css("--body"), line = css("--line");
+  const [b, blo, bhi] = DATA.base;
+  el("rect", { x: x(blo), y: top, width: x(bhi) - x(blo), height: bot - top, fill: css("--baseline"), opacity: 0.25 });
+  for (let v = 0; v <= VM; v += 5) {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: bot, stroke: line, "stroke-width": v ? 0.7 : 1, "stroke-dasharray": v ? "2 3" : "" });
+    el("text", { x: x(v), y: bot + 14, "text-anchor": "middle", "font-size": 10.5, fill: muted }, v + "°");
+  }
+  el("line", { x1: x(b), x2: x(b), y1: top, y2: bot, stroke: muted, "stroke-width": 1, "stroke-dasharray": "3 3" });
+  el("text", { class: P_ + "-halo", x: x(bhi) + 3, y: top + 9, "font-size": 10, fill: muted }, `baseline ${f1(b)}°`);
+  R.forEach(row => {
+    if (row.head) { if (!phone) el("text", { x: 0, y: top + row.y + 11, "font-size": 9.5, fill: muted, "letter-spacing": "0.06em", "font-weight": 600 }, row.head.toUpperCase()); return; }
+    const m = row.m, yy = top + row.y, c = css("--" + m.var), bo = BOLD.has(m.name), [v, lo, hi] = m.est;
+    el("text", { x: 0, y: yy + 4, "font-size": phone ? 11 : 12.5, fill: bo ? ink : body, "font-weight": bo ? 600 : 400 }, phone ? (SHORT[m.name] || m.name) : m.name);
+    el("line", { x1: x(lo), x2: x(hi), y1: yy, y2: yy, stroke: c, "stroke-width": bo ? 2 : 1.6, "stroke-linecap": "round" });
+    el("circle", { cx: x(v), cy: yy, r: bo ? 4.6 : 3.6, fill: c, stroke: css("--bg"), "stroke-width": 1 });
+    el("text", { class: P_ + "-halo", x: x(hi) + 5, y: yy + 3.5, "font-size": phone ? 9.5 : 10.5, fill: bo ? ink : muted, "font-weight": bo ? 600 : 400 }, f1(v) + "°");
+    const hit = el("rect", { x: 0, y: yy - 9, width: W, height: 18, fill: "transparent" });
+    const show = () => {
+      tip.innerHTML = `<b>${m.name}</b> · angle table<br>median error <b>${f1(v)}°</b>, 95% interval ${f1(lo)}–${f1(hi)}°<br>baseline ${f1(b)}°; ${DATA.n} proteins, ${DATA.cuts} cuts` +
+        (m.unp ? `<br>${m.unp} replies unreadable (counted as 180°)` : "");
+      tip.style.opacity = 1; const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, x(v) - tw / 2), W - tw) + "px"; tip.style.top = (yy + 12) + "px";
+    };
+    hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true });
+    hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+  });
+  el("text", { x: phone ? 0 : LW, y: bot + 36, "font-size": 11.5, fill: body }, "ψ error of the next residue (degrees) · lower is better");
 }
 draw();
 let rw = chart.clientWidth;

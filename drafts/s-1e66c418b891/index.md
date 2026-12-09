@@ -271,7 +271,7 @@ One rotation moves both: turning a room and turning a protein are the same rigid
 
 Three ways a model can answer; one answer can use all three. From Compressing the World.
 
-AlphaFold 3 is itself a compression of the PDB and related data. We believe nothing in principle stops a general model, compressing the same data and much more, from predicting structures better than it. The longer argument is in [Compressing the World](https://xinmingtu.cn/blog/preview/compressing-the-world/).
+AlphaFold 3 is itself a compression of the PDB and related data. We believe nothing in principle stops a general model, compressing the same data and much more, from predicting structures better than it. The longer argument is in [Compressing the World](https://xinmingtu.cn/blog/2026/compressing-the-world/).
 
 ## Data and code
 

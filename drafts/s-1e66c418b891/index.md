@@ -1,6 +1,6 @@
 <!-- This is the post as Markdown for AI agents: the same text, every figure's caption and the numbers each figure is drawn from. The page: https://phylo.bio/research/llm-protein-structure -->
 
-# Claude was trained on PDB files and learned 3D geometry
+# LLMs can learn PDB files and 3D geometry
 
 *Given protein structures as plain-text PDB files, with no tools, the latest Claude models predict the next residue's coordinates, and their answers rotate with the protein.*
 
@@ -275,7 +275,7 @@ We thank Bozitao Zhong, Jiarui Lu, Kexin Huang and Yuanhao Qu for reading the dr
 
 ```
 @misc{tu2026structure,
-  title  = {Claude was trained on PDB files and learned 3D geometry},
+  title  = {LLMs can learn PDB files and 3D geometry},
   author = {Tu, Xinming and Fu, Xi},
   year   = {2026},
   month  = {dec},

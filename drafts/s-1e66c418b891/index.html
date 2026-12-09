@@ -25,7 +25,7 @@ predict the next residue's coordinates.</p>
 their training</span>. Given the same coordinates as a <span class="gl" data-def="Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.">plain table</span>, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates of the partial structure, and the predicted <span class="gl" data-def="One amino acid in a protein chain. A protein is a chain of residues.">residue</span>
 rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately
-SE(3)-equivariant. Other models do this less well, the open-weight ones least (<a class="app-ref" href="#app_equiv_all">every model</a>).</li>
+SE(3)-equivariant. Other models do this less well, the open-weight ones least.</li>
 <li><b>What they learned is local.</b> They cannot yet fold a protein, or fit two chains together without clues, unless
 they have seen it or a relative (we believe models will learn this; why, in the <a href="#discussion">Discussion</a>).</li>
 <li><b>Thinking is not intrinsic understanding.</b> Today the two even interfere: when Fable thinks, its next residue

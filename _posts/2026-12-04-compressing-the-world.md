@@ -6,9 +6,6 @@ date: 2026-12-04
 last_updated: 2026-12-09
 tags: ['AI', 'learning', 'LLM']
 categories: blog
-permalink: /blog/preview/compressing-the-world/
-preview: true
-sitemap: false
 bibliography: 2026-12-04-compressing-the-world.bib
 
 authors:

@@ -76,6 +76,8 @@ h2[id] { scroll-margin-top: 16px; }
 .ss-table th { font-weight: 500; color: var(--muted); white-space: normal; vertical-align: bottom; }
 .ss-wrap { overflow-x: auto; }
 .ss-table th:first-child, .ss-table td:first-child { text-align: left; }
+.ss-table .ss-read { color: var(--muted); font-size: 12px; }
+.ss-table tr.ss-ref td, .ss-table tr.ss-ref:last-child td { color: var(--muted); font-weight: 400; }
 .ss-table tr:last-child td { font-weight: 600; color: var(--ink); }
 
 /* appendix references: hover or tap shows that section's figure or table beside the link */

@@ -599,6 +599,22 @@ Data:
 {"forms":["pdb","rt","scene","scene_bb","usd","blender"],"rows":[{"label":"Fable 5.2","key":"fable","cells":[{"ok":39,"n":44},{"ok":39,"n":44},{"ok":40,"n":44},{"ok":36,"n":44},{"ok":37,"n":44},{"ok":36,"n":44}]},{"label":"GPT-6.2 Astra","key":"astra","cells":[{"ok":20,"n":44},{"ok":41,"n":44},{"ok":39,"n":44},{"ok":39,"n":44},{"ok":37,"n":44},{"ok":38,"n":44}]},{"label":"GPT-6.2 Sol","key":"gpt","cells":[{"ok":13,"n":44},{"ok":37,"n":44},{"ok":36,"n":44},{"ok":36,"n":44},{"ok":32,"n":44},{"ok":29,"n":44}]},{"label":"Muse Spark 1.3","key":"muse","cells":[{"ok":24,"n":44},{"ok":34,"n":44},{"ok":30,"n":44},{"ok":16,"n":44},{"ok":16,"n":44},{"ok":13,"n":44}]},{"label":"Opus 5.5","key":"opus55","cells":[{"ok":20,"n":44},{"ok":11,"n":44},{"ok":22,"n":44},{"ok":17,"n":44},{"ok":9,"n":44},{"ok":11,"n":44}]}],"solver":89.511}
 ```
 
+#### Open-weight models, docking
+
+The five open-weight models on the 44 new dimers, given four contact pairs, with chain B rewritten in PDB, edited in a scene, or answered as the rigid move (*R*, *t*); and the rigid move with no contacts. A reply cut at our 32,000-token limit was rerun once at the largest output the route allows (262,144 tokens); one still cut counts as a failure.
+
+Qwen 3.8, MiniMax M3 and Nemotron 3 Ultra answer nearly every prompt in a form we can read, and place almost no chain: given the contacts, they do not solve the geometry. DeepSeek V4.1 Flash does. It places 20 chains in PDB, as many as GPT-6.2 Astra, and 18 with the rigid move. Even at its lowest setting it works the problem out in its reply, and 31 of its 176 replies repeat the same lines until they reach the largest output allowed. Kimi K3.1 Pro often writes no chain B in PDB (18 of 44 read). With no contacts, no open-weight model places more than one chain.
+
+| Placed acceptably, of 44 (replies read) | Rewrite B in PDB | Edit B in a scene | Rigid move (R, t) | Rigid move, no contacts |
+| --- | --- | --- | --- | --- |
+| DeepSeek V4.1 Flash | 20 (28 read) | 6 (37 read) | 18 (38 read) | 1 (38 read) |
+| Qwen 3.8 | 0 (44 read) | 2 (44 read) | 2 (44 read) | 0 (41 read) |
+| MiniMax M3 | 0 (42 read) | 1 (44 read) | 0 (43 read) | 0 (44 read) |
+| Kimi K3.1 Pro | 3 (18 read) | 2 (44 read) | 0 (44 read) | 0 (44 read) |
+| Nemotron 3 Ultra | 1 (35 read) | 2 (44 read) | 0 (44 read) | 0 (44 read) |
+| GPT-6.2 Astra | 20 (25 read) | 39 (44 read) | 41 (44 read) | 1 (44 read) |
+| Fable 5.2 | 39 (44 read) | 36 (44 read) | 39 (44 read) | 0 (44 read) |
+
 #### Replies we could not read
 
 We read each answer as asked and count a reply as a failure if the answer is not there in the requested form. We do accept the requested line wrapped in markdown, preceded by a label, written with a typographic minus, or with the PDB columns shifted by a space. We never take numbers from a model's thinking. After rerunning cut replies at each model's maximum, almost all unread replies are GPT models declining to rewrite chain B as PDB. Opus 5 refused two next-residue prompts; Opus 5 and Opus 4.7 often wrote the next row of a coordinate table with only N, or N and CA. Instead of the PDB records we asked for, Astra often writes code that would compute them, reaching for a tool we did not give; we do not run model-written code, so these count as failures.

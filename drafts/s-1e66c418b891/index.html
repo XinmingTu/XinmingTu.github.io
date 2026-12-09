@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude was trained on PDB files and learned 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796807205">
+<link rel="stylesheet" href="base.css?v=1796814388">
 </head>
 <body>
 <main>
@@ -3719,6 +3719,29 @@ root.querySelector("figcaption").innerHTML =
 })();
 </script>
 </figure>
+
+</details>
+
+<details class="appendix" id="app-openweight-dock"><summary>Open-weight models, docking</summary>
+<p>The five open-weight models on the 44 new dimers, given four contact pairs, with chain B rewritten in PDB, edited in
+a scene, or answered as the rigid move (<i>R</i>, <i>t</i>); and the rigid move with no contacts. A reply cut at our
+32,000-token limit was rerun once at the largest output the route allows (262,144 tokens); one still cut counts as a
+failure.</p>
+<p>Qwen 3.8, MiniMax M3 and Nemotron 3 Ultra answer nearly every prompt in a form we can read, and place almost no
+chain: given the contacts, they do not solve the geometry. DeepSeek V4.1 Flash does. It places 20 chains in PDB, as
+many as GPT-6.2 Astra, and 18 with the rigid move. Even at its lowest setting it works the problem out in its reply,
+and 31 of its 176 replies repeat the same lines until they reach the largest output allowed. Kimi K3.1 Pro often writes
+no chain B in PDB (18 of 44 read). With no contacts, no open-weight model places more than one chain.</p>
+<div class="ss-wrap" id="app_openweight_dock"><table class="ss-table">
+<tr><th>Placed acceptably, of 44 (replies read)</th><th>Rewrite B in PDB</th><th>Edit B in a scene</th><th>Rigid move (R, t)</th><th>Rigid move, no contacts</th></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>20 <span class="ss-read">(28 read)</span></td><td>6 <span class="ss-read">(37 read)</span></td><td>18 <span class="ss-read">(38 read)</span></td><td>1 <span class="ss-read">(38 read)</span></td></tr>
+<tr><td>Qwen 3.8</td><td>0 <span class="ss-read">(44 read)</span></td><td>2 <span class="ss-read">(44 read)</span></td><td>2 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(41 read)</span></td></tr>
+<tr><td>MiniMax M3</td><td>0 <span class="ss-read">(42 read)</span></td><td>1 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(43 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td></tr>
+<tr><td>Kimi K3.1 Pro</td><td>3 <span class="ss-read">(18 read)</span></td><td>2 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td></tr>
+<tr><td>Nemotron 3 Ultra</td><td>1 <span class="ss-read">(35 read)</span></td><td>2 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td></tr>
+<tr class="ss-ref"><td>GPT-6.2 Astra</td><td>20 <span class="ss-read">(25 read)</span></td><td>39 <span class="ss-read">(44 read)</span></td><td>41 <span class="ss-read">(44 read)</span></td><td>1 <span class="ss-read">(44 read)</span></td></tr>
+<tr class="ss-ref"><td>Fable 5.2</td><td>39 <span class="ss-read">(44 read)</span></td><td>36 <span class="ss-read">(44 read)</span></td><td>39 <span class="ss-read">(44 read)</span></td><td>0 <span class="ss-read">(44 read)</span></td></tr>
+</table></div>
 
 </details>
 

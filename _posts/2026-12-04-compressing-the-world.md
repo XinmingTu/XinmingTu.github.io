@@ -3,7 +3,7 @@ layout: distill
 title: "Compressing the World"
 description: "From language to the world, with proteins as a case study"
 date: 2026-12-04
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 tags: ['AI', 'learning', 'LLM']
 categories: blog
 bibliography: 2026-12-04-compressing-the-world.bib
@@ -329,10 +329,10 @@ We call them language models because they started on language. But a model can l
   <details>
     <summary>Claude was trained on PDB files and learned 3D geometry</summary>
     <ul>
-      <li>Two models predict the next residue's coordinates. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
-      <li>What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately SE(3)-equivariant. Other models do this less well, the open-weight ones least.</li>
+      <li>Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file by one residue clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
+      <li>What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers, the open-weight ones most of all, depend on how the protein is turned.</li>
       <li>What they learned is local. They cannot yet fold a protein, or fit two chains together without clues, unless they have seen it or a relative. We believe models will learn this, and argue why below.</li>
-      <li>Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped. We believe future models will combine the two.</li>
+      <li>Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped. We believe future models will combine the two, and argue why below.</li>
       <li>Other models work out 3D geometry too, but often don't write PDB. Putting one chain of a complex back in place, GPT models do far better giving only the rotation and shift than rewriting the chain.</li>
     </ul>
     <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- the draft until https://phylo.bio/research/llm-protein-structure is live; then swap here and below -->
@@ -362,7 +362,7 @@ Scientific data is following. A protein structure is stored as text in a PDB fil
 {% include compressing-the-world/generations.html %}
 
 
-What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file becomes a number no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: rotate or shift the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data.
+What Fable learned is the geometry behind the numbers. Rotate the structure at random and every coordinate in the file becomes a number no model has seen. Fable's error stays at 3.8°. Its predictions approximately respect SE(3), the rotations and shifts of 3D space: rotate or shift the protein, and the predicted residue moves with it. Many structure models build this symmetry into their architecture<d-cite key="jumper2021alphafold"></d-cite>. Fable found it in the data. Other models apply it only as far as they learned PDB files: rotating the protein changes Fable's answers by 0.3°, Opus 5's by 1.7°, and open-weight models' by 12° or more.
 
 {% include compressing-the-world/rotation.html %}
 

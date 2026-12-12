@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLMs can learn PDB files and 3D geometry</title>
-<link rel="stylesheet" href="base.css?v=1796844588">
+<link rel="stylesheet" href="base.css?v=1797092207">
 </head>
 <body>
 <main>
@@ -28,7 +28,7 @@ residue's coordinates, and their answers rotate with the protein.</p>
 <p class="tldr-lead">We gave frontier models partial protein structures as plain-text PDB files, with no tools, and asked them to
 predict the next residue's coordinates.</p>
 <ul>
-<li><b>Two models predict the next residue's coordinates.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
+<li><b>Two models predict the next residue's coordinates.</b> <span class="gl" data-def="Claude Fable 5.2, Opus 5.5, 5, 4.8 and 4.7 (Anthropic); GPT-6.2 Sol and Astra, and GPT-6.3 Astra, added after publication (OpenAI); Gemini 4 Carbon and Neon (Google); Muse Spark 1.3 (Meta); and five open-weight models, DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3 and Nemotron 3 Ultra (GLM 5.3, which we stopped partway, is in the appendix).">Of the models we tested</span>, only Claude Fable 5.2 and Opus 5.5 do it clearly better than copying the most similar pieces of known structures, even for proteins <span class="gl" data-def="After the model's training cutoff, the date of the newest data it learned from: a structure released later cannot be in its training text.">released after
 their training</span>. Given the same coordinates as a <span class="gl" data-def="Our own layout of the same coordinates: one row per residue with its number, amino acid and the x, y, z of its backbone atoms, and no atom labels.">plain table</span>, they lose that edge.</li>
 <li><b>What they learned is geometry, not text.</b> Rotate and shift the coordinates of the partial structure, and the predicted <span class="gl" data-def="One amino acid in a protein chain. A protein is a chain of residues.">residue</span>
 rotates and shifts with them, though the model is never told the rotation or shift: its answers are approximately
@@ -503,10 +503,10 @@ outside helices, the baseline errs by 15° to 19° and Fable by 5° to 6° (<a c
 </style>
 <div class="dc-head"><span><b>Only Fable 5.2 and Opus 5.5 clearly beat the fragment baseline</b></span><span>Error in the next residue's ψ angle, lower is better</span></div>
 <div class="dc-chart"><svg></svg><div class="dc-tip"></div></div>
-<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training. Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given. Blue-gray: open-weight models.</figcaption>
+<figcaption>Every structure rotated and shifted at random. Median error over all cuts, with a 95% interval over proteins. Panels: all 90 proteins, and the 41 released after every model's training (GPT-6.3 Astra's cutoff is not published). Dashed: the fragment baseline, copying the most similar stretches of known proteins. Faded: not clearly better than that baseline (the interval reaches it). Arrows: beyond 30°, value given. Blue-gray: open-weight models.</figcaption>
 <script>
 (() => {
-const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.6,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[15.7,12.6,19.9],[18.1,13.0,22.3]]},{"label":"Qwen 3.8","color":"kimi","vals":[[16.8,13.3,21.1],[17.0,12.6,22.1]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"MiniMax M3","color":"kimi","vals":[[37.1,29.4,48.7],[37.3,28.2,55.4]]},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[71.3,58.0,86.3],[65.5,44.7,90.8]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
+const D = {"cols":[{"title":"All 90 proteins","base":[9.3,7.6,12.5]},{"title":"41 new proteins","base":[12.1,7.8,17.5]}],"rows":[{"label":"Fable 5.2","color":"fable","vals":[[3.8,3.3,4.6],[4.4,3.3,5.9]],"bold":true},{"label":"Opus 5.5","color":"opus55","vals":[[5.7,4.6,6.8],[5.9,4.6,7.5]],"bold":true},{"label":"GPT-6.3 Astra","color":"astra63","vals":[[7.6,6.4,9.6],[7.8,6.1,12.1]]},{"label":"Opus 5","color":"opus5","vals":[[10.5,8.9,12.7],[10.3,7.5,14.3]]},{"label":"GPT-6.2 Astra","color":"astra","vals":[[11.8,8.1,14.1],[11.8,6.8,14.5]]},{"label":"Gemini 4 Carbon","color":"carbon","vals":[[11.9,9.6,14.0],[12.8,10.1,16.6]]},{"label":"Opus 4.7","color":"opus47","vals":[[13.3,11.3,15.5],[12.5,9.9,17.2]]},{"label":"Opus 4.8","color":"opus48","vals":[[14.0,10.6,17.1],[12.6,8.6,15.8]]},{"label":"DeepSeek V4.1 Flash","color":"kimi","vals":[[15.7,12.6,19.9],[18.1,13.0,22.3]]},{"label":"Qwen 3.8","color":"kimi","vals":[[16.8,13.3,21.1],[17.0,12.6,22.1]]},{"label":"GPT-6.2 Sol","color":"gpt","vals":[[20.3,17.6,23.7],[21.1,14.4,30.6]]},{"label":"Gemini 4 Neon","color":"neon","vals":[[28.2,24.7,33.2],[27.9,24.7,33.3]]},{"label":"MiniMax M3","color":"kimi","vals":[[37.1,29.4,48.7],[37.3,28.2,55.4]]},{"label":"Nemotron 3 Ultra","color":"kimi","vals":[[71.3,58.0,86.3],[65.5,44.7,90.8]]},{"label":"Muse Spark 1.3","color":"muse","vals":[[74.4,63.6,85.6],[77.0,64.0,99.5]]},{"label":"Kimi K3.1 Pro","color":"kimi","vals":[[84.7,74.8,91.9],[84.7,71.6,97.8]]}],"left":150,"rowh":26,"xmax":30,"ticks":[0,5,10,15,20,25,30]};
 const root = document.getElementById("psi_pdb");
 const css = n => getComputedStyle(root).getPropertyValue("--" + n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -573,6 +573,12 @@ draw(); new ResizeObserver(draw).observe(box);
 </script>
 </figure>
 
+
+<p class="update"><b>Update, December 12, 2026.</b> GPT-6.3 Astra, released the day before, comes closest of the other
+models: 7.6° on all proteins and 7.8° on the new ones, against 11.8° for GPT-6.2 Astra, though its interval still reaches the
+baseline (its training cutoff is not published, so the new proteins may not all be new to it). Its answers rotate with the
+protein about as well as GPT-6.2 Astra's, and given four contacts it puts chain B back as GPT-6.2 Astra does: 45% when it must
+rewrite the chain in PDB, 82% when it gives only the rotation and shift.</p>
 
 <p>The open-weight models split in two. DeepSeek V4.1 Flash and Qwen 3.8 err by about 16°, close to Opus 4.8 (14°); continuing the file as plain
 text, without our instruction, they reach about 12° (<a class="app-ref" href="#app-openweight">appendix</a>). Kimi K3.1
@@ -2115,7 +2121,7 @@ continue whole chains far better than it does (0.37 where no relative was public
 </details>
 
 <details class="appendix"><summary>Models and settings</summary>
-<p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol; Gemini 4 Carbon and Neon; Muse Spark
+<p>Claude Fable 5.2, Opus 5.5, Opus 5, Opus 4.8 and Opus 4.7; GPT-6.2 Astra and Sol, and GPT-6.3 Astra (added December 12, 2026; its training cutoff is not published); Gemini 4 Carbon and Neon; Muse Spark
 1.3; and the open-weight DeepSeek V4.1 Flash, Qwen 3.8, Kimi K3.1 Pro, MiniMax M3, Nemotron 3 Ultra and GLM 5.3 (stopped
 partway; see the open-weight appendix). Each at its lowest reasoning setting (thinking off where allowed, otherwise low effort), one
 reply per prompt, no tools. New proteins were released after 2026-08-01, after every model's training cutoff; their sequences or relatives may have been public earlier.</p>

@@ -7,7 +7,7 @@
   --accent: #d97757; --accent-text: #b4532f; --accent-soft: #fbeee8;
   /* models */
   --fable: #9C3A1C; --opus55: #D97757; --opus5: #DF8A68; --opus48: #E59C7D; --opus47: #EAAD92;
-  --gpt: #18181C; --astra: #6B6B78; --carbon: #4285F4; --neon: #8AB4F8; --muse: #0866FF; --kimi: #A3AAB8;
+  --gpt: #18181C; --astra: #6B6B78; --astra63: #45454F; --carbon: #4285F4; --neon: #8AB4F8; --muse: #0866FF; --kimi: #A3AAB8;
   --baseline: #b0aea5; --truth: #141413; --esmfold: #2f8a5f;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --serif: "Source Serif 4", Charter, Georgia, serif;
@@ -101,3 +101,6 @@ pre.layouts { font-size: 11px; line-height: 1.6; padding: 8px 10px; margin: 2px 
   .app-peek.wide .layouts3 { display: grid; grid-template-columns: repeat(3, max-content); gap: 14px; align-items: start; }
 }
 .peek-note p.note-cap { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* a dated note added after publication */
+.update { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }

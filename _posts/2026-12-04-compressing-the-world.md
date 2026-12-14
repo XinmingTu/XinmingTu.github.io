@@ -3,7 +3,7 @@ layout: distill
 title: "Compressing the World"
 description: "From language to the world, with proteins as a case study"
 date: 2026-12-04
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 tags: ['AI', 'learning', 'LLM']
 categories: blog
 bibliography: 2026-12-04-compressing-the-world.bib
@@ -327,7 +327,7 @@ We call them language models because they started on language. But a model can l
     <a href="{{ '/blog/2026/claude-opus-5-5-protein-sequences/' | relative_url }}">Read the post →</a>
   </details>
   <details>
-    <summary>Claude was trained on PDB files and learned 3D geometry</summary>
+    <summary>LLMs can learn PDB files and 3D geometry</summary>
     <ul>
       <li>Two models learned PDB. Of the models we tested, only Claude Fable 5.2 and Opus 5.5 continue a protein's PDB file by one residue clearly better than copying the most similar pieces of known structures, even for proteins released after their training. Given the same coordinates as a plain table, they lose that edge.</li>
       <li>What they learned is geometry, not text. Rotate and shift the coordinates of the partial structure, and the predicted residue rotates and shifts with them, though the model is never told the rotation or shift. Most other models' answers, the open-weight ones most of all, depend on how the protein is turned.</li>
@@ -335,7 +335,7 @@ We call them language models because they started on language. But a model can l
       <li>Thinking is not intrinsic understanding. Today the two even interfere: when Fable thinks, its next residue gets much worse, while a model that did not know the answer is helped. We believe future models will combine the two, and argue why below.</li>
       <li>Other models work out 3D geometry too, but often don't write PDB. Putting one chain of a complex back in place, GPT models do far better giving only the rotation and shift than rewriting the chain.</li>
     </ul>
-    <a href="/drafts/s-1e66c418b891/">Read the post →</a><!-- the draft until https://phylo.bio/research/llm-protein-structure is live; then swap here and below -->
+    <a href="https://phylo.bio/research/llm-protein-structure">Read the post →</a>
   </details>
 </div>
 
@@ -366,7 +366,7 @@ What Fable learned is the geometry behind the numbers. Rotate the structure at r
 
 {% include compressing-the-world/rotation.html %}
 
-(The full experiments are in <a href="/drafts/s-1e66c418b891/">Claude was trained on PDB files and learned 3D geometry</a>.)
+(The full experiments are in <a href="https://phylo.bio/research/llm-protein-structure">LLMs can learn PDB files and 3D geometry</a>.)
 
 This compression has limits. It generalizes to new proteins only for local geometry. Given the start of a chain and its sequence, Fable writes the rest well only when a related protein's structure was already public; without one it reaches 0.37 lDDT (a 0-to-1 score of agreement with the true structure), against 0.87 for the structure predictor ESMFold<d-cite key="lin2023esmfold"></d-cite>. And it answers best without thinking: on the 57 of 123 cases from new proteins where Fable chose to think, its error on the next residue rose from 3.9° to 23.0°.
 

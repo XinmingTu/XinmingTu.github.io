@@ -425,3 +425,7 @@ An experiment needs a sample, an instrument and someone to run it, and it often 
 </details>
 
 Language models began by compressing what people wrote. Moving right, they compress sequences, structures and scenes. Past the right end of the spectrum lies what nobody has recorded yet, and to learn it, we have to ask the world. We call them language models because they started on language. What they are learning to compress is the world.
+
+## Acknowledgments
+
+We thank Serena Zhang for feedback on this essay.

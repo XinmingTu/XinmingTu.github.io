@@ -74,12 +74,92 @@ _styles: |
     font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
   }
   d-article [lang="zh-Hans"] p { line-height: 1.8; }
-  d-article figure.bio-history { margin: 1.6rem 0 2rem; min-width: 0; }
-  .bio-history > a { display: block; border: 0; cursor: zoom-in; }
-  .bio-history img { display: block; width: 100%; height: auto; }
-  d-article figure.bio-history figcaption {
-    margin-top: 0.65rem; color: var(--bio-muted); font-size: 0.83rem; line-height: 1.45;
+  @font-face {
+    font-family: "Inter"; font-weight: 400 600; font-display: swap;
+    src: url("/assets/fonts/inter/inter-latin.woff2") format("woff2");
   }
+  d-article {
+    --bio-bg: var(--global-bg-color);
+    --bio-line: #d9dde4; --bio-panel: #f6f7f9;
+    --bio-accent-text: #b4532f; --bio-accent-soft: #fbeee8;
+  }
+  html[data-theme="dark"] d-article {
+    --bio-line: #3a404c; --bio-panel: #20242c;
+    --bio-accent-text: #eda48a; --bio-accent-soft: #4a3229;
+  }
+  d-article figure.bio-history {
+    margin: 1.6rem 0 2rem; min-width: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .bio-plate {
+    display: block; width: 100%; padding: 0; border: 0; background: transparent;
+    text-align: left; font: inherit; color: var(--bio-body); cursor: zoom-in;
+    font-size: 0.85rem; line-height: 1.43; container-type: inline-size;
+  }
+  .bio-plate svg { display: block; width: 100%; height: auto; }
+  .bio-heading { display: block; font-size: 1.02rem; font-weight: 600; color: var(--bio-ink); }
+  .bio-plate b { display: block; margin-bottom: 0.2em; color: var(--bio-ink); font-weight: 600; }
+  .bio-interval {
+    font-family: "Source Serif 4", Charter, Georgia, serif; color: var(--bio-accent-text);
+    font-size: clamp(1.18rem, 3.35cqw, 1.68rem); line-height: 1.22; font-weight: 600;
+  }
+  .bio-note { display: block; font-size: 0.76rem; line-height: 1.45; color: var(--bio-muted); margin-top: 0.35em; }
+  .bio-pair {
+    display: grid; grid-template-columns: 1fr 30% 1fr; align-items: start;
+    gap: 0.7rem; padding: 1rem 0; text-align: center;
+  }
+  .bio-pair + .bio-pair { border-top: 1px solid var(--bio-line); }
+  .bio-event svg { width: 5.25em; margin: 0 auto .55em; }
+  .bio-event span { display: block; max-width: 17em; text-wrap: balance; margin: auto; }
+  .bio-pair .bio-interval { padding-top: .65em; }
+  .bio-interval svg { margin: .32em auto 0; width: 92%; }
+  .bio-milestone {
+    display: grid; grid-template-columns: 13% 1fr 23%; column-gap: 4%;
+    align-items: center; position: relative; padding: 0.9rem 0;
+  }
+  .bio-milestone > svg { max-width: 5.2em; justify-self: center; }
+  .bio-milestone::before {
+    content: ""; position: absolute; left: 17%; inset-block: 0; width: 1.5px; background: var(--bio-line);
+  }
+  .bio-note + .bio-milestone::before { top: 50%; }
+  .bio-milestone:last-child::before { bottom: 50%; }
+  .bio-milestone::after {
+    content: ""; position: absolute; left: calc(17% - 4px); top: calc(50% - 5px);
+    width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bio-accent);
+    background: var(--bio-bg); box-sizing: border-box;
+  }
+  .bio-detail { padding-left: 1.3rem; text-wrap: pretty; }
+  .bio-milestone .bio-interval { text-align: right; }
+  .bio-note + .bio-milestone .bio-interval { color: var(--bio-muted); font: inherit; }
+  .bio-history dialog {
+    width: min(94vw, 1000px); max-height: 92vh; border: 0; border-radius: 8px;
+    padding: clamp(1rem, 3vw, 2.5rem); background: var(--bio-bg); margin: auto;
+  }
+  .bio-history dialog::backdrop { background: rgba(12,15,21,.58); }
+  .bio-history dialog .bio-plate { font-size: 1.04rem; cursor: zoom-out; }
+  .bio-history dialog .bio-heading { padding-right: 2rem; }
+  .bio-close { position: absolute; top: .5rem; right: .5rem; border: 0; background: none;
+    font: 1.4rem/1 sans-serif; width: 40px; height: 40px; color: var(--bio-ink); cursor: pointer; }
+  @container (max-width: 535px) {
+    .bio-pair { grid-template-columns: repeat(2, 1fr); gap: .6rem 1rem; }
+    .bio-pair .bio-interval { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+    .bio-interval svg { width: 47%; margin-top: .08em; }
+    .bio-milestone { grid-template-columns: 15% 1fr; gap: .25rem 4%; }
+    .bio-milestone::before { left: 19%; }
+    .bio-milestone::after { left: calc(19% - 4px); }
+    .bio-milestone > svg { grid-row: 1 / 3; }
+    .bio-milestone .bio-interval { grid-column: 2; text-align: left; padding-left: 1rem; }
+    .bio-detail { padding-left: 1rem; }
+    .bio-note + .bio-milestone .bio-interval { display: none; }
+  }
+  d-article figure.bio-history figcaption {
+    margin-top: 0.65rem; color: var(--bio-muted) !important; font-size: 0.83rem; line-height: 1.45;
+  }
+  d-article figure.bio-history figcaption a { color: inherit !important; border-bottom: 1px solid var(--bio-line); }
+  d-article figure.bio-history figcaption a:hover { color: var(--bio-accent-text) !important; }
+  .bio-history .bio-event span, .bio-history .bio-detail { color: var(--bio-body); }
+  .bio-history figcaption > span { color: var(--bio-muted); }
 ---
 
 <div class="bio-lede">
@@ -105,10 +185,10 @@ _styles: |
   <p><strong>一项发现的两个日期。</strong> 一个是关键证据到手的那天，另一个是有人看懂它的那天。我很想知道，过去几十年里，这两个日期通常隔了多久。如果大量证据早已存在，光是重新分析旧数据，AI 就有可能让一批发现提前到来。等这批工作做完，生物学还能保持多快的进展？</p>
 </div>
 
-<figure class="bio-history">
-  <a href="/assets/img/ai-solving-biology/elapsed.png" target="_blank" rel="noopener">
-    <img src="/assets/img/ai-solving-biology/elapsed.png" width="1640" height="1178" loading="lazy" decoding="async" alt="About 10 months from Photo 51 to the DNA double helix model. Nine years and four months between reports of a marker for Huntington’s disease and the gene itself.">
-  </a>
+<figure class="bio-history" markdown="0">
+  <button class="bio-plate" type="button" lang="en" aria-haspopup="dialog" title="Enlarge figure">
+    {% include ai-solving-biology/discovery.html %}
+  </button>
   <figcaption>
     <span class="lang-en" lang="en">From <a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">Photo 51</a> to the <a href="https://www.nature.com/articles/d41586-023-01313-5">double helix</a>, and from a <a href="https://www.nature.com/articles/306234a0">genetic marker</a> to the <a href="https://europepmc.org/article/MED/8458085">Huntington’s disease gene</a>, researchers still had to gather evidence after the initial clue. Neither interval tells us how much time AI could have saved.</span>
     <span class="lang-zh" lang="zh-Hans">从<a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">第 51 号照片</a>到<a href="https://www.nature.com/articles/d41586-023-01313-5">双螺旋结构</a>，从<a href="https://www.nature.com/articles/306234a0">遗传标记</a>到<a href="https://europepmc.org/article/MED/8458085">亨廷顿病致病基因</a>，研究者拿到线索后还得花时间收集证据。单看这两段时间，无法推算 AI 能省下多久。</span>
@@ -173,10 +253,10 @@ _styles: |
   <p><strong>科学又能让 AI 进步多快？</strong> 如果下一批实验的结果也会拿来训练模型，我们就有理由考虑，哪些实验能让模型在其他问题上也学到最多。假如模型从中学到的规律还能帮它更好地选择再下一批实验，这种加速就有可能持续下去。</p>
 </div>
 
-<figure class="bio-history">
-  <a href="/assets/img/ai-solving-biology/elapsed-genome.png" target="_blank" rel="noopener">
-    <img src="/assets/img/ai-solving-biology/elapsed-genome.png" width="1640" height="1318" loading="lazy" decoding="async" alt="From December 1977, about 22½ years to the human genome working draft, 25 years to the end of the Human Genome Project and 44 years to the gapless CHM13 sequence.">
-  </a>
+<figure class="bio-history" markdown="0">
+  <button class="bio-plate" type="button" lang="en" aria-haspopup="dialog" title="Enlarge figure">
+    {% include ai-solving-biology/genome.html %}
+  </button>
   <figcaption>
     <span class="lang-en" lang="en">Each interval starts in December 1977, when Sanger and colleagues published <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC431765/">their sequencing method</a>. The <a href="https://www.genome.gov/human-genome-project/timeline">Human Genome Project</a> began in 1990 and <a href="https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp">ended in 2003</a>. The <a href="https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome">gapless CHM13 sequence</a> followed in 2022.</span>
     <span class="lang-zh" lang="zh-Hans">图中的时间都从 1977 年 12 月算起，那个月 Sanger 和同事发表了<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC431765/">他们的测序方法</a>。<a href="https://www.genome.gov/human-genome-project/timeline">人类基因组计划</a>于 1990 年启动，<a href="https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp">2003 年结束</a>。直到 2022 年，研究者才发表了<a href="https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome">无缺口的 CHM13 基因组序列</a>。</span>
@@ -196,3 +276,25 @@ _styles: |
   <p>我会分别看哪些问题还在等更好的模型，哪些在等新工具，哪些即使两者都有了，仍然得等真实世界里的变化发生。它们各自要等多久，决定了我们对时间尺度的判断。</p>
   <p>回到一项发现的两个日期。更强的模型能帮我们更早看懂已有的证据。要是它还能帮我们选对实验、造出新的仪器，连证据到手的日子也能提前。<strong>我最想知道的是，AI 能把第一个日期往前推多远。</strong></p>
 </div>
+
+<script>
+  document.querySelectorAll(".bio-history > .bio-plate").forEach(function (plate) {
+    plate.addEventListener("click", function () {
+      const dialog = document.createElement("dialog");
+      const close = document.createElement("button");
+      const enlarged = plate.cloneNode(true);
+      dialog.setAttribute("aria-label", plate.querySelector(".bio-heading").textContent);
+      close.type = "button";
+      close.className = "bio-close";
+      close.setAttribute("aria-label", "Close figure");
+      close.textContent = "×";
+      enlarged.removeAttribute("aria-haspopup");
+      enlarged.title = "Close figure";
+      dialog.append(enlarged, close);
+      plate.parentNode.appendChild(dialog);
+      dialog.addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("close", function () { dialog.remove(); plate.focus({preventScroll: true}); });
+      dialog.showModal();
+    });
+  });
+</script>

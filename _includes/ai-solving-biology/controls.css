@@ -1,0 +1,51 @@
+d-article figure.bf {
+  min-width: 0;
+  margin: 1.55rem 0 2rem;
+  font: 400 .86rem/1.45 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--bio-body);
+  scroll-margin-top: 82px;
+}
+.bf .bf-title {
+  font-size: 1.02rem;
+  color: var(--bio-ink);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.bf .bf-actions {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .4rem;
+  margin: .7rem auto .4rem;
+}
+.bf.bf-ready .bf-actions { display: flex; }
+.bf .bf-actions button {
+  appearance: none; background: transparent; color: var(--bio-body);
+  font: 500 .77rem/1.25 Inter, sans-serif; min-height: 36px;
+  padding: .4em .9em; border-radius: 2em; border: 1px solid var(--bio-line);
+  cursor: pointer; touch-action: manipulation; transition: background-color .25s, border-color .25s;
+}
+.bf .bf-actions button[aria-pressed="true"] {
+  background: var(--bio-accent-soft); border-color: var(--bio-accent); color: var(--bio-accent-text);
+}
+.bf .bf-actions button:focus-visible { outline: 2px solid var(--bio-accent-text); outline-offset: 2px; }
+.bf .bf-actions button.bf-play {
+  color: var(--bio-muted); border-color: transparent; padding: .35em .35em;
+  display: inline-flex; min-width: 5.55em; justify-content: center; align-items: center; gap: .32em;
+}
+.bf .bf-actions .bf-play svg { height: 1.12em; width: 1.12em; fill: currentColor; }
+.bf .bf-actions .bf-play span { color: inherit; }
+@media (hover:hover) {
+  .bf .bf-actions button:hover { border-color: var(--bio-accent); color: var(--bio-accent-text); }
+}
+.bf .bf-desc, .bf .bf-desc > span { color: var(--bio-muted) !important; }
+.bf .bf-desc { font-size: .83rem; line-height: 1.48; margin-top: .75rem; text-wrap: pretty; }
+@media (max-width: 535px) {
+  .bf .bf-actions { gap: .3rem; }
+  .bf .bf-actions button { font-size: .74rem; min-height: 40px; padding-inline: .57em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf *, .bf *::before, .bf *::after { transition: none !important; animation: none !important; }
+}

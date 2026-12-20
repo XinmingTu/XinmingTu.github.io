@@ -1,0 +1,76 @@
+.bf-loop, .bf-clock {
+  box-sizing: border-box;
+  container-type: inline-size;
+  color: var(--bio-body);
+}
+.bf-loop { width: min(100%, 660px); margin: 0 auto; text-align: center; }
+.bf-loop-note {
+  margin: 0 auto; max-width: 26em; font-size: clamp(0.8rem, 2.4cqw, 0.95rem);
+  line-height: 1.45; text-wrap: balance; color: var(--bio-body);
+}
+.bf-loop-note:last-child { max-width: 32em; }
+.bf-loop .bf-loop-arc {
+  display: block; width: 66%; height: auto; margin: 0.65rem auto 0.3rem;
+  stroke: var(--bio-muted); fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+}
+.bf-loop .bf-loop-back { stroke: var(--bio-accent); margin: 0.3rem auto 0.65rem; }
+.bf-loop-terms { display: grid; grid-template-columns: 34% 34%; justify-content: space-between; }
+.bf-loop-terms span, .bf-clock .bf-event span {
+  font-family: "Source Serif 4", Charter, Georgia, serif;
+  color: var(--bio-ink); font-weight: 600; line-height: 1.2;
+}
+.bf-loop-terms span { font-size: clamp(1rem, 4.7cqw, 1.9rem); }
+@container (max-width: 440px) {
+  .bf-loop-terms { grid-template-columns: 40% 40%; }
+  .bf-loop .bf-loop-arc { width: 60%; stroke-width: 2.5; }
+  .bf-loop-note br { display: none; }
+}
+
+.bf-clock {
+  --evidence: 41%; --understanding: 80%;
+  --move: 800ms cubic-bezier(.25,.8,.25,1);
+  height: 9.5rem; position: relative; margin: 0 auto; width: min(100%, 740px);
+}
+.bf-dates[data-stage="1"] .bf-clock { --understanding: 58%; }
+.bf-dates[data-stage="2"] .bf-clock { --evidence: 17%; --understanding: 34%; }
+.bf-clock .bf-axis, .bf-clock .bf-wait, .bf-clock .bf-event {
+  position: absolute; top: 50%;
+}
+.bf-clock .bf-axis {
+  height: 1.5px; left: 1%; right: 1%; background: var(--bio-muted);
+}
+.bf-clock .bf-axis svg {
+  width: 10px; height: 12px; position: absolute; top: -5.25px; right: -1px;
+  fill: none; stroke: var(--bio-muted); stroke-width: 1.4; stroke-linecap: round;
+}
+.bf-clock .bf-time {
+  position: absolute; top: calc(50% + 0.45rem); right: 1%; color: var(--bio-muted); font-size: 0.78rem;
+}
+.bf-clock .bf-wait {
+  height: 4px; margin-top: -1px; background: var(--bio-accent);
+  left: var(--evidence); right: calc(100% - var(--understanding));
+  transition: left var(--move), right var(--move);
+}
+.bf-clock .bf-old {
+  position: absolute; height: 2.2rem; border-left: 1.5px dashed var(--bio-muted);
+  opacity: 0; transition: opacity 400ms;
+}
+.bf-clock .bf-old-e { left: 41%; bottom: calc(50% - 0.45rem); }
+.bf-clock .bf-old-u { left: 80%; top: calc(50% - 0.45rem); }
+.bf-dates[data-stage="1"] .bf-old-u, .bf-dates[data-stage="2"] .bf-old { opacity: 0.65; }
+.bf-clock .bf-event { transition: left var(--move); width: 0; height: 0; }
+.bf-clock .bf-evidence { left: var(--evidence); color: var(--bio-ink); }
+.bf-clock .bf-insight { left: var(--understanding); color: var(--bio-accent-text); }
+.bf-clock .bf-event::before {
+  content: ""; position: absolute; width: 1.5px; height: 1.45rem; background: currentColor; left: -0.75px;
+}
+.bf-clock .bf-evidence::before { bottom: 0; }
+.bf-clock .bf-event::after {
+  content: ""; position: absolute; width: 12px; height: 12px; border: 3px solid currentColor;
+  border-radius: 50%; box-sizing: border-box; left: -6px; top: -5px; background: var(--bio-bg);
+}
+.bf-clock .bf-event span {
+  position: absolute; left: 0; transform: translateX(-50%); font-size: clamp(0.95rem, 3.5cqw, 1.35rem);
+}
+.bf-clock .bf-evidence span { bottom: 1.7rem; }
+.bf-clock .bf-insight span { top: 1.7rem; color: var(--bio-accent-text); }

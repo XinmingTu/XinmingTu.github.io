@@ -162,6 +162,13 @@ _styles: |
   .bio-history figcaption > span { color: var(--bio-muted); }
 ---
 
+<style>
+{% include ai-solving-biology/controls.css %}
+{% include ai-solving-biology/bookends.css %}
+{% include ai-solving-biology/field.css %}
+{% include ai-solving-biology/evidence.css %}
+</style>
+
 <div class="bio-lede">
 <div class="lang-en" lang="en">
   <p>If intelligence became nearly free tomorrow, how much faster would biology move? Hold the models at today’s level and we could pursue many more ideas in parallel. Now let the models get smarter, too. How many questions could we settle with the data we already have? For the rest, what would we still have to wait for?</p>
@@ -207,30 +214,70 @@ _styles: |
 
 <p class="bio-quote" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
 
+<figure class="bf bf-relations" id="figure-relations" aria-label="How information and intelligence interact" markdown="0">
+  {% include ai-solving-biology/relations.html %}
+</figure>
+
 <div class="lang-en" lang="en">
-  <p><strong>How information builds intelligence.</strong> An experiment answers a question someone had at the time. Taken together, many experiments can also teach a model a rule it can use elsewhere. Part of the value of a new dataset lies in the discoveries it yields. Another part lies in the new problems a model can tackle once it has learned from it.</p>
+  <p><strong>How information builds intelligence.</strong> An experiment answers a question someone had at the time. Taken together, many experiments can also teach a model a rule it can use elsewhere. If we also know which experiments settled a question and which left it open, a model might learn something else, too. Faced with a new question, it might make a better choice about what to measure first.</p>
   <p><strong>How intelligence helps us understand information.</strong> Two people can read the same records and see different things. One may connect scattered observations and find that a handful of principles account for many of them. What makes this kind of compression useful is that it lets us predict what will happen in situations we’ve never seen.</p>
   <p><strong>How intelligence helps us get more information.</strong> The better we understand a problem, the better our chances of spotting the missing evidence, figuring out how to get it and even inventing the right tool. Think of a general model, its understanding of biology and the lab it can direct as one system. The model helps choose the next experiments. Their results, in turn, could make the next model smarter.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>信息如何促进智能的发展。</strong> 一项实验回答了当时的一个问题。许多实验的结果放在一起，还可能教会模型一条能用在别处的规律。衡量一批新数据的价值，我会看它带来了哪些发现，也会看模型学过它以后，多了哪些解决新问题的能力。</p>
+  <p><strong>信息如何促进智能的发展。</strong> 一项实验回答了当时的一个问题。许多实验的结果放在一起，还可能教会模型一条能用在别处的规律。如果记录里还保留了哪些实验解决了问题、哪些没能给出答案，模型或许还能学到另一件事。下次遇到一个新问题，它会更清楚先测什么。</p>
   <p><strong>智能如何帮助我们理解信息。</strong> 面对同样的记录，有人能从散落的线索中看出联系，进一步把许多现象归纳成少数几条规律。这种压缩之所以有用，是因为它让我们能对没见过的情形做出预测。</p>
   <p><strong>智能如何帮助我们获得信息。</strong> 理解得越深，我们越有机会判断还缺哪条证据、怎样得到它，甚至该发明什么工具。把通用模型、它对生物世界的理解和它能调动的实验室放在一起看，这个过程可以反复进行。模型参与选择下一批实验，实验结果又可能让下一代模型更聪明。</p>
 </div>
+
+<figure class="bf bf-infer" data-stage="0" id="figure-infer" aria-label="Same observations, more predictions" markdown="0">
+  <div class="bf-title" lang="en">Same observations, more predictions</div>
+  {% include ai-solving-biology/field.html %}
+  <div class="bf-actions" lang="en" role="group" aria-label="Select a view">
+    <button type="button" data-step="0">Observations</button>
+    <button type="button" data-step="1">Some transfer</button>
+    <button type="button" data-step="2">Broader transfer</button>
+    <button class="bf-play" type="button">Play</button>
+  </div>
+  <figcaption class="bf-desc">
+    <span class="lang-en" lang="en">The same observations appear in every view. If a rule holds across more systems, it lets us make more predictions. The areas are schematic.</span>
+    <span class="lang-zh" lang="zh-Hans">三幅画面里，直接观测始终相同。一条规律适用的范围越广，我们能据此推断的情形就越多。面积仅作示意。</span>
+  </figcaption>
+</figure>
 
 <h2 data-part="03" id="what-are-the-remaining-blockers"><span class="lang-en">What Are the Remaining Blockers?</span><span class="lang-zh" lang="zh-Hans">我们还缺什么？</span></h2>
 
 <div class="lang-en" lang="en">
   <p>When biologists say they need more data, they can mean two quite different things. Sometimes we know how to make a measurement but have made it in very few systems. Sometimes we could repeat every experiment we know how to do and still miss the difference we care about.</p>
-  <p><strong>Limited coverage.</strong> The same measurement can give different answers across species, tissues, ages and environments. Data tend to pile up in the few systems that are easy to study. Elsewhere, we may lack samples, funding, lab capacity or years of follow-up.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p>说一个生物学问题缺数据，至少有两种意思。一种是我们知道怎么测，但只在很少一部分生物系统里测过。另一种是即使把现有的实验再做很多遍，也看不到我们想知道的差别。</p>
+</div>
+
+<figure class="bf bf-reach" data-stage="0" id="figure-reach" aria-label="Where is the missing information?" markdown="0">
+  <div class="bf-title" lang="en">Where is the missing information?</div>
+  {% include ai-solving-biology/field.html %}
+  <div class="bf-actions" lang="en" role="group" aria-label="Select a view">
+    <button type="button" data-step="0">Overview</button>
+    <button type="button" data-step="1">Coverage</button>
+    <button type="button" data-step="2">Accessibility</button>
+    <button class="bf-play" type="button">Play</button>
+  </div>
+  <figcaption class="bf-desc">
+    <span class="lang-en" lang="en">Inside the line, we can make the measurement but have done so only in a few systems. Outside it, repeating the same work cannot give us the missing information.</span>
+    <span class="lang-zh" lang="zh-Hans">边界内是能测的范围，我们只在其中少数系统里测过。边界外的信息，用同样的方法重复测量也拿不到。</span>
+  </figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
+  <p><strong>Limited coverage.</strong> The same measurement can give different answers across species, tissues, ages and environments. Data tend to pile up in the few systems that are easy to study. Elsewhere, we may lack samples, funding, lab capacity or years of follow-up. Even in a robotic lab, how much work does it take to adapt a familiar method to a new system?</p>
   <p><strong>Limits on what we can measure and change.</strong> Some events lie beyond the reach of our instruments. Others are easy to observe, yet we have no way to change one factor in isolation to find out what role it plays. Measurement determines what we can see. Intervention determines what we can deliberately change.</p>
   <p><strong>Limits of intelligence.</strong> A failed prediction rarely tells us whether the decisive evidence was never recorded or whether we missed something in the records. How far today’s models are from making full use of the information we have is a question I’d leave open.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>说一个生物学问题缺数据，至少有两种意思。一种是我们知道怎么测，但只在很少一部分生物系统里测过。另一种是即使把现有的实验再做很多遍，也看不到我们想知道的差别。</p>
-  <p><strong>覆盖范围有限。</strong> 同一种测量，换一个物种、组织、发育阶段或环境，结果都可能不同。数据往往集中在少数容易研究的系统里。对其余许多系统，我们缺的是样本、经费、实验规模，或是足够长的观察时间。</p>
+  <p><strong>覆盖范围有限。</strong> 同一种测量，换一个物种、组织、发育阶段或环境，结果都可能不同。数据往往集中在少数容易研究的系统里。对其余许多系统，我们缺的是样本、经费、实验规模，或是足够长的观察时间。即便在自动化实验室里，换一个生物系统，原先跑得很顺的方法又得花多少工夫重新适配？</p>
   <p><strong>测量和干预能力有限。</strong> 有些现象超出了现有仪器的观测范围。还有些现象我们看得很清楚，却没办法单独改变其中一个因素，弄清它究竟起了什么作用。测量决定我们能看到什么，干预决定我们能主动改变什么。</p>
   <p><strong>智能本身的限制。</strong> 一次预测失败，很难告诉我们是关键证据从未被记录，还是我们没能读懂已有的证据。现有模型离充分利用手里的信息还有多远，这一点我想先留作开放问题。</p>
 </div>
@@ -240,16 +287,58 @@ _styles: |
 <div class="lang-en" lang="en">
   <p><strong>Cheaper and smarter.</strong> Cheaper models let us explore more ideas on the same budget. Smarter models might tell us sooner which ideas are worth pursuing. To estimate the speedup, I’d separate how many projects a lab can run at once from how many rounds of results it must wait for to finish any one of them.</p>
   <p><strong>How compressible is biology?</strong> The further a rule travels, the fewer cases we need to measure individually. One practical way to ask how compressible biology is would be to count how many experiments we can skip in a new system because of what we learned in another.</p>
-  <p><strong>Getting more from the tools we have.</strong> Automation helps labs run experiments faster. Better experimental design can let one observation rule out several competing explanations. Even if each round takes just as long as before, a project can finish earlier if we need fewer rounds.</p>
-  <p><strong>Inventing new tools.</strong> A problem in biology may come down to an advance in optics, chemistry or engineering. That’s one reason I’m interested in general models. If AI helps invent a new way to measure or intervene, a single breakthrough could put questions within reach of many labs at once.</p>
-  <p><strong>How much can science accelerate AI?</strong> If the next round of experiments will also train a model, it’s worth asking which ones will teach it the most about other problems. The speedup could last if the model learns enough from those results to make better choices about the next round, too.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>智能的价格和能力。</strong> 模型便宜了，同样的预算可以同时探索更多想法。模型更聪明了，我们或许能更早判断哪些想法值得追。要估计研究能快多少，得分清一个实验室能并行做多少件事，以及解决一个问题究竟要等几轮结果。</p>
   <p><strong>生物学有多容易压缩？</strong> 一条规律适用的范围越广，我们需要逐一测量的情形就越少。在一个生物系统里学到的东西，换到另一个系统里，还能替我们省掉多少实验？这是我理解 <em>How compressible is biology?</em> 这个问题的一个角度。</p>
-  <p><strong>用好已有的技术。</strong> 把重复的操作交给机器，可以让实验做得更快。更好的实验设计，还能让一次观测同时排除好几种解释。即使每轮实验需要的时间没变，只要少等几轮，整个项目也能提前完成。</p>
-  <p><strong>发明新的技术。</strong> 一个生物学问题，最后可能要靠光学、化学或工程上的进展才能解决。这是我看好通用模型的一个原因。如果 AI 能帮助发明新的测量和干预手段，一项突破就能让许多实验室着手研究过去无从下手的问题。</p>
+</div>
+
+<figure class="bf bf-change" data-stage="0" id="figure-change" aria-label="Three ways to accelerate discovery" markdown="0">
+  <div class="bf-title" lang="en">Three ways to accelerate discovery</div>
+  {% include ai-solving-biology/field.html %}
+  <div class="bf-actions" lang="en" role="group" aria-label="Toggle changes independently">
+    <button type="button" data-step="0">Understanding</button>
+    <button type="button" data-step="1">Measurements</button>
+    <button type="button" data-step="2">New tools</button>
+    <button class="bf-play" type="button">Play</button>
+  </div>
+  <figcaption class="bf-desc">
+    <span class="lang-en" lang="en">Toggle each change separately. A model can infer more from the same records. A lab can collect more observations. New tools expand what the lab could measure, even before it collects any new data.</span>
+    <span class="lang-zh" lang="zh-Hans">三个变化可以分别开关。模型能从同样的记录中推断出更多，实验室能增加直接观测，新工具则扩大了可测范围。刚有了新工具，数据还得去收集。</span>
+  </figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
+  <p><strong>Getting more from the tools we have.</strong> If a method stays much the same across systems, a robot may need only a little flexibility to apply it widely. If each change takes weeks of engineering, the bottleneck shifts to setup. A model can also save time by choosing a measurement that rules out several explanations at once.</p>
+  <p><strong>Inventing new tools.</strong> A problem in biology may come down to an advance in optics, chemistry or engineering. That’s one reason I’m interested in general models. Could a model and a robotic lab develop the instrument together? The model could propose a design, the lab could build and test a prototype, and each result could guide the next design. The hard part may be proving that the new instrument measures what we think it does. I’d want to know how long it takes to get from a proposed change to a result we can trust, and how often a person has to step in along the way.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p><strong>用好已有的技术。</strong> 如果一套方法换个系统也只要稍作调整，机器人有一定的灵活性，就可以把它用到很多地方。要是每换一次都得让工程师调上几周，时间就花在了准备上。模型也可以通过选好下一次测量，让一次观测同时排除好几种解释。</p>
+  <p><strong>发明新的技术。</strong> 一个生物学问题，最后可能要靠光学、化学或工程上的进展才能解决。这是我看好通用模型的一个原因。模型能不能和机器人实验室一起开发新仪器？模型提出设计，实验室做出原型并测试，结果再用来改下一版。最难的也许是验证仪器测到的究竟是不是我们想测的现象。我想知道，从提出一次改动到拿到可信的结果要多久，中间又有多少次得靠人来处理。</p>
+</div>
+
+<figure class="bf bf-evidence" data-stage="0" id="figure-evidence" aria-label="How much evidence do we still need?" markdown="0">
+  <div class="bf-title" lang="en">How much evidence do we still need?</div>
+  {% include ai-solving-biology/evidence.html %}
+  <div class="bf-actions" lang="en" role="group" aria-label="Select a view">
+    <button type="button" data-step="0">Baseline</button>
+    <button type="button" data-step="1">Better predictions</button>
+    <button type="button" data-step="2">New tools</button>
+    <button class="bf-play" type="button">Play</button>
+  </div>
+  <figcaption class="bf-desc">
+    <span class="lang-en" lang="en">For a given question, a reliable prediction might spare us a measurement. A new instrument might make another possible. The hatched area marks evidence we still need but cannot get.</span>
+    <span class="lang-zh" lang="zh-Hans">对同一个问题，可靠的预测也许能省下一项测量，新仪器则可能让另一项测量成为现实。斜线部分是我们仍然需要、却还拿不到的证据。</span>
+  </figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
+  <p><strong>How much can science accelerate AI?</strong> If the next round of experiments will also train a model, it’s worth asking which ones will teach it the most about other problems. The speedup could last if the model learns enough from those results to make better choices about the next round, too.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
   <p><strong>科学又能让 AI 进步多快？</strong> 如果下一批实验的结果也会拿来训练模型，我们就有理由考虑，哪些实验能让模型在其他问题上也学到最多。假如模型从中学到的规律还能帮它更好地选择再下一批实验，这种加速就有可能持续下去。</p>
 </div>
 
@@ -268,14 +357,39 @@ _styles: |
 <div class="lang-en" lang="en">
   <p>I expect AI to speed up biology considerably well before it can solve most open problems on its own. Take a long, expensive step out of thousands of studies and a whole field benefits. Yet for any one open question, the answer may still hinge on a single piece of evidence we have no way to get.</p>
   <p>I’d look separately at problems waiting for a better model, problems waiting for a new tool and problems where, even with both in hand, we have to wait for something to happen in the world. How long each takes will shape any estimate of how far we are.</p>
-  <p>Back to those two dates. Better models can help us understand evidence sooner. If they can also help us choose experiments and build new instruments, we could get the evidence sooner, too. <strong>What I most want to know is how far AI can bring that first date forward.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>我觉得，AI 大幅加速生物学，很可能比它能独立解决大多数生物学问题早得多。只要一项原本很费时的工作能在许多研究里反复省掉，整个领域就能受益。可对一个具体的开放问题，最后一条关键证据拿不到，答案依然悬着。</p>
   <p>我会分别看哪些问题还在等更好的模型，哪些在等新工具，哪些即使两者都有了，仍然得等真实世界里的变化发生。它们各自要等多久，决定了我们对时间尺度的判断。</p>
+</div>
+
+<figure class="bf bf-dates" data-stage="0" id="figure-dates" aria-label="Can AI bring both dates forward?" markdown="0">
+  <div class="bf-title" lang="en">Can AI bring both dates forward?</div>
+  {% include ai-solving-biology/dates.html %}
+  <div class="bf-actions" lang="en" role="group" aria-label="Select a view">
+    <button type="button" data-step="0">Baseline</button>
+    <button type="button" data-step="1">Earlier insight</button>
+    <button type="button" data-step="2">Earlier evidence</button>
+    <button class="bf-play" type="button">Play</button>
+  </div>
+  <figcaption class="bf-desc">
+    <span class="lang-en" lang="en">Faster interpretation shortens the interval. A better way to gather evidence could move both dates earlier. The timing here is illustrative.</span>
+    <span class="lang-zh" lang="zh-Hans">更快地理解证据，可以缩短两者之间的间隔。如果还能更早拿到证据，两个日期都有可能提前。图中时间仅作示意。</span>
+  </figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
+  <p>Back to those two dates. Better models can help us understand evidence sooner. If they can also help us choose experiments and build new instruments, we could get the evidence sooner, too. <strong>What I most want to know is how far AI can bring that first date forward.</strong></p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
   <p>回到一项发现的两个日期。更强的模型能帮我们更早看懂已有的证据。要是它还能帮我们选对实验、造出新的仪器，连证据到手的日子也能提前。<strong>我最想知道的是，AI 能把第一个日期往前推多远。</strong></p>
 </div>
+
+<script>
+{% include ai-solving-biology/motion.js %}
+</script>
 
 <script>
   document.querySelectorAll(".bio-history > .bio-plate").forEach(function (plate) {

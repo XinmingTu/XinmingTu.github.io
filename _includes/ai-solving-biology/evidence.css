@@ -1,0 +1,127 @@
+.bf-evidence .bf-sets {
+  --need-left: 7%;
+  --need-top: 8%;
+  --reach-left: 42%;
+  --reach-top: 8%;
+  --need-pin: 10.9%;
+  --reach-pin: 9.7%;
+  --gap-x: 24%;
+  --gap-y: 68%;
+  --sets-motion: 680ms cubic-bezier(.4, 0, .2, 1);
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: block;
+  padding: 3.45em 0 2.45em;
+  font-size: .875rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.bf-evidence[data-stage="1"] .bf-sets,
+.bf-evidence[data-stage="2"] .bf-sets {
+  --need-left: 21%;
+  --need-top: 18%;
+  --need-pin: 30.2%;
+  --gap-x: 32%;
+  --gap-y: 66%;
+}
+.bf-evidence[data-stage="2"] .bf-sets {
+  --reach-left: 28%;
+  --reach-top: 2%;
+  --reach-pin: 6.6%;
+  --gap-x: 27%;
+  --gap-y: 65%;
+}
+.bf-evidence .bf-sets-field {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3.32;
+  min-height: 110px;
+  max-height: 200px;
+  font-size: clamp(11.75px, 2.4cqw, 14.5px);
+}
+.bf-evidence .bf-sets-field::before,
+.bf-evidence .bf-sets-field::after,
+.bf-evidence .bf-sets-reach {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: var(--need-top) 34% var(--need-top) var(--need-left);
+  border-radius: 50%;
+  transition: left var(--sets-motion), top var(--sets-motion), bottom var(--sets-motion);
+}
+.bf-evidence .bf-sets-field::before {
+  background: repeating-linear-gradient(125deg, transparent 0 5px, var(--bio-accent) 6px, transparent 7px);
+  opacity: .7;
+}
+.bf-evidence .bf-sets-reach {
+  inset: var(--reach-top) 7% var(--reach-top) var(--reach-left);
+  background: var(--bio-panel);
+  border: 1.55px solid var(--bio-body);
+}
+.bf-evidence .bf-sets-field::after {
+  border: 1.65px solid var(--bio-accent);
+  background: color-mix(in srgb, var(--bio-accent) 11%, transparent);
+}
+.bf-evidence .bf-sets-label,
+.bf-evidence .bf-sets-gap {
+  display: flex;
+  position: absolute;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+  font-weight: 550;
+  color: var(--bio-accent-text);
+  text-wrap: balance;
+}
+.bf-evidence .bf-sets-label {
+  left: 4%;
+  width: 44%;
+  bottom: calc(100% - var(--need-pin));
+  top: -.7em;
+  transition: bottom var(--sets-motion);
+}
+.bf-evidence .bf-sets-label > span {
+  position: absolute;
+  bottom: calc(100% + .38em);
+  width: 100%;
+  color: inherit;
+}
+@container (max-width: 310px) {
+  .bf-evidence .bf-sets-label > span { max-width: 8em; }
+}
+.bf-evidence .bf-sets-get {
+  left: 52%;
+  color: var(--bio-body);
+  bottom: calc(100% - var(--reach-pin));
+}
+.bf-evidence .bf-sets-gap {
+  top: var(--gap-y);
+  bottom: -2em;
+  left: var(--gap-x);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: left var(--sets-motion), top var(--sets-motion);
+}
+.bf-evidence .bf-sets-label::before,
+.bf-evidence .bf-sets-gap::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  background: currentColor;
+}
+.bf-evidence .bf-sets-gap::before { top: 0; bottom: 1.65em; }
+.bf-evidence .bf-sets-gap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-43%, -50%);
+}

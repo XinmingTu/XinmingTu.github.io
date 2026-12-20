@@ -1,0 +1,96 @@
+.bf-field {
+  width: 100%;
+  container-type: inline-size;
+  font: 400 .84rem/1.36 Inter, sans-serif;
+  color: var(--bio-body);
+  --bf-ease: .55s cubic-bezier(.22, .68, .25, 1);
+  --bf-spread: .34;
+}
+.bf-field .bf-field-map { display: block; width: 100%; height: auto; }
+.bf-field-map ellipse, .bf-field-map path, .bf-field-guides circle {
+  vector-effect: non-scaling-stroke;
+}
+.bf-field-world {
+  fill: var(--bio-panel); stroke: var(--bio-line); stroke-width: 1.2;
+}
+.bf-field-area { fill: var(--bio-bg); }
+.bf-field-limit, .bf-field-previous {
+  fill: none; stroke: var(--bio-body); stroke-width: 1.45;
+}
+.bf-field-previous { stroke-dasharray: 4 5; opacity: 0; }
+.bf-field-area, .bf-field-limit, .bf-field-inferred ellipse, .bf-field-records circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bf-field-world, .bf-field-area, .bf-field-limit, .bf-field-previous, .bf-field-inferred ellipse,
+.bf-field-records circle, .bf-field-labels span, .bf-field-guides, .bf-field-dash {
+  transition: transform var(--bf-ease), opacity var(--bf-ease), fill var(--bf-ease),
+    stroke var(--bf-ease), stroke-width var(--bf-ease), color var(--bf-ease);
+}
+.bf-field-measured, .bf-field-records { fill: var(--bio-ink); }
+.bf-field-inferred { fill: var(--bio-accent); }
+.bf-field-inferred ellipse { transform: scale(var(--bf-spread)); }
+.bf-field-inferred .bf-field-general { transform: scale(var(--bf-extrapolate, 0)); }
+.bf-field-records circle { opacity: 0; transform: scale(.1); }
+.bf-field .bf-field-labels, .bf-field .bf-field-guides,
+.bf-reach .bf-field-inferred, .bf-reach .bf-field-key,
+.bf-infer .bf-field-area, .bf-infer .bf-field-limit,
+.bf-infer .bf-field-solid, .bf-infer .bf-field-dash { display: none; }
+
+.bf-infer .bf-field { --bf-spread: 0; }
+.bf-infer .bf-field-world { fill: var(--bio-bg); }
+.bf-infer[data-stage="1"] .bf-field { --bf-spread: .49; }
+.bf-infer[data-stage="2"] .bf-field, .bf-change.bf-understand .bf-field { --bf-spread: .49; --bf-extrapolate: 1; }
+
+.bf-reach .bf-field-labels {
+  display: grid;
+  grid-template-columns: 36.67% 23.89% 39.44%;
+  align-items: end;
+  margin-bottom: .5em;
+  font-size: clamp(.75rem, 2.35cqw, .95rem);
+  line-height: 1.28;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
+}
+.bf-field-labels span { max-width: 10.5em; justify-self: center; }
+.bf-field-labels span:nth-child(2) { max-width: 11em; }
+.bf-field-labels span:last-child { position: relative; left: .84cqw; }
+.bf-reach .bf-field-guides {
+  display: inline; fill: var(--bio-body); stroke: var(--bio-body); stroke-width: 1;
+}
+.bf-reach[data-stage="1"] .bf-field-area,
+.bf-reach[data-stage="2"] .bf-field-world { fill: var(--bio-accent-soft); }
+.bf-reach[data-stage="1"] .bf-field-labels span:not(:last-child),
+.bf-reach[data-stage="2"] .bf-field-labels span:last-child { color: var(--bio-accent-text); }
+.bf-reach[data-stage="1"] .bf-field-labels span:last-child,
+.bf-reach[data-stage="2"] .bf-field-labels span:not(:last-child) { color: var(--bio-muted); }
+.bf-reach[data-stage="2"] .bf-field-limit { stroke: var(--bio-accent); stroke-width: 2.7; }
+
+.bf-change.bf-acquire .bf-field-records circle { transform: scale(1); opacity: 1; }
+.bf-change.bf-invent .bf-field-area, .bf-change.bf-invent .bf-field-limit {
+  transform: translateX(65px) scale(1.45, 1.18);
+}
+.bf-change.bf-invent .bf-field-previous { opacity: .85; }
+.bf-field-key {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: .55em 1.55em; margin: .75em 0 .35em; font-size: clamp(.73rem, 2.1cqw, .84rem);
+}
+.bf-field-key span { display: inline-flex; align-items: center; gap: .45em; }
+.bf-field-key span::before {
+  content: ""; display: block; box-sizing: border-box;
+  width: .85em; height: .85em; border-radius: 50%; background: var(--bio-ink);
+}
+.bf-field-key .bf-field-prediction::before { background: var(--bio-accent); }
+.bf-field-key .bf-field-blank::before {
+  border: 1px solid var(--bio-line); background: var(--bio-bg);
+}
+.bf-field-key .bf-field-solid::before, .bf-field-key .bf-field-dash::before {
+  width: 1.65em; height: 0; background: none; border-radius: 0; border-top: 1.5px solid var(--bio-body);
+}
+.bf-field-key .bf-field-dash::before { border-top-style: dashed; }
+.bf-change .bf-field-dash { display: none; }
+.bf-change.bf-invent .bf-field-dash { display: inline-flex; }
+@container (max-width: 470px) {
+  .bf-field-key { column-gap: 1em; }
+}

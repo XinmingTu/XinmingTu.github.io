@@ -7,10 +7,10 @@ subtitle: <a href="https://phylo.bio/">Phylo</a>. PhD, <a href="https://www.wash
 
 profile:
   align: right
-  image: prof_pic_PKU.jpg
+  image: prof_pic_haleakala.jpg
   image_cicular: false # crops the image to make it circular
   address: >
-    <p>Weiming Lake, Bo Ya Ta, Peking University</p>
+    <p>Haleakalā, Maui</p>
 
 news: false  # includes a list of news items
 latest_posts: false  # includes a list of the newest posts

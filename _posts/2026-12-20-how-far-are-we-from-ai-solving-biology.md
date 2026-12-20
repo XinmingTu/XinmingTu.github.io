@@ -14,73 +14,83 @@ authors:
     url: "https://xinmingtu.cn"
 
 _styles: |
-  .distill {
-    --bio-green: #146c5c;
-    --bio-rust: #b14823;
-    --bio-muted: #586574;
+  /* Match the typography and figure spacing in Compressing the World. */
+  d-article {
+    --bio-ink: #1d2433;
+    --bio-body: #3c4454;
+    --bio-muted: #6b7385;
+    --bio-accent: #d97757;
   }
-  html[data-theme="dark"] .distill {
-    --bio-green: #7cd7bf;
-    --bio-rust: #ffab84;
-    --bio-muted: #b8c3ce;
+  html[data-theme="dark"] d-article {
+    --bio-ink: #eef0f4;
+    --bio-body: #cdd2db;
+    --bio-muted: #9aa2b2;
+    --bio-accent: #e08a6c;
   }
-  .distill d-byline { display: none; }
-  .distill d-title h1, .distill d-title p { text-wrap: balance; }
-  .distill .lang-switch-container {
-    max-width: 692px; margin: 0 auto 1.25rem; padding: 0 1rem;
-    align-items: center; justify-content: space-between;
-  }
-  .distill .lang-switch-container::before {
-    content: "Xinming Tu  ·  Outline  ·  提纲"; font-size: .9rem; color: var(--bio-muted);
-  }
-  .distill .lang-option { padding-block: 8px; }
+  /* Use the same reading column as the protein sequence post on tablets and desktop. */
   @media (min-width: 768px) {
-    html body d-title, html body d-article {
-      grid-template-columns: 1fr [middle-start text-start] minmax(0, 660px) [text-end middle-end] 1fr;
-      column-gap: 28px;
-    }
-    html body d-title h1 { font-size: 38px; line-height: 1.18; letter-spacing: -.025em; }
+    html body d-title h1 { font-size: 34px; font-weight: 600; line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
     html body d-title p { font-size: 18px; line-height: 1.55; }
   }
-  .distill .lang-switch { flex: none; }
-  .distill d-article a { color: var(--bio-rust) !important; }
-  .distill d-article p { text-wrap: pretty; margin-bottom: 1.08em; }
-  .distill d-article h2 {
-    scroll-margin-top: 72px;
-    font-size: clamp(1.3rem, 3.4vw, 1.65rem); font-weight: 600; line-height: 1.3;
-    margin: 2rem 0 .8rem; padding: 0; border: 0; text-wrap: balance;
+  @media (min-width: 768px) and (max-width: 1179px) {
+    html body d-title,
+    html body d-byline,
+    html body d-article {
+      grid-template-columns: [screen-start] minmax(16px, 1fr) [page-start middle-start text-start] repeat(8, minmax(0, 63.5px)) [text-end middle-end page-end] minmax(16px, 1fr) [screen-end];
+      column-gap: 16px;
+    }
   }
-  .distill d-article h2::before {
-    content: attr(data-part);
-    color: var(--bio-green); margin-right: .65em; font-size: .76em; font-weight: 500;
+  @media (min-width: 1180px) {
+    html body d-title,
+    html body d-byline,
+    html body d-article {
+      grid-template-columns: [screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] repeat(8, minmax(0, 53px)) [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];
+      column-gap: 32px;
+    }
+    d-article > figure.bio-history {
+      grid-column: middle;
+    }
   }
-  .distill d-article .bio-quote {
-    border-left: 3px solid var(--bio-green); padding-left: 1em;
-    margin: .4rem 0 1.4rem; font-size: 1.14em; line-height: 1.55; font-style: italic;
+  d-byline .authors-affiliations h3:nth-child(2),
+  d-byline .authors-affiliations p.affiliation { display: none; }
+  d-byline .authors-affiliations.grid { grid-template-columns: 1fr; }
+  .distill .lang-switch-container {
+    max-width: 680px; margin: 0 auto 1rem; padding: 0 1rem;
   }
-  .distill d-article [lang="zh-Hans"] p { font-size: 1.07rem; line-height: 1.8; }
-  .distill d-article .bio-ending {
-    margin: 1.7rem 0 1.1rem; border-top: 1px solid var(--global-divider-color);
-    padding-top: 1.2rem;
+  @media (min-width: 768px) and (max-width: 1179px) {
+    .distill .lang-switch-container { max-width: 652px; }
   }
-  .distill d-article .bio-history { margin: .6rem 0 1.25rem; min-width: 0; }
-  .distill .bio-history > a { display: block; border: 0; cursor: zoom-in; }
-  .distill .bio-history img { display: block; width: 100%; height: auto; }
-  .distill .bio-history figcaption {
-    margin-top: .65rem; color: var(--bio-muted); font-size: .88rem; line-height: 1.55;
+  html body d-article h2 {
+    color: var(--bio-ink); font-size: 26px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.25; margin-top: 2.2rem; margin-bottom: 0.6em; scroll-margin-top: 72px;
   }
-  @media (max-width: 560px) {
-    .distill d-article [lang="zh-Hans"] p { font-size: 1.02rem; line-height: 1.76; }
-    .distill .lang-switch-container::before { font-size: .8rem; }
+  d-article p { color: var(--bio-body); }
+  d-article .bio-lede {
+    border-left: 3px solid var(--bio-accent); font-size: 1.06rem; line-height: 1.7;
+    margin: 0.3rem 0 2rem; padding: 0.1rem 0 0.1rem 1rem;
+  }
+  d-article .bio-lede p { margin: 0; }
+  d-article .bio-quote {
+    font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
+  }
+  d-article [lang="zh-Hans"] p { line-height: 1.8; }
+  d-article figure.bio-history { margin: 1.6rem 0 2rem; min-width: 0; }
+  .bio-history > a { display: block; border: 0; cursor: zoom-in; }
+  .bio-history img { display: block; width: 100%; height: auto; }
+  d-article figure.bio-history figcaption {
+    margin-top: 0.65rem; color: var(--bio-muted); font-size: 0.83rem; line-height: 1.45;
   }
 ---
 
+<div class="bio-lede">
 <div class="lang-en" lang="en">
   <p>If intelligence became nearly free tomorrow, how much faster would biology move? Hold the models at today’s level and we could pursue many more ideas in parallel. Now let the models get smarter, too. How many questions could we settle with the data we already have? For the rest, what would we still have to wait for?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>如果明天起，智能变得几乎免费，生物学研究能快多少？即使模型的能力停在今天的水平，同样的预算也能让我们同时追踪更多线索。再往前想，如果模型本身也越来越聪明，有多少问题能靠手里的数据解决？剩下的问题，还得等什么？</p>
+</div>
+
 </div>
 
 <h2 data-part="01" id="where-are-we-today"><span class="lang-en">Where Are We Today?</span><span class="lang-zh" lang="zh-Hans">从已有的数据里，AI 能发现什么？</span></h2>
@@ -178,11 +188,11 @@ _styles: |
 <div class="lang-en" lang="en">
   <p>I expect AI to speed up biology considerably well before it can solve most open problems on its own. Take a long, expensive step out of thousands of studies and a whole field benefits. Yet for any one open question, the answer may still hinge on a single piece of evidence we have no way to get.</p>
   <p>I’d look separately at problems waiting for a better model, problems waiting for a new tool and problems where, even with both in hand, we have to wait for something to happen in the world. How long each takes will shape any estimate of how far we are.</p>
-  <p class="bio-ending">Back to those two dates. Better models can help us understand evidence sooner. If they can also help us choose experiments and build new instruments, we could get the evidence sooner, too. <strong>What I most want to know is how far AI can bring that first date forward.</strong></p>
+  <p>Back to those two dates. Better models can help us understand evidence sooner. If they can also help us choose experiments and build new instruments, we could get the evidence sooner, too. <strong>What I most want to know is how far AI can bring that first date forward.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>我觉得，AI 大幅加速生物学，很可能比它能独立解决大多数生物学问题早得多。只要一项原本很费时的工作能在许多研究里反复省掉，整个领域就能受益。可对一个具体的开放问题，最后一条关键证据拿不到，答案依然悬着。</p>
   <p>我会分别看哪些问题还在等更好的模型，哪些在等新工具，哪些即使两者都有了，仍然得等真实世界里的变化发生。它们各自要等多久，决定了我们对时间尺度的判断。</p>
-  <p class="bio-ending">回到一项发现的两个日期。更强的模型能帮我们更早看懂已有的证据。要是它还能帮我们选对实验、造出新的仪器，连证据到手的日子也能提前。<strong>我最想知道的是，AI 能把第一个日期往前推多远。</strong></p>
+  <p>回到一项发现的两个日期。更强的模型能帮我们更早看懂已有的证据。要是它还能帮我们选对实验、造出新的仪器，连证据到手的日子也能提前。<strong>我最想知道的是，AI 能把第一个日期往前推多远。</strong></p>
 </div>

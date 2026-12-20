@@ -19,7 +19,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 ---
 
-I am a **Founding Member of Technical Staff** at [Phylo](https://phylo.bio/), where I lead agentic-science research and agent evaluation. I received my PhD from the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu) at the University of Washington in November 2026, advised by [Sara Mostafavi](http://saramostafavi.github.io).
+I am a **Founding Member of Technical Staff** at [Phylo](https://phylo.bio/), where I work on agentic-science research and agent evaluation. I received my PhD from the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu) at the University of Washington in November 2026, advised by [Sara Mostafavi](http://saramostafavi.github.io).
 
 My research centers on **agentic science**: understanding what AI agents can do in research and pushing that frontier—in a sense, “research about research.” I study the fundamental abilities an agent needs to do research: intrinsic understanding, reasoning, and tool use. Rigorous benchmarks built from real research tasks are one of my tools for probing these abilities and pushing them further. Recent work includes [DrugDiscoveryBench](https://labs.scale.com/leaderboard/drugdiscoverybench), [BenchGuard](https://arxiv.org/abs/2604.24955) (*COLM 2026*), and [BiomniBench](https://www.biorxiv.org/content/10.64898/2026.05.12.724604v1).
 

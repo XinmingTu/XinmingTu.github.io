@@ -63,6 +63,12 @@ _styles: |
     margin: 1.7rem 0 1.1rem; border-top: 1px solid var(--global-divider-color);
     padding-top: 1.2rem;
   }
+  .distill d-article .bio-history { margin: .6rem 0 1.25rem; min-width: 0; }
+  .distill .bio-history > a { display: block; border: 0; cursor: zoom-in; }
+  .distill .bio-history img { display: block; width: 100%; height: auto; }
+  .distill .bio-history figcaption {
+    margin-top: .65rem; color: var(--bio-muted); font-size: .88rem; line-height: 1.55;
+  }
   @media (max-width: 560px) {
     .distill d-article [lang="zh-Hans"] p { font-size: 1.02rem; line-height: 1.76; }
     .distill .lang-switch-container::before { font-size: .8rem; }
@@ -88,6 +94,16 @@ _styles: |
   <p><strong>从学习到发现。</strong> 在之前的<a href="/blog/2026/claude-opus-5-5-protein-sequences/">蛋白质序列研究</a>里，我们关心的是通用模型从生物数据中学到了什么。最近的 <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 让我想到另一个问题。读完这些数据，模型能不能发现人们遗漏的规律？这批猜想涉及的范围还很有限，许多也有待实验验证。我们还不知道，这样的机会在整个生物学里有多普遍。</p>
   <p><strong>一项发现的两个日期。</strong> 一个是关键证据到手的那天，另一个是有人看懂它的那天。我很想知道，过去几十年里，这两个日期通常隔了多久。如果大量证据早已存在，光是重新分析旧数据，AI 就有可能让一批发现提前到来。等这批工作做完，生物学还能保持多快的进展？</p>
 </div>
+
+<figure class="bio-history">
+  <a href="/assets/img/ai-solving-biology/elapsed.png" target="_blank" rel="noopener">
+    <img src="/assets/img/ai-solving-biology/elapsed.png" width="1640" height="1178" loading="lazy" decoding="async" alt="About 10 months from Photo 51 to the DNA double helix model. Nine years and four months between reports of a marker for Huntington’s disease and the gene itself.">
+  </a>
+  <figcaption>
+    <span class="lang-en" lang="en">From <a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">Photo 51</a> to the <a href="https://www.nature.com/articles/d41586-023-01313-5">double helix</a>, and from a <a href="https://www.nature.com/articles/306234a0">genetic marker</a> to the <a href="https://europepmc.org/article/MED/8458085">Huntington’s disease gene</a>, researchers still had to gather evidence after the initial clue. Neither interval tells us how much time AI could have saved.</span>
+    <span class="lang-zh" lang="zh-Hans">从<a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">第 51 号照片</a>到<a href="https://www.nature.com/articles/d41586-023-01313-5">双螺旋结构</a>，从<a href="https://www.nature.com/articles/306234a0">遗传标记</a>到<a href="https://europepmc.org/article/MED/8458085">亨廷顿病致病基因</a>，研究者拿到线索后还得花时间收集证据。单看这两段时间，无法推算 AI 能省下多久。</span>
+  </figcaption>
+</figure>
 
 <h2 data-part="02" id="what-does-it-take-to-solve-biology"><span class="lang-en">What Does It Take to Solve Biology?</span><span class="lang-zh" lang="zh-Hans">解决生物学问题需要什么？</span></h2>
 
@@ -146,6 +162,16 @@ _styles: |
   <p><strong>发明新的技术。</strong> 一个生物学问题，最后可能要靠光学、化学或工程上的进展才能解决。这是我看好通用模型的一个原因。如果 AI 能帮助发明新的测量和干预手段，一项突破就能让许多实验室着手研究过去无从下手的问题。</p>
   <p><strong>科学又能让 AI 进步多快？</strong> 如果下一批实验的结果也会拿来训练模型，我们就有理由考虑，哪些实验能让模型在其他问题上也学到最多。假如模型从中学到的规律还能帮它更好地选择再下一批实验，这种加速就有可能持续下去。</p>
 </div>
+
+<figure class="bio-history">
+  <a href="/assets/img/ai-solving-biology/elapsed-genome.png" target="_blank" rel="noopener">
+    <img src="/assets/img/ai-solving-biology/elapsed-genome.png" width="1640" height="1318" loading="lazy" decoding="async" alt="From December 1977, about 22½ years to the human genome working draft, 25 years to the end of the Human Genome Project and 44 years to the gapless CHM13 sequence.">
+  </a>
+  <figcaption>
+    <span class="lang-en" lang="en">Each interval starts in December 1977, when Sanger and colleagues published <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC431765/">their sequencing method</a>. The <a href="https://www.genome.gov/human-genome-project/timeline">Human Genome Project</a> began in 1990 and <a href="https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp">ended in 2003</a>. The <a href="https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome">gapless CHM13 sequence</a> followed in 2022.</span>
+    <span class="lang-zh" lang="zh-Hans">图中的时间都从 1977 年 12 月算起，那个月 Sanger 和同事发表了<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC431765/">他们的测序方法</a>。<a href="https://www.genome.gov/human-genome-project/timeline">人类基因组计划</a>于 1990 年启动，<a href="https://www.genome.gov/11006929/2003-release-international-consortium-completes-hgp">2003 年结束</a>。直到 2022 年，研究者才发表了<a href="https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome">无缺口的 CHM13 基因组序列</a>。</span>
+  </figcaption>
+</figure>
 
 <h2 data-part="05" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../embed.js"></script><title>What four discoveries waited for</title>
+<style>
+@font-face { font-family: 'Inter'; src: url('/assets/fonts/inter/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'JBMono'; src: url('/assets/fonts/jetbrains-mono/jbmono-latin.woff2') format('woff2'); font-weight: 100 800; }
+@font-face { font-family: 'SourceSerif'; src: url('/assets/fonts/source-serif-4/source-serif-4-latin-italic.woff2') format('woff2'); font-style: italic; font-weight: 200 900; }
+:root { --bg:#ffffff; --ink:#1d2433; --muted:#6b7385; --faint:#a3a9b5; --hair:#dfe2e7; --pale:#f4f5f7; --coral:#d97757;
+        --tech:#3f63a0; --band:#edf2f9; --tipbg:#ffffff; }
+:root[data-theme="dark"] { --bg:#1a1c21; --ink:#e7e9ee; --muted:#9ea5b2; --faint:#5f6674; --hair:#363a44; --pale:#252830; --coral:#e48b6c;
+          --tech:#93b4e6; --band:#212c3d; --tipbg:#252830; }
+:root[data-theme="dark"] .inv { filter: invert(1) hue-rotate(180deg); }
+html, body { margin: 0; background: var(--bg); }
+figure { margin: 0 auto; width: 100%; max-width: 960px; position: relative; }
+svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.cap { font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; fill: var(--muted); font-weight: 600; }
+.cat { font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; }
+.cat.tech { fill: var(--tech); } .cat.effort { fill: var(--muted); } .cat.ins { fill: var(--coral); }
+.why { font-size: 13px; fill: var(--ink); }
+.why2 { font-size: 11.5px; fill: var(--muted); }
+.sub { font-size: 11px; fill: var(--muted); }
+.mono { font-family: 'JBMono', ui-monospace, monospace; font-size: 13px; fill: var(--ink); }
+.serif { font-family: 'SourceSerif', Georgia, serif; font-style: italic; fill: var(--ink); }
+.card { fill: var(--pale); }
+.band { fill: var(--band); }
+.f-ink { fill: var(--ink); } .f-faint { fill: var(--faint); } .f-coral { fill: var(--coral); }
+.s-ink { stroke: var(--ink); fill: none; } .s-faint { stroke: var(--faint); fill: none; } .s-coral { stroke: var(--coral); fill: none; }
+.s-tech { stroke: var(--tech); fill: none; } .f-tech { fill: var(--tech); }
+.thread { stroke: var(--coral); fill: none; opacity: .7; }
+.sum { font-size: 12.5px; fill: var(--tech); font-weight: 500; }
+#play { position:absolute; right:24px; top:14px; font: 500 12px Inter, system-ui, sans-serif; color: var(--coral);
+  background: var(--bg); border:1px solid var(--coral); border-radius:999px; padding:4px 14px; cursor:pointer; }
+.piece, #helix { transform-box: fill-box; }
+
+:root { --work:#7d8595; --timec:#3a4152; --onchip:#ffffff; --onchip2:rgba(255,255,255,.55); }
+:root[data-theme="dark"] { --work:#8d95a4; --timec:#c9ced8; --onchip:#1a1c21; --onchip2:rgba(26,28,33,.55); }
+.s-oc { stroke: var(--onchip); fill: none; } .f-oc { fill: var(--onchip); }
+.s-oc2 { stroke: var(--onchip2); fill: none; } .f-oc2 { fill: var(--onchip2); }
+.chip.tech { fill: var(--tech); } .chip.work { fill: var(--work); } .chip.connect { fill: var(--coral); } .chip.time { fill: var(--timec); }
+.pilltext { font-size: 12.5px; font-weight: 600; fill: var(--onchip); }
+.title { font-family: 'SourceSerif', Georgia, serif; font-style: italic; font-size: 23px; fill: var(--ink); }
+.ev { font-size: 15px; font-weight: 500; fill: var(--ink); }
+.wf { font-size: 12.5px; fill: var(--muted); }
+.what { font-size: 14.5px; fill: var(--ink); }
+.bottom { font-size: 15px; fill: var(--ink); }
+.bottom .t { fill: var(--tech); font-weight: 600; }
+.name { font-family: 'SourceSerif', Georgia, serif; font-style: italic; font-size: 17px; fill: var(--ink); }
+.leg { font-size: 12px; fill: var(--muted); }
+.brk { stroke: var(--muted); fill: none; }
+.blab { font-size: 12.5px; fill: var(--ink); }
+.bnum { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+.row, .tipg { transition: opacity .5s, transform .5s; }
+.hv .tip { opacity: 0; transition: opacity .15s; pointer-events: none; }
+.hv:hover .tip { opacity: 1; }
+.tip rect { fill: var(--tipbg); stroke: var(--hair); }
+.tip text { font-size: 11.5px; font-weight: 500; fill: var(--ink); }
+
+@media (max-width: 600px) { #play, #replay, #toggle { top: 6px; right: 8px; font-size: 10.5px; padding: 3px 10px; } }
+</style></head>
+<body><figure>
+<svg width="960" height="424" viewBox="0 0 960 424" role="img" aria-label="Steps four discoveries waited for: 11 were getting the information (a new technology or more work), 2 someone to connect it, 1 time."><defs><symbol id="w-tech" viewBox="-20 -20 40 40" overflow="visible"><path d="M-14,0 C-8,-9 8,-9 14,0 C8,9 -8,9 -14,0 Z" class="s-oc" stroke-width="2.1" stroke-linejoin="round"/>
+  <circle cx="0" cy="0" r="3.8" class="f-oc"/>
+  <path d="M-11,11 L11,-11" stroke-width="5" stroke-linecap="round" style="stroke:var(--tech)"/>
+  <path d="M-11,11 L11,-11" class="s-oc" stroke-width="2.1" stroke-linecap="round"/></symbol><symbol id="w-work" viewBox="-20 -20 40 40" overflow="visible"><g class="f-oc">
+    <circle cx="-10" cy="-10" r="3.2"/><circle cx="0" cy="-10" r="3.2"/><circle cx="10" cy="-10" r="3.2"/>
+    <circle cx="-10" cy="0" r="3.2"/><circle cx="0" cy="0" r="3.2"/></g>
+  <g class="s-oc2" stroke-width="1.6">
+    <circle cx="10" cy="0" r="2.6"/><circle cx="-10" cy="10" r="2.6"/><circle cx="0" cy="10" r="2.6"/><circle cx="10" cy="10" r="2.6"/></g></symbol><symbol id="w-connect" viewBox="-20 -20 40 40" overflow="visible"><path d="M-10,9 L0,-11 L11,4 Z" class="s-oc" stroke-width="2" stroke-linejoin="round"/>
+  <g class="f-oc"><circle cx="-10" cy="9" r="3.6"/><circle cx="0" cy="-11" r="3.6"/><circle cx="11" cy="4" r="3.6"/></g></symbol><symbol id="w-time" viewBox="-20 -20 40 40" overflow="visible"><g class="s-oc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-9,-13 H9 M-9,13 H9"/>
+    <path d="M-7,-13 C-7,-5 -1.5,-2.5 -1.5,0 C-1.5,2.5 -7,5 -7,13 M7,-13 C7,-5 1.5,-2.5 1.5,0 C1.5,2.5 7,5 7,13"/></g>
+  <path d="M-5,12 C-4,8 -1,6.5 0,6.5 C1,6.5 4,8 5,12 Z" class="f-oc2"/></symbol></defs><rect class="chip tech" x="250.0" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-tech" x="258.7" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
+<text x="288.0" y="38" class="leg">a new technology</text>
+<rect class="chip work" x="415.6" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-work" x="424.3" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
+<text x="453.6" y="38" class="leg">more work</text>
+<rect class="chip connect" x="535.0" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-connect" x="543.7" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
+<text x="573.0" y="38" class="leg">someone to connect it</text>
+<rect class="chip time" x="733.6" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-time" x="742.3" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
+<text x="771.6" y="38" class="leg">time</text>
+<text x="40" y="97.5" class="name">the double helix</text>
+<g class="hv"><rect class="chip tech" x="250.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="263.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="250.0" y="51.0" width="256.0" height="22" rx="11"/><text x="261.0" y="66.0">a way to test what genes are made of</text></g></g>
+<g class="hv"><rect class="chip work" x="304.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="317.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="304.0" y="51.0" width="158.5" height="22" rx="11"/><text x="315.0" y="66.0">years of purifying it</text></g></g>
+<g class="hv"><rect class="chip tech" x="358.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="371.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="358.0" y="51.0" width="152.0" height="22" rx="11"/><text x="369.0" y="66.0">paper chromatography</text></g></g>
+<g class="hv"><rect class="chip tech" x="412.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="425.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="412.0" y="51.0" width="288.5" height="22" rx="11"/><text x="423.0" y="66.0">purer DNA fibres and better X-ray cameras</text></g></g>
+<g class="hv"><rect class="chip connect" x="466.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-connect" x="479.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="466.0" y="51.0" width="236.5" height="22" rx="11"/><text x="477.0" y="66.0">Watson &amp; Crick connect the pieces</text></g></g>
+<text x="40" y="149.5" class="name">Huntington’s gene</text>
+<g class="hv"><rect class="chip tech" x="250.0" y="129.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="263.1" y="133.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="250.0" y="103.0" width="217.0" height="22" rx="11"/><text x="261.0" y="118.0">DNA markers to map human genes</text></g></g>
+<g class="hv"><rect class="chip work" x="304.0" y="129.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="317.1" y="133.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="304.0" y="103.0" width="327.5" height="22" rx="11"/><text x="315.0" y="118.0">years of samples from a large Venezuelan family</text></g></g>
+<g class="hv"><rect class="chip tech" x="358.0" y="129.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="371.1" y="133.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="358.0" y="103.0" width="217.0" height="22" rx="11"/><text x="369.0" y="118.0">cloning a large stretch of DNA</text></g></g>
+<text x="40" y="201.5" class="name">CRISPR immunity</text>
+<g class="hv"><rect class="chip work" x="250.0" y="181.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="263.1" y="185.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="250.0" y="155.0" width="262.5" height="22" rx="11"/><text x="261.0" y="170.0">enough virus genomes in the databases</text></g></g>
+<g class="hv"><rect class="chip connect" x="304.0" y="181.0" width="46.5" height="30" rx="15.0"/><use href="#w-connect" x="317.1" y="185.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="304.0" y="155.0" width="249.5" height="22" rx="11"/><text x="315.0" y="170.0">someone comparing spacers with them</text></g></g>
+<g class="hv"><rect class="chip work" x="358.0" y="181.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="371.1" y="185.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="358.0" y="155.0" width="243.0" height="22" rx="11"/><text x="369.0" y="170.0">experiments showing it is immunity</text></g></g>
+<text x="40" y="253.5" class="name">fewer cervical cancers</text>
+<g class="hv"><rect class="chip tech" x="250.0" y="233.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="263.1" y="237.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="250.0" y="207.0" width="269.0" height="22" rx="11"/><text x="261.0" y="222.0">virus-like particles to make a vaccine</text></g></g>
+<g class="hv"><rect class="chip work" x="304.0" y="233.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="317.1" y="237.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="304.0" y="207.0" width="119.5" height="22" rx="11"/><text x="315.0" y="222.0">clinical trials</text></g></g>
+<g class="hv"><rect class="chip time" x="358.0" y="233.0" width="46.5" height="30" rx="15.0"/><use href="#w-time" x="371.1" y="237.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="358.0" y="207.0" width="197.5" height="22" rx="11"/><text x="369.0" y="222.0">vaccinated girls growing up</text></g></g>
+<line x1="40" y1="308" x2="920" y2="308" stroke="var(--hair)"/>
+<text x="40" y="343.5" class="name">all four</text>
+<rect class="chip tech" x="250.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="260.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="293.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="303.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="336.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="346.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="379.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="390.0" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="422.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="433.2" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="466.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="476.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="509.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="519.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="552.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="562.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="595.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="606.0" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="638.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="649.2" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="682.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="692.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip connect" x="747.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="757.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip connect" x="790.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="800.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip time" x="855.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-time" x="866.0" y="329.8" width="16.32" height="16.32"/>
+<path d="M250,359.0 L250,365.0 L719.2000000000002,365.0 L719.2000000000002,359.0" class="brk" stroke-width="1.2"/>
+<text x="484.6" y="385.0" text-anchor="middle" class="blab"><tspan class="bnum">11</tspan>  getting the information</text>
+<path d="M747.2000000000002,359.0 L747.2000000000002,365.0 L827.6000000000003,365.0 L827.6000000000003,359.0" class="brk" stroke-width="1.2"/>
+<text x="787.4" y="385.0" text-anchor="middle" class="bnum">2</text>
+<text x="787.4" y="401.0" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">someone to connect it</text>
+<path d="M855.6000000000003,359.0 L855.6000000000003,365.0 L892.8000000000003,365.0 L892.8000000000003,359.0" class="brk" stroke-width="1.2"/>
+<text x="874.2" y="385.0" text-anchor="middle" class="bnum">1</text>
+<text x="874.2" y="401.0" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">time</text></svg>
+
+</figure></body></html>

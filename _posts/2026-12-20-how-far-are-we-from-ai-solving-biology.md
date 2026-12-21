@@ -160,15 +160,13 @@ _styles: |
   d-article figure.bio-history figcaption a:hover { color: var(--bio-accent-text) !important; }
   .bio-history .bio-event span, .bio-history .bio-detail { color: var(--bio-body); }
   .bio-history figcaption > span { color: var(--bio-muted); }
-  /* Placeholders for figures still being designed. */
-  d-article figure.bio-todo {
-    display: flex; flex-direction: column; gap: .35rem; margin: 1.6rem 0 2rem;
-    padding: 1rem 1.15rem; border: 1px dashed var(--bio-line); border-radius: 12px;
-    color: var(--bio-muted); font-size: .86rem; line-height: 1.5;
-  }
-  d-article figure.bio-todo .bio-todo-tag {
-    font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--bio-accent-text);
+  /* Figures 1-5 are pages in assets/ai-solving-biology/, shown in iframes so their CSS and JS stay apart from the theme.
+     Each follows the site theme and sets its iframe's height (embed.js); aspect-ratio reserves the space until then. */
+  d-article figure.bio-fig { margin: 1.6rem 0 2rem; min-width: 0; }
+  d-article figure.bio-fig iframe { display: block; width: 100%; height: auto; border: 0; background: transparent; }
+  @media (min-width: 1180px) { d-article > figure.bio-fig { grid-column: middle; } }
+  d-article figure.bio-fig figcaption {
+    margin-top: 0.65rem; color: var(--bio-muted) !important; font-size: 0.83rem; line-height: 1.45;
   }
 ---
 
@@ -195,9 +193,9 @@ _styles: |
   <p><strong>不只是读懂。</strong> 回头看，生物学里的重大发现，等的往往不只是有人读懂证据。以双螺旋为例。几十年里，没人有办法检验基因是由什么构成的。有了细菌转化实验之后，还要花好几年纯化，Avery 和同事才在 1944 年证明转化因子是 DNA。之后，Chargaff 的碱基比例要等纸层析技术，X 射线照片要等制备和拍摄 DNA 纤维的更好方法。直到证据基本齐了，Watson 和 Crick 才把它们拼起来，离第 51 号照片拍下大约十个月。</p>
 </div>
 
-<figure class="bio-todo" markdown="0">
-  <span class="bio-todo-tag">Figure 1 · in progress</span>
-  <span>The double helix: each piece of evidence (DNA isolated, genes are DNA, base ratios, X-ray pattern) is tagged with what it waited for, then the pieces converge into the helix. No time axis.</span>
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig1/" title="What did the double helix wait for?" loading="lazy" style="aspect-ratio: 960 / 640"></iframe>
+  <figcaption><span class="lang-en" lang="en">Most pieces of evidence for the double helix had to wait for a new instrument. The X-ray pattern is computed from a model of B-DNA; the helix is drawn from PDB 1BNA.</span><span class="lang-zh" lang="zh-Hans">双螺旋的大部分证据，都要等一件新仪器出现。X 射线衍射图样由 B 型 DNA 的模型计算得出；双螺旋根据 PDB 1BNA 绘制。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -210,9 +208,9 @@ _styles: |
   <p>在这些例子里，最常见的等待是在等技术。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。</p>
 </div>
 
-<figure class="bio-todo" markdown="0">
-  <span class="bio-todo-tag">Figure 2 · in progress</span>
-  <span>Four discoveries as rows of blocker glyphs: double helix (technology, effort, technology, insight), Huntington’s gene (technology, effort, technology), CRISPR (effort + insight, effort), HPV vaccine (technology, effort, time).</span>
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig2/" title="What four discoveries waited for" loading="lazy" style="aspect-ratio: 960 / 424"></iframe>
+  <figcaption><span class="lang-en" lang="en">Four discoveries and what each step waited for. Hover over a step for details.</span><span class="lang-zh" lang="zh-Hans">四项发现，以及每一步在等什么。将鼠标悬停在某一步上可查看细节。</span></figcaption>
 </figure>
 
 <h2 data-part="02" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
@@ -241,9 +239,9 @@ _styles: |
   <p>既然新的信息必须从世界里来，它可能卡在哪里？</p>
 </div>
 
-<figure class="bio-todo" markdown="0">
-  <span class="bio-todo-tag">Figure 3 · chosen design (C1)</span>
-  <span>Information and intelligence as two discs: “learn” arcs from information to intelligence; “gather” dips into a pale ground labelled “world” and returns to information.</span>
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig3/" title="Information and intelligence: a loop that grows" loading="lazy" style="aspect-ratio: 960 / 500"></iframe>
+  <figcaption><span class="lang-en" lang="en">Intelligence learns from information and gathers more of it from the world. Each turn reaches a little further.</span><span class="lang-zh" lang="zh-Hans">智能从信息中学习，又从世界里获取更多信息。每转一圈，都伸得更远一点。</span></figcaption>
 </figure>
 
 <h2 data-part="03" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
@@ -266,9 +264,9 @@ _styles: |
   <p>其他的麻烦，比如数据不可信、数据从不公开、组合多到永远测不完，会让信息更难从一种状态走到下一种状态。四种阻碍里，只有第一种在信息和智能之间，另外三种都在通往世界的路上。</p>
 </div>
 
-<figure class="bio-todo" markdown="0">
-  <span class="bio-todo-tag">Figure 4 · design under discussion</span>
-  <span>The four states as places on the Figure 3 loop: in hand but unread; within reach of the “gather” road; beyond the edge of today’s technology; not yet happened.</span>
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig4/" title="Four states of information" loading="lazy" style="aspect-ratio: 960 / 520"></iframe>
+  <figcaption><span class="lang-en" lang="en">The information a question needs can be in four states. Only the first sits between information and intelligence.</span><span class="lang-zh" lang="zh-Hans">一个问题需要的信息，可能处在四种状态。只有第一种在信息和智能之间。</span></figcaption>
 </figure>
 
 <h2 data-part="04" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
@@ -291,9 +289,9 @@ _styles: |
   <p><strong>科学又能让 AI 进步多快？</strong> 如果下一批实验的结果也会拿来训练模型，我们就有理由考虑，哪些实验能让模型在其他问题上也学到最多。假如模型从中学到的规律还能帮它更好地选择再下一批实验，这种加速就有可能持续下去。</p>
 </div>
 
-<figure class="bio-todo" markdown="0">
-  <span class="bio-todo-tag">Figure 5 · design under discussion</span>
-  <span>Figure 4 with a “With AI” switch: more of what we have is read, more of what we could get is gathered, the edge of technology moves outward, and what hasn’t happened stays put, with two dashed paths around it.</span>
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig5/" title="What AI changes in each state" loading="lazy" style="aspect-ratio: 960 / 520"></iframe>
+  <figcaption><span class="lang-en" lang="en">What AI could change. Switch between today and with AI.</span><span class="lang-zh" lang="zh-Hans">AI 可能带来的改变。可切换查看今天与有 AI 之后。</span></figcaption>
 </figure>
 
 <h2 data-part="05" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>

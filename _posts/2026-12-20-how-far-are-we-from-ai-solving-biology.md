@@ -260,8 +260,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig4/" title="Four states of information" loading="lazy" style="aspect-ratio: 960 / 520"></iframe>
-  <figcaption><span class="lang-en" lang="en">The information a question needs can be in four states. Only the first sits between information and intelligence.</span><span class="lang-zh" lang="zh-Hans">一个问题需要的信息，可能处在四种状态。只有第一种在信息和智能之间。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig4/" title="Four states of information" loading="lazy" style="aspect-ratio: 960 / 346"></iframe>
+  <figcaption><span class="lang-en" lang="en">The information a question needs can be in four states, each farther from intelligence.</span><span class="lang-zh" lang="zh-Hans">一个问题需要的信息，可能处在四种状态，一种比一种离智能更远。</span></figcaption>
 </figure>
 
 <h2 data-part="04" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>

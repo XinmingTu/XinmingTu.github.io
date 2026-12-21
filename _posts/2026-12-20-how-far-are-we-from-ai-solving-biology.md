@@ -75,6 +75,7 @@ _styles: |
     font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
   }
   d-article [lang="zh-Hans"] p { line-height: 1.8; }
+  d-article .bio-quote[lang="zh-Hans"] { font-style: normal; }
   @font-face {
     font-family: "Inter"; font-weight: 400 600; font-display: swap;
     src: url("/assets/fonts/inter/inter-latin.woff2") format("woff2");
@@ -196,7 +197,8 @@ _styles: |
   <p>想看研究卡在哪里，得先看它是怎么往前走的。在 <a href="/blog/2026/compressing-the-world/">Compressing the World</a> 的结尾，我们聊过模型怎么从人类留下的记录里学习。反过来也一样，我们从这些记录里学到的东西，会影响接下来去记录什么。</p>
 </div>
 
-<p class="bio-quote" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
+<p class="bio-quote lang-en" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">科学，就是从世界获取信息，把它压缩成知识，再用这些知识去获取更多信息的过程。</p>
 
 <div class="lang-en" lang="en">
   <p><strong>Intelligence comes from information.</strong> A single experiment usually answers the question someone had at the time. Pool enough experiments, though, and a model can pick up a rule that also works elsewhere.</p>

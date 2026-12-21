@@ -285,8 +285,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig5/" title="What AI changes in each state" loading="lazy" style="aspect-ratio: 960 / 520"></iframe>
-  <figcaption><span class="lang-en" lang="en">What AI could change. Switch between today and with AI.</span><span class="lang-zh" lang="zh-Hans">AI 可能带来的改变。可切换查看今天与有 AI 之后。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig5/" title="What AI changes in each state" loading="lazy" style="aspect-ratio: 960 / 358"></iframe>
+  <figcaption><span class="lang-en" lang="en">What AI could change in each state. Switch between today and with AI.</span><span class="lang-zh" lang="zh-Hans">AI 可能在每种状态里带来的改变。可切换查看今天与有 AI 之后。</span></figcaption>
 </figure>
 
 <h2 data-part="05" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>

@@ -29,6 +29,7 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 .s-ink { stroke: var(--ink); fill: none; } .s-faint { stroke: var(--faint); fill: none; } .s-coral { stroke: var(--coral); fill: none; }
 .s-tech { stroke: var(--tech); fill: none; } .f-tech { fill: var(--tech); }
 .thread { stroke: var(--coral); fill: none; opacity: .7; }
+.cat.timecat { fill: var(--timec); }
 .sum { font-size: 12.5px; fill: var(--tech); font-weight: 500; }
 #play { position:absolute; right:24px; top:14px; font: 500 12px Inter, system-ui, sans-serif; color: var(--coral);
   background: var(--bg); border:1px solid var(--coral); border-radius:999px; padding:4px 14px; cursor:pointer; }
@@ -60,7 +61,7 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 @media (max-width: 600px) { #play, #replay, #toggle { top: 6px; right: 8px; font-size: 10.5px; padding: 3px 10px; } }
 </style></head>
 <body><figure>
-<svg width="960" height="424" viewBox="0 0 960 424" role="img" aria-label="Steps four discoveries waited for: 11 were getting the information (a new technology or more work), 2 someone to connect it, 1 time."><defs><symbol id="w-tech" viewBox="-20 -20 40 40" overflow="visible"><path d="M-14,0 C-8,-9 8,-9 14,0 C8,9 -8,9 -14,0 Z" class="s-oc" stroke-width="2.1" stroke-linejoin="round"/>
+<svg width="960" height="424" viewBox="0 0 960 424" role="img" aria-label="Steps four discoveries waited for, by the state of the information: 2 insight (have it, not understood), 11 getting the information (5 effort: can get, haven't; 6 technology: can't get yet), 1 time (hasn't happened)."><defs><symbol id="w-tech" viewBox="-20 -20 40 40" overflow="visible"><path d="M-14,0 C-8,-9 8,-9 14,0 C8,9 -8,9 -14,0 Z" class="s-oc" stroke-width="2.1" stroke-linejoin="round"/>
   <circle cx="0" cy="0" r="3.8" class="f-oc"/>
   <path d="M-11,11 L11,-11" stroke-width="5" stroke-linecap="round" style="stroke:var(--tech)"/>
   <path d="M-11,11 L11,-11" class="s-oc" stroke-width="2.1" stroke-linecap="round"/></symbol><symbol id="w-work" viewBox="-20 -20 40 40" overflow="visible"><g class="f-oc">
@@ -71,14 +72,18 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
   <g class="f-oc"><circle cx="-10" cy="9" r="3.6"/><circle cx="0" cy="-11" r="3.6"/><circle cx="11" cy="4" r="3.6"/></g></symbol><symbol id="w-time" viewBox="-20 -20 40 40" overflow="visible"><g class="s-oc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-9,-13 H9 M-9,13 H9"/>
     <path d="M-7,-13 C-7,-5 -1.5,-2.5 -1.5,0 C-1.5,2.5 -7,5 -7,13 M7,-13 C7,-5 1.5,-2.5 1.5,0 C1.5,2.5 7,5 7,13"/></g>
-  <path d="M-5,12 C-4,8 -1,6.5 0,6.5 C1,6.5 4,8 5,12 Z" class="f-oc2"/></symbol></defs><rect class="chip tech" x="250.0" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-tech" x="258.7" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
-<text x="288.0" y="38" class="leg">a new technology</text>
-<rect class="chip work" x="415.6" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-work" x="424.3" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
-<text x="453.6" y="38" class="leg">more work</text>
-<rect class="chip connect" x="535.0" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-connect" x="543.7" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
-<text x="573.0" y="38" class="leg">someone to connect it</text>
-<rect class="chip time" x="733.6" y="24.0" width="31.0" height="20" rx="10.0"/><use href="#w-time" x="742.3" y="27.2" width="13.600000000000001" height="13.600000000000001"/>
-<text x="771.6" y="38" class="leg">time</text>
+  <path d="M-5,12 C-4,8 -1,6.5 0,6.5 C1,6.5 4,8 5,12 Z" class="f-oc2"/></symbol></defs><rect class="chip connect" x="250.0" y="18.0" width="31.0" height="20" rx="10.0"/><use href="#w-connect" x="258.7" y="21.2" width="13.60" height="13.60"/>
+<text x="288" y="27" class="cat ins">insight</text>
+<text x="288" y="42" class="leg">have it, not understood</text>
+<rect class="chip work" x="448.0" y="18.0" width="31.0" height="20" rx="10.0"/><use href="#w-work" x="456.7" y="21.2" width="13.60" height="13.60"/>
+<text x="486" y="27" class="cat effort">effort</text>
+<text x="486" y="42" class="leg">can get, haven't</text>
+<rect class="chip tech" x="622.0" y="18.0" width="31.0" height="20" rx="10.0"/><use href="#w-tech" x="630.7" y="21.2" width="13.60" height="13.60"/>
+<text x="660" y="27" class="cat tech">technology</text>
+<text x="660" y="42" class="leg">can't get yet</text>
+<rect class="chip time" x="790.0" y="18.0" width="31.0" height="20" rx="10.0"/><use href="#w-time" x="798.7" y="21.2" width="13.60" height="13.60"/>
+<text x="828" y="27" class="cat timecat">time</text>
+<text x="828" y="42" class="leg">hasn't happened</text>
 <text x="40" y="97.5" class="name">the double helix</text>
 <g class="hv"><rect class="chip tech" x="250.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-tech" x="263.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="250.0" y="51.0" width="256.0" height="22" rx="11"/><text x="261.0" y="66.0">a way to test what genes are made of</text></g></g>
 <g class="hv"><rect class="chip work" x="304.0" y="77.0" width="46.5" height="30" rx="15.0"/><use href="#w-work" x="317.1" y="81.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="304.0" y="51.0" width="158.5" height="22" rx="11"/><text x="315.0" y="66.0">years of purifying it</text></g></g>
@@ -99,27 +104,28 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 <g class="hv"><rect class="chip time" x="358.0" y="233.0" width="46.5" height="30" rx="15.0"/><use href="#w-time" x="371.1" y="237.8" width="20.400000000000002" height="20.400000000000002"/><g class="tip"><rect x="358.0" y="207.0" width="197.5" height="22" rx="11"/><text x="369.0" y="222.0">vaccinated girls growing up</text></g></g>
 <line x1="40" y1="308" x2="920" y2="308" stroke="var(--hair)"/>
 <text x="40" y="343.5" class="name">all four</text>
-<rect class="chip tech" x="250.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="260.4" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip tech" x="293.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="303.6" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip tech" x="336.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="346.8" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip tech" x="379.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="390.0" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip tech" x="422.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="433.2" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip tech" x="466.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="476.4" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip work" x="509.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="519.6" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip work" x="552.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="562.8" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip work" x="595.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="606.0" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip work" x="638.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="649.2" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip work" x="682.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="692.4" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip connect" x="747.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="757.6" y="329.8" width="16.32" height="16.32"/>
-<rect class="chip connect" x="790.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="800.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip connect" x="250.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="260.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip connect" x="293.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-connect" x="303.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="358.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="368.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="401.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="412.0" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="444.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="455.2" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="488.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="498.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip work" x="531.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-work" x="541.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="574.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="584.8" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="617.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="628.0" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="660.8" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="671.2" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="704.0" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="714.4" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="747.2" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="757.6" y="329.8" width="16.32" height="16.32"/>
+<rect class="chip tech" x="790.4" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-tech" x="800.8" y="329.8" width="16.32" height="16.32"/>
 <rect class="chip time" x="855.6" y="326.0" width="37.2" height="24" rx="12.0"/><use href="#w-time" x="866.0" y="329.8" width="16.32" height="16.32"/>
-<path d="M250,359.0 L250,365.0 L719.2000000000002,365.0 L719.2000000000002,359.0" class="brk" stroke-width="1.2"/>
-<text x="484.6" y="385.0" text-anchor="middle" class="blab"><tspan class="bnum">11</tspan>  getting the information</text>
-<path d="M747.2000000000002,359.0 L747.2000000000002,365.0 L827.6000000000003,365.0 L827.6000000000003,359.0" class="brk" stroke-width="1.2"/>
-<text x="787.4" y="385.0" text-anchor="middle" class="bnum">2</text>
-<text x="787.4" y="401.0" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">someone to connect it</text>
-<path d="M855.6000000000003,359.0 L855.6000000000003,365.0 L892.8000000000003,365.0 L892.8000000000003,359.0" class="brk" stroke-width="1.2"/>
-<text x="874.2" y="385.0" text-anchor="middle" class="bnum">1</text>
-<text x="874.2" y="401.0" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">time</text></svg>
+<path d="M250.0,359 L250.0,365 L330.4,365 L330.4,359" class="brk" stroke-width="1.2"/>
+<text x="290.2" y="385" text-anchor="middle" class="bnum">2</text>
+<text x="290.2" y="401" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">insight</text>
+<path d="M358.4,359 L358.4,365 L827.6,365 L827.6,359" class="brk" stroke-width="1.2"/>
+<text x="593.0" y="385" text-anchor="middle" class="blab"><tspan class="bnum">11</tspan>  getting the information</text>
+<text x="593.0" y="401" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">effort + technology</text>
+<path d="M855.6,359 L855.6,365 L892.8,365 L892.8,359" class="brk" stroke-width="1.2"/>
+<text x="874.2" y="385" text-anchor="middle" class="bnum">1</text>
+<text x="874.2" y="401" text-anchor="middle" class="blab" style="font-size:11.5px;fill:var(--muted)">time</text></svg>
 
 </figure></body></html>

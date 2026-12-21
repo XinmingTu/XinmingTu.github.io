@@ -7,7 +7,7 @@ subtitle: <a href="https://phylo.bio/">Phylo</a>. PhD, <a href="https://www.wash
 
 profile:
   align: right
-  image: prof_pic_haleakala.jpg
+  image: prof_pic_haleakala_road.jpg
   image_cicular: false # crops the image to make it circular
   address: >
     <p>Haleakalā, Maui</p>

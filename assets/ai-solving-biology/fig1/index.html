@@ -50,6 +50,12 @@ svg.case { display: none; width: 100%; height: auto; } svg.case.on { display: bl
 .tabs button { font: 500 13px Inter, system-ui, sans-serif; color: var(--muted); background: none; border: 0;
   padding: 5px 10px 6px; cursor: pointer; border-radius: 999px; }
 .tabs button:first-child { margin-left: -10px; }
+/* between phone and full width the four tabs would run under the Play button */
+@media (min-width: 601px) and (max-width: 760px) {
+  .tabs { left: 18px; gap: 0; }
+  .tabs button { font-size: 11.5px; padding-left: 8px; padding-right: 8px; }
+  .tabs button:first-child { margin-left: 0; }
+}
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-selected="true"] { color: var(--ink); background: var(--pale); }
 #play { position:absolute; right:24px; top:24px; font: 500 12px Inter, system-ui, sans-serif; color: var(--coral);

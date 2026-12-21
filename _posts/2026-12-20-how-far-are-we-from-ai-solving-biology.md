@@ -257,36 +257,42 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p><strong>Cheaper and smarter.</strong> Cheaper models let us explore more ideas on the same budget. Smarter models might tell us sooner which ideas are worth pursuing. To estimate the speedup, I’d separate how many projects a lab can run at once from how many rounds of results it must wait for to finish any one of them. Cheaper intelligence mostly helps with the first; the four blockers decide the second.</p>
-  <p><strong>Making sense of what we have.</strong> A model can read a whole field’s records, and the loop keeps making it better. There are early signs: <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. This is where change could come fastest. What we don’t know is how much is still hidden in the data we already have.</p>
-  <p><strong>Getting what we could get.</strong> Much of the waiting in history was here, and AI could speed it up greatly. Not by making any one experiment faster: cells still grow and mice still age at their own pace. The gain is in what we choose to measure and how many experiments we can run side by side. A model can choose a measurement that rules out several explanations at once. A rule learned in one system can spare experiments in another; one practical way to ask how compressible biology is would be to count how many experiments we can skip because of what we learned elsewhere. Robotic labs can run and adapt assays at a scale no group of people could. What AI can’t fix are samples that don’t exist and data that are never shared.</p>
-  <p><strong>Getting what we can’t get yet.</strong> A problem in biology may come down to an advance in optics, chemistry or engineering. AI will likely speed this up more slowly than the first two, because an instrument has to be built and checked in the physical world. But one new instrument can open up a whole field, so this is where the largest gains may lie. Could a model and a robotic lab develop the instrument together? The model could propose a design, the lab could build and test a prototype, and each result could guide the next design. The hard part may be proving that the new instrument measures what we think it does.</p>
-  <p><strong>Waiting for what hasn’t happened.</strong> Nothing can make an organism age faster. We can run many waits in parallel, or work around them: find an early signal that predicts the outcome, which turns a wait into a technology problem, or predict the outcome with a model, which turns it into a problem of making sense. Either way, we still have to wait for real outcomes to know whether the signal or the prediction can be trusted.</p>
-  <p><strong>How much can science accelerate AI?</strong> If the next round of experiments will also train a model, it’s worth asking which ones will teach it the most about other problems. The speedup could last if the model learns enough from those results to make better choices about the next round, too.</p>
+  <p>AI doesn’t act on every blocker in the same way. It helps to keep two things apart: how many questions we can work on at once, and how long any one of them takes. Cheaper intelligence widens the first; the blockers set the second. Below, for each blocker, I ask what AI can do and how much it can speed up getting the information.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>更便宜，更聪明。</strong> 模型便宜了，同样的预算可以同时探索更多想法。模型更聪明了，我们或许能更早判断哪些想法值得追。要估计研究能快多少，得分清一个实验室能并行做多少件事，以及解决一个问题究竟要等几轮结果。便宜的智能主要帮的是前者；后者由这四种阻碍决定。</p>
-  <p><strong>读懂已有的信息。</strong> 模型能把一个领域的记录全部读一遍，而这个循环还会让它越来越强。已经有了一些迹象：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里发现、而人们遗漏了的规律，虽然其中许多还有待验证。这里的变化可能来得最快。我们不知道的是，手里已有的数据里，到底还藏着多少东西。</p>
-  <p><strong>拿到能拿到的信息。</strong> 历史上很大一部分等待都在这里，AI 有可能把它大大加速。加速的不是单个实验：细胞照样要慢慢长，小鼠照样要慢慢老。省下的，在于选测什么，以及能同时做多少。模型可以通过选好下一次测量，让一次观测同时排除好几种解释。在一个系统里学到的规律，能在另一个系统里替我们省掉实验；在一个生物系统里学到的东西，换到另一个系统里还能省掉多少实验，是我理解“生物学有多容易压缩”的一个角度。自动化实验室能以任何团队都做不到的规模，去运行和适配各种 assay。AI 解决不了的，是根本不存在的样本，和从不公开的数据。</p>
-  <p><strong>拿到还拿不到的信息。</strong> 一个生物学问题，最后可能要靠光学、化学或工程上的进展才能解决。AI 在这里的加速，多半会比前两种慢，因为仪器得在物理世界里造出来、验证过。但一件新仪器能打开一整个领域，所以最大的收获可能就在这里。模型能不能和机器人实验室一起开发新仪器？模型提出设计，实验室做出原型并测试，结果再用来改下一版。最难的也许是验证仪器测到的究竟是不是我们想测的现象。</p>
-  <p><strong>等待还没发生的事。</strong> 没有什么能让生物衰老得更快。我们可以让许多等待同时进行，也可以绕过去：找到一个能提前预示结果的信号，把等待变成技术问题；或者用模型预测结果，把它变成读懂信息的问题。但无论哪种，信号和预测靠不靠得住，最终还得等真实的结果来检验。</p>
-  <p><strong>科学又能让 AI 进步多快？</strong> 如果下一批实验的结果也会拿来训练模型，我们就有理由考虑，哪些实验能让模型在其他问题上也学到最多。假如模型从中学到的规律还能帮它更好地选择再下一批实验，这种加速就有可能持续下去。</p>
+  <p>AI 对每一种阻碍的作用并不一样。先分清两件事会有帮助：我们能同时研究多少个问题，以及任何一个问题要花多久。更便宜的智能能扩大前者；后者由阻碍决定。下面逐一来看：对每一种阻碍，AI 能做什么，又能让获取信息快多少。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig5/" title="How AI changes each blocker" loading="lazy" style="aspect-ratio: 960 / 325"></iframe>
-  <figcaption><span class="lang-en" lang="en">How AI could change each blocker, and how much it speeds up getting the information. Press Play to see each change.</span><span class="lang-zh" lang="zh-Hans">AI 可能如何改变每一种阻碍，以及能让获取信息快多少。点击 Play 查看每一处变化。</span></figcaption>
+  <figcaption><span class="lang-en" lang="en">What AI can do about each blocker, and how much it speeds up getting the information. Press Play to see each change.</span><span class="lang-zh" lang="zh-Hans">AI 对每一种阻碍能做什么，以及能让获取信息快多少。点击 Play 查看每一处变化。</span></figcaption>
 </figure>
+
+<div class="lang-en" lang="en">
+  <p><strong>Insight: a large speed-up.</strong> A model can read every record in a field, from papers and sequences to images and measurements, and connect clues that no single person would put side by side. There are early signs: <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. With each turn of the loop, models also get better at this. This is where change could come fastest. What we don’t know is how much is still hidden in the data we already have.</p>
+  <p><strong>Effort: a large speed-up.</strong> Much of the waiting in past discoveries was here. AI won’t make any one experiment faster: cells still grow and mice still age at their own pace. The gain is in which experiments we run and how many we run side by side. A model can choose a measurement that rules out several explanations at once, and a rule learned in one system can spare experiments in another. Robotic labs can run and adapt assays at a scale no group of people could. What AI can’t fix are samples that don’t exist and data that are never shared.</p>
+  <p><strong>Technology: a modest speed-up, but the largest payoff.</strong> A problem in biology may come down to a new way to see or change something: a probe, a sensor, an instrument. AI can help design them, and protein design already produces binders and sensors that didn’t exist before. Yet every design still has to be built and tested in the physical world, and the hard part is often proving that the new tool measures what we think it does. So progress here comes in slow rounds. But one new tool can open up a whole field, so this is where the largest gains may lie.</p>
+  <p><strong>Time: no speed-up, sometimes a way around.</strong> Nothing can make an organism develop or age faster. We can run many waits in parallel, and sometimes we can work around one: find an early signal that predicts the outcome, which turns the wait into a technology problem, or predict the outcome with a model, which turns it into a problem of insight. But some outcomes have no reliable early signal, and every prediction still has to be checked against what really happens. For those, we can only wait.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p><strong>洞见：大幅加速。</strong> 模型能读完一个领域的全部记录，从论文、序列到图像和测量数据，把没有人会放在一起看的线索连起来。已经有了一些迹象：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里发现、而人们遗漏了的规律，虽然其中许多还有待验证。这个循环每转一圈，模型在这件事上也会更强。这里的变化可能来得最快。我们不知道的是，手里已有的数据里，到底还藏着多少东西。</p>
+  <p><strong>工作量：大幅加速。</strong> 过去的发现，很多时间就花在这里。AI 不会让单个实验变快：细胞照样要慢慢长，小鼠照样要慢慢老。省下的，在于做哪些实验，以及能同时做多少。模型可以选出一次就能排除好几种解释的测量；在一个系统里学到的规律，能在另一个系统里替我们省掉实验。自动化实验室能以任何团队都做不到的规模，去运行和适配各种 assay。AI 解决不了的，是根本不存在的样本，和从不公开的数据。</p>
+  <p><strong>技术：加速有限，但回报最大。</strong> 一个生物学问题，最后可能要靠一种新的观测或干预手段才能解决：一种探针、一种传感器、一台仪器。AI 能帮忙设计它们，蛋白质设计已经能做出过去没有的结合蛋白和传感器。可每一个设计都还得在物理世界里造出来、测试过，而最难的往往是证明新工具测到的，确实是我们想测的东西。所以这里的进展是一轮一轮、比较慢的。但一种新工具能打开一整个领域，所以最大的收获可能就在这里。</p>
+  <p><strong>时间：不能加速，有时能绕开。</strong> 没有什么能让生物发育或衰老得更快。我们可以让许多等待同时进行，有时也能绕过去：找到一个能提前预示结果的信号，把等待变成技术问题；或者用模型预测结果，把它变成洞见问题。可有些结果没有可靠的早期信号，而任何预测最终都要拿真实发生的结果来检验。对这些问题，我们只能等。</p>
+</div>
 
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>I expect AI to speed up biology considerably well before it can solve most open problems on its own. Take a long, expensive step out of thousands of studies and a whole field benefits. Yet for any one open question, the remaining distance is set by its slowest blocker.</p>
-  <p>Where the information is already in hand, or could be gathered with tools we have, that distance may shrink quickly. Where we need a new technology, the outcome depends on whether models and robotic labs can learn to invent and validate instruments, and I am optimistic that they can. Where we are waiting for the world itself, we can only work around the wait. <strong>How far we are depends on how much of biology turns out to need new technology, and how much is waiting for time.</strong></p>
+  <p>So which parts of biology can AI solve, and which can it not? Where the information is already in our records, or can be gathered with the tools we have, AI can speed things up greatly, and much of the waiting in past discoveries was there. Where we need new tools, AI helps more slowly, though I am optimistic that models and robotic labs will learn to design and validate them. Where we are waiting for the world itself, AI can sometimes find a way around the wait, but it can’t shorten it.</p>
+  <p>For any one question, the remaining distance is set by its slowest blocker. A question whose answer is hidden in existing data may already be close. One that needs a new instrument, or decades of follow-up, is not, however smart the model.</p>
+  <p>The speed-up may also feed on itself. If the next experiments are chosen for what they will teach the model, each round can make the next round’s choices better. And take one long, expensive step out of thousands of studies, and a whole field benefits. So I expect AI to speed up biology considerably well before it can solve most open problems on its own. <strong>How far we are depends on how much of biology turns out to need new tools, and how much is waiting for time.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>我觉得，AI 大幅加速生物学，很可能比它能独立解决大多数生物学问题早得多。只要一项原本很费时的工作能在许多研究里反复省掉，整个领域就能受益。可对一个具体的开放问题，剩下的距离由它最慢的那种阻碍决定。</p>
-  <p>如果信息已经在手，或者用现有的工具就能拿到，这段距离可能会很快缩短。如果需要新技术，结果取决于模型和机器人实验室能不能学会发明并验证新仪器，我对此是乐观的。如果是在等世界本身，我们只能绕过去。<strong>我们还有多远，取决于生物学里有多少问题需要新技术，又有多少是在等时间。</strong></p>
+  <p>那么，AI 能解决生物学里的哪些部分，又解决不了哪些？如果信息已经在我们的记录里，或者用现有的工具就能拿到，AI 能大大加速，而过去很多等待正是在这里。如果需要新的工具，AI 帮得慢一些，不过我乐观地认为，模型和机器人实验室会学会设计并验证它们。如果是在等世界本身，AI 有时能绕过这段等待，却没法缩短它。</p>
+  <p>对一个具体的问题，剩下的距离由它最慢的那种阻碍决定。答案藏在已有数据里的问题，也许已经很近；需要一台新仪器，或者几十年随访的问题，就算模型再聪明，也还很远。</p>
+  <p>这种加速还可能自我放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要一项费时费力的工作能在成千上万项研究里省掉，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>我们还有多远，取决于生物学里有多少问题需要新的工具，又有多少是在等时间。</strong></p>
 </div>

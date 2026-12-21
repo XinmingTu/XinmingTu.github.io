@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../embed.js"></script><title>Four states of information</title><link rel="stylesheet" href="../loop/base.css"></head>
+<body>
+<figure id="fig">
+  <svg id="s" viewBox="0 0 960 520" role="img" aria-label="Information and intelligence in a loop. Of the information a question needs, some we have but haven't understood; some we could gather but haven't; some lies past the edge of technology; and some hasn't happened yet."></svg>
+</figure>
+<script src="../loop/glyphs.js"></script>
+<script src="../loop/world.js"></script>
+<script>
+const render = () => draw4A(document.getElementById("s"), false);
+window.addEventListener("figtheme", () => { applyTheme(); render(); });
+document.fonts.ready.then(render); render();
+</script>
+</body>
+</html>

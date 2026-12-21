@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../embed.js"></script>
+<title>Information and intelligence: a loop that grows</title>
+<style>
+@font-face { font-family: 'Inter'; src: url('/assets/fonts/inter/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'SourceSerif'; src: url('/assets/fonts/source-serif-4/source-serif-4-latin-italic.woff2') format('woff2'); font-style: italic; font-weight: 200 900; }
+:root { --bg:#ffffff; --ink:#1d2433; --muted:#8a909c; --coral:#d97757; --peach:#f4c7b2; --paper:#f4f5f7; --discEdge:#b8bdc6;
+        --treeInfo:#c9cdd4; --treeIntel:rgba(255,255,255,.5); --ground:#f3f2ef; --groundEdge:#dcd9d3; --groundText:#9a958c; --halo:#d9835f; }
+:root[data-theme="dark"] { --bg:#1a1c21; --ink:#e7e9ee; --muted:#9ea5b2; --coral:#e48b6c; --peach:#f0b89f; --paper:#252830; --discEdge:#4a4f5a;
+          --treeInfo:#4a4f5a; --treeIntel:rgba(255,255,255,.45); --ground:#23252b; --groundEdge:#3a3d45; --groundText:#8a8f99; --halo:#e08e6d; }
+html, body { margin: 0; background: var(--bg); }
+figure { margin: 0 auto; width: 100%; max-width: 960px; position: relative; }
+svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.serif { font-family: 'SourceSerif', Georgia, serif; font-style: italic; }
+.cap { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
+.world { fill: var(--groundText); }
+.s-ink { stroke: var(--ink); fill: none; } .f-ink { fill: var(--ink); }
+.s-coral { stroke: var(--coral); fill: none; } .f-coral { fill: var(--coral); }
+.info-disc { fill: var(--paper); stroke: var(--discEdge); }
+.info-name { fill: var(--ink); }
+.intel-name { fill: #fff; }
+.tree-info { stroke: var(--treeInfo); fill: none; } .tree-intel { stroke: var(--treeIntel); fill: none; }
+.trail { stroke: var(--coral); fill: none; opacity: .28; }
+.pulse-bg { fill: var(--bg); }
+#replay { position: absolute; right: 24px; top: 14px; font: 500 12px Inter, system-ui, sans-serif; color: var(--coral);
+  background: var(--bg); border: 1px solid var(--coral); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+body.static #replay { display: none; }
+
+@media (max-width: 600px) { #play, #replay, #toggle { top: 6px; right: 8px; font-size: 10.5px; padding: 3px 10px; } }
+</style>
+</head>
+<body>
+<figure id="fig">
+  <button id="replay" type="button">Replay</button>
+  <svg id="s" viewBox="0 0 960 500" role="img"
+    aria-label="Information and intelligence in a loop. Learning carries information to intelligence, which grows; gathering reaches down into the world and brings back information, which grows. Each turn is larger and quicker, leaves a ring on each disc, and reaches a little deeper into the world."></svg>
+</figure>
+<script>
+/* ---------------- parameters ---------------- */
+const P = {
+  L: 300, R: 660, cy: 214,          // disc centres
+  r0: 36, grow: 1.175,              // starting radius; each step multiplies it (4 steps: about 1.9x)
+  groundTop: 372,
+  dip0: 396, dipStep: 22,           // how far gather reaches into the world, deeper each turn
+  cycles: 4,
+  firstTurn: 2.8, speedup: 0.82,    // seconds for the first turn; each next turn takes this fraction
+  lead: 0.5,
+};
+
+/* ---------------- timeline ---------------- */
+// each turn: learn pulse, intelligence grows, gather pulse, information grows
+const PH = [["learn", 0.30], ["intel", 0.16], ["gather", 0.38], ["info", 0.16]];
+const turns = []; { let t = P.lead; for (let k = 0; k < P.cycles; k++) { const d = P.firstTurn * Math.pow(P.speedup, k); turns.push({ t0: t, d }); t += d; } }
+const TOTAL = turns.at(-1).t0 + turns.at(-1).d;
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function stateAt(t) {
+  let ri = 0, rn = 0, dipK = 0, pulse = null, trails = 0;
+  for (let k = 0; k < turns.length; k++) {
+    const { t0, d } = turns[k];
+    if (t < t0) break;
+    const u = (t - t0) / d; dipK = k;
+    let acc = 0;
+    for (const [name, w] of PH) {
+      const f = Math.min(1, Math.max(0, (u - acc) / w));
+      if (name === "intel") rn = k + ease(f);
+      if (name === "info") ri = k + ease(f);
+      if (name === "gather" && f >= 1) trails = k + 1;
+      if ((name === "learn" || name === "gather") && f > 0 && f < 1) pulse = { arc: name, f: ease(f) };
+      acc += w;
+    }
+  }
+  return { ri, rn, dipK, pulse, trails };
+}
+
+/* ---------------- drawing ---------------- */
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("s");
+const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const defs = el("defs", {});
+const stop = (g, o, v, a = 1) => el("stop", { offset: o, style: `stop-color: var(${v}); stop-opacity: ${a}` }, g);
+{ const g = el("radialGradient", { id: "gi", cx: "35%", cy: "30%", r: "80%" }, defs); stop(g, 0, "--peach"); stop(g, 1, "--coral");
+  const gw = el("linearGradient", { id: "gw", x1: 0, x2: 960, y1: 0, y2: 0, gradientUnits: "userSpaceOnUse" }, defs);
+  [[0.02, 0], [0.25, 1], [0.75, 1], [0.98, 0]].forEach(([o, a]) => stop(gw, o, "--ground", a));
+  const ge = el("linearGradient", { id: "ge", x1: 0, x2: 960, y1: 0, y2: 0, gradientUnits: "userSpaceOnUse" }, defs);
+  [[0.02, 0], [0.25, 1], [0.75, 1], [0.98, 0]].forEach(([o, a]) => stop(ge, o, "--groundEdge", a)); }
+const Rg = 2600, cyg = P.groundTop + Rg;
+el("clipPath", { id: "inworld" }, defs).appendChild(el("circle", { cx: 480, cy: cyg, r: Rg }));
+el("circle", { cx: 480, cy: cyg, r: Rg, fill: "url(#gw)" });
+el("circle", { cx: 480, cy: cyg, r: Rg, fill: "none", stroke: "url(#ge)", "stroke-width": 1.25 });
+el("text", { x: 846, y: P.groundTop + 58, "text-anchor": "end", "font-size": 26, class: "serif world" }).textContent = "world";
+const dyn = el("g", {});
+
+const radius = steps => P.r0 * Math.pow(P.grow, steps);
+const on = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+function bez(p0, c1, c2, p3) { return f => { const u = 1 - f; return [0, 1].map(i => u * u * u * p0[i] + 3 * u * u * f * c1[i] + 3 * u * f * f * c2[i] + f * f * f * p3[i]); }; }
+// geometry of both arcs for given disc radii and dip depth
+function arcs(ri, rn, dip) {
+  const gap = 14;
+  const a0 = on(P.L, P.cy, ri + gap, -0.9), a3 = on(P.R, P.cy, rn + gap, -Math.PI + 0.9);
+  const top = Math.min(a0[1], a3[1]) - 84;
+  const g0 = on(P.R, P.cy, rn + gap, 1.3), g3 = on(P.L, P.cy, ri + gap, Math.PI - 1.3);
+  const cyc = (dip - 0.125 * (g0[1] + g3[1])) / 0.75;
+  return { learn: [a0, [P.L + 50, top], [P.R - 50, top], a3], gather: [g0, [P.R + 6, cyc], [P.L - 6, cyc], g3] };
+}
+function arrow([p0, c1, c2, p3], cls, w) {
+  const hx = p3[0] - c2[0], hy = p3[1] - c2[1], hl = Math.hypot(hx, hy), ux = hx / hl, uy = hy / hl, head = w * 3.6, half = w * 2.1;
+  const e = [p3[0] - ux * head * 0.7, p3[1] - uy * head * 0.7];
+  el("path", { d: `M${p0} C${c1} ${c2} ${e}`, class: "s-" + cls, "stroke-width": w, "stroke-linecap": "round" }, dyn);
+  const bx = p3[0] - ux * head, by = p3[1] - uy * head;
+  el("path", { d: `M${p3} L${bx - uy * half},${by + ux * half} L${bx + uy * half},${by - ux * half} Z`, class: "f-" + cls + " s-" + cls,
+    "stroke-width": 2.5, "stroke-linejoin": "round", style: `fill: var(--${cls})` }, dyn);
+  return bez(p0, c1, c2, e);
+}
+function disc(cx, steps, kind) {
+  const r = radius(steps);
+  if (kind === "info") el("circle", { cx, cy: P.cy, r, class: "info-disc", "stroke-width": 1.25 }, dyn);
+  else el("circle", { cx, cy: P.cy, r, fill: "url(#gi)" }, dyn);
+  const fs = Math.min(23, r * 0.36);
+  // tree rings: the size the disc had at the start and after each finished turn; they stop short of the name
+  const id = "m" + kind, m = el("mask", { id, maskUnits: "userSpaceOnUse", x: cx - r, y: P.cy - r, width: 2 * r, height: 2 * r }, dyn);
+  el("rect", { x: cx - r, y: P.cy - r, width: 2 * r, height: 2 * r, fill: "#fff" }, m);
+  el("rect", { x: cx - fs * 2.75, y: P.cy - fs * 0.62, width: fs * 5.5, height: fs * 1.2, rx: fs * 0.5, fill: "#000" }, m);
+  const rg = el("g", { mask: `url(#${id})` }, dyn);
+  for (let k = 0; k < Math.floor(steps + 1e-6); k++)
+    el("circle", { cx, cy: P.cy, r: radius(k), class: kind === "info" ? "tree-info" : "tree-intel", "stroke-width": 1 }, rg);
+  el("text", { x: cx, y: P.cy + fs * 0.32, "text-anchor": "middle", "font-size": fs,
+    class: "serif " + (kind === "info" ? "info-name" : "intel-name") }, dyn).textContent = kind === "info" ? "information" : "intelligence";
+}
+function render(t) {
+  const s = stateAt(t);
+  dyn.innerHTML = "";
+  // faint trails of earlier gathers, only where they ran through the world
+  const tg = el("g", { "clip-path": "url(#inworld)" }, dyn);
+  for (let k = 0; k < s.trails; k++) {
+    const [p0, c1, c2, p3] = arcs(radius(k), radius(k + 1), P.dip0 + P.dipStep * k).gather;
+    el("path", { d: `M${p0} C${c1} ${c2} ${p3}`, class: "trail", "stroke-width": 1.6 }, tg);
+  }
+  disc(P.L, s.ri, "info"); disc(P.R, s.rn, "intel");
+  const A = arcs(radius(s.ri), radius(s.rn), P.dip0 + P.dipStep * s.dipK);
+  const learn = arrow(A.learn, "ink", 4);
+  el("text", { x: 480, y: learn(0.5)[1] - 18, "text-anchor": "middle", class: "cap" }, dyn).textContent = "learn";
+  const gather = arrow(A.gather, "coral", 4);
+  el("text", { x: 480, y: P.groundTop - 16, "text-anchor": "middle", class: "cap" }, dyn).textContent = "gather";
+  if (s.pulse) {
+    const [x, y] = (s.pulse.arc === "learn" ? learn : gather)(s.pulse.f), cls = s.pulse.arc === "learn" ? "ink" : "coral";
+    el("circle", { cx: x, cy: y, r: 15, class: "f-" + cls, opacity: 0.16 }, dyn);
+    el("circle", { cx: x, cy: y, r: 7.5, class: "f-" + cls }, dyn);
+    el("circle", { cx: x, cy: y, r: 3, class: "pulse-bg" }, dyn);
+  }
+}
+
+/* ---------------- playback ---------------- */
+const q = new URLSearchParams(location.search);
+if (q.get("static")) document.body.classList.add("static");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let raf = null;
+function play() {
+  cancelAnimationFrame(raf);
+  const start = performance.now();
+  const step = now => { const t = (now - start) / 1000; render(Math.min(t, TOTAL)); if (t < TOTAL) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+window.renderAt = render; window.TOTAL = TOTAL;      // for screenshots and video frames
+render(q.has("t") ? parseFloat(q.get("t")) : TOTAL); // default and reduced motion: the final, grown state
+document.getElementById("replay").addEventListener("click", play);
+if (!reduce && !q.get("static") && !q.has("t")) {
+  let played = false;
+  new IntersectionObserver((es, obs) => { if (!played && es.some(e => e.isIntersecting)) { played = true; obs.disconnect(); render(0); play(); } },
+    { threshold: 0.5 }).observe(document.getElementById("fig"));
+}
+</script>
+</body>
+</html>

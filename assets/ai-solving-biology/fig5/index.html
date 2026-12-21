@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../embed.js"></script><title>What AI changes in each state</title><link rel="stylesheet" href="../loop/base.css"></head>
+<body>
+<figure id="fig">
+  <button id="toggle" type="button">With AI</button>
+  <svg id="s" viewBox="0 0 960 520" role="img" aria-label="Information and intelligence in a loop. Of the information a question needs, some we have but haven't understood; some we could gather but haven't; some lies past the edge of technology; and some hasn't happened yet."></svg>
+</figure>
+<script src="../loop/glyphs.js"></script>
+<script src="../loop/world.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("static")) document.body.classList.add("static");
+const design = draw4A;
+let ai = q.get("ai") === "1";
+const btn = document.getElementById("toggle");
+const render = () => { design(document.getElementById("s"), ai); btn.classList.toggle("on", ai); btn.setAttribute("aria-pressed", ai); };
+window.addEventListener("figtheme", () => { applyTheme(); render(); });
+btn.addEventListener("click", () => { ai = !ai; render(); });
+document.fonts.ready.then(render); render();
+</script>
+</body>
+</html>

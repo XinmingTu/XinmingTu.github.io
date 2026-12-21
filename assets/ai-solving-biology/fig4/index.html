@@ -185,7 +185,8 @@ function genomePic(p, defs, x, y, mode) {
   const x0 = x + (PW - cols * cw) / 2 + 1, y0 = y + 14;
   const mark = mode === "v1" ? { row: 3, a: 13, b: 14 } : { row: 1, a: 4, b: 12 };
   // highlight sits under the letters
-  const hx0 = x0 + mark.a * cw - 1.5, hx1 = x0 + mark.b * cw - 1.5, hy = y0 + mark.row * lh;
+  const adv = 7.92;   // the real advance (0.6em + 0.06em); cw above only sets the block's position
+  const hx0 = x0 + mark.a * adv - 1.5, hx1 = x0 + mark.b * adv - 0.72 + 1.5, hy = y0 + mark.row * lh;
   el("rect", { x: hx0 - 1.5, y: hy - 13, width: hx1 - hx0 + 3, height: 17, rx: 3, fill: V("coral"), opacity: 0.16 }, p);
   seq.forEach((s, r) => {
     const t = txt("", { x: x0, y: y0 + r * lh, opacity: 0.7 }, "mono", g);
@@ -196,6 +197,7 @@ function genomePic(p, defs, x, y, mode) {
     } else t.textContent = s;
   });
   el("line", { x1: hx0, x2: hx1, y1: hy + 5, y2: hy + 5, stroke: V("coral"), "stroke-width": 1.8, "stroke-linecap": "round" }, p);
+  return { seq, x0, y0, lh, cw, g };
 }
 
 function gridPic(p, x, y, mode) {
@@ -221,6 +223,7 @@ function gridPic(p, x, y, mode) {
     txt("tissues", { x: gx, y: gy - 9 }, "tiny", p);
     el("text", { transform: `translate(${gx - 10},${gy}) rotate(-90)`, "text-anchor": "end", class: "tiny" }, p).textContent = "conditions";
   }
+  return { gx, gy, sz, gap, nC, nR, filled };
 }
 
 function cellPic(p, defs, x, y, mode) {
@@ -233,16 +236,19 @@ function cellPic(p, defs, x, y, mode) {
   el("circle", { cx: lx, cy: ly, r: lr, fill: V("lens") }, p);
   const R = rng(mode === "v1" ? 42 : 17), bg = el("g", { "clip-path": `url(#${id})` }, p);
   const fg = el("g", { filter: "url(#blur)", opacity: 0.85 }, bg);
-  const cols = ["tech", "coral", "ink", "faint"];
+  const cols = ["tech", "coral", "ink", "faint"], mols = [];
   for (let i = 0; i < 44; i++) {
     const a = R() * Math.PI * 2, r = Math.sqrt(R()) * (lr - 3);
-    el("circle", { cx: lx + r * Math.cos(a), cy: ly + r * Math.sin(a), r: 2.6 + R() * 2.2, fill: V(cols[i % 4]) }, fg);
+    const m = [lx + r * Math.cos(a), ly + r * Math.sin(a), 2.6 + R() * 2.2, cols[i % 4]];
+    mols.push(m);
+    el("circle", { cx: m[0], cy: m[1], r: m[2], fill: V(m[3]) }, fg);
   }
   el("circle", { cx: lx, cy: ly, r: lr, fill: "none", stroke: V("ink"), "stroke-width": 1.2 }, p);
   // the eye, struck through, on the lens rim
   const [ex, ey] = onCircle(lx, ly, lr, -0.78);
   el("circle", { cx: ex, cy: ey, r: 11, fill: V("cellFill") }, p);
   glyph("g-tech", ex, ey, 19, p);
+  return { lx, ly, lr, mols, inLens: bg };
 }
 
 // a small clump of cells, for the tumour
@@ -277,7 +283,7 @@ function futurePic(p, defs, x, y, mode) {
     el("path", { d: `M${nx + 14},${ny - 16} Q${nx + 22},${ny - 46} ${nx + 40},${ny - 58}`, fill: "none", stroke: V("ink"),
       "stroke-width": 1.1, "stroke-dasharray": "2.5 3.5", "stroke-linecap": "round" }, a);
     arrowHead(a, nx + 44, ny - 61, 0.8, -0.6, 6, 3, V("ink"));
-    return;
+    return { fx, fy, s: 0.6 };
   }
   // time runs left to right and fades out
   const ay = y + PH - 10, tg = `tfade-${mode}`;

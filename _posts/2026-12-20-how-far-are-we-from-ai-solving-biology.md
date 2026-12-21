@@ -190,34 +190,52 @@ _styles: |
 <h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>To see where research gets stuck, it helps to first look at how it moves forward. At the end of <a href="/blog/2026/compressing-the-world/">Compressing the World</a>, we wrote about how models learn from the records people leave behind. It also works the other way: what we learn from those records shapes what we decide to record next.</p>
+  <p>To see where research gets stuck, it helps to be clear about what science actually does. I’ll use two words for it: information and intelligence.</p>
+  <p>Information is any record about the world: measurements, experimental results, sequences, images, papers. It sits outside us, on paper or in a database, and does nothing by itself.</p>
+  <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. I don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
+  <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>想看研究卡在哪里，得先看它是怎么往前走的。在 <a href="/blog/2026/compressing-the-world/">Compressing the World</a> 的结尾，我们聊过模型怎么从人类留下的记录里学习。反过来也一样，我们从这些记录里学到的东西，会影响接下来去记录什么。</p>
+  <p>要看清研究卡在哪里，得先把科学到底在做什么说清楚。这篇文章用两个词来讲这件事：信息和智能。</p>
+  <p>信息就是关于世界的记录，比如测量数据、实验结果、序列、图像和论文。这些记录在我们外面，躺在硬盘或纸面上，自己不会做什么。</p>
+  <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩本身也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
+  <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型学进去了，能拿它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
 <p class="bio-quote lang-en" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
 <p class="bio-quote lang-zh" lang="zh-Hans">科学，就是从世界获取信息，把它压缩成知识，再用这些知识去获取更多信息的过程。</p>
 
 <div class="lang-en" lang="en">
-  <p><strong>Intelligence comes from information.</strong> A single experiment usually answers the question someone had at the time. Pool enough experiments, though, and a model can pick up a rule that also works elsewhere.</p>
-  <p><strong>Intelligence helps us make sense of information.</strong> Two people can read the same records and come away with different things. One of them may link scattered observations and find that a few principles explain most of them. That kind of compression is useful because it lets us predict situations we haven’t seen.</p>
-  <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what evidence is missing, how to get it, and sometimes what tool to invent. But new information has to come from the world, by measuring it or changing it. What comes back can then make the next model smarter.</p>
-  <p>If new information has to come from the world, where does it get stuck?</p>
+  <p>The knowledge in that quote is part of what I call intelligence.</p>
+  <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
+  <p><strong>Intelligence helps us make sense of information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
+  <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what evidence is missing and how to get it. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>智能来自信息。</strong> 单个实验往往只回答了当时某个具体的问题。但把足够多的实验放在一起，模型就可能从中学到一条在别处也能用的规律。</p>
-  <p><strong>智能帮助我们读懂信息。</strong> 同样的记录摆在面前，不同的人看到的东西可能不一样。有人能把零散的观察串起来，发现几条规律就能解释其中大部分。这种压缩有用，是因为它能让我们对没见过的情况做出预测。</p>
-  <p><strong>智能帮助我们获得信息。</strong> 对问题理解得越深，越容易看出还缺哪块证据、怎么去拿，有时还能想到该发明什么工具。但新的信息只能从世界里来，要去测量，或者动手去改变它。拿回来的结果，又可能让下一代模型更聪明。</p>
-  <p>既然新信息得从世界里拿，它会卡在哪里？</p>
+  <p>上面这句话里的知识，就是这里说的智能的一部分。</p>
+  <p><strong>智能来自信息。</strong> 单个实验通常只回答当时提出的那个具体问题。把足够多的实验结果放到一起，人或者模型就能从中摸出一条在别处也能用的规律。</p>
+  <p><strong>智能帮助我们读懂信息。</strong> 同样一份记录，不同的人读完看到的可能完全不一样。有人能从中提炼出几条规律，把大部分现象解释通，从而预测还没见过的情况。</p>
+  <p><strong>智能帮助我们获得信息。</strong> 对问题理解得越深，就越容易看出还缺什么证据、该怎么去拿，有时还能看出需要发明什么新工具。拿回来的新数据，又会让下一轮的智能更强。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig3/" title="Information and intelligence: a loop that grows" loading="lazy" style="aspect-ratio: 960 / 500"></iframe>
   <figcaption><span class="lang-en" lang="en">Intelligence learns from information and gathers more of it from the world. Each turn reaches a little further.</span><span class="lang-zh" lang="zh-Hans">智能从信息中学习，又从世界里获取更多信息。每转一圈，都伸得更远一点。</span></figcaption>
 </figure>
+
+<div class="lang-en" lang="en">
+  <p>AI is making the intelligence side very strong and cheap. Models keep getting better at compressing records and reasoning over them, and they may eventually improve themselves (recursive self-improvement, or RSI). That inner loop can turn very fast.</p>
+  <p>On its own, though, intelligence can only get more out of information we already have. In natural science, new information has to come from the world. We have to measure living systems or change them and see how they respond, and that part runs at the world’s pace.</p>
+  <p>So where does information get stuck?</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p>AI 正在让智能这一侧变得非常强，也越来越便宜。模型压缩信息和推理的能力都在快速提升，以后甚至可能自己改进自己（recursive self-improvement，RSI）。智能内部的这个循环可以转得很快。</p>
+  <p>但光靠智能自己，只能把已有的信息挖得更深。在自然科学里，新信息必须来自真实世界：我们得去测量研究对象，或者动手改变它，看它怎么反应。这一步得跟着真实世界的节奏走。</p>
+  <p>那信息会卡在哪里？</p>
+</div>
 
 <h2 data-part="02" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
 

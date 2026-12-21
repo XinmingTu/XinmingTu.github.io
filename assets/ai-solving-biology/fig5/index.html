@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four states of information, today and with AI</title>
+<title>How AI changes each blocker</title>
 <script src="../embed.js"></script>
 <style>
 @font-face { font-family: 'Inter'; src: url('/assets/fonts/inter/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
@@ -12,68 +12,53 @@
 
 :root {
   --bg:#ffffff; --ink:#1d2433; --muted:#6b7385; --faint:#a3a9b5; --hair:#dfe2e7; --pale:#f4f5f7;
-  --coral:#d97757; --peach:#f4c7b2; --tech:#3f63a0; --discEdge:#b8bdc6;
-  --ground:#f3f2ef; --groundEdge:#dcd9d3; --hollow:#c9cdd4;
-  --ring1:#f6dccf; --ring2:#f1c6b2; --cellFill:#fdfaf7; --org:#ffffff; --nuc:#f3f4f6; --nucleolus:#c9ced6; --mist:#eceef2; --lens:#ffffff;
+  --coral:#d97757; --peach:#f4c7b2; --tech:#3f63a0; --hollow:#c9cdd4; --lens:#ffffff; --sand:#c4b8a8; --gel:#f1f2f4; --field:#f6f4f1; --tA:#5f9e74; --tT:#c99a3e;
 }
 :root[data-theme="dark"] {
   --bg:#1a1c21; --ink:#e7e9ee; --muted:#9ea5b2; --faint:#5f6674; --hair:#363a44; --pale:#252830;
-  --coral:#e48b6c; --peach:#f0b89f; --tech:#93b4e6; --discEdge:#4a4f5a;
-  --ground:#25272d; --groundEdge:#3a3d45; --hollow:#4a4f5a;
-  --ring1:#4a3029; --ring2:#6a4234; --cellFill:#202329; --org:#1a1c21; --nuc:#262930; --nucleolus:#41454f; --mist:#262930; --lens:#1a1c21;
+  --coral:#e48b6c; --peach:#f0b89f; --tech:#93b4e6; --hollow:#4a4f5a; --lens:#1a1c21; --sand:#6d655b; --gel:#23262d; --field:#22242a; --tA:#7dbb92; --tT:#d8ae5c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg:#1a1c21; --ink:#e7e9ee; --muted:#9ea5b2; --faint:#5f6674; --hair:#363a44; --pale:#252830;
-    --coral:#e48b6c; --peach:#f0b89f; --tech:#93b4e6; --discEdge:#4a4f5a;
-    --ground:#25272d; --groundEdge:#3a3d45; --hollow:#4a4f5a;
-    --ring1:#4a3029; --ring2:#6a4234; --cellFill:#202329; --org:#1a1c21; --nuc:#262930; --nucleolus:#41454f; --mist:#262930; --lens:#1a1c21;
+    --coral:#e48b6c; --peach:#f0b89f; --tech:#93b4e6; --hollow:#4a4f5a; --lens:#1a1c21; --sand:#6d655b; --gel:#23262d; --field:#22242a; --tA:#7dbb92; --tT:#d8ae5c;
   }
 }
 html, body { margin: 0; background: var(--bg); }
 figure { margin: 0 auto; width: 100%; max-width: 960px; }
 svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
 
-.serif { font-family: 'SourceSerif', Georgia, serif; font-style: italic; }
-.title { font-size: 25px; fill: var(--ink); }
-.foot { font-size: 16px; fill: var(--muted); }
-.label { font-size: 16.5px; fill: var(--ink); }
-.cap { font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
+.cap { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
 .cap.ins { fill: var(--coral); } .cap.tech { fill: var(--tech); }
-.plain { font-size: 13.5px; fill: var(--ink); }
-.tiny { font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; fill: var(--faint); }
-.mono { font-family: 'JBMono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; fill: var(--ink); }
+.verdict { font-family: 'SourceSerif', Georgia, serif; font-style: italic; font-size: 18px; fill: var(--ink); }
+.does { font-family: 'SourceSerif', Georgia, serif; font-style: italic; font-size: 16.5px; fill: var(--ink); }
+.pace { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; fill: var(--muted); }
+.lab { font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
+.lab.co { fill: var(--coral); } .lab.fa { fill: var(--faint); }
+.seq { font-family: 'JBMono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.6px; }
 
-.f-ink { fill: var(--ink); } .f-faint { fill: var(--faint); } .f-coral { fill: var(--coral); } .f-tech { fill: var(--tech); }
-.s-ink { stroke: var(--ink); fill: none; } .s-faint { stroke: var(--faint); fill: none; } .s-coral { stroke: var(--coral); fill: none; }
-.s-tech { stroke: var(--tech); fill: none; }
+svg.phone .cap { font-size: 12.5px; }
+svg.phone .verdict { font-size: 20px; }
+svg.phone .does { font-size: 15.5px; }
+svg.phone .pace { font-size: 11px; letter-spacing: 0.05em; }
+svg.phone .lab { font-size: 11.5px; letter-spacing: 0.05em; }
 
-.phrase { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
-.intel { font-size: 15px; fill: var(--coral); } .intel.sm { font-size: 15px; } .intel-in { fill: #fff; }
-</style>
-<style>
-figure { position: relative; }
-#toggle { position: absolute; right: 24px; top: 14px; font: 500 12px Inter, system-ui, sans-serif; color: var(--coral);
-  background: var(--bg); border: 1px solid var(--coral); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
-#toggle.on { background: var(--coral); color: #fff; }
-body.static #toggle { display: none; }
-@media (max-width: 600px) { #toggle { position: static; display: block; margin: 4px 8px 2px auto; font-size: 10.5px; padding: 3px 10px; } }
-.ai { opacity: 0; transition: opacity 0.6s ease; }
-figure.on .ai { opacity: 1; }
-.ai-word { font-size: 14px; fill: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .ai { transition: none; } }
+.bar { display: flex; justify-content: flex-end; padding: 6px 24px 0; }
+.play { font: 500 12px Inter, system-ui, sans-serif; color: var(--coral); background: var(--bg);
+  border: 1px solid var(--coral); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.play.on { background: var(--coral); color: #fff; }
+@media (max-width: 600px) { .bar { padding: 6px 10px 2px; } .play { font-size: 11px; padding: 3px 11px; } }
 </style>
 </head>
 <body>
 <figure id="fig">
-  <button id="toggle" type="button" aria-pressed="false">With AI</button>
-  <svg id="s" viewBox="0 0 960 358" role="img" aria-label="Four states of the information a question needs, each farther from intelligence: insight, measured but not interpreted; effort, measurable but not measured; technology, not yet measurable; time, not yet existent. With AI: much more of the measured data is interpreted and much more of what is measurable gets measured, both much faster; part of what is not yet measurable comes into view, more slowly; what does not yet exist can be predicted, but the real outcome still has to happen."></svg>
+  <div class="bar"><button class="play" id="play" type="button">Play</button></div>
+  <svg id="s" role="img" aria-label="How AI changes each of the four blockers. Insight, large speed-up: AI reads every record and links one clue across a sequencing trace, a gel, a microscope image and a mass spectrum. Effort, large speed-up: AI picks a few informative wells and robots run them side by side. Technology, modest speed-up: AI designs a new probe in slow rounds, and then a target that was invisible in the cell glows. Time, no speed-up but a bypass: the hourglass still runs; a prediction or early signal reaches ahead, and the real outcome still arrives at the end."></svg>
 </figure>
 <script>
-// Figure 4 (panels): the four states of the information a question needs, as four equal columns.
-// Each column: glyph + name + state, a biology picture, a short label, and a small loop pictogram
-// that lights up where on the information-intelligence loop the blocker sits.
-// All colours are CSS variables, so the figure follows html[data-theme] and prefers-color-scheme without redrawing.
+// Figure 5 drafts: how AI changes each of the four blockers.
+// Each mechanism draws into a nominal frame ("wide" 400 x 170 or "narrow" 200 x 180) at local time u (seconds);
+// u < 0 is the state before AI acts. All colours are CSS variables, so light and dark need no redraw.
 
 const GLYPHS = `
 <symbol id="g-insight" viewBox="-20 -20 40 40" overflow="visible"><path d="M-10,9 L0,-11 L11,4 Z" class="s-coral" stroke-width="2" stroke-linejoin="round"/>
@@ -90,11 +75,14 @@ const GLYPHS = `
 <symbol id="g-tech" viewBox="-20 -20 40 40" overflow="visible"><path d="M-14,0 C-8,-9 8,-9 14,0 C8,9 -8,9 -14,0 Z" class="s-tech" stroke-width="2.1" stroke-linejoin="round"/>
   <circle cx="0" cy="0" r="3.8" class="f-tech"/>
   <path d="M-11,11 L11,-11" stroke-width="5" stroke-linecap="round" style="stroke:var(--bg)"/>
-  <path d="M-11,11 L11,-11" class="s-tech" stroke-width="2.1" stroke-linecap="round"/></symbol>`;
+  <path d="M-11,11 L11,-11" class="s-tech" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="g-eye" viewBox="-20 -20 40 40" overflow="visible"><path d="M-14,0 C-8,-9 8,-9 14,0 C8,9 -8,9 -14,0 Z" class="s-tech" stroke-width="2.1" stroke-linejoin="round"/>
+  <circle cx="0" cy="0" r="3.8" class="f-tech"/></symbol>`;
+const GLYPH_CSS = `.f-ink{fill:var(--ink)}.f-faint{fill:var(--faint)}.f-coral{fill:var(--coral)}.f-tech{fill:var(--tech)}
+.s-ink{stroke:var(--ink);fill:none}.s-faint{stroke:var(--faint);fill:none}.s-coral{stroke:var(--coral);fill:none}.s-tech{stroke:var(--tech);fill:none}`;
 
 const NS = "http://www.w3.org/2000/svg";
-const STYLE_KEYS = new Set(["fill", "stroke", "stop-color", "flood-color"]);
-// attributes holding var(...) go into style, where CSS variables are honoured
+const STYLE_KEYS = new Set(["fill", "stroke", "stop-color"]);
 function el(t, a, p) {
   const e = document.createElementNS(NS, t);
   for (const k in a) {
@@ -105,24 +93,410 @@ function el(t, a, p) {
   if (p) p.appendChild(e);
   return e;
 }
-function txt(str, a, cls, p) { const e = el("text", a, p); if (cls) e.setAttribute("class", cls); e.textContent = str; return e; }
+function txt(s, a, cls, p) { const e = el("text", a, p); if (cls) e.setAttribute("class", cls); e.textContent = s; return e; }
 function glyph(id, x, y, size, p) { return el("use", { href: "#" + id, x: x - size / 2, y: y - size / 2, width: size, height: size }, p); }
 function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-const onCircle = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
 const V = n => `var(--${n})`;
+const clamp = v => Math.max(0, Math.min(1, v));
+const prog = (u, a, b) => clamp((u - a) / (b - a));
+const sm = t => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
 
-function arrowHead(p, x, y, ux, uy, len, half, colour) {
+function arrowHead(p, x, y, ux, uy, len, half, colour, op = 1) {
   const bx = x - ux * len, by = y - uy * len;
   return el("path", { d: `M${x},${y} L${bx - uy * half},${by + ux * half} L${bx + uy * half},${by - ux * half} Z`,
-    fill: colour, stroke: colour, "stroke-width": 1, "stroke-linejoin": "round" }, p);
+    fill: colour, stroke: colour, "stroke-width": 0.8, "stroke-linejoin": "round", opacity: op }, p);
 }
-function arcArrow(p, p0, c1, c2, p3, colour, w, head = 5.5) {
-  const hx = p3[0] - c2[0], hy = p3[1] - c2[1], hl = Math.hypot(hx, hy), ux = hx / hl, uy = hy / hl;
-  const e = [p3[0] - ux * head * 0.7, p3[1] - uy * head * 0.7];
-  el("path", { d: `M${p0} C${c1} ${c2} ${e}`, fill: "none", stroke: colour, "stroke-width": w, "stroke-linecap": "round" }, p);
-  arrowHead(p, p3[0], p3[1], ux, uy, head, head * 0.55, colour);
+// the first fraction f of a cubic Bezier (de Casteljau)
+function bezPart(P, f) {
+  const L = (a, b) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
+  const q0 = L(P[0], P[1]), q1 = L(P[1], P[2]), q2 = L(P[2], P[3]), r0 = L(q0, q1), r1 = L(q1, q2);
+  return [P[0], q0, r0, L(r0, r1)];
+}
+const bezD = P => `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`;
+
+const FRAME = { wide: [400, 170], narrow: [200, 180] };
+// a group holding a nominal frame, fitted into a box
+function place(p, kind, bx, by, bw, bh, align = "center") {
+  const [W, H] = FRAME[kind], s = Math.min(bw / W, bh / H);
+  const ox = align === "left" ? bx : bx + (bw - W * s) / 2, oy = by + (bh - H * s) / 2;
+  return el("g", { transform: `translate(${ox.toFixed(2)},${oy.toFixed(2)}) scale(${s.toFixed(4)})` }, p);
+}
+let UID = 0;
+
+// ---------- 1. insight: records, then clues linked across them ----------
+const INS = {
+  wide: { recs: [
+    { k: "paper", x: 4, y: 14, w: 70, h: 94, c: 3, seed: 3 },
+    { k: "table", x: 98, y: 2, w: 96, h: 60, cols: 5, rows: 4, c: [3, 2] },
+    { k: "scatter", x: 226, y: 30, w: 80, h: 62, seed: 5 },
+    { k: "paper", x: 330, y: 4, w: 66, h: 84, c: 5, seed: 8 },
+    { k: "seq", x: 94, y: 132, w: 166, h: 24, c: [9, 13], seed: 4 },
+    { k: "bars", x: 296, y: 112, w: 88, h: 54, c: 2, seed: 6 },
+    { k: "table", x: 8, y: 128, w: 60, h: 38, cols: 3, rows: 3 },
+  ], links: [[0, 1], [1, 2], [0, 2], [2, 3], [2, 5], [4, 5]] },
+  narrow: { recs: [
+    { k: "paper", x: 2, y: 6, w: 56, h: 76, c: 3, seed: 3 },
+    { k: "table", x: 74, y: 2, w: 80, h: 50, cols: 4, rows: 3, c: [2, 1] },
+    { k: "scatter", x: 130, y: 70, w: 66, h: 54, seed: 5 },
+    { k: "bars", x: 10, y: 94, w: 64, h: 44, c: 3, seed: 6 },
+    { k: "seq", x: 54, y: 148, w: 144, h: 24, c: [7, 11], seed: 4 },
+  ], links: [[0, 1], [1, 2], [0, 2], [2, 4], [3, 4]] },
+};
+const linkT = j => [0.15 + 0.3 * j, 0.65 + 0.3 * j];
+
+function recFrame(g, r) { el("rect", { x: r.x, y: r.y, width: r.w, height: r.h, rx: 2.5, fill: V("bg"), stroke: V("faint"), "stroke-width": 1 }, g); }
+const REC = {
+  paper(g, r, lit) {
+    recFrame(g, r);
+    const R = rng(r.seed), pad = 7;
+    el("line", { x1: r.x + pad, x2: r.x + r.w * 0.6, y1: r.y + 11, y2: r.y + 11, stroke: V("hollow"), "stroke-width": 2.6, "stroke-linecap": "round" }, g);
+    let pt = null, i = 0;
+    for (let y = r.y + 22; y <= r.y + r.h - 7; y += 8, i++) {
+      const x2 = r.x + r.w - pad - (R() < 0.35 ? R() * r.w * 0.35 : 0);
+      el("line", { x1: r.x + pad, x2, y1: y, y2: y, stroke: V("hollow"), "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+      if (i === r.c) {
+        const a = r.x + pad + (x2 - r.x - pad) * 0.2, b = r.x + pad + (x2 - r.x - pad) * 0.85;
+        el("line", { x1: a, x2: b, y1: y, y2: y, stroke: V("coral"), "stroke-width": 2.2, "stroke-linecap": "round", opacity: lit }, g);
+        pt = [(a + b) / 2, y];
+      }
+    }
+    return pt;
+  },
+  table(g, r, lit) {
+    recFrame(g, r);
+    const cw = r.w / r.cols, ch = r.h / r.rows;
+    el("rect", { x: r.x + 0.5, y: r.y + 0.5, width: r.w - 1, height: ch - 0.5, rx: 2, fill: V("pale") }, g);
+    for (let c = 1; c < r.cols; c++) el("line", { x1: r.x + c * cw, x2: r.x + c * cw, y1: r.y, y2: r.y + r.h, stroke: V("hair"), "stroke-width": 0.8 }, g);
+    for (let k = 1; k < r.rows; k++) el("line", { x1: r.x, x2: r.x + r.w, y1: r.y + k * ch, y2: r.y + k * ch, stroke: V("hair"), "stroke-width": 0.8 }, g);
+    const R = rng(r.cols * 7 + r.rows);
+    for (let c = 0; c < r.cols; c++) for (let k = 1; k < r.rows; k++)
+      el("line", { x1: r.x + c * cw + 4, x2: r.x + c * cw + 4 + (cw - 8) * (0.4 + R() * 0.5), y1: r.y + (k + 0.5) * ch, y2: r.y + (k + 0.5) * ch,
+        stroke: V("hollow"), "stroke-width": 1.4, "stroke-linecap": "round" }, g);
+    if (!r.c) return null;
+    const [c, k] = r.c;
+    el("rect", { x: r.x + c * cw + 1, y: r.y + k * ch + 1, width: cw - 2, height: ch - 2, rx: 1.5, fill: V("coral"), opacity: 0.2 * lit }, g);
+    el("rect", { x: r.x + c * cw + 1, y: r.y + k * ch + 1, width: cw - 2, height: ch - 2, rx: 1.5, fill: "none", stroke: V("coral"), "stroke-width": 1, opacity: lit }, g);
+    return [r.x + (c + 0.5) * cw, r.y + (k + 0.5) * ch];
+  },
+  scatter(g, r, lit) {
+    el("path", { d: `M${r.x},${r.y} L${r.x},${r.y + r.h} L${r.x + r.w},${r.y + r.h}`, fill: "none", stroke: V("faint"), "stroke-width": 1 }, g);
+    const R = rng(r.seed);
+    for (let i = 0; i < 11; i++) {
+      const px = r.x + 7 + i * (r.w - 12) / 10, py = r.y + r.h - 8 - (i / 10) * (r.h - 18) + (R() - 0.5) * 10;
+      el("circle", { cx: px, cy: py, r: 1.9, fill: V("faint") }, g);
+    }
+    const pt = [r.x + r.w * 0.74, r.y + r.h * 0.8];
+    el("circle", { cx: pt[0], cy: pt[1], r: 1.9, fill: V("faint") }, g);
+    return pt;
+  },
+  bars(g, r, lit) {
+    el("line", { x1: r.x, x2: r.x + r.w, y1: r.y + r.h, y2: r.y + r.h, stroke: V("faint"), "stroke-width": 1 }, g);
+    const R = rng(r.seed), n = 6, bw = r.w / n;
+    let pt = null;
+    for (let i = 0; i < n; i++) {
+      const h = r.h * (0.3 + R() * 0.65), x = r.x + i * bw + 2.5;
+      el("rect", { x, y: r.y + r.h - h, width: bw - 5, height: h, rx: 1, fill: V("hollow") }, g);
+      if (i === r.c) {
+        el("rect", { x, y: r.y + r.h - h, width: bw - 5, height: h, rx: 1, fill: V("coral"), opacity: 0.85 * lit }, g);
+        pt = [x + (bw - 5) / 2, r.y + r.h - h];
+      }
+    }
+    return pt;
+  },
+  seq(g, r, lit) {
+    recFrame(g, r);
+    const R = rng(r.seed), adv = 6.6, n = Math.floor((r.w - 10) / adv);
+    let s = ""; for (let i = 0; i < n; i++) s += "ACGT"[Math.floor(R() * 4)];
+    const x0 = r.x + 5 + (r.w - 10 - n * adv) / 2, base = r.y + r.h / 2 + 3.4;
+    const [a, b] = r.c;
+    const hl = el("g", {}, g);
+    txt(s, { x: x0, y: base, fill: V("faint") }, "seq", g);
+    txt(s.slice(a, b), { x: x0 + a * adv, y: base, fill: V("coral"), opacity: lit, "font-weight": 600 }, "seq", g);
+    const ux0 = x0 + a * adv - 1.5, ux1 = x0 + b * adv;
+    el("rect", { x: ux0, y: r.y + 4, width: ux1 - ux0, height: r.h - 8, rx: 2, fill: V("coral"), opacity: 0.16 * lit }, hl);
+    return [(ux0 + ux1) / 2, r.y];
+  },
+};
+
+function insightPic(g, kind, u) {
+  const L = INS[kind], lit = L.recs.map(() => 0);
+  const lp = L.links.map((_, j) => sm(prog(u, ...linkT(j))));
+  L.links.forEach(([a, b], j) => { lit[a] = Math.max(lit[a], lp[j] > 0 ? 1 : 0); lit[b] = Math.max(lit[b], lp[j] > 0.98 ? 1 : 0); });
+  const pts = L.recs.map((r, i) => REC[r.k](g, r, lit[i]));
+  const lg = el("g", { "stroke-linecap": "round" }, g);
+  L.links.forEach(([a, b], j) => {
+    if (lp[j] <= 0) return;
+    const A = pts[a], B = pts[b];
+    el("line", { x1: A[0], y1: A[1], x2: lerp(A[0], B[0], lp[j]), y2: lerp(A[1], B[1], lp[j]), stroke: V("coral"), "stroke-width": 1.4, opacity: 0.9 }, lg);
+  });
+  pts.forEach((pt, i) => { if (pt && lit[i]) el("circle", { cx: pt[0], cy: pt[1], r: 3.1, fill: V("coral"), stroke: V("bg"), "stroke-width": 1.4 }, g); });
 }
 
+// ---------- 2. effort: a plate, a few chosen wells, run side by side ----------
+const EFF = {
+  wide: { plate: [6, 22], pitch: 13, r: 4.4, tubes: { x0: 244, dx: 30, top: 40, w: 14, h: 74 }, arrow: [186, 230, 80] },
+  narrow: { plate: [22, 4], pitch: 13, r: 4.3, tubes: { x0: 46, dx: 27, top: 130, w: 13, h: 42 }, arrow: [100, 116, 127] },
+};
+const SEL = [[1, 1], [4, 5], [6, 2], [9, 6], [10, 3]];
+
+function tube(g, x, t, w, h, fill, id, opt = {}) {
+  const d = `M${x},${t} L${x},${t + h - w / 2} A${w / 2},${w / 2} 0 0 0 ${x + w},${t + h - w / 2} L${x + w},${t}`;
+  if (fill > 0) {
+    const cp = el("clipPath", { id }, g); el("path", { d: d + "Z" }, cp);
+    const lvl = t + h - fill * (h - 6);
+    el("rect", { x: x - 1, y: lvl, width: w + 2, height: t + h - lvl + 1, fill: V("ink"), opacity: 0.82, "clip-path": `url(#${id})` }, g);
+  }
+  el("path", { d, fill: "none", stroke: V(opt.stroke || "ink"), "stroke-width": 1.2, "stroke-linejoin": "round",
+    "stroke-dasharray": opt.dash || "none", opacity: opt.op ?? 1 }, g);
+  el("line", { x1: x - 2.5, x2: x + w + 2.5, y1: t, y2: t, stroke: V(opt.lip || opt.stroke || "ink"), "stroke-width": 1.4, "stroke-linecap": "round", opacity: opt.op ?? 1 }, g);
+}
+
+function effortPic(g, kind, u) {
+  const L = EFF[kind], [px, py] = L.plate, pc = L.pitch, id = "e" + UID++;
+  const sel = sm(prog(u, 0, 0.5)), arr = prog(u, 0.5, 0.8), fill = sm(prog(u, 0.9, 2.1));
+  el("rect", { x: px, y: py, width: 12 * pc + 12, height: 8 * pc + 12, rx: 7, fill: V("bg"), stroke: V("faint"), "stroke-width": 1.1 }, g);
+  const W = (c, r) => [px + 6 + pc / 2 + c * pc, py + 6 + pc / 2 + r * pc];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++) {
+    const [x, y] = W(c, r);
+    el("circle", { cx: x, cy: y, r: L.r, fill: V("bg"), stroke: V("hollow"), "stroke-width": 1.1 }, g);
+  }
+  SEL.forEach(([c, r]) => {
+    const [x, y] = W(c, r);
+    el("circle", { cx: x, cy: y, r: L.r, fill: V("ink"), opacity: sel }, g);
+    el("circle", { cx: x, cy: y, r: L.r + 2.6, fill: "none", stroke: V("coral"), "stroke-width": 1.3, opacity: sel }, g);
+  });
+  const a = L.arrow;
+  if (kind === "wide") {
+    el("line", { x1: a[0], x2: a[1] - 4, y1: a[2], y2: a[2], stroke: V("faint"), "stroke-width": 1.1, opacity: arr }, g);
+    arrowHead(g, a[1], a[2], 1, 0, 6, 3, V("faint"), arr);
+  } else {
+    el("line", { x1: a[0], x2: a[0], y1: a[1], y2: a[2] - 4, stroke: V("faint"), "stroke-width": 1.1, opacity: arr }, g);
+    arrowHead(g, a[0], a[2], 0, 1, 6, 3, V("faint"), arr);
+  }
+  const T = L.tubes;
+  SEL.forEach((_, i) => tube(g, T.x0 + i * T.dx, T.top, T.w, T.h, fill * 0.62, `${id}t${i}`, { lip: sel > 0 ? "coral" : "ink" }));
+}
+
+// today: one tube at a time, the rest waiting in line
+function effortToday(g, kind = "narrow") {
+  const top = kind === "wide" ? 40 : 50, w = 16, h = kind === "wide" ? 84 : 78, xs = kind === "wide" ? [110, 155, 200, 245, 290] : [22, 58, 94, 130, 166];
+  xs.forEach((x, i) => {
+    if (i === 0) tube(g, x - w / 2, top, w, h, 0.62, "et" + UID++);
+    else tube(g, x - w / 2, top, w, h, 0, "", { stroke: "faint", dash: "2.5 3", op: [0, 0.9, 0.7, 0.5, 0.32][i] });
+  });
+}
+
+// ---------- 3. technology: slow design-build-test rounds, a prototype that sharpens ----------
+const TEC = {
+  wide: { R: 27, rounds: [[34, 76], [126, 76], [218, 76]], vr: 16, rev: [334, 76, 46], lab: [126, 128, "middle"], eye: -48,
+    last: [[251, 76], [265, 76], [266, 76], [282, 76]] },
+  // narrow: the rounds run down the left, the instrument sits beside them
+  narrow: { R: 16, rounds: [[22, 20], [22, 74], [22, 128]], vr: 10, rev: [136, 80, 52], lab: [0, 170, "start"], eye: -45,
+    last: [[43, 128], [60, 128], [72, 116], [82, 108]] },
+};
+const ROUND = 2.7, ARC = 2.3;
+const BLURS = [3.2, 1.9, 0.9];
+
+function hidden(g, cx, cy, r, blur, id) {
+  el("circle", { cx, cy, r, fill: V("lens") }, g);
+  const cp = el("clipPath", { id: id + "c" }, g); el("circle", { cx, cy, r: r - 0.5 }, cp);
+  const cg = el("g", { "clip-path": `url(#${id}c)` }, g);
+  let fg = cg;
+  if (blur > 0.05) {
+    const f = el("filter", { id: id + "f", x: cx - r * 1.5, y: cy - r * 1.5, width: r * 3, height: r * 3, filterUnits: "userSpaceOnUse" }, g);
+    el("feGaussianBlur", { stdDeviation: blur }, f);
+    fg = el("g", { filter: `url(#${id}f)` }, cg);
+  }
+  const rr = r * 0.56;
+  el("circle", { cx, cy, r: rr, fill: "none", stroke: V("tech"), "stroke-width": r * 0.05, opacity: 0.45 }, fg);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2 + 0.2;
+    el("line", { x1: cx + Math.cos(a) * r * 0.2, y1: cy + Math.sin(a) * r * 0.2, x2: cx + Math.cos(a) * rr, y2: cy + Math.sin(a) * rr,
+      stroke: V("tech"), "stroke-width": r * 0.03, opacity: 0.35 }, fg);
+    el("circle", { cx: cx + Math.cos(a) * rr, cy: cy + Math.sin(a) * rr, r: r * 0.12, fill: V("tech") }, fg);
+  }
+  el("circle", { cx, cy, r: r * 0.15, fill: V("coral") }, fg);
+  const R = rng(9);
+  for (let k = 0; k < 10; k++) {
+    const a = R() * 6.28, d = r * (0.72 + R() * 0.2);
+    el("circle", { cx: cx + Math.cos(a) * d, cy: cy + Math.sin(a) * d, r: r * 0.04 + 0.4, fill: V("faint") }, fg);
+  }
+  el("circle", { cx, cy, r, fill: "none", stroke: V("ink"), "stroke-width": 1.1 }, g);
+}
+
+function arcPts(cx, cy, R, a0, sweep, n = 48) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const a = a0 + sweep * i / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  return pts;
+}
+const polyD = pts => "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L");
+
+function techPic(g, kind, u, opt = {}) {
+  const L = TEC[kind], { R, vr } = L, id = "t" + UID++, deg = Math.PI / 180;
+  const a0 = -65 * deg, sweep = 310 * deg;
+  L.rounds.forEach(([cx, cy], k) => {
+    const f = sm(prog(u, k * ROUND, k * ROUND + ARC));
+    // the prototype after round k
+    const vis = prog(u, k * ROUND + ARC - 0.3, k * ROUND + ARC + 0.2);
+    if (vis > 0) { const vg = el("g", { opacity: vis }, g); hidden(vg, cx, cy, vr, BLURS[k] * vr / 16, `${id}v${k}`); }
+    if (f > 0) {
+      el("path", { d: polyD(arcPts(cx, cy, R, a0, sweep * f)), fill: "none", stroke: V("tech"), "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+      const a = a0 + sweep * f;
+      arrowHead(g, cx + R * Math.cos(a) - Math.sin(a) * 2, cy + R * Math.sin(a) + Math.cos(a) * 2, -Math.sin(a), Math.cos(a), 5.5, 3, V("tech"));
+    }
+    // to the next round, or to the instrument
+    const c = prog(u, k * ROUND + ARC, (k + 1) * ROUND);
+    if (c <= 0) return;
+    const cg = el("g", { opacity: c }, g);
+    if (k < 2) {
+      const [nx, ny] = L.rounds[k + 1], d = Math.hypot(nx - cx, ny - cy), ux = (nx - cx) / d, uy = (ny - cy) / d;
+      const s0 = R + 5, s1 = d - R - 5;
+      el("line", { x1: cx + ux * s0, y1: cy + uy * s0, x2: cx + ux * (s1 - 4), y2: cy + uy * (s1 - 4), stroke: V("faint"), "stroke-width": 1 }, cg);
+      arrowHead(cg, cx + ux * s1, cy + uy * s1, ux, uy, 5, 2.6, V("faint"));
+    } else {
+      const P = L.last, e = P[3], d = [e[0] - P[2][0], e[1] - P[2][1]], n = Math.hypot(...d);
+      el("path", { d: bezD([P[0], P[1], P[2], [e[0] - d[0] / n * 4, e[1] - d[1] / n * 4]]), fill: "none", stroke: V("faint"), "stroke-width": 1 }, cg);
+      arrowHead(cg, e[0], e[1], d[0] / n, d[1] / n, 5, 2.6, V("faint"));
+    }
+  });
+  txt("design \u2192 build \u2192 test", { x: L.lab[0], y: L.lab[1], "text-anchor": L.lab[2], opacity: prog(u, 0, 0.6) }, "lab", g);
+  // the new instrument: what no one could see
+  const rv = prog(u, 3 * ROUND - 0.2, 3 * ROUND + 0.6);
+  if (rv > 0) {
+    const [rx, ry, rr] = L.rev, vg = el("g", { opacity: rv }, g);
+    hidden(vg, rx, ry, rr, opt.revealBlur ?? 0, `${id}r`);
+    const ea = L.eye * deg, ex = rx + rr * Math.cos(ea), ey = ry + rr * Math.sin(ea);
+    el("circle", { cx: ex, cy: ey, r: 11.5, fill: V("bg") }, vg);
+    glyph(opt.revealBlur ? "g-tech" : "g-eye", ex, ey, 19, vg);
+  }
+}
+const TECH_END = 3 * ROUND + 0.6;
+
+// today: a blurred view
+function techToday(g, kind = "narrow") {
+  const [cx, cy, r] = kind === "wide" ? [200, 84, 58] : [100, 92, 54];
+  hidden(g, cx, cy, r, 4.6 * r / 54, "tt" + UID++);
+  const a = -48 * Math.PI / 180, ex = cx + r * Math.cos(a), ey = cy + r * Math.sin(a);
+  el("circle", { cx: ex, cy: ey, r: 12, fill: V("bg") }, g);
+  glyph("g-tech", ex, ey, 20, g);
+}
+
+// ---------- 4. time: the hourglass runs; a prediction jumps ahead; the real outcome still comes ----------
+const TIM = {
+  wide: { hg: [26, 88], H: 80, y: 128, x0: 64, x1: 382, top: 16, sig: 0.12, sigLab: -4 },
+  narrow: { hg: [19, 108], H: 68, y: 142, x0: 46, x1: 188, top: 14, sig: 0.15, sigLab: null, lab: 170 },
+};
+const RUN = 8.5, TIME_STATIC = 0.42 * RUN;
+
+function hourglass(g, cx, cy, H, p, id) {
+  const k = H / 26, hg = el("g", { transform: `translate(${cx},${cy}) scale(${k})` }, g);
+  const glass = "M-7,-13 C-7,-5 -1.5,-2.5 -1.5,0 C-1.5,2.5 -7,5 -7,13 L7,13 C7,5 1.5,2.5 1.5,0 C1.5,-2.5 7,-5 7,-13 Z";
+  const cp = el("clipPath", { id: id + "h" }, hg); el("path", { d: glass }, cp);
+  const sg = el("g", { "clip-path": `url(#${id}h)` }, hg);
+  const top = -11.5 + p * 11, hh = p * 10;
+  if (p < 1) el("rect", { x: -8, y: top, width: 16, height: -top + 0.2, fill: V("sand") }, sg);
+  if (p > 0) el("path", { d: `M-8,13.5 C-5,13.5 -2.5,${13 - hh} 0,${13 - hh} C2.5,${13 - hh} 5,13.5 8,13.5 Z`, fill: V("sand") }, sg);
+  if (p > 0 && p < 1) el("line", { x1: 0, x2: 0, y1: 0, y2: 13 - hh, stroke: V("sand"), "stroke-width": 0.6 }, sg);
+  el("path", { d: "M-7,-13 C-7,-5 -1.5,-2.5 -1.5,0 C-1.5,2.5 -7,5 -7,13 M7,-13 C7,-5 1.5,-2.5 1.5,0 C1.5,2.5 7,5 7,13",
+    fill: "none", stroke: V("ink"), "stroke-width": 1.5 / k, "stroke-linecap": "round" }, hg);
+  el("path", { d: "M-9.5,-13 H9.5 M-9.5,13 H9.5", fill: "none", stroke: V("ink"), "stroke-width": 2.2 / k, "stroke-linecap": "round" }, hg);
+}
+
+function timePic(g, kind, u, opt = {}) {
+  const L = TIM[kind], id = "h" + UID++, { x0, x1, y } = L;
+  const p = clamp(u / RUN);
+  hourglass(g, L.hg[0], L.hg[1], L.H, p, id);
+  const xp = lerp(x0, x1, p);
+  el("line", { x1: xp, x2: x1, y1: y, y2: y, stroke: V("faint"), "stroke-width": 1.2, "stroke-dasharray": "1.5 4", "stroke-linecap": "round" }, g);
+  el("line", { x1: x0, x2: xp, y1: y, y2: y, stroke: V("ink"), "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+  // the real outcome, at the end
+  el("circle", { cx: x1, cy: y, r: 4.2, fill: p >= 1 ? V("ink") : V("bg"), stroke: V("ink"), "stroke-width": 1.3 }, g);
+  if (p < 1) el("circle", { cx: xp, cy: y, r: 3.3, fill: V("ink") }, g);
+  txt("outcome", { x: x1 + 8, y: L.lab ?? y + 22, "text-anchor": "end" }, "lab", g);
+  if (opt.predict === false) return;
+  // an early signal, and a prediction that jumps to the end
+  const xs = lerp(x0, x1, L.sig), sg = prog(u, 0.15, 0.4), ap = sm(prog(u, 0.4, 1.2)), ring = prog(u, 1.1, 1.4);
+  if (sg > 0) {
+    el("line", { x1: xs, x2: xs, y1: y - 5, y2: y + 5, stroke: V("coral"), "stroke-width": 1.8, "stroke-linecap": "round", opacity: sg }, g);
+    // narrow: the label sits above the line, beside the tick, clear of "outcome"
+    if (L.sigLab == null) txt("early signal", { x: xs + 7, y: y - 9, opacity: sg }, "lab co", g);
+    else txt("early signal", { x: xs + L.sigLab, y: y + 22, opacity: sg }, "lab co", g);
+  }
+  const P = [[xs, y - 7], [xs + (x1 - xs) * 0.18, L.top], [x1 - (x1 - xs) * 0.18, L.top], [x1, y - 11]];
+  if (ap > 0) el("path", { d: bezD(bezPart(P, ap)), fill: "none", stroke: V("coral"), "stroke-width": 1.5, "stroke-dasharray": "4 4", "stroke-linecap": "round" }, g);
+  if (ring > 0) {
+    el("circle", { cx: x1, cy: y, r: 10, fill: "none", stroke: V("coral"), "stroke-width": 1.4, "stroke-dasharray": "3 3", opacity: ring }, g);
+    const mx = (xs + x1) / 2, my = 0.25 * (y - 9) + 0.75 * L.top;
+    txt("prediction", { x: mx, y: my - 8, "text-anchor": "middle", opacity: ring }, "lab co", g);
+  }
+}
+
+// ---------- shared ----------
+const STATES = [
+  { glyph: "g-insight", name: "insight", cls: "ins", verdict: "much faster" },
+  { glyph: "g-effort", name: "effort", cls: "", verdict: "much faster" },
+  { glyph: "g-tech", name: "technology", cls: "tech", verdict: "slower" },
+  { glyph: "g-time", name: "time", cls: "", verdict: "go around" },
+];
+const MECH = [insightPic, effortPic, techPic, timePic];
+const STATIC_U = [99, 99, 99, TIME_STATIC];
+
+function begin(svg, w, h, phone) {
+  svg.innerHTML = "";
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.classList.toggle("phone", phone);
+  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
+  el("style", {}, svg).textContent = GLYPH_CSS;
+  return defs;
+}
+// glyph and name on one line, the verdict under it
+function header(p, i, x, y, opt = {}) {
+  const st = STATES[i];
+  glyph(st.glyph, x + 10, y - 4, 20, p);
+  txt(st.name, { x: x + 28, y }, "cap " + st.cls, p);
+  if (opt.verdict !== false) txt(st.verdict, { x: x + (opt.vx ?? 28), y: y + (opt.vy ?? 26) }, "verdict", p);
+}
+
+// a pace lane: today (long, grey) and with AI (coral), for blocker i, grown to time T (seconds; null = finished)
+const PACE = [0.24, 0.3, 0.8, 1];
+function paceLane(p, i, x, y, L, gap, T, opt = {}) {
+  const f = PACE[i], grow = T == null ? 1 : clamp(T / (opt.speed || 6));
+  el("line", { x1: x, x2: x + L, y1: y, y2: y, stroke: V("faint"), "stroke-width": opt.w || 1.2, "stroke-linecap": "round" }, p);
+  el("circle", { cx: x + L, cy: y, r: opt.dot || 2.4, fill: V("faint") }, p);
+  const yy = y + gap, len = Math.min(f, grow) * L;
+  if (len > 0) el("line", { x1: x, x2: x + len, y1: yy, y2: yy, stroke: V("coral"), "stroke-width": (opt.w || 1.2) + 0.4, "stroke-linecap": "round" }, p);
+  if (grow >= f) el("circle", { cx: x + f * L, cy: yy, r: (opt.dot || 2.4) + 0.4, fill: V("coral") }, p);
+  if (i === 3) {
+    // the prediction jumps ahead; the real answer still arrives at the end
+    const ap = T == null ? 1 : sm(prog(T, 0.3, 1.1)), dip = opt.dip || 9;
+    const xs = x + L * 0.12, P = [[xs, yy + 3], [xs + (x + L - xs) * 0.2, yy + dip * 1.33], [x + L - (x + L - xs) * 0.2, yy + dip * 1.33], [x + L - 2, yy + 4]];
+    if (ap > 0) el("line", { x1: xs, x2: xs, y1: yy - 4, y2: yy + 4, stroke: V("coral"), "stroke-width": 1.6, "stroke-linecap": "round" }, p);
+    if (ap > 0) el("path", { d: bezD(bezPart(P, ap)), fill: "none", stroke: V("coral"), "stroke-width": 1.2, "stroke-dasharray": "3 3.5", "stroke-linecap": "round" }, p);
+    if (ap >= 1) el("circle", { cx: x + L, cy: yy, r: (opt.dot || 2.4) + 3.4, fill: "none", stroke: V("coral"), "stroke-width": 1.1, "stroke-dasharray": "2.2 2.2" }, p);
+    if (opt.predLabel && ap >= 1) txt("prediction", { x: (xs + x + L) / 2, y: yy + dip + 14, "text-anchor": "middle" }, "lab co", p);
+  }
+}
+
+// Play: runs T from 0 to total, then holds the end; T = null is the static view
+function player(btn, draw, total) {
+  let raf = 0, t0 = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame = now => {
+    const T = (now - t0) / 1000;
+    draw(Math.min(T, total));
+    if (T < total) raf = requestAnimationFrame(frame);
+    else { btn.classList.remove("on"); btn.textContent = "Replay"; }
+  };
+  btn.addEventListener("click", () => {
+    cancelAnimationFrame(raf);
+    if (reduce) { draw(total); btn.textContent = "Replay"; return; }
+    btn.classList.add("on"); btn.textContent = "Playing";
+    t0 = performance.now(); raf = requestAnimationFrame(frame);
+  });
+}
+</script>
+<script>
 // ---------- shapes ----------
 function smoothClosed(pts) {
   const n = pts.length; let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
@@ -142,426 +516,174 @@ function blob(cx, cy, r, wob, k, seed, rx = 1, ry = 1) {
   }
   return smoothClosed(pts);
 }
+function blurFilter(g, id, std, x, y, w, h) {
+  const f = el("filter", { id, x, y, width: w, height: h, filterUnits: "userSpaceOnUse" }, g);
+  el("feGaussianBlur", { stdDeviation: std }, f);
+  return `url(#${id})`;
+}
 
-// a fine-line cell (as in the earlier drafts)
-function drawCell(p, cx, cy, s, opt = {}) {
-  const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
-  const ink = V("ink");
-  el("path", { d: blob(cx, cy, 118 * s, 0.07, 14, 7, 1.06, 0.94), fill: V("cellFill"), stroke: ink, "stroke-width": 1.6 }, g);
-  el("path", { d: blob(cx, cy, 110 * s, 0.07, 14, 7, 1.06, 0.94), fill: "none", stroke: ink, "stroke-width": 0.6, opacity: 0.35 }, g);
-  const nx = cx - 22 * s, ny = cy - 10 * s;
-  el("path", { d: blob(nx, ny, 44 * s, 0.05, 10, 3), fill: V("nuc"), stroke: ink, "stroke-width": 1.3 }, g);
-  el("circle", { cx: nx + 10 * s, cy: ny - 8 * s, r: 9 * s, fill: V("nucleolus") }, g);
-  const R = rng(11);
-  for (let i = 0; i < 6; i++) {
-    const x0 = nx + (R() - 0.5) * 50 * s, y0 = ny + (R() - 0.5) * 46 * s;
-    el("path", { d: `M${x0},${y0} q${(R() - 0.5) * 22 * s},${(R() - 0.5) * 22 * s} ${(R() - 0.5) * 26 * s},${(R() - 0.5) * 18 * s}`,
-      fill: "none", stroke: ink, "stroke-width": 0.8, opacity: 0.45 }, g);
+// ---------- 1. insight, from raw data: a trace, a gel, a microscope field, a spectrum ----------
+const RAW_LINKS = [[0, 1], [1, 3], [3, 2], [2, 0]];
+function insightRaw(g, kind, u) {
+  const lp = RAW_LINKS.map((_, j) => sm(prog(u, 0.15 + 0.35 * j, 0.65 + 0.35 * j)));
+  const lit = [0, 0, 0, 0];
+  RAW_LINKS.forEach(([a, b], j) => { if (lp[j] > 0) lit[a] = 1; if (lp[j] > 0.98) lit[b] = 1; });
+  const pts = [];
+
+  // A. a sequencing trace: four coloured peak series; the motif is three peaks
+  {
+    const x0 = 4, x1 = 112, base = 62, R = rng(21), cols = ["tA", "tech", "ink", "tT"], n = 15, dx = (x1 - x0 - 8) / (n - 1);
+    const m0 = 6, m1 = 8, hx0 = x0 + 4 + (m0 - 0.5) * dx, hx1 = x0 + 4 + (m1 + 0.5) * dx;
+    el("rect", { x: hx0, y: 10, width: hx1 - hx0, height: base - 10, rx: 2, fill: V("coral"), opacity: 0.14 * lit[0] }, g);
+    const series = [[], [], [], []];
+    for (let i = 0; i < n; i++) series[Math.floor(R() * 4)].push([x0 + 4 + i * dx, 22 + R() * 22]);
+    series.forEach((pk, c) => {
+      let d = `M${x0},${base}`;
+      for (let x = x0; x <= x1; x += 1) {
+        let y = 0; pk.forEach(([px, h]) => { y += h * Math.exp(-((x - px) ** 2) / 7); });
+        d += ` L${x},${(base - Math.min(y, 48)).toFixed(1)}`;
+      }
+      el("path", { d, fill: "none", stroke: V(cols[c]), "stroke-width": 1.1, opacity: 0.75, "stroke-linejoin": "round" }, g);
+    });
+    el("line", { x1: x0, x2: x1, y1: base, y2: base, stroke: V("faint"), "stroke-width": 1 }, g);
+    el("line", { x1: hx0 + 1, x2: hx1 - 1, y1: base + 4, y2: base + 4, stroke: V("coral"), "stroke-width": 1.8, "stroke-linecap": "round", opacity: lit[0] }, g);
+    pts[0] = [(hx0 + hx1) / 2, base + 4];
   }
-  [56, 64, 72].forEach((r, i) => {
-    const a0 = 2.2 + i * 0.12, a1 = 3.9 - i * 0.1;
-    const [x0, y0] = onCircle(nx, ny, r * s, a0), [x1, y1] = onCircle(nx, ny, r * s, a1);
-    el("path", { d: `M${x0},${y0} A${r * s},${r * s} 0 0 1 ${x1},${y1}`, fill: "none", stroke: ink, "stroke-width": 0.9, opacity: 0.5 }, g);
+  // B. a gel: four lanes of bands; one band marked
+  {
+    const gx = 128, gy = 2, gw = 70, gh = 84;
+    el("rect", { x: gx, y: gy, width: gw, height: gh, rx: 3, fill: V("gel"), stroke: V("faint"), "stroke-width": 1 }, g);
+    const R = rng(13), lanes = [138, 154, 170, 186];
+    lanes.forEach((lx, i) => {
+      el("rect", { x: lx - 5.5, y: gy + 5, width: 11, height: 3, rx: 1, fill: V("faint") }, g);
+      [16, 28, 40, 52].forEach(by => {
+        if (R() < 0.35) return;
+        el("rect", { x: lx - 5.5, y: gy + by + (R() - 0.5) * 6, width: 11, height: 2.6, rx: 1.3, fill: V("ink"), opacity: 0.25 + R() * 0.5 }, g);
+      });
+    });
+    const bx = lanes[2], by = gy + 72;
+    el("rect", { x: bx - 5.5, y: by - 1.3, width: 11, height: 2.8, rx: 1.4, fill: V("ink"), opacity: 0.8 }, g);
+    el("rect", { x: bx - 8, y: by - 4.5, width: 16, height: 9, rx: 2.5, fill: "none", stroke: V("coral"), "stroke-width": 1.2, opacity: lit[1] }, g);
+    pts[1] = [bx, by + 4.5];
+  }
+  // C. a microscope field: cells; one carries a labelled spot
+  {
+    const cx = 48, cy = 124, r = 42, id = "mf" + UID++;
+    el("circle", { cx, cy, r, fill: V("field"), stroke: V("faint"), "stroke-width": 1 }, g);
+    const cp = el("clipPath", { id }, g); el("circle", { cx, cy, r: r - 0.6 }, cp);
+    const fg = el("g", { "clip-path": `url(#${id})` }, g);
+    [[22, 104, 11], [50, 98, 10], [74, 114, 11], [32, 134, 12], [60, 140, 10.5], [16, 156, 9], [84, 146, 9], [42, 162, 9]].forEach(([x, y, rc], i) => {
+      el("path", { d: blob(x, y, rc, 0.12, 9, 30 + i), fill: V("bg"), stroke: V("ink"), "stroke-width": 0.9, opacity: 0.8 }, fg);
+      el("circle", { cx: x - rc * 0.15, cy: y - rc * 0.1, r: rc * 0.38, fill: V("hollow") }, fg);
+    });
+    const sx = 79, sy = 110;
+    el("circle", { cx: sx, cy: sy, r: 2.2, fill: lit[2] ? V("coral") : V("faint") }, g);
+    el("circle", { cx: sx, cy: sy, r: 5.5, fill: "none", stroke: V("coral"), "stroke-width": 1.2, opacity: lit[2] }, g);
+    pts[2] = [sx, sy];
+  }
+  // D. a mass spectrum: sticks on a baseline; one peak marked
+  {
+    const x0 = 106, x1 = 198, base = 168, R = rng(7), n = 17, dx = (x1 - x0 - 6) / (n - 1), mk = 7;
+    el("line", { x1: x0, x2: x1, y1: base, y2: base, stroke: V("faint"), "stroke-width": 1 }, g);
+    for (let i = 0; i < n; i++) {
+      const x = x0 + 3 + i * dx, h = i === mk ? 44 : 6 + R() ** 2 * 40;
+      el("line", { x1: x, x2: x, y1: base, y2: base - h, stroke: i === mk && lit[3] ? V("coral") : V("faint"), "stroke-width": i === mk ? 1.8 : 1.3, "stroke-linecap": "round" }, g);
+      if (i === mk) pts[3] = [x, base - h - 4];
+    }
+  }
+  const lg = el("g", { "stroke-linecap": "round" }, g);
+  RAW_LINKS.forEach(([a, b], j) => {
+    if (lp[j] <= 0) return;
+    const A = pts[a], B = pts[b];
+    el("line", { x1: A[0], y1: A[1], x2: lerp(A[0], B[0], lp[j]), y2: lerp(A[1], B[1], lp[j]), stroke: V("coral"), "stroke-width": 1.3, opacity: 0.9 }, lg);
   });
-  const mito = (x, y, ang, L) => {
-    const mg = el("g", { transform: `translate(${x},${y}) rotate(${ang})` }, g);
-    el("rect", { x: -L / 2, y: -7 * s, width: L, height: 14 * s, rx: 7 * s, fill: V("org"), stroke: ink, "stroke-width": 1.05 }, mg);
-    let d = `M${-L / 2 + 6 * s},0`;
-    for (let t = 0; t < 5; t++) d += ` l${(L - 12 * s) / 10},${(t % 2 ? 4 : -4) * s} l${(L - 12 * s) / 10},${(t % 2 ? -4 : 4) * s}`;
-    el("path", { d, fill: "none", stroke: ink, "stroke-width": 0.7, opacity: 0.6 }, mg);
-  };
-  if (!opt.noMito) { mito(cx + 58 * s, cy - 58 * s, 28, 40 * s); mito(cx - 74 * s, cy + 62 * s, -20, 36 * s); }
-  if (!opt.lens) mito(cx + 74 * s, cy + 6 * s, 80, 34 * s);
-  [[cx + 18 * s, cy - 82 * s, 6], [cx - 84 * s, cy - 54 * s, 5], [cx + 2 * s, cy + 86 * s, 5.5], [cx + 92 * s, cy - 34 * s, 4]].forEach(([x, y, r]) =>
-    el("circle", { cx: x, cy: y, r: r * s, fill: "none", stroke: ink, "stroke-width": 1, opacity: 0.7 }, g));
-  if (opt.aged) {
-    const Ra = rng(5);
-    for (let i = 0; i < 14; i++) el("circle", { cx: cx + (Ra() - 0.3) * 150 * s, cy: cy + (Ra() - 0.5) * 150 * s, r: (1.5 + Ra() * 2.5) * s, fill: ink, opacity: 0.45 }, g);
-  }
-  return g;
+  pts.forEach((pt, i) => { if (lit[i]) el("circle", { cx: pt[0], cy: pt[1], r: 2.8, fill: V("coral"), stroke: V("bg"), "stroke-width": 1.3 }, g); });
 }
 
-// ---------- the four pictures (each fills a W x H box at x, y) ----------
-const PW = 200, PH = 190;
-
-function genomePic(p, defs, x, y, mode) {
-  const R = rng(mode === "v1" ? 23 : 31), B = "ACGT";
-  const rows = 10, cols = 23, lh = 18.4, cw = 8.25;   // JBMono advance at 12px + 0.06em spacing
-  const mid = `gm-${mode}`;
-  const grad = el("linearGradient", { id: mid + "g", x1: 0, x2: 0, y1: y, y2: y + PH, gradientUnits: "userSpaceOnUse" }, defs);
-  [[0, 1], [0.3, 0.9], [1, 0.0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, grad));
-  const mask = el("mask", { id: mid, maskUnits: "userSpaceOnUse", x: x - 10, y: y - 10, width: PW + 20, height: PH + 20 }, defs);
-  el("rect", { x: x - 10, y: y - 10, width: PW + 20, height: PH + 20, fill: `url(#${mid}g)` }, mask);
-  const g = el("g", { mask: `url(#${mid})` }, p);
-  const seq = [];
-  for (let r = 0; r < rows; r++) { let s = ""; for (let c = 0; c < cols; c++) s += B[Math.floor(R() * 4)]; seq.push(s); }
-  const x0 = x + (PW - cols * cw) / 2 + 1, y0 = y + 14;
-  const mark = mode === "v1" ? { row: 3, a: 13, b: 14 } : { row: 1, a: 4, b: 12 };
-  // highlight sits under the letters
-  const adv = 7.92;   // the real advance (0.6em + 0.06em); cw above only sets the block's position
-  const hx0 = x0 + mark.a * adv - 1.5, hx1 = x0 + mark.b * adv - 0.72 + 1.5, hy = y0 + mark.row * lh;
-  el("rect", { x: hx0 - 1.5, y: hy - 13, width: hx1 - hx0 + 3, height: 17, rx: 3, fill: V("coral"), opacity: 0.16 }, p);
-  seq.forEach((s, r) => {
-    const t = txt("", { x: x0, y: y0 + r * lh, opacity: 0.7 }, "mono", g);
-    if (r === mark.row) {
-      el("tspan", {}, t).textContent = s.slice(0, mark.a);
-      el("tspan", { fill: V("coral"), "font-weight": 600 }, t).textContent = s.slice(mark.a, mark.b);
-      el("tspan", {}, t).textContent = s.slice(mark.b);
-    } else t.textContent = s;
-  });
-  el("line", { x1: hx0, x2: hx1, y1: hy + 5, y2: hy + 5, stroke: V("coral"), "stroke-width": 1.8, "stroke-linecap": "round" }, p);
-  return { seq, x0, y0, lh, cw, g };
-}
-
-function gridPic(p, x, y, mode) {
-  const v1 = mode === "v1", bare = mode === "v2c";   // v2c: no words in the picture
-  const nC = 7, nR = 7, sz = v1 ? 16 : 17, gap = 6, gw = nC * sz + (nC - 1) * gap, gh = nR * sz + (nR - 1) * gap;
-  const gx = v1 ? x + PW - gw : x + (PW - gw) / 2 + (bare ? 0 : 8), gy = y + (bare ? 12 : 20);
-  const filled = new Set(v1 ? ["0,0", "1,0", "3,0", "0,2", "5,0", "1,5"] : ["0,0", "1,0", "0,1", "3,2", "1,4"]);
-  for (let r = 0; r < nR; r++) for (let c = 0; c < nC; c++) {
-    const on = filled.has(`${c},${r}`);
-    el("rect", { x: gx + c * (sz + gap), y: gy + r * (sz + gap), width: sz, height: sz, rx: 3.2,
-      fill: on ? V("ink") : V("bg"), stroke: on ? V("ink") : V("hollow"), "stroke-width": 1.15 }, p);
-  }
-  if (v1) {
-    txt("patients", { x: gx, y: gy - 9 }, "tiny", p);
-    txt("before", { x: gx - 8, y: gy + sz / 2 + 3.4, "text-anchor": "end" }, "tiny", p);
-    txt("after", { x: gx - 8, y: gy + (sz + gap) + sz / 2 + 3.4, "text-anchor": "end" }, "tiny", p);
-    const ly = gy + sz + gap / 2;   // the drug, between before and after
-    el("line", { x1: gx - 4, x2: gx + gw + 2, y1: ly, y2: ly, stroke: V("faint"), "stroke-width": 1, "stroke-dasharray": "2 3" }, p);
-    // later timepoints run down the rows
-    el("line", { x1: gx - 22, x2: gx - 22, y1: gy + (sz + gap) + sz + 6, y2: gy + gh - 2, stroke: V("hollow"), "stroke-width": 1 }, p);
-    arrowHead(p, gx - 22, gy + gh, 0, 1, 5, 2.8, V("hollow"));
-  } else if (!bare) {
-    txt("tissues", { x: gx, y: gy - 9 }, "tiny", p);
-    el("text", { transform: `translate(${gx - 10},${gy}) rotate(-90)`, "text-anchor": "end", class: "tiny" }, p).textContent = "conditions";
-  }
-  return { gx, gy, sz, gap, nC, nR, filled };
-}
-
-function cellPic(p, defs, x, y, mode) {
-  const cx = x + PW / 2, cy = y + PH / 2 - 4, s = 0.7;
-  drawCell(p, cx, cy, s, { lens: true });
-  const lx = cx + 34, ly = cy + 27, lr = 31, id = `lens-${mode}`;
-  const clip = el("clipPath", { id }, defs); el("circle", { cx: lx, cy: ly, r: lr }, clip);
-  if (!defs.querySelector("#blur")) el("filter", { id: "blur", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs)
-    .appendChild(el("feGaussianBlur", { stdDeviation: 2.9 }));
-  el("circle", { cx: lx, cy: ly, r: lr, fill: V("lens") }, p);
-  const R = rng(mode === "v1" ? 42 : 17), bg = el("g", { "clip-path": `url(#${id})` }, p);
-  const fg = el("g", { filter: "url(#blur)", opacity: 0.85 }, bg);
-  const cols = ["tech", "coral", "ink", "faint"], mols = [];
-  for (let i = 0; i < 44; i++) {
-    const a = R() * Math.PI * 2, r = Math.sqrt(R()) * (lr - 3);
-    const m = [lx + r * Math.cos(a), ly + r * Math.sin(a), 2.6 + R() * 2.2, cols[i % 4]];
-    mols.push(m);
-    el("circle", { cx: m[0], cy: m[1], r: m[2], fill: V(m[3]) }, fg);
-  }
-  el("circle", { cx: lx, cy: ly, r: lr, fill: "none", stroke: V("ink"), "stroke-width": 1.2 }, p);
-  // the eye, struck through, on the lens rim
-  const [ex, ey] = onCircle(lx, ly, lr, -0.78);
-  el("circle", { cx: ex, cy: ey, r: 11, fill: V("cellFill") }, p);
-  glyph("g-tech", ex, ey, 19, p);
-  return { lx, ly, lr, mols, inLens: bg };
-}
-
-// a small clump of cells, for the tumour
-function clump(p, cx, cy, R0, n, seed, opt = {}) {
-  const R = rng(seed), cells = [];
-  let tries = 0;
-  while (cells.length < n && tries++ < 4000) {
-    const a = R() * Math.PI * 2, r = Math.sqrt(R()) * R0, x = cx + r * Math.cos(a) * 1.15, y = cy + r * Math.sin(a) * 0.9;
-    const rc = opt.rc * (0.85 + R() * 0.3);
-    if (cells.every(([u, v, w]) => Math.hypot(u - x, v - y) > (w + rc) * 0.93)) cells.push([x, y, rc]);
-  }
-  const g = el("g", {}, p);
-  cells.forEach(([x, y, rc], i) => {
-    el("path", { d: blob(x, y, rc, 0.08, 8, seed + i), fill: V("cellFill"), stroke: V("ink"), "stroke-width": opt.w || 1.1 }, g);
-    el("circle", { cx: x - rc * 0.12, cy: y - rc * 0.08, r: rc * 0.38, fill: V(opt.nuc && opt.nuc(i) ? "coral" : "nucleolus"), opacity: opt.nuc && opt.nuc(i) ? 0.7 : 1 }, g);
-  });
-  return g;
-}
-
-function futurePic(p, defs, x, y, mode) {
-  if (!defs.querySelector("#mist")) el("filter", { id: "mist", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs)
-    .appendChild(el("feGaussianBlur", { stdDeviation: 13 }));
-  if (mode === "v2c") {
-    // no words and no time line: a small cell now, a dashed step forward, the same cell decades later, faded
-    const fx = x + 116, fy = y + 82;
-    el("ellipse", { cx: fx, cy: fy, rx: 88, ry: 74, fill: V("mist"), filter: "url(#mist)", opacity: 0.95 }, p);
-    const fut = el("g", { opacity: 0.3 }, p);
-    drawCell(fut, fx, fy, 0.6, { aged: true });
-    const nx = x + 22, ny = y + PH - 26;
-    clump(p, nx, ny, 0, 1, 3, { rc: 15, w: 1.2 });
-    const a = el("g", { opacity: 0.5 }, p);
-    el("path", { d: `M${nx + 14},${ny - 16} Q${nx + 22},${ny - 46} ${nx + 40},${ny - 58}`, fill: "none", stroke: V("ink"),
-      "stroke-width": 1.1, "stroke-dasharray": "2.5 3.5", "stroke-linecap": "round" }, a);
-    arrowHead(a, nx + 44, ny - 61, 0.8, -0.6, 6, 3, V("ink"));
-    return { fx, fy, s: 0.6 };
-  }
-  // time runs left to right and fades out
-  const ay = y + PH - 10, tg = `tfade-${mode}`;
-  const grad = el("linearGradient", { id: tg, x1: x, x2: x + PW, y1: 0, y2: 0, gradientUnits: "userSpaceOnUse" }, defs);
-  [[0, 0.7], [0.35, 0.45], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": V("ink"), "stop-opacity": a }, grad));
-  el("line", { x1: x + 4, x2: x + PW, y1: ay, y2: ay, stroke: `url(#${tg})`, "stroke-width": 1.2 }, p);
-  el("circle", { cx: x + 4, cy: ay, r: 2.6, fill: V("ink") }, p);
-  txt("now", { x: x + 4, y: ay + 15 }, "tiny", p);
-  if (mode === "v1") {
-    // the tumour now (small, solid) and in five years (faded, in mist)
-    const fx = x + 120, fy = y + 76;
-    el("ellipse", { cx: fx, cy: fy, rx: 84, ry: 66, fill: V("mist"), filter: "url(#mist)", opacity: 0.95 }, p);
-    const fut = el("g", { opacity: 0.3 }, p);
-    el("path", { d: blob(fx, fy, 66, 0.12, 12, 9, 1.12, 0.92), fill: "none", stroke: V("ink"), "stroke-width": 1.2, "stroke-dasharray": "3 4" }, fut);
-    clump(fut, fx, fy, 50, 26, 5, { rc: 11, w: 1, nuc: i => i % 5 === 0 });
-    clump(p, x + 26, ay - 26, 14, 5, 12, { rc: 8, w: 1.2 });
+// ---------- 3. technology: design a probe, in slow rounds; then the target shows ----------
+const TARGETS = [[12, -8], [19, 3], [9, 11], [21, -16], [2, 20]];
+function probeCell(g, cx, cy, id, mode, glow) {
+  el("path", { d: blob(cx, cy, 35, 0.07, 12, 7, 1.05, 0.95), fill: V("bg"), stroke: V("ink"), "stroke-width": 1.3 }, g);
+  el("path", { d: blob(cx - 11, cy - 4, 12, 0.06, 9, 3), fill: V("pale"), stroke: V("ink"), "stroke-width": 0.9 }, g);
+  [[-20, 18, 2.6], [-2, -24, 2.2], [-22, -18, 2]].forEach(([x, y, r]) => el("circle", { cx: cx + x, cy: cy + y, r, fill: "none", stroke: V("ink"), "stroke-width": 0.8, opacity: 0.6 }, g));
+  if (mode === "hidden") {
+    const f = blurFilter(g, id + "b", 1.4, cx - 10, cy - 40, 60, 80);
+    const hg = el("g", { filter: f, opacity: 0.6 }, g);
+    TARGETS.forEach(([x, y]) => el("circle", { cx: cx + x, cy: cy + y, r: 2.6, fill: V("hollow") }, hg));
   } else {
-    // the cell now (small, solid) and decades later (faded, in mist)
-    const fx = x + 118, fy = y + 76;
-    el("ellipse", { cx: fx, cy: fy, rx: 86, ry: 70, fill: V("mist"), filter: "url(#mist)", opacity: 0.95 }, p);
-    const fut = el("g", { opacity: 0.3 }, p);
-    drawCell(fut, fx, fy, 0.58, { aged: true });
-    clump(p, x + 24, ay - 24, 0, 1, 3, { rc: 15, w: 1.2 });
+    const f = blurFilter(g, id + "g", 3, cx - 20, cy - 50, 80, 100);
+    const gg = el("g", { filter: f, opacity: 0.75 * glow }, g);
+    TARGETS.forEach(([x, y]) => el("circle", { cx: cx + x, cy: cy + y, r: 6, fill: V("tech") }, gg));
+    TARGETS.forEach(([x, y]) => {
+      el("circle", { cx: cx + x, cy: cy + y, r: 2.6, fill: V("hollow") }, g);
+      el("circle", { cx: cx + x + 1.6, cy: cy + y - 1.6, r: 2.2, fill: V("tech"), opacity: glow }, g);
+    });
   }
+  const a = -52 * Math.PI / 180, ex = cx + 37 * Math.cos(a), ey = cy + 35 * Math.sin(a);
+  el("circle", { cx: ex, cy: ey, r: 10, fill: V("bg") }, g);
+  glyph(mode === "hidden" ? "g-tech" : "g-eye", ex, ey, 17, g);
 }
-
-// ---------- the loop pictogram ----------
-// two discs, LEARN on top, GATHER dipping into a sliver of world; all faint, one part lit
-function picto(p, defs, x, y, which) {
-  const g = el("g", { transform: `translate(${x},${y})` }, p);
-  const iL = [16, 18], iR = [104, 18], r = 7.5;
-  if (!defs.querySelector("#pgi")) {
-    const gi = el("radialGradient", { id: "pgi", cx: "35%", cy: "30%", r: "80%" }, defs);
-    el("stop", { offset: 0, "stop-color": V("peach") }, gi); el("stop", { offset: 1, "stop-color": V("coral") }, gi);
-    const wf = el("linearGradient", { id: "pwf", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-    [[0, 0], [0.2, 1], [0.8, 1], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, wf));
-    const wm = el("mask", { id: "pwm", maskContentUnits: "objectBoundingBox" }, defs);
-    el("rect", { x: 0, y: 0, width: 1, height: 1, fill: "url(#pwf)" }, wm);
-  }
-  // world
-  const wg = el("g", { mask: "url(#pwm)" }, g);
-  el("path", { d: "M-8,46 Q60,32 128,46 L128,64 L-8,64 Z", fill: V("ground") }, wg);
-  el("path", { d: "M-8,46 Q60,32 128,46", fill: "none", stroke: V("groundEdge"), "stroke-width": 1 }, wg);
-  // discs
-  el("circle", { cx: iL[0], cy: iL[1], r, fill: V("pale"), stroke: V("discEdge"), "stroke-width": 1, opacity: 0.75 }, g);
-  el("circle", { cx: iR[0], cy: iR[1], r, fill: "url(#pgi)", opacity: 0.55 }, g);
-  const learn = [[22, 10], [38, -5], [82, -5], [98, 10]];
-  const gather = [[104, 27], [106, 63], [14, 63], [16, 27.5]];
-  const faint = el("g", { opacity: 0.26 }, g);
-  if (which !== 0) arcArrow(faint, ...learn, V("ink"), 1.3, 5);
-  if (which === 0 || which === 3) arcArrow(faint, ...gather, V("coral"), 1.3, 5);
-  const lit = el("g", {}, g);
-  if (which === 0) {
-    arcArrow(lit, ...learn, V("ink"), 1.7, 6);
-  } else if (which === 1) {
-    // only a little of what is in reach comes back
-    [[38, 47], [47, 46.3], [56, 46], [65, 46], [74, 46.3], [83, 47]].forEach(([u, v], i) =>
-      i === 2 ? el("circle", { cx: u, cy: v, r: 2.3, fill: V("ink") }, lit)
-              : el("circle", { cx: u, cy: v, r: 2, fill: V("bg"), stroke: V("faint"), "stroke-width": 0.9 }, lit));
-    arcArrow(lit, ...gather, V("coral"), 0.9, 4.6);
-  } else if (which === 2) {
-    // stopped against a floor
-    el("line", { x1: 22, x2: 98, y1: 47.6, y2: 47.6, stroke: V("tech"), "stroke-width": 1.6, "stroke-linecap": "round" }, lit);
-    arcArrow(lit, [104, 27], [104, 52], [16, 52], [16, 27.5], V("coral"), 1.6, 5.5);
-  } else {
-    // beyond the world: not there yet
-    el("circle", { cx: 141, cy: 50, r: 4.8, fill: "none", stroke: V("ink"), "stroke-width": 1.3, "stroke-dasharray": "2 2" }, lit);
-    el("line", { x1: 122, x2: 133, y1: 50, y2: 50, stroke: V("ink"), "stroke-width": 1, "stroke-dasharray": "1 2.5", opacity: 0.55 }, lit);
-  }
-  return g;
+// a small designed protein: rough at first, tighter each round
+function probeShape(g, cx, cy, k, op) {
+  const wob = [0.42, 0.22, 0.06][k], sg = el("g", { opacity: op }, g);
+  el("path", { d: blob(cx, cy, 10, wob, 11, 4 + k), fill: V("tech"), "fill-opacity": [0.08, 0.16, 0.28][k], stroke: V("tech"),
+    "stroke-width": 1.2, "stroke-dasharray": k === 0 ? "2 2" : "none" }, sg);
+  let d = `M${cx - 6},${cy}`;
+  for (let i = 0; i < 4; i++) d += ` q1.5,${i % 2 ? 4 : -4} 3,0`;
+  el("path", { d, fill: "none", stroke: V("tech"), "stroke-width": 1, "stroke-linecap": "round", opacity: [0.4, 0.6, 0.9][k] }, sg);
 }
-
-// ---------- the figure ----------
-const STATES = [
-  { glyph: "g-insight", cat: "insight", cls: "ins", words: "measured, not interpreted" },
-  { glyph: "g-effort", cat: "effort", cls: "", words: "measurable, not measured" },
-  { glyph: "g-tech", cat: "technology", cls: "tech", words: "not yet measurable" },
-  { glyph: "g-time", cat: "time", cls: "", words: "not yet existent" },
-];
-const COLX = i => 40 + i * (PW + 80 / 3);
-
-function drawFigure(svg, cfg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  let y = 0;
-  if (cfg.title) { txt(cfg.title, { x: 40, y: 46 }, "serif title", svg); y = 50; }
-  const HY = y + 40, PY = HY + 44, LY = PY + PH + 34, QY = LY + 22, FY = QY + 100;
-  svg.setAttribute("viewBox", `0 0 960 ${FY + 20}`);
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    glyph(st.glyph, x + 10, HY + 7, 20, svg);
-    txt(st.cat, { x: x + 28, y: HY + 3 }, "cap " + st.cls, svg);
-    txt(st.words, { x: x + 28, y: HY + 21 }, "plain", svg);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, cfg.mode);
-    txt(cfg.labels[i], { x, y: LY }, "serif label", svg);
-    picto(svg, defs, x + 2, QY, i);
+function flowArrow(g, P, op, head = 4.6) {
+  const e = P[3], d = [e[0] - P[2][0], e[1] - P[2][1]], n = Math.hypot(...d);
+  const ag = el("g", { opacity: op }, g);
+  el("path", { d: bezD([P[0], P[1], P[2], [e[0] - d[0] / n * 3.5, e[1] - d[1] / n * 3.5]]), fill: "none", stroke: V("faint"), "stroke-width": 1 }, ag);
+  arrowHead(ag, e[0], e[1], d[0] / n, d[1] / n, head, head * 0.52, V("faint"));
+}
+const PROBE_AT = k => 0.6 + k * 2.2;
+function techProbe(g, kind, u) {
+  const id = "p" + UID++;
+  probeCell(g, 40, 48, id + "a", "hidden");
+  flowArrow(g, [[34, 88], [32, 122], [36, 132], [46, 132]], prog(u, 0, 0.5));
+  const xs = [62, 100, 138], y = 132;
+  xs.forEach((x, k) => {
+    probeShape(g, x, y, k, prog(u, PROBE_AT(k), PROBE_AT(k) + 0.6));
+    if (k < 2) flowArrow(g, [[x + 14, y], [x + 18, y], [x + 20, y], [x + 25, y]], prog(u, PROBE_AT(k + 1) - 0.4, PROBE_AT(k + 1)), 4);
   });
-  txt(cfg.footer, { x: 40, y: FY }, "serif foot", svg);
+  // the loop back: design, make, test, again
+  flowArrow(g, [[136, 148], [120, 168], [80, 168], [64, 148]], prog(u, PROBE_AT(0) + 0.6, PROBE_AT(1)), 4.2);
+  const done = PROBE_AT(2) + 0.6;
+  flowArrow(g, [[152, 132], [162, 132], [166, 122], [165, 94]], prog(u, done, done + 0.5));
+  const rc = prog(u, done + 0.3, done + 0.8);
+  if (rc > 0) probeCell(el("g", { opacity: rc }, g), 160, 48, id + "b", "seen", sm(prog(u, done + 0.6, done + 1.6)));
 }
+const PROBE_END = PROBE_AT(2) + 2.3;
+MECH[0] = insightRaw;
+MECH[2] = techProbe;
 </script>
 <script>
-// One dimension: how far the information a question needs is from intelligence.
-// Intelligence sits at the left end; the four states sit along the line, farther and farther away.
-// Loaded after panels.js (uses its helpers, STATES, COLX, PW, PH and the picture functions).
-
-const PHRASES = ["in our records", "within reach", "beyond our tools", "not yet"];
-const CX = i => COLX(i) + PW / 2;      // each state sits above the centre of its column
-
-function intelDot(p, defs, x, y, r, rings) {
-  if (!defs.querySelector("#agi")) {
-    const gi = el("radialGradient", { id: "agi", cx: "35%", cy: "30%", r: "80%" }, defs);
-    el("stop", { offset: 0, "stop-color": V("peach") }, gi); el("stop", { offset: 1, "stop-color": V("coral") }, gi);
-  }
-  rings.forEach((d, i) => el("circle", { cx: x, cy: y, r: r + d, fill: "none", stroke: V(i ? "ring2" : "ring1"), "stroke-width": 1.1 }, p));
-  el("circle", { cx: x, cy: y, r, fill: "url(#agi)" }, p);
-}
-
-// the line, intelligence at its left end, and a glyph at each state's position
-function drawAxis(p, defs, y, o) {
-  const ix = o.ix, X = o.xs, x3 = X[2], end = 948;
-  const lg = el("linearGradient", { id: "axfade", x1: x3, x2: end, y1: 0, y2: 0, gradientUnits: "userSpaceOnUse" }, defs);
-  [[0, 0.5], [0.45, 0.32], [1, 0]].forEach(([q, a]) => el("stop", { offset: q, "stop-color": V("ink"), "stop-opacity": a }, lg));
-  // solid while the information is in our records or in the world; dashed once it is not in the world yet
-  el("line", { x1: ix + o.r + 4, x2: x3, y1: y, y2: y, stroke: V("ink"), "stroke-opacity": 0.5, "stroke-width": 1.3 }, p);
-  el("line", { x1: x3, x2: end, y1: y, y2: y, stroke: "url(#axfade)", "stroke-width": 1.3, "stroke-dasharray": "3 5", "stroke-linecap": "round" }, p);
-  intelDot(p, defs, ix, y, o.r, o.rings);
-  // as in Section 2: the name inside the disc
-  const fs = o.fs || o.r * 0.35;
-  txt("intelligence", { x: ix, y: y + fs * 0.32, "text-anchor": "middle", "font-size": fs }, "serif intel-in", p);
+const svg = document.getElementById("s"), fig = document.getElementById("fig");
+const LINES = [["reads every record", "large speed-up"], ["chooses and runs in parallel", "large speed-up"],
+  ["designs new probes", "modest speed-up"], ["predicts ahead", "no speed-up, a bypass"]];
+const START = [0, 0.7, 1.4, 2.1], TOTAL = Math.max(START[2] + PROBE_END, START[3] + RUN) + 0.3;
+let last = null;
+function draw(T) {
+  last = T;
+  const phone = fig.clientWidth < 600;
+  const W = phone ? 432 : 960, H = phone ? 600 : 304;
+  const pos = i => phone ? [8 + (i % 2) * 216, 6 + Math.floor(i / 2) * 304] : [40 + i * (200 + 80 / 3), 8];
+  begin(svg, W, H, phone);
   STATES.forEach((st, i) => {
-    const x = X[i];
-    el("circle", { cx: x, cy: y, r: o.g * 0.72, fill: V("bg") }, p);
-    glyph(st.glyph, x, y, o.g, p);
-    if (!o.bare) txt(PHRASES[i], { x, y: y - o.g * 0.72 - 9, "text-anchor": "middle" }, "phrase", p);
-    txt(st.cat, { x, y: y + o.g * 0.72 + 22, "text-anchor": "middle" }, "cap " + st.cls, p);
-    txt(st.words, { x, y: y + o.g * 0.72 + 41, "text-anchor": "middle" }, "plain", p);
+    const [x, y] = pos(i);
+    header(svg, i, x, y + 14, { verdict: false });
+    txt(LINES[i][0], { x, y: y + 42 }, "does", svg);
+    txt(LINES[i][1], { x, y: y + 60 }, "pace", svg);
+    const u = T == null ? STATIC_U[i] : T - START[i];
+    MECH[i](place(svg, "narrow", x, y + 76, 200, 190), "narrow", u);
   });
 }
-
-// A: the axis alone
-function drawConcept(svg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const y = 96;
-  drawAxis(svg, defs, y, { ix: 78, r: 38, rings: [8], g: 26, xs: [200, 410, 620, 830] });
-  svg.setAttribute("viewBox", `0 0 960 ${y + 96}`);
-}
-
-// B: the axis across the top, the four columns hanging under their positions
-function drawHanging(svg, cfg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  let top = 0;
-  if (cfg.title) { txt(cfg.title, { x: 40, y: 46 }, "serif title", svg); top = 54; }
-  const AY = top + 58, PY = AY + 78, LY = PY + PH + 34, FY = LY + 50;
-  drawAxis(svg, defs, AY, { ix: 64, r: 27, rings: [], g: 22, xs: [0, 1, 2, 3].map(CX) });
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, cfg.mode);
-    txt(cfg.labels[i], { x: CX(i), y: LY, "text-anchor": "middle" }, "serif label", svg);
-  });
-  txt(cfg.footer, { x: 40, y: FY }, "serif foot", svg);
-  svg.setAttribute("viewBox", `0 0 960 ${FY + 22}`);
-}
-
-// B2c: conceptual. The axis with names and states only; the four pictures with no words in or under them.
-function drawBare(svg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const AY = 52, PY = AY + 80;
-  drawAxis(svg, defs, AY, { ix: 66, r: 34, rings: [], g: 22, fs: 11.2, bare: true, xs: [0, 1, 2, 3].map(CX) });
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, "v2c");
-  });
-  svg.setAttribute("viewBox", `0 0 960 ${PY + PH + 24}`);
-}
-</script>
-<script>
-// Figure for Section 4: the four states, Today and With AI.
-// Today is B2c. With AI is drawn on top in layers of class "ai", which fade in when the figure has class "on":
-//   1. many more stretches of the genome read;  2. most of the grid measured;
-//   3. part of the blurred inset in focus;        4. a dashed coral prediction over the still-faded future cell.
-// Loaded after panels.js and axis.js.
-
-const AI_WORDS = ["much faster", "much faster", "slower", "go around"];
-
-function aiLayer(p, extra = {}) { return el("g", Object.assign({ class: "ai" }, extra), p); }
-
-function genomeAI(p, G) {
-  const stretches = [[0, 13, 20], [2, 2, 9], [3, 11, 18], [5, 1, 8], [6, 12, 19]];   // [row, from, to]
-  const layer = aiLayer(p), letters = aiLayer(G.g);
-  stretches.forEach(([row, a, b]) => {
-    const s = G.seq[row], y = G.y0 + row * G.lh;
-    // the same line again, with only the stretch visible, in coral
-    const t = txt("", { x: G.x0, y, opacity: 0.85 }, "mono", letters);
-    el("tspan", { "fill-opacity": 0 }, t).textContent = s.slice(0, a);
-    el("tspan", { fill: V("coral"), "font-weight": 600 }, t).textContent = s.slice(a, b);
-    // place the highlight from the letters as laid out (letter-spacing trails each glyph)
-    const ls = 0.72, hx0 = t.getStartPositionOfChar(a).x - 1.5, hx1 = t.getEndPositionOfChar(b - 1).x - ls + 1.5;
-    // the highlight and underline fade with the rows they sit on, like the letters
-    const fade = row >= 5 ? 0.75 : 1;
-    el("rect", { x: hx0 - 1.5, y: y - 13, width: hx1 - hx0 + 3, height: 17, rx: 3, fill: V("coral"), opacity: 0.16 * fade }, layer);
-    el("line", { x1: hx0, x2: hx1, y1: y + 5, y2: y + 5, stroke: V("coral"), "stroke-width": 1.8, "stroke-linecap": "round", opacity: fade }, layer);
-  });
-}
-
-function gridAI(p, G) {
-  const R = rng(7), order = [];
-  for (let r = 0; r < G.nR; r++) for (let c = 0; c < G.nC; c++)
-    if (!G.filled.has(`${c},${r}`) && R() < 0.74) order.push([c, r]);
-  const Rd = rng(3);
-  order.forEach(([c, r]) => {
-    const e = el("rect", { x: G.gx + c * (G.sz + G.gap), y: G.gy + r * (G.sz + G.gap), width: G.sz, height: G.sz, rx: 3.2,
-      fill: V("ink"), stroke: V("ink"), "stroke-width": 1.15, class: "ai" }, p);
-    e.style.transitionDelay = `${Math.round(Rd() * 260)}ms`;   // fill in as a gentle scatter, not all at once
-  });
-  return order.length;
-}
-
-function cellAI(defs, C) {
-  const { lx, ly, lr } = C;
-  // the upper-left part of the lens comes into focus, with a soft edge; the rest stays a blur
-  const gr = el("linearGradient", { id: "focusg", x1: lx - lr, y1: ly - lr, x2: lx + lr, y2: ly + lr, gradientUnits: "userSpaceOnUse" }, defs);
-  [[0, 1], [0.5, 1], [0.66, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, gr));
-  const m = el("mask", { id: "focus", maskUnits: "userSpaceOnUse", x: lx - lr, y: ly - lr, width: 2 * lr, height: 2 * lr }, defs);
-  el("rect", { x: lx - lr, y: ly - lr, width: 2 * lr, height: 2 * lr, fill: "url(#focusg)" }, m);
-  const layer = aiLayer(C.inLens, { mask: "url(#focus)" });
-  el("rect", { x: lx - lr, y: ly - lr, width: 2 * lr, height: 2 * lr, fill: V("lens") }, layer);
-  C.mols.forEach(([x, y, r, c]) => el("circle", { cx: x, cy: y, r: r * 0.62, fill: V(c) }, layer));
-}
-
-function futureAI(p, F) {
-  const { fx, fy, s } = F, layer = aiLayer(p);
-  const st = { fill: "none", stroke: V("coral"), "stroke-width": 1.4, "stroke-dasharray": "5 4", "stroke-linecap": "round" };
-  // a model's guess: close to the cell, not exactly it
-  el("path", Object.assign({ d: blob(fx + 6, fy - 4, 118 * s * 0.95, 0.1, 14, 21, 1.03, 0.95) }, st), layer);
-  el("path", Object.assign({ d: blob(fx - 22 * s + 6, fy - 10 * s - 3, 44 * s * 1.08, 0.07, 10, 5) }, st), layer);
-}
-
-function drawC(svg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const AY = 52, PY = AY + 90;
-  drawAxis(svg, defs, AY, { ix: 66, r: 34, rings: [], g: 22, fs: 11.2, bare: true, xs: [0, 1, 2, 3].map(CX) });
-  const x = COLX;
-  const G = genomePic(svg, defs, x(0), PY, "v2c");
-  const Gr = gridPic(svg, x(1), PY, "v2c");
-  const C = cellPic(svg, defs, x(2), PY, "v2c");
-  const F = futurePic(svg, defs, x(3), PY, "v2c");
-  genomeAI(svg, G); gridAI(svg, Gr); cellAI(defs, C); futureAI(svg, F);
-  AI_WORDS.forEach((w, i) => txt(w, { x: CX(i), y: AY + 77, "text-anchor": "middle" }, "serif ai ai-word", svg));
-  svg.setAttribute("viewBox", `0 0 960 ${PY + PH + 24}`);
-}
-</script>
-<script>
-["measured, not interpreted", "measurable, not measured", "not yet measurable", "not yet existent"].forEach((w, i) => { STATES[i].words = w; });
-const q = new URLSearchParams(location.search);
-if (q.get("static")) document.body.classList.add("static");
-const fig = document.getElementById("fig"), svg = document.getElementById("s"), btn = document.getElementById("toggle");
-let ai = q.get("ai") === "1";
-const show = () => { fig.classList.toggle("on", ai); btn.classList.toggle("on", ai); btn.setAttribute("aria-pressed", ai); };
-btn.addEventListener("click", () => { ai = !ai; show(); });
-const draw = () => { drawC(svg); show(); };
-document.fonts.ready.then(draw); draw();
+player(document.getElementById("play"), draw, TOTAL);
+window.__draw = draw;
+document.fonts.ready.then(() => draw(last)); draw(null);
+addEventListener("resize", () => draw(last));
 </script>
 </body>
 </html>

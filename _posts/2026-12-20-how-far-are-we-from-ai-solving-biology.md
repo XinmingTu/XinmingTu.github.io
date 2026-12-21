@@ -70,6 +70,7 @@ _styles: |
     margin: 0.3rem 0 2rem; padding: 0.1rem 0 0.1rem 1rem;
   }
   d-article .bio-lede p { margin: 0; }
+  d-article .bio-lede p + p { margin-top: 0.8em; }
   d-article .bio-quote {
     font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
   }

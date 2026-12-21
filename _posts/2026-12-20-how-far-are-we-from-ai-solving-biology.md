@@ -252,17 +252,13 @@ _styles: |
 <h3 id="not-enough-intelligence"><span class="lang-en">Not enough intelligence</span><span class="lang-zh" lang="zh-Hans">智能不够</span></h3>
 
 <div class="lang-en" lang="en">
-  <p>Here we already have the information we need, but nobody has worked out what follows from it. What it takes is <strong>insight</strong>.</p>
-  <p>Mathematics has the clearest examples. The Riemann hypothesis, one of the seven Millennium Prize problems, was stated in 1859, and settling it never required a measurement. Computers had checked the first ten trillion zeros, and that still wasn’t a proof. In November 2026, a proof developed with an AI model <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">passed formal verification</a>. Nothing new had been measured. <a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/">Scientific American</a> now counts three Millennium Prize problems solved by AI since September.</p>
-  <p>Biology has questions like this too. The odd repeats that became CRISPR were first seen in 1987. Once enough virus genomes had piled up in the databases, the last step was for someone to think of comparing the two.</p>
-  <p>In biology, though, this blocker is hard to notice. When a prediction fails, we usually can’t tell whether the key evidence was never recorded or whether we overlooked something already in the records.</p>
+  <p>Here the information is already in our records, spread across papers and fields, but nobody has put it together. What it takes is <strong>insight</strong>. The odd repeats that became CRISPR were first seen in 1987. Once enough virus genomes had piled up in the databases, the last step was for someone to think of comparing the two.</p>
+  <p>This blocker is hard to notice. When a prediction fails, we usually can’t tell whether the key evidence was never recorded or whether we overlooked something already in the records.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种情况里，需要的信息其实已经有了，只是还没人从中推出答案。要解开它，靠的是<strong>洞见</strong>。</p>
-  <p>数学里的例子最清楚。黎曼猜想是七个千禧年大奖难题之一，1859 年就提出来了，解决它从来不需要做什么测量。计算机验证过前十万亿个零点，那也不算证明。2026 年 11 月，一个借助 AI 模型完成的证明<a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">通过了形式化验证</a>，这中间并没有新的测量。按<a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/">《科学美国人》</a>的统计，9 月以来，AI 已经解决了三个千禧年大奖难题。</p>
-  <p>生物学里也有这样的问题。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了。等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对。</p>
-  <p>不过在生物学里，这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它本来就在已有记录里，我们没看出来。</p>
+  <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是<strong>洞见</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了。等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对。</p>
+  <p>这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它本来就在已有记录里，我们没看出来。</p>
 </div>
 
 <h3 id="not-enough-information"><span class="lang-en">Not enough information</span><span class="lang-zh" lang="zh-Hans">信息不够</span></h3>

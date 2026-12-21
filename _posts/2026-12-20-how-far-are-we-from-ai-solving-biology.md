@@ -172,50 +172,27 @@ _styles: |
 
 <div class="bio-lede">
 <div class="lang-en" lang="en">
-  <p>How far is AI from solving biology? Intelligence keeps getting stronger and cheaper, and many people now expect AI to cure most diseases. But how far we are depends less on how smart models become than on what stands in the way. This post asks two questions: what are the blockers, and which of them can AI greatly speed up?</p>
-  <p>I start with where past discoveries got stuck, use the loop between information and intelligence to explain why, and define four blockers from it. Then I ask how much AI can change each one, and come back to how far we are.</p>
+  <p>In 1953, Watson and Crick put together the structure of DNA. The model came together within months, but the evidence behind it had taken decades to gather: a way to test what genes were made of, years of purification, a new way to separate bases, and better X-ray pictures of DNA fibres. Seeing the answer came last.</p>
+  <p>How far is AI from solving biology? Intelligence keeps getting stronger and cheaper, and many people now expect AI to cure most diseases. But as the double helix shows, discoveries wait on more than thinking. How far we are depends less on how smart models become than on what stands in the way. This post asks two questions: what are the blockers, and which of them can AI greatly speed up?</p>
+  <p>I start with how information and intelligence drive each other, define four blockers from that loop and check them against past discoveries. Then I ask how much AI can change each one, and come back to how far we are.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>AI 离解决生物学还有多远？智能会越来越强、越来越便宜，很多人因此期待 AI 能治愈大多数疾病。但“还有多远”取决的不是模型有多聪明，而是路上挡着什么。这篇文章想回答两个问题：挡在路上的阻碍有哪些？其中哪些 AI 能大大加速，哪些加速不了？</p>
-  <p>我先看过去的重大发现都卡在哪里，再用信息与智能的循环解释原因，由此定义四种阻碍；然后逐一看 AI 能改变多少，最后回到“还有多远”。</p>
+  <p>1953 年，Watson 和 Crick 提出了 DNA 的双螺旋结构。模型本身几个月就拼出来了，可背后的证据花了几十年才攒齐：先得有办法检验基因由什么构成，再花好几年纯化，还要有分离碱基的新方法，和更好的 DNA 纤维 X 射线照片。想通答案，是最后一步。</p>
+  <p>AI 离解决生物学还有多远？智能会越来越强、越来越便宜，很多人因此期待 AI 能治愈大多数疾病。但正如双螺旋所示，发现等的不只是想通。“还有多远”取决的不是模型有多聪明，而是路上挡着什么。这篇文章想回答两个问题：挡在路上的阻碍有哪些？其中哪些 AI 能大大加速，哪些加速不了？</p>
+  <p>我先讲信息与智能怎样互相推动，由这个循环定义四种阻碍，并拿过去的发现来检验；然后逐一看 AI 能改变多少，最后回到“还有多远”。</p>
 </div>
 </div>
-<!-- TODO: define what "solving biology" means (leaning: reliably predicting what an intervention does in a system we haven't measured). Decide before §5. -->
+<!-- TODO: define what "solving biology" means (leaning: reliably predicting what an intervention does in a system we haven't measured). Decide before the last section. -->
 
-<h2 data-part="01" id="what-did-discoveries-wait-for"><span class="lang-en">Where Did Past Discoveries Get Stuck?</span><span class="lang-zh" lang="zh-Hans">过去的发现卡在哪里？</span></h2>
+<h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>If past discoveries mostly waited for someone to think of the answer, stronger intelligence would speed biology up a great deal. If they waited for something else, it would help less. So what did they wait for? Take the double helix. For decades nobody could test what genes were made of. Once the transformation experiment existed, it still took years of purification before Avery and his colleagues showed, in 1944, that the transforming principle was DNA. Chargaff’s base ratios then had to wait for paper chromatography, and the X-ray pictures for better ways to prepare and photograph DNA fibres. Only when the evidence was largely in hand did Watson and Crick put it together, about ten months after Photo 51.</p>
+  <p>To see where research gets stuck, start with how it moves forward. At the end of <a href="/blog/2026/compressing-the-world/">Compressing the World</a>, we wrote about how models learn from the records people leave behind. What we learn from those records today also changes what we choose to record tomorrow.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>如果过去的发现主要在等有人想通，那更强的智能就能让生物学大大加速；如果它们在等别的东西，帮助就有限。那它们到底在等什么？以双螺旋为例。几十年里，没人有办法检验基因是由什么构成的。有了细菌转化实验之后，还要花好几年纯化，Avery 和同事才在 1944 年证明转化因子是 DNA。之后，Chargaff 的碱基比例要等纸层析技术，X 射线照片要等制备和拍摄 DNA 纤维的更好方法。直到证据基本齐了，Watson 和 Crick 才把它们拼起来，离第 51 号照片拍下大约十个月。</p>
-</div>
-
-<div class="lang-en" lang="en">
-  <p>Other discoveries got stuck in different places. The Huntington’s disease gene could not be mapped until DNA markers arrived in 1980; then came years of collecting samples from a large family in Venezuela, and a further decade to clone the gene. The odd repeats that became CRISPR were seen in 1987, but understanding them needed enough virus genomes in the databases, and someone to compare the two. The HPV vaccine needed a new way to make virus-like particles, then clinical trials, and then time: only once vaccinated girls had grown up could we see cervical cancers fall.</p>
-  <p>Across these cases, most of the wait went into getting the information: inventing a way to measure it, or doing the work to measure enough of it. Putting the evidence together was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it. So stronger intelligence alone doesn't tell us how much faster biology can go; we also need to know where the information gets stuck.</p>
-</div>
-
-<div class="lang-zh" lang="zh-Hans">
-  <p>其他发现卡在不同的地方。亨廷顿病的致病基因，要等 1980 年出现 DNA 标记才能开始定位；接着是在委内瑞拉一个大家系里采集样本的多年工作，然后又花了十年才把基因克隆出来。后来成为 CRISPR 的那些奇怪重复序列，1987 年就被看到了，但要读懂它们，得等数据库里有足够多的病毒基因组，也得有人想到把两者放在一起比对。HPV 疫苗先要有一种制造病毒样颗粒的新方法，再做临床试验，然后只能等：接种的女孩长大之后，才能看到宫颈癌是否减少。</p>
-  <p>在这些例子里，大部分时间花在拿到信息上：要么得先发明一种测量它的方法，要么得花大量工夫把它测够。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。所以，光有更强的智能，还说明不了生物学能快多少；我们还得知道信息卡在哪里。</p>
-</div>
-
-<figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig1/" title="What did discoveries wait for?" loading="lazy" style="aspect-ratio: 960 / 640"></iframe>
-  <figcaption><span class="lang-en" lang="en">Four discoveries and what each piece of evidence waited for. Switch between them, or press Play. The X-ray pattern is computed from a model of B-DNA, the helix is drawn from PDB 1BNA, and the cancer curves are schematic.</span><span class="lang-zh" lang="zh-Hans">四项发现，以及每一条证据在等什么。可以切换查看，或点击 Play。X 射线衍射图样由 B 型 DNA 的模型计算得出，双螺旋根据 PDB 1BNA 绘制，宫颈癌曲线为示意。</span></figcaption>
-</figure>
-
-<h2 data-part="02" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
-
-<div class="lang-en" lang="en">
-  <p>At the end of <a href="/blog/2026/compressing-the-world/">Compressing the World</a>, we wrote about how models learn from the records people leave behind. One of the pleasures of science is that what we learn from those records today changes what we choose to record tomorrow.</p>
-</div>
-
-<div class="lang-zh" lang="zh-Hans">
-  <p>在 <a href="/blog/2026/compressing-the-world/">Compressing the World</a> 的结尾，我们谈到模型怎样从人类留下的记录中学习。科学有意思的地方在于，我们今天从记录里学到了什么，会影响明天选择去记录什么。</p>
+  <p>要看研究卡在哪里，先看它是怎么往前走的。在 <a href="/blog/2026/compressing-the-world/">Compressing the World</a> 的结尾，我们谈到模型怎样从人类留下的记录中学习。而我们今天从记录里学到了什么，又会影响明天选择去记录什么。</p>
 </div>
 
 <p class="bio-quote" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
@@ -239,23 +216,23 @@ _styles: |
   <figcaption><span class="lang-en" lang="en">Intelligence learns from information and gathers more of it from the world. Each turn reaches a little further.</span><span class="lang-zh" lang="zh-Hans">智能从信息中学习，又从世界里获取更多信息。每转一圈，都伸得更远一点。</span></figcaption>
 </figure>
 
-<h2 data-part="03" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
+<h2 data-part="02" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
 
 <div class="lang-en" lang="en">
   <p>For any open question, the information we need can be in one of four states. Each one is a different blocker.</p>
-  <p><strong>We have it, but haven’t made sense of it.</strong> The evidence is already in the records, scattered across papers and fields, and nobody has drawn the conclusion. This blocker is hard to see. A failed prediction rarely tells us whether the decisive evidence was never recorded or whether we missed something in the records.</p>
-  <p><strong>We could get it, but haven’t.</strong> We know how to make the measurement, but we have made it in very few systems. The same measurement can give different answers across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data tend to pile up in the few systems that are easy to study. Elsewhere, we may lack samples, funding, lab capacity or the time to adapt a method. Even in a robotic lab, how much work does it take to make a familiar method run in a new system?</p>
-  <p><strong>We can’t get it yet.</strong> No technology can observe it, or we can see it but have no way to change one factor in isolation to find out what role it plays. Measurement determines what we can see; intervention determines what we can deliberately change. In people, some of these limits are ethical rather than technical.</p>
-  <p><strong>It hasn’t happened yet.</strong> One test separates this from the last state: with perfect instruments today, could we get the information now? If not, it doesn’t exist yet. Organisms develop, age and fall ill at their own pace, and some answers come only when that has happened.</p>
+  <p><strong>Insight.</strong> We have the information but haven’t made sense of it. The evidence is already in the records, scattered across papers and fields, and nobody has drawn the conclusion. The odd repeats that became CRISPR were seen in 1987; once enough virus genomes had piled up in the databases, the last step was for someone to compare the two. This blocker is hard to see. A failed prediction rarely tells us whether the decisive evidence was never recorded or whether we missed something in the records.</p>
+  <p><strong>Effort.</strong> We could get the information but haven’t. We know how to make the measurement, but we have made it in very few systems. Before Avery and his colleagues could show, in 1944, that the transforming principle was DNA, they spent years purifying it; mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela. The same measurement can give different answers across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data tend to pile up in the few systems that are easy to study. Elsewhere, we may lack samples, funding, lab capacity or the time to adapt a method.</p>
+  <p><strong>Technology.</strong> We can’t get the information yet. No technology can observe it, or we can see it but have no way to change one factor in isolation to find out what role it plays. For decades nobody could test what genes were made of; Chargaff’s base ratios had to wait for paper chromatography, and the Huntington’s gene could not be mapped until DNA markers arrived in 1980. Measurement determines what we can see; intervention determines what we can deliberately change. In people, some of these limits are ethical rather than technical.</p>
+  <p><strong>Time.</strong> The information doesn’t exist yet. One test separates this from the last state: with perfect instruments today, could we get it now? If not, it hasn’t happened yet. Organisms develop, age and fall ill at their own pace. Trials showed that the HPV vaccine prevented infection, but only once vaccinated girls had grown up could we see cervical cancers fall.</p>
   <p>Other troubles, such as data we can’t trust, data that are never shared, or more combinations than we could ever test, make it harder to move information from one state to the next. Only the first blocker sits between information and intelligence. The other three sit on the road into the world.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>对任何一个开放问题，我们需要的信息可能处在四种状态之一。每一种，都是一种不同的阻碍。</p>
-  <p><strong>信息已经有了，但还没读懂。</strong> 证据就在已有的记录里，散落在不同的论文和领域中，只是还没人得出结论。这种阻碍很难察觉。一次预测失败，很难告诉我们是关键证据从未被记录，还是我们没能读懂已有的证据。</p>
-  <p><strong>信息能拿到，只是还没去拿。</strong> 我们知道怎么测，但只在很少一部分生物系统里测过。同一种测量，换一个物种、组织、发育阶段或环境，结果都可能不同；许多问题还需要同时用好几种 assay。数据往往集中在少数容易研究的系统里。对其余许多系统，我们缺的是样本、经费、实验规模，或是把方法适配过去的时间。即便在自动化实验室里，换一个生物系统，原先跑得很顺的方法又得花多少工夫重新适配？</p>
-  <p><strong>信息还拿不到。</strong> 有些现象，没有技术能观测到；还有些现象我们看得很清楚，却没办法单独改变其中一个因素，弄清它究竟起了什么作用。测量决定我们能看到什么，干预决定我们能主动改变什么。在人身上，有些限制来自伦理，而不是技术。</p>
-  <p><strong>信息还没发生。</strong> 有一个问题能把它和上一种状态分开：如果今天就有完美的仪器，能不能马上拿到这条信息？如果不能，那它还不存在。生物会按自己的节奏发育、衰老、生病，有些答案只有等这些事情发生了才会出现。</p>
+  <p><strong>洞见。</strong> 信息已经有了，但还没读懂。证据就在已有的记录里，散落在不同的论文和领域中，只是还没人得出结论。后来成为 CRISPR 的那些奇怪重复序列，1987 年就被看到了；等数据库里攒够了病毒基因组，最后一步就是有人想到把两者放在一起比对。这种阻碍很难察觉。一次预测失败，很难告诉我们是关键证据从未被记录，还是我们没能读懂已有的证据。</p>
+  <p><strong>工作量。</strong> 信息能拿到，只是还没去拿。我们知道怎么测，但只在很少一部分生物系统里测过。Avery 和同事在 1944 年证明转化因子是 DNA 之前，花了好几年纯化它；定位亨廷顿病的致病基因，要在委内瑞拉一个大家系里采好多年的血。同一种测量，换一个物种、组织、发育阶段或环境，结果都可能不同；许多问题还需要同时用好几种 assay。数据往往集中在少数容易研究的系统里。对其余许多系统，我们缺的是样本、经费、实验规模，或是把方法适配过去的时间。</p>
+  <p><strong>技术。</strong> 信息还拿不到。有些现象，没有技术能观测到；还有些现象我们看得很清楚，却没办法单独改变其中一个因素，弄清它究竟起了什么作用。几十年里，没人有办法检验基因由什么构成；Chargaff 的碱基比例要等纸层析技术，亨廷顿病的基因也要等 1980 年出现 DNA 标记才能开始定位。测量决定我们能看到什么，干预决定我们能主动改变什么。在人身上，有些限制来自伦理，而不是技术。</p>
+  <p><strong>时间。</strong> 信息还不存在。有一个问题能把它和上一种状态分开：如果今天就有完美的仪器，能不能马上拿到这条信息？如果不能，那它还没发生。生物会按自己的节奏发育、衰老、生病。试验证明了 HPV 疫苗能预防感染，但要等接种的女孩长大，才能看到宫颈癌是否减少。</p>
   <p>其他的麻烦，比如数据不可信、数据从不公开、组合多到永远测不完，会让信息更难从一种状态走到下一种状态。四种阻碍里，只有第一种在信息和智能之间，另外三种都在通往世界的路上。</p>
 </div>
 
@@ -264,7 +241,20 @@ _styles: |
   <figcaption><span class="lang-en" lang="en">The information a question needs can be in four states, each farther from intelligence.</span><span class="lang-zh" lang="zh-Hans">一个问题需要的信息，可能处在四种状态，一种比一种离智能更远。</span></figcaption>
 </figure>
 
-<h2 data-part="04" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
+<div class="lang-en" lang="en">
+  <p>Which of these held back past discoveries most? In the four cases below, most of the wait went into getting the information: inventing a way to measure it, or doing the work to measure enough of it. Putting the evidence together was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it. So stronger intelligence alone doesn’t decide how much faster biology can go.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p>过去的发现，主要卡在哪一种？在下面这四个例子里，大部分时间花在拿到信息上：要么得先发明一种测量它的方法，要么得花大量工夫把它测够。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。所以，光有更强的智能，决定不了生物学能快多少。</p>
+</div>
+
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig1/" title="What did past discoveries wait for?" loading="lazy" style="aspect-ratio: 960 / 640"></iframe>
+  <figcaption><span class="lang-en" lang="en">Four discoveries and what each piece of evidence waited for. Switch between them, or press Play. The X-ray pattern is computed from a model of B-DNA, the helix is drawn from PDB 1BNA, and the cancer curves are schematic.</span><span class="lang-zh" lang="zh-Hans">四项发现，以及每一条证据在等什么。可以切换查看，或点击 Play。X 射线衍射图样由 B 型 DNA 的模型计算得出，双螺旋根据 PDB 1BNA 绘制，宫颈癌曲线为示意。</span></figcaption>
+</figure>
+
+<h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
   <p><strong>Cheaper and smarter.</strong> Cheaper models let us explore more ideas on the same budget. Smarter models might tell us sooner which ideas are worth pursuing. To estimate the speedup, I’d separate how many projects a lab can run at once from how many rounds of results it must wait for to finish any one of them. Cheaper intelligence mostly helps with the first; the four blockers decide the second.</p>
@@ -289,7 +279,7 @@ _styles: |
   <figcaption><span class="lang-en" lang="en">How AI could change each blocker, and how much it speeds up getting the information. Press Play to see each change.</span><span class="lang-zh" lang="zh-Hans">AI 可能如何改变每一种阻碍，以及能让获取信息快多少。点击 Play 查看每一处变化。</span></figcaption>
 </figure>
 
-<h2 data-part="05" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
+<h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 
 <div class="lang-en" lang="en">
   <p>I expect AI to speed up biology considerably well before it can solve most open problems on its own. Take a long, expensive step out of thousands of studies and a whole field benefits. Yet for any one open question, the remaining distance is set by its slowest blocker.</p>

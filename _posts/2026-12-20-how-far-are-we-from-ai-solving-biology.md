@@ -226,15 +226,11 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>AI is making the intelligence side very strong and cheap. Models keep getting better at compressing records and reasoning over them, and they may eventually improve themselves (recursive self-improvement, or RSI). That inner loop can turn very fast.</p>
-  <p>On its own, though, intelligence can only get more out of information we already have. In natural science, new information has to come from the world. We have to measure living systems or change them and see how they respond, and that part runs at the world’s pace.</p>
-  <p>So where does information get stuck?</p>
+  <p>In natural science, new information has to come from the world, by measuring it or changing it. So where does information get stuck?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>AI 正在让智能这一侧变得非常强，也越来越便宜。模型压缩信息和推理的能力都在快速提升，以后甚至可能自己改进自己（recursive self-improvement，RSI）。智能内部的这个循环可以转得很快。</p>
-  <p>但光靠智能自己，只能把已有的信息挖得更深。在自然科学里，新信息必须来自真实世界：我们得去测量研究对象，或者动手改变它，看它怎么反应。这一步得跟着真实世界的节奏走。</p>
-  <p>那信息会卡在哪里？</p>
+  <p>在自然科学里，新的信息只能从世界里来，要去测量它，或者改变它再看结果。那信息会卡在哪里？</p>
 </div>
 
 <h2 data-part="02" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
@@ -278,10 +274,12 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
+  <p>AI is making intelligence much stronger and cheaper: models are getting better at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). Stronger intelligence helps with all four blockers, including the three beyond insight. It can make sense of existing records, tell us which information is worth getting and how, choose experiments, and design new tools. How much faster that makes things depends on the blocker.</p>
   <p>AI doesn’t act on every blocker the same way. It helps to keep two things apart: how many questions we can work on at once, and how long any single one takes. Cheaper intelligence lets us work on many more questions in parallel, but how long each one takes still depends on the blockers it runs into. So for each blocker, I ask what AI can do and how much faster it can get us the information.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
+  <p>AI 正在让智能变得更强、更便宜：模型压缩记录和推理的能力越来越好，将来还可能自己改进自己（recursive self-improvement，RSI）。更强的智能对四种阻碍都有帮助，不只是洞见。它可以帮我们读懂已有的记录，判断哪些信息值得拿、怎么拿，帮着挑实验，还能设计新工具。至于能让进展快多少，要看遇到的是哪种阻碍。</p>
   <p>AI 对每种阻碍的作用不一样。这里先把两件事分开：能同时研究多少个问题，和单个问题要花多久。智能便宜了，能同时铺开的问题会多得多；但单个问题要多久，还是看它撞上了哪些阻碍。所以对每种阻碍，我都问两件事：AI 能做什么，又能让拿信息快多少。</p>
 </div>
 

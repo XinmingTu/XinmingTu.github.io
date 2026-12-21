@@ -200,12 +200,12 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p><strong>Different waits each time.</strong> Other discoveries waited on different things. The Huntington’s disease gene could not be mapped until DNA markers arrived in 1980; then came years of collecting samples from a large family in Venezuela, and a further decade to clone the gene. The odd repeats that became CRISPR were seen in 1987, but understanding them needed enough virus genomes in the databases, and someone to compare the two. The HPV vaccine needed a new way to make virus-like particles, then clinical trials, and then time: only once vaccinated girls had grown up could we see cervical cancers fall.</p>
-  <p>Across these cases, the most common wait was for technology. Insight, someone putting the evidence together, was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it.</p>
+  <p>Across these cases, most of the wait went into getting the information: inventing a way to measure it, or doing the work to measure enough of it. Insight, someone putting the evidence together, was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>每次等的都不一样。</strong> 其他发现等的东西又各不相同。亨廷顿病的致病基因，要等 1980 年出现 DNA 标记才能开始定位；接着是在委内瑞拉一个大家系里采集样本的多年工作，然后又花了十年才把基因克隆出来。后来成为 CRISPR 的那些奇怪重复序列，1987 年就被看到了，但要读懂它们，得等数据库里有足够多的病毒基因组，也得有人想到把两者放在一起比对。HPV 疫苗先要有一种制造病毒样颗粒的新方法，再做临床试验，然后只能等：接种的女孩长大之后，才能看到宫颈癌是否减少。</p>
-  <p>在这些例子里，最常见的等待是在等技术。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。</p>
+  <p>在这些例子里，大部分时间花在拿到信息上：要么得先发明一种测量它的方法，要么得花大量工夫把它测够。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">

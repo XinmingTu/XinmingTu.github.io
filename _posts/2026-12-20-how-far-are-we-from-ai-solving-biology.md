@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "How Far Are We from AI Solving Biology?"
-description: "What stands in the way, and which parts can intelligence remove?"
+description: "Which blockers stand in the way, and which can AI greatly speed up?"
 date: 2026-12-20
 tags: [AI, biology, science]
 categories: blog
@@ -172,35 +172,35 @@ _styles: |
 
 <div class="bio-lede">
 <div class="lang-en" lang="en">
-  <p>If intelligence became nearly free tomorrow, how much faster would biology move? Cheaper models would let us pursue many more ideas at once. Smarter models might settle some questions with the data we already have. Yet discoveries have rarely waited on thinking alone. So to ask how far AI is from solving biology, I want to ask two things: what stands in the way, and how much of it AI can change.</p>
+  <p>How far is AI from solving biology? Intelligence keeps getting stronger and cheaper, and many people now expect AI to cure most diseases. But how far we are depends less on how smart models become than on what stands in the way. This post asks two questions: what are the blockers, and which of them can AI greatly speed up?</p>
+  <p>I start with where past discoveries got stuck, use the loop between information and intelligence to explain why, and define four blockers from it. Then I ask how much AI can change each one, and come back to how far we are.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>如果明天起，智能变得几乎免费，生物学研究能快多少？模型便宜了，我们可以同时追更多的想法；模型聪明了，有些问题也许靠手里的数据就能解决。可是回头看，科学发现很少只是在等人想通。所以要问 AI 离解决生物学还有多远，我想先问两件事：路上挡着的是什么，AI 又能改变其中多少。</p>
+  <p>AI 离解决生物学还有多远？智能会越来越强、越来越便宜，很多人因此期待 AI 能治愈大多数疾病。但“还有多远”取决的不是模型有多聪明，而是路上挡着什么。这篇文章想回答两个问题：挡在路上的阻碍有哪些？其中哪些 AI 能大大加速，哪些加速不了？</p>
+  <p>我先看过去的重大发现都卡在哪里，再用信息与智能的循环解释原因，由此定义四种阻碍；然后逐一看 AI 能改变多少，最后回到“还有多远”。</p>
 </div>
 </div>
 <!-- TODO: define what "solving biology" means (leaning: reliably predicting what an intervention does in a system we haven't measured). Decide before §5. -->
 
-<h2 data-part="01" id="what-did-discoveries-wait-for"><span class="lang-en">What Did Discoveries Wait For?</span><span class="lang-zh" lang="zh-Hans">重大发现都在等什么？</span></h2>
+<h2 data-part="01" id="what-did-discoveries-wait-for"><span class="lang-en">Where Did Past Discoveries Get Stuck?</span><span class="lang-zh" lang="zh-Hans">过去的发现卡在哪里？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p><strong>From learning to discovery.</strong> In our <a href="/blog/2026/claude-opus-5-5-protein-sequences/">work on protein sequences</a>, we asked what a general model had learned from biological data. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> takes the question a step further: can a model find patterns in those records that people missed? The collection covers a small part of biology, and many of the conjectures still need testing. Still, it suggests that models are starting to make sense of evidence we already have.</p>
-  <p><strong>More than making sense.</strong> Looking back, the big discoveries in biology waited on more than someone reading the evidence. Take the double helix. For decades nobody could test what genes were made of. Once the transformation experiment existed, it still took years of purification before Avery and his colleagues showed, in 1944, that the transforming principle was DNA. Chargaff’s base ratios then had to wait for paper chromatography, and the X-ray pictures for better ways to prepare and photograph DNA fibres. Only when the evidence was largely in hand did Watson and Crick put it together, about ten months after Photo 51.</p>
+  <p>If past discoveries mostly waited for someone to think of the answer, stronger intelligence would speed biology up a great deal. If they waited for something else, it would help less. So what did they wait for? Take the double helix. For decades nobody could test what genes were made of. Once the transformation experiment existed, it still took years of purification before Avery and his colleagues showed, in 1944, that the transforming principle was DNA. Chargaff’s base ratios then had to wait for paper chromatography, and the X-ray pictures for better ways to prepare and photograph DNA fibres. Only when the evidence was largely in hand did Watson and Crick put it together, about ten months after Photo 51.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>从学习到发现。</strong> 在之前的<a href="/blog/2026/claude-opus-5-5-protein-sequences/">蛋白质序列研究</a>里，我们关心的是通用模型从生物数据中学到了什么。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 往前走了一步：读完这些记录，模型能不能发现人们遗漏的规律？这批猜想涉及的范围还很有限，许多也有待验证。但它说明，模型开始能读懂我们手里已有的证据了。</p>
-  <p><strong>不只是读懂。</strong> 回头看，生物学里的重大发现，等的往往不只是有人读懂证据。以双螺旋为例。几十年里，没人有办法检验基因是由什么构成的。有了细菌转化实验之后，还要花好几年纯化，Avery 和同事才在 1944 年证明转化因子是 DNA。之后，Chargaff 的碱基比例要等纸层析技术，X 射线照片要等制备和拍摄 DNA 纤维的更好方法。直到证据基本齐了，Watson 和 Crick 才把它们拼起来，离第 51 号照片拍下大约十个月。</p>
+  <p>如果过去的发现主要在等有人想通，那更强的智能就能让生物学大大加速；如果它们在等别的东西，帮助就有限。那它们到底在等什么？以双螺旋为例。几十年里，没人有办法检验基因是由什么构成的。有了细菌转化实验之后，还要花好几年纯化，Avery 和同事才在 1944 年证明转化因子是 DNA。之后，Chargaff 的碱基比例要等纸层析技术，X 射线照片要等制备和拍摄 DNA 纤维的更好方法。直到证据基本齐了，Watson 和 Crick 才把它们拼起来，离第 51 号照片拍下大约十个月。</p>
 </div>
 
 <div class="lang-en" lang="en">
-  <p><strong>Different waits each time.</strong> Other discoveries waited on different things. The Huntington’s disease gene could not be mapped until DNA markers arrived in 1980; then came years of collecting samples from a large family in Venezuela, and a further decade to clone the gene. The odd repeats that became CRISPR were seen in 1987, but understanding them needed enough virus genomes in the databases, and someone to compare the two. The HPV vaccine needed a new way to make virus-like particles, then clinical trials, and then time: only once vaccinated girls had grown up could we see cervical cancers fall.</p>
-  <p>Across these cases, most of the wait went into getting the information: inventing a way to measure it, or doing the work to measure enough of it. Insight, someone putting the evidence together, was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it.</p>
+  <p>Other discoveries got stuck in different places. The Huntington’s disease gene could not be mapped until DNA markers arrived in 1980; then came years of collecting samples from a large family in Venezuela, and a further decade to clone the gene. The odd repeats that became CRISPR were seen in 1987, but understanding them needed enough virus genomes in the databases, and someone to compare the two. The HPV vaccine needed a new way to make virus-like particles, then clinical trials, and then time: only once vaccinated girls had grown up could we see cervical cancers fall.</p>
+  <p>Across these cases, most of the wait went into getting the information: inventing a way to measure it, or doing the work to measure enough of it. Putting the evidence together was often only the last step. Waiting for time came up less often, but when it did, nothing could hurry it. So stronger intelligence alone doesn't tell us how much faster biology can go; we also need to know where the information gets stuck.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>每次等的都不一样。</strong> 其他发现等的东西又各不相同。亨廷顿病的致病基因，要等 1980 年出现 DNA 标记才能开始定位；接着是在委内瑞拉一个大家系里采集样本的多年工作，然后又花了十年才把基因克隆出来。后来成为 CRISPR 的那些奇怪重复序列，1987 年就被看到了，但要读懂它们，得等数据库里有足够多的病毒基因组，也得有人想到把两者放在一起比对。HPV 疫苗先要有一种制造病毒样颗粒的新方法，再做临床试验，然后只能等：接种的女孩长大之后，才能看到宫颈癌是否减少。</p>
-  <p>在这些例子里，大部分时间花在拿到信息上：要么得先发明一种测量它的方法，要么得花大量工夫把它测够。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。</p>
+  <p>其他发现卡在不同的地方。亨廷顿病的致病基因，要等 1980 年出现 DNA 标记才能开始定位；接着是在委内瑞拉一个大家系里采集样本的多年工作，然后又花了十年才把基因克隆出来。后来成为 CRISPR 的那些奇怪重复序列，1987 年就被看到了，但要读懂它们，得等数据库里有足够多的病毒基因组，也得有人想到把两者放在一起比对。HPV 疫苗先要有一种制造病毒样颗粒的新方法，再做临床试验，然后只能等：接种的女孩长大之后，才能看到宫颈癌是否减少。</p>
+  <p>在这些例子里，大部分时间花在拿到信息上：要么得先发明一种测量它的方法，要么得花大量工夫把它测够。有人把证据拼起来，往往只是最后一步。等时间的情况不多，可一旦遇上，谁也催不了。所以，光有更强的智能，还说明不了生物学能快多少；我们还得知道信息卡在哪里。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -268,7 +268,7 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p><strong>Cheaper and smarter.</strong> Cheaper models let us explore more ideas on the same budget. Smarter models might tell us sooner which ideas are worth pursuing. To estimate the speedup, I’d separate how many projects a lab can run at once from how many rounds of results it must wait for to finish any one of them. Cheaper intelligence mostly helps with the first; the four blockers decide the second.</p>
-  <p><strong>Making sense of what we have.</strong> A model can read a whole field’s records, and the loop keeps making it better. This is where change could come fastest. What we don’t know is how much is still hidden in the data we already have.</p>
+  <p><strong>Making sense of what we have.</strong> A model can read a whole field’s records, and the loop keeps making it better. There are early signs: <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. This is where change could come fastest. What we don’t know is how much is still hidden in the data we already have.</p>
   <p><strong>Getting what we could get.</strong> Much of the waiting in history was here, and AI could speed it up greatly. Not by making any one experiment faster: cells still grow and mice still age at their own pace. The gain is in what we choose to measure and how many experiments we can run side by side. A model can choose a measurement that rules out several explanations at once. A rule learned in one system can spare experiments in another; one practical way to ask how compressible biology is would be to count how many experiments we can skip because of what we learned elsewhere. Robotic labs can run and adapt assays at a scale no group of people could. What AI can’t fix are samples that don’t exist and data that are never shared.</p>
   <p><strong>Getting what we can’t get yet.</strong> A problem in biology may come down to an advance in optics, chemistry or engineering. AI will likely speed this up more slowly than the first two, because an instrument has to be built and checked in the physical world. But one new instrument can open up a whole field, so this is where the largest gains may lie. Could a model and a robotic lab develop the instrument together? The model could propose a design, the lab could build and test a prototype, and each result could guide the next design. The hard part may be proving that the new instrument measures what we think it does.</p>
   <p><strong>Waiting for what hasn’t happened.</strong> Nothing can make an organism age faster. We can run many waits in parallel, or work around them: find an early signal that predicts the outcome, which turns a wait into a technology problem, or predict the outcome with a model, which turns it into a problem of making sense. Either way, we still have to wait for real outcomes to know whether the signal or the prediction can be trusted.</p>
@@ -277,7 +277,7 @@ _styles: |
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>更便宜，更聪明。</strong> 模型便宜了，同样的预算可以同时探索更多想法。模型更聪明了，我们或许能更早判断哪些想法值得追。要估计研究能快多少，得分清一个实验室能并行做多少件事，以及解决一个问题究竟要等几轮结果。便宜的智能主要帮的是前者；后者由这四种阻碍决定。</p>
-  <p><strong>读懂已有的信息。</strong> 模型能把一个领域的记录全部读一遍，而这个循环还会让它越来越强。这里的变化可能来得最快。我们不知道的是，手里已有的数据里，到底还藏着多少东西。</p>
+  <p><strong>读懂已有的信息。</strong> 模型能把一个领域的记录全部读一遍，而这个循环还会让它越来越强。已经有了一些迹象：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里发现、而人们遗漏了的规律，虽然其中许多还有待验证。这里的变化可能来得最快。我们不知道的是，手里已有的数据里，到底还藏着多少东西。</p>
   <p><strong>拿到能拿到的信息。</strong> 历史上很大一部分等待都在这里，AI 有可能把它大大加速。加速的不是单个实验：细胞照样要慢慢长，小鼠照样要慢慢老。省下的，在于选测什么，以及能同时做多少。模型可以通过选好下一次测量，让一次观测同时排除好几种解释。在一个系统里学到的规律，能在另一个系统里替我们省掉实验；在一个生物系统里学到的东西，换到另一个系统里还能省掉多少实验，是我理解“生物学有多容易压缩”的一个角度。自动化实验室能以任何团队都做不到的规模，去运行和适配各种 assay。AI 解决不了的，是根本不存在的样本，和从不公开的数据。</p>
   <p><strong>拿到还拿不到的信息。</strong> 一个生物学问题，最后可能要靠光学、化学或工程上的进展才能解决。AI 在这里的加速，多半会比前两种慢，因为仪器得在物理世界里造出来、验证过。但一件新仪器能打开一整个领域，所以最大的收获可能就在这里。模型能不能和机器人实验室一起开发新仪器？模型提出设计，实验室做出原型并测试，结果再用来改下一版。最难的也许是验证仪器测到的究竟是不是我们想测的现象。</p>
   <p><strong>等待还没发生的事。</strong> 没有什么能让生物衰老得更快。我们可以让许多等待同时进行，也可以绕过去：找到一个能提前预示结果的信号，把等待变成技术问题；或者用模型预测结果，把它变成读懂信息的问题。但无论哪种，信号和预测靠不靠得住，最终还得等真实的结果来检验。</p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four states of information</title>
+<title>The four blockers</title>
 <script src="../embed.js"></script>
 <style>
 @font-face { font-family: 'Inter'; src: url('/assets/fonts/inter/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
@@ -49,18 +49,20 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 .s-tech { stroke: var(--tech); fill: none; }
 
 .phrase { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
-.group { font-size: 19px; }
+.group { font-size: 25px; font-weight: 600; letter-spacing: -0.01em; }
+.why { font-size: 14.5px; fill: var(--muted); }
+.name { font-size: 16.5px; font-weight: 600; fill: var(--ink); } .name.ins { fill: var(--coral); } .name.tech { fill: var(--tech); }
+.state { font-size: 13px; fill: var(--muted); }
+:lang(zh-Hans) .group { letter-spacing: 0.02em; }
 .intel { font-size: 15px; fill: var(--coral); } .intel.sm { font-size: 15px; } .intel-in { fill: #fff; }
 </style>
 </head>
 <body>
 <figure>
-  <svg id="s" viewBox="0 0 960 396" role="img" aria-label="Four states of the information a question needs, each farther from intelligence. Limited by intelligence: insight, measured but not interpreted. Limited by information: effort, measurable but not measured; technology, not yet measurable; time, not yet existent."></svg>
+  <svg id="s" viewBox="0 0 960 400" role="img" aria-label="Why is a question still open? Either not enough intelligence: insight, nobody has put it together. Or not enough information: effort, we can get it but have not; technology, no tool can get it yet; time, it has not happened yet."></svg>
 </figure>
 <script>
-// Figure 4 (panels): the four states of the information a question needs, as four equal columns.
-// Each column: glyph + name + state, a biology picture, a short label, and a small loop pictogram
-// that lights up where on the information-intelligence loop the blocker sits.
+// Figure 4: the framework. Two panels, not enough intelligence and not enough information; the four blockers sit inside them.
 // All colours are CSS variables, so the figure follows html[data-theme] and prefers-color-scheme without redrawing.
 
 const GLYPHS = `
@@ -270,7 +272,7 @@ function clump(p, cx, cy, R0, n, seed, opt = {}) {
 }
 
 function futurePic(p, defs, x, y, mode) {
-  if (!defs.querySelector("#mist")) el("filter", { id: "mist", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs)
+  if (!defs.querySelector("#mist")) el("filter", { id: "mist", "color-interpolation-filters": "sRGB", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs)
     .appendChild(el("feGaussianBlur", { stdDeviation: 13 }));
   if (mode === "v2c") {
     // no words and no time line: a small cell now, a dashed step forward, the same cell decades later, faded
@@ -311,171 +313,56 @@ function futurePic(p, defs, x, y, mode) {
   }
 }
 
-// ---------- the loop pictogram ----------
-// two discs, LEARN on top, GATHER dipping into a sliver of world; all faint, one part lit
-function picto(p, defs, x, y, which) {
-  const g = el("g", { transform: `translate(${x},${y})` }, p);
-  const iL = [16, 18], iR = [104, 18], r = 7.5;
-  if (!defs.querySelector("#pgi")) {
-    const gi = el("radialGradient", { id: "pgi", cx: "35%", cy: "30%", r: "80%" }, defs);
-    el("stop", { offset: 0, "stop-color": V("peach") }, gi); el("stop", { offset: 1, "stop-color": V("coral") }, gi);
-    const wf = el("linearGradient", { id: "pwf", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-    [[0, 0], [0.2, 1], [0.8, 1], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, wf));
-    const wm = el("mask", { id: "pwm", maskContentUnits: "objectBoundingBox" }, defs);
-    el("rect", { x: 0, y: 0, width: 1, height: 1, fill: "url(#pwf)" }, wm);
-  }
-  // world
-  const wg = el("g", { mask: "url(#pwm)" }, g);
-  el("path", { d: "M-8,46 Q60,32 128,46 L128,64 L-8,64 Z", fill: V("ground") }, wg);
-  el("path", { d: "M-8,46 Q60,32 128,46", fill: "none", stroke: V("groundEdge"), "stroke-width": 1 }, wg);
-  // discs
-  el("circle", { cx: iL[0], cy: iL[1], r, fill: V("pale"), stroke: V("discEdge"), "stroke-width": 1, opacity: 0.75 }, g);
-  el("circle", { cx: iR[0], cy: iR[1], r, fill: "url(#pgi)", opacity: 0.55 }, g);
-  const learn = [[22, 10], [38, -5], [82, -5], [98, 10]];
-  const gather = [[104, 27], [106, 63], [14, 63], [16, 27.5]];
-  const faint = el("g", { opacity: 0.26 }, g);
-  if (which !== 0) arcArrow(faint, ...learn, V("ink"), 1.3, 5);
-  if (which === 0 || which === 3) arcArrow(faint, ...gather, V("coral"), 1.3, 5);
-  const lit = el("g", {}, g);
-  if (which === 0) {
-    arcArrow(lit, ...learn, V("ink"), 1.7, 6);
-  } else if (which === 1) {
-    // only a little of what is in reach comes back
-    [[38, 47], [47, 46.3], [56, 46], [65, 46], [74, 46.3], [83, 47]].forEach(([u, v], i) =>
-      i === 2 ? el("circle", { cx: u, cy: v, r: 2.3, fill: V("ink") }, lit)
-              : el("circle", { cx: u, cy: v, r: 2, fill: V("bg"), stroke: V("faint"), "stroke-width": 0.9 }, lit));
-    arcArrow(lit, ...gather, V("coral"), 0.9, 4.6);
-  } else if (which === 2) {
-    // stopped against a floor
-    el("line", { x1: 22, x2: 98, y1: 47.6, y2: 47.6, stroke: V("tech"), "stroke-width": 1.6, "stroke-linecap": "round" }, lit);
-    arcArrow(lit, [104, 27], [104, 52], [16, 52], [16, 27.5], V("coral"), 1.6, 5.5);
-  } else {
-    // beyond the world: not there yet
-    el("circle", { cx: 141, cy: 50, r: 4.8, fill: "none", stroke: V("ink"), "stroke-width": 1.3, "stroke-dasharray": "2 2" }, lit);
-    el("line", { x1: 122, x2: 133, y1: 50, y2: 50, stroke: V("ink"), "stroke-width": 1, "stroke-dasharray": "1 2.5", opacity: 0.55 }, lit);
-  }
-  return g;
-}
-
-// ---------- the figure ----------
-const STATES = [
-  { glyph: "g-insight", cat: "insight", cls: "ins", words: "measured, not interpreted" },
-  { glyph: "g-effort", cat: "effort", cls: "", words: "measurable, not measured" },
-  { glyph: "g-tech", cat: "technology", cls: "tech", words: "not yet measurable" },
-  { glyph: "g-time", cat: "time", cls: "", words: "not yet existent" },
-];
-const COLX = i => 40 + i * (PW + 80 / 3);
-
-function drawFigure(svg, cfg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  let y = 0;
-  if (cfg.title) { txt(cfg.title, { x: 40, y: 46 }, "serif title", svg); y = 50; }
-  const HY = y + 40, PY = HY + 44, LY = PY + PH + 34, QY = LY + 22, FY = QY + 100;
-  svg.setAttribute("viewBox", `0 0 960 ${FY + 20}`);
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    glyph(st.glyph, x + 10, HY + 7, 20, svg);
-    txt(st.cat, { x: x + 28, y: HY + 3 }, "cap " + st.cls, svg);
-    txt(st.words, { x: x + 28, y: HY + 21 }, "plain", svg);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, cfg.mode);
-    txt(cfg.labels[i], { x, y: LY }, "serif label", svg);
-    picto(svg, defs, x + 2, QY, i);
-  });
-  txt(cfg.footer, { x: 40, y: FY }, "serif foot", svg);
-}
 </script>
 <script>
-// One dimension: how far the information a question needs is from intelligence.
-// Intelligence sits at the left end; the four states sit along the line, farther and farther away.
-// Loaded after panels.js (uses its helpers, STATES, COLX, PW, PH and the picture functions).
+const TEXT = {
+  en: { groups: [["Not enough intelligence", "we have the information"], ["Not enough information", "we don’t have it yet"]],
+        names: ["Insight", "Effort", "Technology", "Time"],
+        states: ["nobody has put it together", "we can get it, but haven’t", "no tool can get it yet", "it hasn’t happened yet"] },
+  zh: { groups: [["智能不够", "信息已经有了"], ["信息不够", "信息还没到手"]],
+        names: ["洞见", "工作量", "技术", "时间"],
+        states: ["还没人读懂", "能测，还没去测", "还没有工具能测", "事情还没发生"] },
+};
+const BLOCKERS = [["g-insight", "ins"], ["g-effort", ""], ["g-tech", "tech"], ["g-time", ""]];
+const PICS = [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic];
+const PX = [33, 284, 503, 722];                                        // left edge of each picture
+const PANELS = [{ x: 8, w: 250, c: "coral" }, { x: 270, w: 682, c: "ink" }];
+const TOP = 8, HEAD = 48, NAME = 130, PIC = 182, BOTTOM = 392;
 
-const PHRASES = ["in our records", "within reach", "beyond our tools", "not yet"];
-const CX = i => COLX(i) + PW / 2;      // each state sits above the centre of its column
-
-function intelDot(p, defs, x, y, r, rings) {
-  if (!defs.querySelector("#agi")) {
-    const gi = el("radialGradient", { id: "agi", cx: "35%", cy: "30%", r: "80%" }, defs);
-    el("stop", { offset: 0, "stop-color": V("peach") }, gi); el("stop", { offset: 1, "stop-color": V("coral") }, gi);
-  }
-  rings.forEach((d, i) => el("circle", { cx: x, cy: y, r: r + d, fill: "none", stroke: V(i ? "ring2" : "ring1"), "stroke-width": 1.1 }, p));
-  el("circle", { cx: x, cy: y, r, fill: "url(#agi)" }, p);
-}
-
-// the line, intelligence at its left end, and a glyph at each state's position
-function drawAxis(p, defs, y, o) {
-  const ix = o.ix, X = o.xs, x3 = X[2], end = 948;
-  const lg = el("linearGradient", { id: "axfade", x1: x3, x2: end, y1: 0, y2: 0, gradientUnits: "userSpaceOnUse" }, defs);
-  [[0, 0.5], [0.45, 0.32], [1, 0]].forEach(([q, a]) => el("stop", { offset: q, "stop-color": V("ink"), "stop-opacity": a }, lg));
-  // solid while the information is in our records or in the world; dashed once it is not in the world yet
-  el("line", { x1: ix + o.r + 4, x2: x3, y1: y, y2: y, stroke: V("ink"), "stroke-opacity": 0.5, "stroke-width": 1.3 }, p);
-  el("line", { x1: x3, x2: end, y1: y, y2: y, stroke: "url(#axfade)", "stroke-width": 1.3, "stroke-dasharray": "3 5", "stroke-linecap": "round" }, p);
-  intelDot(p, defs, ix, y, o.r, o.rings);
-  // as in Section 2: the name inside the disc
-  const fs = o.fs || o.r * 0.35;
-  txt("intelligence", { x: ix, y: y + fs * 0.32, "text-anchor": "middle", "font-size": fs }, "serif intel-in", p);
-  STATES.forEach((st, i) => {
-    const x = X[i];
-    el("circle", { cx: x, cy: y, r: o.g * 0.72, fill: V("bg") }, p);
-    glyph(st.glyph, x, y, o.g, p);
-    if (!o.bare) txt(PHRASES[i], { x, y: y - o.g * 0.72 - 9, "text-anchor": "middle" }, "phrase", p);
-    txt(st.cat, { x, y: y + o.g * 0.72 + 22, "text-anchor": "middle" }, "cap " + st.cls, p);
-    txt(st.words, { x, y: y + o.g * 0.72 + 41, "text-anchor": "middle" }, "plain", p);
-  });
-}
-
-// A: the axis alone
-function drawConcept(svg) {
+function drawFramework(svg, lang) {
+  const T = TEXT[lang];
   svg.innerHTML = "";
+  svg.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
   const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const y = 96;
-  drawAxis(svg, defs, y, { ix: 78, r: 38, rings: [8], g: 26, xs: [200, 410, 620, 830] });
-  svg.setAttribute("viewBox", `0 0 960 ${y + 96}`);
-}
-
-// B: the axis across the top, the four columns hanging under their positions
-function drawHanging(svg, cfg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  let top = 0;
-  if (cfg.title) { txt(cfg.title, { x: 40, y: 46 }, "serif title", svg); top = 54; }
-  const AY = top + 58, PY = AY + 78, LY = PY + PH + 34, FY = LY + 50;
-  drawAxis(svg, defs, AY, { ix: 64, r: 27, rings: [], g: 22, xs: [0, 1, 2, 3].map(CX) });
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, cfg.mode);
-    txt(cfg.labels[i], { x: CX(i), y: LY, "text-anchor": "middle" }, "serif label", svg);
+  PANELS.forEach((b, i) => {
+    el("rect", { x: b.x, y: TOP, width: b.w, height: BOTTOM - TOP, rx: 14, fill: V(b.c), "fill-opacity": i ? 0.035 : 0.07 }, svg);
+    const cx = b.x + b.w / 2;
+    const h = txt(T.groups[i][0], { x: cx, y: HEAD, "text-anchor": "middle" }, "group", svg);
+    h.style.fill = V(b.c);
+    if (lang === "en") h.style.fontSize = "19.5px";
+    txt(T.groups[i][1], { x: cx, y: HEAD + 24, "text-anchor": "middle" }, "why", svg);
+    el("line", { x1: b.x + 20, x2: b.x + b.w - 20, y1: HEAD + 42, y2: HEAD + 42, stroke: V(b.c), "stroke-opacity": i ? 0.14 : 0.3 }, svg);
   });
-  txt(cfg.footer, { x: 40, y: FY }, "serif foot", svg);
-  svg.setAttribute("viewBox", `0 0 960 ${FY + 22}`);
-}
-
-function bracket(p, x0, x1, y, label, colour) {
-  el("path", { d: `M${x0},${y + 9} V${y} H${x1} V${y + 9}`, fill: "none", stroke: V(colour), "stroke-width": 1.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, p);
-  const e = txt(label, { x: (x0 + x1) / 2, y: y - 14, "text-anchor": "middle" }, "serif group", p);
-  e.style.fill = V(colour);
-}
-
-// B2c: conceptual. The axis with names and states only; the four pictures with no words in or under them.
-function drawBare(svg) {
-  svg.innerHTML = "";
-  const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const AY = 102, PY = AY + 80;
-  // which side of the framework is the bottleneck: intelligence for the first state, information for the other three
-  bracket(svg, COLX(0), COLX(0) + PW, 46, "limited by intelligence", "coral");
-  bracket(svg, COLX(1), COLX(3) + PW, 46, "limited by information", "ink");
-  drawAxis(svg, defs, AY, { ix: 66, r: 34, rings: [], g: 22, fs: 11.2, bare: true, xs: [0, 1, 2, 3].map(CX) });
-  STATES.forEach((st, i) => {
-    const x = COLX(i);
-    [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic][i](svg, defs, x, PY, "v2c");
+  BLOCKERS.forEach(([g, cls], i) => {
+    const cx = PX[i] + PW / 2;
+    const n = txt(T.names[i], { x: cx + 12, y: NAME, "text-anchor": "middle" }, "name " + cls, svg);
+    glyph(g, cx + 12 - n.getComputedTextLength() / 2 - 16, NAME - 6, 20, svg);
+    txt(T.states[i], { x: cx, y: NAME + 23, "text-anchor": "middle" }, "state", svg);
+    PICS[i](svg, defs, PX[i], PIC, "v2c");
   });
-  svg.setAttribute("viewBox", `0 0 960 ${PY + PH + 24}`);
+  svg.setAttribute("viewBox", `0 0 960 ${BOTTOM + 8}`);
 }
-</script>
-<script>
-const draw = () => drawBare(svg);
+
+// Follows the post's EN / 中文 switch, which marks the current button "active". ?lang=zh opens the Chinese version alone.
 const svg = document.getElementById("s");
-document.fonts.ready.then(draw); draw();
+let toggle = null;
+try { if (window.parent !== window) toggle = window.parent.document.getElementById("lang-toggle"); } catch (e) { /* standalone */ }
+const zhButton = toggle && toggle.querySelector(".lang-zh-btn");
+const isZh = () => zhButton ? zhButton.classList.contains("active") : new URLSearchParams(location.search).get("lang") === "zh";
+const draw = () => drawFramework(svg, isZh() ? "zh" : "en");
+if (zhButton) new MutationObserver(draw).observe(zhButton, { attributes: true, attributeFilter: ["class"] });
+document.fonts.ready.then(draw);
+draw();
 </script>
 </body>
 </html>

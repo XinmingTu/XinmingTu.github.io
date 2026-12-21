@@ -59,7 +59,7 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 </head>
 <body>
 <figure>
-  <svg id="s" viewBox="0 0 960 400" role="img" aria-label="Why is a question still open? Either not enough intelligence: insight, nobody has put it together. Or not enough information: effort, we can get it but have not; technology, no tool can get it yet; time, the process itself takes time."></svg>
+  <svg id="s" viewBox="0 0 960 400" role="img" aria-label="Why is a question still open? Either not enough intelligence: insight, nobody has put it together. Or not enough information: technology, nothing can get it yet; scale, we can get it but do not have enough; waiting, the process itself takes time."></svg>
 </figure>
 <script>
 // Figure 4: the framework. Two panels, not enough intelligence and not enough information; the four blockers sit inside them.
@@ -317,14 +317,14 @@ function futurePic(p, defs, x, y, mode) {
 <script>
 const TEXT = {
   en: { groups: [["Not enough intelligence", "we have the information"], ["Not enough information", "we don’t have it yet"]],
-        names: ["Insight", "Effort", "Technology", "Time"],
-        states: ["nobody has put it together", "we can get it, but haven’t", "no tool can get it yet", "the process itself takes time"] },
+        names: ["Insight", "Technology", "Scale", "Waiting"],
+        states: ["nobody has put it together", "no way to get it yet", "we can get it, but not enough yet", "the process itself takes time"] },
   zh: { groups: [["智能不够", "信息已经有了"], ["信息不够", "信息还没到手"]],
-        names: ["洞见", "工作量", "技术", "时间"],
-        states: ["还没人读懂", "能测，还没去测", "还没有工具能测", "过程本身需要时间"] },
+        names: ["洞见", "技术", "规模", "周期"],
+        states: ["还没人读懂", "还没有办法测", "能测，但测得还不够", "过程本身需要时间"] },
 };
-const BLOCKERS = [["g-insight", "ins"], ["g-effort", ""], ["g-tech", "tech"], ["g-time", ""]];
-const PICS = [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic];
+const BLOCKERS = [["g-insight", "ins"], ["g-tech", "tech"], ["g-effort", ""], ["g-time", ""]];
+const PICS = [genomePic, cellPic, (p, d, ...a) => gridPic(p, ...a), futurePic];
 const PX = [33, 284, 503, 722];                                        // left edge of each picture
 const PANELS = [{ x: 8, w: 250, c: "coral" }, { x: 270, w: 682, c: "ink" }];
 const TOP = 8, HEAD = 48, NAME = 130, PIC = 182, BOTTOM = 392;

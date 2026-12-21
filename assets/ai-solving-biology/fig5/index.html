@@ -53,7 +53,7 @@ svg.phone .lab { font-size: 11.5px; letter-spacing: 0.05em; }
 <body>
 <figure id="fig">
   <div class="bar"><button class="play" id="play" type="button">Play</button></div>
-  <svg id="s" role="img" aria-label="How AI changes each of the four blockers. Insight, large speed-up: AI reads every record and links one clue across a sequencing trace, a gel, a microscope image and a mass spectrum. Effort, large speed-up: AI picks a few informative wells and robots run them side by side. Technology, modest speed-up: AI designs a new probe in slow rounds, and then a target that was invisible in the cell glows. Time, no speed-up: the hourglass still runs; sometimes a prediction or early signal reaches ahead, and the real outcome still has to arrive."></svg>
+  <svg id="s" role="img" aria-label="How AI changes each of the four blockers. Insight, large speed-up: AI reads every record and links one clue across a sequencing trace, a gel, a microscope image and a mass spectrum. Technology, modest speed-up: AI designs a new probe in slow rounds, and then a target that was invisible in the cell glows. Scale, large speed-up: AI picks a few informative wells and robots run them side by side. Waiting, no speed-up: the hourglass still runs; sometimes a prediction or early signal reaches ahead, and the real outcome still has to arrive."></svg>
 </figure>
 <script>
 // Figure 5 drafts: how AI changes each of the four blockers.
@@ -435,11 +435,11 @@ function timePic(g, kind, u, opt = {}) {
 // ---------- shared ----------
 const STATES = [
   { glyph: "g-insight", name: "insight", cls: "ins", verdict: "much faster" },
-  { glyph: "g-effort", name: "effort", cls: "", verdict: "much faster" },
   { glyph: "g-tech", name: "technology", cls: "tech", verdict: "slower" },
-  { glyph: "g-time", name: "time", cls: "", verdict: "go around" },
+  { glyph: "g-effort", name: "scale", cls: "", verdict: "much faster" },
+  { glyph: "g-time", name: "waiting", cls: "", verdict: "go around" },
 ];
-const MECH = [insightPic, effortPic, techPic, timePic];
+const MECH = [insightPic, techPic, effortPic, timePic];
 const STATIC_U = [99, 99, 99, TIME_STATIC];
 
 function begin(svg, w, h, phone) {
@@ -459,7 +459,7 @@ function header(p, i, x, y, opt = {}) {
 }
 
 // a pace lane: today (long, grey) and with AI (coral), for blocker i, grown to time T (seconds; null = finished)
-const PACE = [0.24, 0.3, 0.8, 1];
+const PACE = [0.24, 0.8, 0.3, 1];
 function paceLane(p, i, x, y, L, gap, T, opt = {}) {
   const f = PACE[i], grow = T == null ? 1 : clamp(T / (opt.speed || 6));
   el("line", { x1: x, x2: x + L, y1: y, y2: y, stroke: V("faint"), "stroke-width": opt.w || 1.2, "stroke-linecap": "round" }, p);
@@ -657,13 +657,13 @@ function techProbe(g, kind, u) {
 }
 const PROBE_END = PROBE_AT(2) + 2.3;
 MECH[0] = insightRaw;
-MECH[2] = techProbe;
+MECH[1] = techProbe;
 </script>
 <script>
 const svg = document.getElementById("s"), fig = document.getElementById("fig");
-const LINES = [["reads every record", "large speed-up"], ["chooses and runs in parallel", "large speed-up"],
-  ["designs new probes", "modest speed-up"], ["sometimes predicts ahead", "no speed-up"]];
-const START = [0, 0.7, 1.4, 2.1], TOTAL = Math.max(START[2] + PROBE_END, START[3] + RUN) + 0.3;
+const LINES = [["reads every record", "large speed-up"], ["designs new probes", "modest speed-up"],
+  ["chooses and runs in parallel", "large speed-up"], ["sometimes predicts ahead", "no speed-up"]];
+const START = [0, 0.7, 1.4, 2.1], TOTAL = Math.max(START[1] + PROBE_END, START[3] + RUN) + 0.3;
 let last = null;
 function draw(T) {
   last = T;

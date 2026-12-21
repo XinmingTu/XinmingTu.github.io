@@ -237,11 +237,11 @@ _styles: |
 <h2 data-part="02" id="what-are-the-blockers"><span class="lang-en">What Are the Blockers?</span><span class="lang-zh" lang="zh-Hans">有哪些阻碍？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>Seen this way, a question stays open for one of two reasons: there isn’t enough intelligence, or there isn’t enough information. The first gives one blocker, insight. The second gives three: effort, technology and time.</p>
+  <p>Seen this way, a question stays open for one of two reasons: there isn’t enough intelligence, or there isn’t enough information. The first gives one blocker, insight. The second gives three: technology, scale and waiting.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>用这两个词来看，一个问题一直解不开，要么是智能不够，要么是信息不够。智能不够，对应一种阻碍：洞见。信息不够，对应三种：工作量、技术和时间。</p>
+  <p>用这两个词来看，一个问题一直解不开，要么是智能不够，要么是信息不够。智能不够，对应一种阻碍：洞见。信息不够，对应三种：技术、规模和周期。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -265,16 +265,16 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p>Here the records don’t hold the answer, however well we read them. The information has to come from the world, and there are three reasons we don’t have enough of it yet. Measuring here includes changing something and seeing what happens.</p>
-  <p><strong>Effort.</strong> We already know how to get the information with today’s tools, but we haven’t done the work yet. The measurement has been made in only a few systems. Before Avery and his colleagues could show in 1944 that the transforming principle was DNA, they spent years purifying it. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
-  <p><strong>Technology.</strong> No tool can get the information yet. Either no technology can observe it, or we can see it without being able to change one factor on its own to find out what it does. For decades nobody could test what genes were made of. Chargaff’s base ratios had to wait for paper chromatography, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980. We need tools both to measure and to intervene. In people, some of these limits are ethical.</p>
-  <p><strong>Time.</strong> Some processes simply take time. A cell line takes days or weeks to grow. A mouse takes weeks to grow up and about two years to grow old. In the clinic, it can take months or years to see how patients respond to a treatment. A simple question separates this from technology. If we had perfect instruments today, could we get the information now? If not, we just have to wait. Trials showed that the HPV vaccine prevented infection, but we had to wait for vaccinated girls to grow up to see cervical cancers fall.</p>
+  <p><strong>Technology.</strong> We don’t have the technology to get the information yet. Either nothing can observe it, or we can see it without being able to change one factor on its own to find out what it does. For decades nobody could test what genes were made of. Chargaff’s base ratios had to wait for paper chromatography, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980. We need technology both to measure and to intervene. In people, some of these limits are ethical.</p>
+  <p><strong>Scale.</strong> We already know how to get the information with today’s technology, but we haven’t got enough of it yet. The measurement has been made in only a few systems. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
+  <p><strong>Waiting.</strong> Some processes simply take time. A cell line takes days or weeks to grow. A mouse takes weeks to grow up and about two years to grow old. In the clinic, it can take months or years to see how patients respond to a treatment. A simple question separates this from technology. If we had perfect instruments today, could we get the information now? If not, we just have to wait. Trials showed that the HPV vaccine prevented infection, but we had to wait for vaccinated girls to grow up to see cervical cancers fall.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>这种情况里，已有的记录读得再透，也得不出答案，信息得从世界里拿。我们手里的还不够，原因有三种。这里说的“测量”，也包括改变某个条件再看结果。</p>
-  <p><strong>工作量。</strong> 现有工具就能拿到这些信息，我们也知道怎么测，但还没花功夫去做，只在很少几个系统里测过。Avery 和同事 1944 年证明转化因子是 DNA 之前，光纯化就花了好几年；定位亨廷顿病的致病基因，也在委内瑞拉一个大家系里采了好几年的血。在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
-  <p><strong>技术。</strong> 靠现有的工具，需要的信息还拿不到。要么没有技术能观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成。Chargaff 的碱基比例要等纸层析技术，亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位。所以测量的工具和干预的工具都得有。在人身上，有些限制来自伦理。</p>
-  <p><strong>时间。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染，但要看到宫颈癌减少，还得等接种的女孩长大。</p>
+  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成。Chargaff 的碱基比例要等纸层析技术，亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位。所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
+  <p><strong>规模。</strong> 现有技术就能拿到这些信息，我们也知道怎么测，但测得还不够多，只在很少几个系统里测过。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血。在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
+  <p><strong>周期。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染，但要看到宫颈癌减少，还得等接种的女孩长大。</p>
 </div>
 
 <div class="lang-en" lang="en">
@@ -286,11 +286,11 @@ _styles: |
 </div>
 
 <div class="lang-en" lang="en">
-  <p>Which of these held back past discoveries most? In the four cases below, most of the waiting went into getting the information: someone had to invent a way to measure it, or do the work of measuring enough of it. Putting the evidence together was usually the last step. Waiting for time came up less often, but when it did, nothing could hurry it. That is why stronger intelligence alone doesn’t decide how much faster biology can go.</p>
+  <p>Which of these held back past discoveries most? In the four cases below, most of the time went into getting the information: someone had to invent a way to measure it, or measure enough of it. Putting the evidence together was usually the last step. Waiting came up less often, but when it did, nothing could hurry it. That is why stronger intelligence alone doesn’t decide how much faster biology can go.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>过去的发现，主要卡在哪一种上？下面这四个例子里，大部分时间都花在拿信息上：要么得先发明测量的方法，要么得下功夫把数据测够。把证据拼起来，往往只是最后一步。等时间的情况少一些，但一旦遇上，谁也催不了。所以光靠更强的智能，决定不了生物学能快多少。</p>
+  <p>过去的发现，主要卡在哪一种上？下面这四个例子里，大部分时间都花在拿信息上：要么得先发明测量的方法，要么得把数据测够。把证据拼起来，往往只是最后一步。卡在周期上的情况少一些，但一旦遇上，谁也催不了。所以光靠更强的智能，决定不了生物学能快多少。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -317,16 +317,16 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p><strong>Insight: a large speed-up.</strong> No researcher can read everything in a field, but a model can read the papers, sequences, images and measurements together and connect clues nobody would think to put side by side. There are early signs. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. With each turn of the loop, models also get better at this, so this is probably where change comes fastest. The open question is how much is still hidden in the data we already have.</p>
-  <p><strong>Effort: a large speed-up.</strong> Much of the waiting in past discoveries was here. AI won’t make any single experiment faster, since cells still grow and mice still age at their own pace. It helps with which experiments we run and how many we run side by side. A model can pick a measurement that rules out several explanations at once, and a rule learned in one system can save experiments in another. Robotic labs can run and adapt assays at a scale no human team could. But AI can’t help when the samples don’t exist or the data are never shared.</p>
   <p><strong>Technology: a modest speed-up, but the largest payoff.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can help design these, and protein design already produces binders and sensors that didn’t exist before. But every design still has to be built and tested in the physical world, and the hard part is often proving that the new tool measures what we think it does. So progress here comes in slow rounds. Still, one new tool can open up a whole field, so this may be where the largest gains are.</p>
-  <p><strong>Time: no speed-up, sometimes a way around.</strong> Nothing can make an organism develop or age faster. We can run many waits in parallel, and sometimes we can get around one. We might find an early signal that predicts the outcome, which turns the wait into a technology problem, or predict the outcome with a model, which turns it into an insight problem. But some outcomes have no reliable early signal, and every prediction still has to be checked against what actually happens. In those cases we just have to wait.</p>
+  <p><strong>Scale: a large speed-up.</strong> Much of the time in past discoveries went here. AI won’t make any single experiment faster, since cells still grow and mice still age at their own pace. It helps with which experiments we run and how many we run side by side. A model can pick a measurement that rules out several explanations at once, and a rule learned in one system can save experiments in another. Robotic labs can run and adapt assays at a scale no human team could. But AI can’t help when the samples don’t exist or the data are never shared.</p>
+  <p><strong>Waiting: no speed-up, sometimes a way around.</strong> Nothing can make an organism develop or age faster. We can run many waits in parallel, and sometimes we can get around one. We might find an early signal that predicts the outcome, which turns the wait into a technology problem, or predict the outcome with a model, which turns it into an insight problem. But some outcomes have no reliable early signal, and every prediction still has to be checked against what actually happens. In those cases we just have to wait.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里找到、之前被人漏掉的规律，虽然其中很多还有待验证。这个循环每转一圈，模型在这件事上也会更强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
-  <p><strong>工作量：大幅加速。</strong> 过去的发现，很多时间耗在这里。AI 没法让单个实验变快，细胞长多快、小鼠老多快，都不会因为 AI 改变。它帮的是挑哪些实验做，以及能同时做多少。模型可以挑出一次就能排除好几种解释的测量，在一个系统里学到的规律，也能在另一个系统里省掉不少实验。自动化实验室能以任何人工团队都做不到的规模去跑 assay、调 assay。但如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
   <p><strong>技术：加速有限，但回报最大。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 能帮着设计，蛋白质设计已经做出了过去没有的结合蛋白和传感器。但每个设计都还得在物理世界里造出来、测一遍，而最难的往往是证明新工具测到的确实是我们想测的东西。所以这里的进展是一轮一轮、比较慢的。不过一种新工具就可能打开一整个领域，最大的收获也许就在这里。</p>
-  <p><strong>时间：不能加速，有时能绕开。</strong> 没有办法让生物发育或衰老得更快。我们可以让很多等待同时进行，有时也能绕过去：找到一个能提前预示结果的信号，等待就变成了技术问题；或者用模型预测结果，它就变成了洞见问题。但有些结果没有可靠的早期信号，而且任何预测最后都得拿真实发生的结果来检验。遇到这种情况，就只能等。</p>
+  <p><strong>规模：大幅加速。</strong> 过去的发现，很多时间耗在这里。AI 没法让单个实验变快，细胞长多快、小鼠老多快，都不会因为 AI 改变。它帮的是挑哪些实验做，以及能同时做多少。模型可以挑出一次就能排除好几种解释的测量，在一个系统里学到的规律，也能在另一个系统里省掉不少实验。自动化实验室能以任何人工团队都做不到的规模去跑 assay、调 assay。但如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
+  <p><strong>周期：不能加速，有时能绕开。</strong> 没有办法让生物发育或衰老得更快。我们可以让很多等待同时进行，有时也能绕过去：找到一个能提前预示结果的信号，等待就变成了技术问题；或者用模型预测结果，它就变成了洞见问题。但有些结果没有可靠的早期信号，而且任何预测最后都得拿真实发生的结果来检验。遇到这种情况，就只能等。</p>
 </div>
 
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
@@ -334,11 +334,11 @@ _styles: |
 <div class="lang-en" lang="en">
   <p>So which parts of biology can AI solve, and which can’t it? If the information is already in our records, or we can get it with the tools we have, AI can speed things up a lot, and that is where much of the waiting in past discoveries was. If we need new tools, AI helps more slowly, though I’m optimistic that models and robotic labs will learn to design and validate them. If we are waiting for something to happen in the world, AI can sometimes find a way around the wait, but it can’t shorten it.</p>
   <p>For any one question, how far we have left depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument or decades of follow-up, we are not, however smart the model.</p>
-  <p>The speed-up may also feed on itself. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better. And if one long, expensive step can be cut from thousands of studies, a whole field benefits. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>How far we are depends on how much of biology turns out to need new tools, and how much is waiting for time.</strong></p>
+  <p>The speed-up may also feed on itself. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better. And if one long, expensive step can be cut from thousands of studies, a whole field benefits. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>How far we are depends on how much of biology turns out to need new technology, and how much comes down to waiting.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>那么，生物学里哪些部分 AI 能解决，哪些解决不了？如果信息已经在记录里，或者用现有工具就能拿到，AI 能大大加速，而过去很多等待正是在这里。如果需要新工具，AI 帮得慢一些，不过我挺乐观，觉得模型和机器人实验室会学会设计和验证它们。如果是在等世界里的事情发生，AI 有时能绕过去，但没法缩短它。</p>
   <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，或者几十年的随访，那模型再聪明也还很远。</p>
-  <p>这种加速还可能自己放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要能在成千上万项研究里省掉一项费时费力的步骤，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>我们还有多远，要看生物学里有多少问题需要新工具，又有多少是在等时间。</strong></p>
+  <p>这种加速还可能自己放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要能在成千上万项研究里省掉一项费时费力的步骤，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>我们还有多远，要看生物学里有多少问题需要新技术，又有多少只能等。</strong></p>
 </div>

@@ -226,36 +226,38 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>In natural science, new information has to come from the world, by measuring it or changing it. So where does information get stuck?</p>
+  <p>In natural science, new information has to come from the world, by measuring it or changing it. So what keeps this loop from turning faster?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>在自然科学里，新的信息只能从世界里来，要去测量它，或者改变它再看结果。那信息会卡在哪里？</p>
+  <p>在自然科学里，新的信息只能从世界里来，要去测量它，或者改变它再看结果。那是什么让这个循环转不快？</p>
 </div>
 
-<h2 data-part="02" id="where-information-gets-stuck"><span class="lang-en">Where Information Gets Stuck</span><span class="lang-zh" lang="zh-Hans">信息卡在哪里</span></h2>
+<h2 data-part="02" id="what-are-the-blockers"><span class="lang-en">What Are the Blockers?</span><span class="lang-zh" lang="zh-Hans">有哪些阻碍？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>For any open question, the information we need is in one of four states, and each state is a different blocker.</p>
-  <p><strong>Insight.</strong> The information is already there, but nobody has made sense of it yet. The evidence sits in the records, spread across papers and fields, and no one has drawn the conclusion. The odd repeats that became CRISPR were first seen in 1987. Once enough virus genomes had piled up in the databases, the last step was for someone to think of comparing the two. This blocker is hard to notice. When a prediction fails, we usually can’t tell whether the key evidence was never recorded or whether we missed something already in the records.</p>
-  <p><strong>Effort.</strong> We could get the information, we just haven’t. We know how to make the measurement, but it has been made in very few systems. Before Avery and his colleagues could show in 1944 that the transforming principle was DNA, they spent years purifying it. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
-  <p><strong>Technology.</strong> We can’t get the information yet. Either no technology can observe it, or we can see it but can’t change one factor on its own to find out what it does. For decades nobody could test what genes were made of. Chargaff’s base ratios had to wait for paper chromatography, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980. So we need tools both to measure and to intervene. In people, some of these limits are ethical rather than technical.</p>
-  <p><strong>Time.</strong> The information doesn’t exist yet. A simple question separates this from technology: if we had perfect instruments today, could we get it now? If not, it hasn’t happened yet. Organisms develop, age and get sick at their own pace. Trials showed that the HPV vaccine prevented infection, but we had to wait for vaccinated girls to grow up to see cervical cancers fall.</p>
-  <p>Other problems, such as data we can’t trust, data that are never shared, or more combinations than we could ever test, make it harder to move information from one state to the next. Of the four blockers, only insight sits between information and intelligence. The other three are about getting information out of the world.</p>
+  <p>When a question stays open, the bottleneck is either intelligence or information. If it is intelligence, the information is already in our records and we haven’t made sense of it yet. If it is information, we don’t have enough of it, for one of three reasons: we could get it with today’s tools but haven’t, today’s tools can’t get it, or it hasn’t happened in the world yet.</p>
+  <p>So the information a question needs can be in four states, and each one is a different blocker. I name them after what it takes to get past each: insight, effort, technology and time. Measuring here includes changing something and seeing what happens.</p>
+  <p><strong>Measured, not interpreted (insight).</strong> Here the bottleneck is intelligence. The evidence already sits in the records, spread across papers and fields, and no one has drawn the conclusion. The odd repeats that became CRISPR were first seen in 1987. Once enough virus genomes had piled up in the databases, the last step was for someone to think of comparing the two. This blocker is hard to notice. When a prediction fails, we usually can’t tell whether the key evidence was never recorded or whether we missed something already in the records.</p>
+  <p><strong>Measurable, not measured (effort).</strong> We don’t have enough information yet, even though we already know how to make the measurement. It has just been done in very few systems. Before Avery and his colleagues could show in 1944 that the transforming principle was DNA, they spent years purifying it. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
+  <p><strong>Not yet measurable (technology).</strong> In this case, today’s tools can’t get the information at all. Either no technology can observe it, or we can see it but can’t change one factor on its own to find out what it does. For decades nobody could test what genes were made of. Chargaff’s base ratios had to wait for paper chromatography, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980. We need tools both to measure and to intervene. In people, some of these limits are ethical rather than technical.</p>
+  <p><strong>Not yet existent (time).</strong> Sometimes the information doesn’t exist yet. A simple question separates this from technology. If we had perfect instruments today, could we get it now? If not, it hasn’t happened yet. Organisms develop, age and get sick at their own pace. Trials showed that the HPV vaccine prevented infection, but we had to wait for vaccinated girls to grow up to see cervical cancers fall.</p>
+  <p>A single question can run into several of these blockers one after another. Other problems, such as data we can’t trust, data that are never shared, or more combinations than we could ever test, make each one harder to get past. Of the four, only insight is about intelligence. The other three are about information.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>对任何一个开放问题，我们需要的信息大致处在四种状态之一，每一种对应一种阻碍。</p>
-  <p><strong>洞见。</strong> 信息已经有了，只是还没人读懂。证据就在已有的记录里，散落在不同的论文和领域中，一直没人得出结论。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了；等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对。这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它就在已有记录里、只是我们没看出来。</p>
-  <p><strong>工作量。</strong> 信息能拿到，只是还没去拿。我们知道怎么测，但只在很少几个系统里测过。Avery 和同事 1944 年证明转化因子是 DNA 之前，光纯化就花了好几年；定位亨廷顿病的致病基因，要在委内瑞拉一个大家系里采好几年的血。在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里；换到别的系统，可能缺样本、缺经费、缺实验规模，或者缺把方法适配过去的时间。</p>
-  <p><strong>技术。</strong> 信息现在还拿不到。要么没有技术能观测到它，要么看得见，却没办法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成；Chargaff 的碱基比例要等纸层析技术，亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位。所以测量的工具和干预的工具都得有。在人身上，有些限制来自伦理，不是技术。</p>
-  <p><strong>时间。</strong> 信息还不存在。有个问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，说明事情还没发生。生物按自己的节奏发育、衰老、生病。试验证明了 HPV 疫苗能预防感染，但要看到宫颈癌减少，还得等接种的女孩长大。</p>
-  <p>还有一些别的麻烦，比如数据不可信、数据从不公开、组合多到永远测不完，都会让信息更难从一种状态走到下一种。四种阻碍里，只有洞见卡在信息和智能之间，另外三种都卡在从世界里拿信息这一步。</p>
+  <p>一个问题一直解不开，瓶颈要么在智能，要么在信息。瓶颈在智能时，信息其实已经在记录里了，只是还没读懂。瓶颈在信息时，是信息还不够，分三种情况：现有工具能拿到，但还没去拿；现有工具还拿不到；或者这件事在世界里还没发生。</p>
+  <p>合起来，一个问题需要的信息可能处在四种状态，对应四种阻碍，分别要靠洞见、工作量、技术和时间来解决。这里说的“测量”，也包括改变某个条件再看结果。</p>
+  <p><strong>已测量，未读懂（洞见）。</strong> 这时瓶颈在智能。证据就在已有的记录里，散落在不同的论文和领域中，一直没人得出结论。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了；等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对。这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它就在已有记录里、只是我们没看出来。</p>
+  <p><strong>可测量，未测量（工作量）。</strong> 信息还不够，不过办法其实已经有了。我们知道怎么测，但只在很少几个系统里测过。Avery 和同事 1944 年证明转化因子是 DNA 之前，光纯化就花了好几年；定位亨廷顿病的致病基因，也在委内瑞拉一个大家系里采了好几年的血。在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间都可能不够。</p>
+  <p><strong>尚不可测（技术）。</strong> 靠现有技术，需要的信息还拿不到。要么没有技术能观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成；Chargaff 的碱基比例要等纸层析技术，亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位。所以测量的工具和干预的工具都得有。在人身上，有些限制是伦理问题，不是技术问题。</p>
+  <p><strong>尚未发生（时间）。</strong> 有些信息拿不到，是因为它还不存在。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，说明事情还没发生。生物按自己的节奏发育、衰老、生病。试验证明了 HPV 疫苗能预防感染，但要看到宫颈癌减少，还得等接种的女孩长大。</p>
+  <p>一个问题可能会接连碰上其中好几种阻碍。还有一些别的麻烦，比如数据不可信、数据从不公开，或者组合多到测不完，都会让每一种阻碍更难解决。四种阻碍里，只有洞见这一种瓶颈在智能，另外三种都在信息。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig4/" title="Four states of information" loading="lazy" style="aspect-ratio: 960 / 346"></iframe>
-  <figcaption><span class="lang-en" lang="en">The information a question needs can be in four states, each farther from intelligence.</span><span class="lang-zh" lang="zh-Hans">一个问题需要的信息，可能处在四种状态，一种比一种离智能更远。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig4/" title="Four states of information" loading="lazy" style="aspect-ratio: 960 / 396"></iframe>
+  <figcaption><span class="lang-en" lang="en">The four blockers. For the first, the bottleneck is intelligence. For the other three it is information, each farther from intelligence than the last.</span><span class="lang-zh" lang="zh-Hans">四种阻碍。第一种瓶颈在智能，后三种在信息，一种比一种离智能更远。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -274,12 +276,12 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>AI is making intelligence much stronger and cheaper: models are getting better at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). Stronger intelligence helps with all four blockers, including the three beyond insight. It can make sense of existing records, tell us which information is worth getting and how, choose experiments, and design new tools. How much faster that makes things depends on the blocker.</p>
+  <p>AI is making intelligence much stronger and cheaper: models are getting better at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). Stronger intelligence helps with all four blockers, including the three where the bottleneck is information. It can make sense of existing records, tell us which information is worth getting and how, choose experiments, and design new tools. How much faster that makes things depends on the blocker.</p>
   <p>AI doesn’t act on every blocker the same way. It helps to keep two things apart: how many questions we can work on at once, and how long any single one takes. Cheaper intelligence lets us work on many more questions in parallel, but how long each one takes still depends on the blockers it runs into. So for each blocker, I ask what AI can do and how much faster it can get us the information.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>AI 正在让智能变得更强、更便宜：模型压缩记录和推理的能力越来越好，将来还可能自己改进自己（recursive self-improvement，RSI）。更强的智能对四种阻碍都有帮助，不只是洞见。它可以帮我们读懂已有的记录，判断哪些信息值得拿、怎么拿，帮着挑实验，还能设计新工具。至于能让进展快多少，要看遇到的是哪种阻碍。</p>
+  <p>AI 正在让智能变得更强、更便宜：模型压缩记录和推理的能力越来越好，将来还可能自己改进自己（recursive self-improvement，RSI）。更强的智能对四种阻碍都有帮助，瓶颈在信息的那三种也一样。它可以帮我们读懂已有的记录，判断哪些信息值得拿、怎么拿，帮着挑实验，还能设计新工具。至于能让进展快多少，要看遇到的是哪种阻碍。</p>
   <p>AI 对每种阻碍的作用不一样。这里先把两件事分开：能同时研究多少个问题，和单个问题要花多久。智能便宜了，能同时铺开的问题会多得多；但单个问题要多久，还是看它撞上了哪些阻碍。所以对每种阻碍，我都问两件事：AI 能做什么，又能让拿信息快多少。</p>
 </div>
 

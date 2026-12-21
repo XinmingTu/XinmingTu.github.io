@@ -49,12 +49,13 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 .s-tech { stroke: var(--tech); fill: none; }
 
 .phrase { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; fill: var(--muted); }
+.group { font-size: 19px; }
 .intel { font-size: 15px; fill: var(--coral); } .intel.sm { font-size: 15px; } .intel-in { fill: #fff; }
 </style>
 </head>
 <body>
 <figure>
-  <svg id="s" viewBox="0 0 960 346" role="img" aria-label="Four states of the information a question needs, each farther from intelligence: insight, measured but not interpreted; effort, measurable but not measured; technology, not yet measurable; time, not yet existent."></svg>
+  <svg id="s" viewBox="0 0 960 396" role="img" aria-label="Four states of the information a question needs, each farther from intelligence. Limited by intelligence: insight, measured but not interpreted. Limited by information: effort, measurable but not measured; technology, not yet measurable; time, not yet existent."></svg>
 </figure>
 <script>
 // Figure 4 (panels): the four states of the information a question needs, as four equal columns.
@@ -449,11 +450,20 @@ function drawHanging(svg, cfg) {
   svg.setAttribute("viewBox", `0 0 960 ${FY + 22}`);
 }
 
+function bracket(p, x0, x1, y, label, colour) {
+  el("path", { d: `M${x0},${y + 9} V${y} H${x1} V${y + 9}`, fill: "none", stroke: V(colour), "stroke-width": 1.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, p);
+  const e = txt(label, { x: (x0 + x1) / 2, y: y - 14, "text-anchor": "middle" }, "serif group", p);
+  e.style.fill = V(colour);
+}
+
 // B2c: conceptual. The axis with names and states only; the four pictures with no words in or under them.
 function drawBare(svg) {
   svg.innerHTML = "";
   const defs = el("defs", {}, svg); defs.innerHTML = GLYPHS;
-  const AY = 52, PY = AY + 80;
+  const AY = 102, PY = AY + 80;
+  // which side of the framework is the bottleneck: intelligence for the first state, information for the other three
+  bracket(svg, COLX(0), COLX(0) + PW, 46, "limited by intelligence", "coral");
+  bracket(svg, COLX(1), COLX(3) + PW, 46, "limited by information", "ink");
   drawAxis(svg, defs, AY, { ix: 66, r: 34, rings: [], g: 22, fs: 11.2, bare: true, xs: [0, 1, 2, 3].map(CX) });
   STATES.forEach((st, i) => {
     const x = COLX(i);

@@ -59,7 +59,7 @@ svg { display: block; width: 100%; height: auto; font-family: 'Inter', system-ui
 </head>
 <body>
 <figure>
-  <svg id="s" viewBox="0 0 960 400" role="img" aria-label="Why is a question still open? Either not enough intelligence: insight, nobody has put it together. Or not enough information: effort, we can get it but have not; technology, no tool can get it yet; time, it has not happened yet."></svg>
+  <svg id="s" viewBox="0 0 960 400" role="img" aria-label="Why is a question still open? Either not enough intelligence: insight, nobody has put it together. Or not enough information: effort, we can get it but have not; technology, no tool can get it yet; time, the process itself takes time."></svg>
 </figure>
 <script>
 // Figure 4: the framework. Two panels, not enough intelligence and not enough information; the four blockers sit inside them.
@@ -318,10 +318,10 @@ function futurePic(p, defs, x, y, mode) {
 const TEXT = {
   en: { groups: [["Not enough intelligence", "we have the information"], ["Not enough information", "we don’t have it yet"]],
         names: ["Insight", "Effort", "Technology", "Time"],
-        states: ["nobody has put it together", "we can get it, but haven’t", "no tool can get it yet", "it hasn’t happened yet"] },
+        states: ["nobody has put it together", "we can get it, but haven’t", "no tool can get it yet", "the process itself takes time"] },
   zh: { groups: [["智能不够", "信息已经有了"], ["信息不够", "信息还没到手"]],
         names: ["洞见", "工作量", "技术", "时间"],
-        states: ["还没人读懂", "能测，还没去测", "还没有工具能测", "事情还没发生"] },
+        states: ["还没人读懂", "能测，还没去测", "还没有工具能测", "过程本身需要时间"] },
 };
 const BLOCKERS = [["g-insight", "ins"], ["g-effort", ""], ["g-tech", "tech"], ["g-time", ""]];
 const PICS = [genomePic, (p, d, ...a) => gridPic(p, ...a), cellPic, futurePic];

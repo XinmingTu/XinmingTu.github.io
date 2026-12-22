@@ -176,13 +176,13 @@ _styles: |
 <div class="bio-lede">
 <div class="lang-en" lang="en">
   <p>In 1953, Watson and Crick proposed the double helix. Going from the data to the structure took them only a few months. Collecting that data had taken decades. People first needed a way to test what genes were made of, then years of purification, a new way to separate bases, and sharper X-ray pictures of DNA fibres. Several of those steps needed new technology.</p>
-  <p>AI keeps getting stronger and cheaper, and many people now say it will soon solve biology and cure most diseases. Before answering that, I want to ask how far we really are. The double helix is a reminder that a discovery waits on more than thinking. So the real questions are which blockers stand in the way, which of them AI can greatly speed up, and which it can’t.</p>
+  <p>AI keeps getting stronger and cheaper, and many people now say it will soon solve biology and cure most diseases. Before answering that, I want to ask how far we really are. The double helix is a reminder that a discovery waits on more than thinking. So the real questions are which blockers stand in the way and how much AI can speed up each of them.</p>
   <p>To explain why these blockers exist, I start with a simple framework of how information and intelligence feed each other. From it come four blockers, which I check against past discoveries. Then I look at what AI can change about each one, and come back to how far we are.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>1953 年，Watson 和 Crick 提出了双螺旋结构。从数据到最后的 discovery 只花了几个月，但背后积攒的数据花了几十年才集齐，其中也包括一些技术上的突破：先得有办法检验基因到底是什么物质，再花好几年去纯化，还得有分离碱基的新方法，以及更清楚的 DNA 纤维 X 射线照片。</p>
-  <p>现在 AI 越来越强、越来越便宜，很多人说它很快就能解决生物学，治好大多数疾病。回答这个问题之前，我想先问：我们到底还有多远？双螺旋的例子说明，一个 discovery 要等的不只是想明白。所以真正要搞清楚的是，中间挡着哪些阻碍（blocker），哪些 AI 能大大加速，哪些它加速不了。</p>
+  <p>现在 AI 越来越强、越来越便宜，很多人说它很快就能解决生物学，治好大多数疾病。回答这个问题之前，我想先问：我们到底还有多远？双螺旋的例子说明，一个 discovery 要等的不只是想明白。所以真正要搞清楚的是，中间挡着哪些阻碍（blocker），每一种 AI 又能加速多少。</p>
   <p>我先用一个信息和智能互相推动的框架，解释这些阻碍为什么会存在；由它分出四种阻碍，再拿过去的发现来对照。然后逐个看 AI 能改变多少，最后回到我们还有多远。</p>
 </div>
 </div>
@@ -211,19 +211,19 @@ _styles: |
   <p>The knowledge in that quote is part of what I call intelligence.</p>
   <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
   <p><strong>Intelligence helps us make sense of information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
-  <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what evidence is missing and how to get it. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
+  <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what to try next and how. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>上面这句话里的知识，就是这里说的智能的一部分。</p>
   <p><strong>智能来自信息。</strong> 单个实验通常只回答当时提出的那个具体问题。把足够多的实验结果放到一起，人或者模型就能从中摸出一条在别处也能用的规律。</p>
   <p><strong>智能帮助我们读懂信息。</strong> 同样一份记录，不同的人读完看到的可能完全不一样。有人能从中提炼出几条规律，把大部分现象解释通，从而预测还没见过的情况。</p>
-  <p><strong>智能帮助我们获得信息。</strong> 对问题理解得越深，就越容易看出还缺什么证据、该怎么去拿，有时还能看出需要发明什么新工具。拿回来的新数据，又会让下一轮的智能更强。</p>
+  <p><strong>智能帮助我们获得信息。</strong> 对问题理解得越深，就越容易看出下一步该做什么、怎么做，有时还能看出需要发明什么新工具。拿回来的新数据，又会让下一轮的智能更强。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig3/" title="Information and intelligence" loading="lazy" style="aspect-ratio: 960 / 430"></iframe>
-  <figcaption><span class="lang-en" lang="en">Intelligence can go over the information we have many times while an embryo develops once. New information has to come from the living world, at the world’s own pace.</span><span class="lang-zh" lang="zh-Hans">胚胎发育一次的工夫，智能已经能把手里的信息反复读很多遍。新的信息只能从真实的生物世界里来，快慢由世界决定。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 410"></iframe>
+  <figcaption><span class="lang-en" lang="en">DNA as an example. Measurements of it are information, and the double helix is the principle we compressed them into. Knowing that principle helps us choose what to do next and make sense of what comes back. The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">以 DNA 为例。对它的测量是信息，双螺旋是从这些信息里压缩出来的规律。有了这条规律，我们更清楚下一步该做什么，也更容易读懂新拿到的结果。图为示意。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -301,13 +301,13 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>AI is making intelligence much stronger and cheaper: models are getting better at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). Stronger intelligence helps with all four blockers, including the three where we don’t have enough information. It can make sense of existing records, tell us which information is worth getting and how, choose experiments, and design new tools. How much faster that makes things depends on the blocker.</p>
-  <p>AI doesn’t act on every blocker the same way. It helps to keep two things apart: how many questions we can work on at once, and how long any single one takes. Cheaper intelligence lets us work on many more questions in parallel, but how long each one takes still depends on the blockers it runs into. So for each blocker, I ask what AI can do and how much faster it can get us the information.</p>
+  <p>By AI I mean systems that can both think and act. On the thinking side, models are getting better at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). On the acting side, robots are starting to run experiments in the lab, which is often called physical AI. Together they can help with all four blockers, including the three where we don’t have enough information.</p>
+  <p>How much they help depends on the blocker. Cheaper intelligence and more robots let us work on many more questions at once, but how long a single question takes still depends on what it runs into. So for each blocker, I ask what AI can do and how much faster that gets us to an answer.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>AI 正在让智能变得更强、更便宜：模型压缩记录和推理的能力越来越好，将来还可能自己改进自己（recursive self-improvement，RSI）。更强的智能对四种阻碍都有帮助，信息不够的那三种也一样。它可以帮我们读懂已有的记录，判断哪些信息值得拿、怎么拿，帮着挑实验，还能设计新工具。至于能让进展快多少，要看遇到的是哪种阻碍。</p>
-  <p>AI 对每种阻碍的作用不一样。这里先把两件事分开：能同时研究多少个问题，和单个问题要花多久。智能便宜了，能同时铺开的问题会多得多；但单个问题要多久，还是看它撞上了哪些阻碍。所以对每种阻碍，我都问两件事：AI 能做什么，又能让拿信息快多少。</p>
+  <p>这里说的 AI，既能思考，也能动手。思考这一面，模型压缩记录和推理的能力越来越好，将来还可能自己改进自己（recursive self-improvement，RSI）。动手这一面，机器人已经开始在实验室里做实验，也就是常说的 physical AI。两者合起来，对四种阻碍都有帮助，信息不够的那三种也一样。</p>
+  <p>能帮多少，要看遇到的是哪种阻碍。智能便宜了，机器人多了，能同时研究的问题会多得多；但单个问题要多久，还是看它撞上了什么。所以对每种阻碍，我都问两件事：AI 能做什么，又能让我们早多久拿到答案。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -317,26 +317,26 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p><strong>Insight: a large speed-up.</strong> No researcher can read everything in a field, but a model can read the papers, sequences, images and measurements together and connect clues nobody would think to put side by side. There are early signs. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. With each turn of the loop, models also get better at this, so this is probably where change comes fastest. The open question is how much is still hidden in the data we already have.</p>
-  <p><strong>Technology: a modest speed-up, but the largest payoff.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can help design these, and protein design already produces binders and sensors that didn’t exist before. But every design still has to be built and tested in the physical world, and the hard part is often proving that the new tool measures what we think it does. So progress here comes in slow rounds. Still, one new tool can open up a whole field, so this may be where the largest gains are, and I’m optimistic that models and robotic labs will learn to design and validate new tools.</p>
-  <p><strong>Scale: a large speed-up.</strong> Much of the time in past discoveries went here. AI won’t make any single experiment faster, since cells still grow and mice still age at their own pace. It helps with which experiments we run and how many we run side by side. A model can pick a measurement that rules out several explanations at once, and a rule learned in one system can save experiments in another. Robotic labs can run and adapt assays at a scale no human team could. But AI can’t help when the samples don’t exist or the data are never shared.</p>
-  <p><strong>Waiting: no speed-up, sometimes a way around.</strong> Nothing can make an organism develop or age faster. We can run many waits in parallel, and sometimes we can get around one. We might find an early signal that predicts the outcome, which turns the wait into a technology problem, or predict the outcome with a model, which turns it into an insight problem. But some outcomes have no reliable early signal, and every prediction still has to be checked against what actually happens. In those cases we just have to wait.</p>
+  <p><strong>Technology: likely a large speed-up.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can already help design these, and protein design has produced binders and sensors that didn’t exist before. The slow part has been building and testing each design by hand, round after round. If robots can do that too, design, building and testing become one continuous cycle, with many designs tried at once. Of the four, this one depends most on physical AI maturing, since today’s automated labs mostly run fixed protocols. Proving that a new tool measures what we think it does will also stay hard, because it often takes a second, independent method. The payoff can be very large, though: one new tool can open up a whole field.</p>
+  <p><strong>Scale: a large speed-up.</strong> Much of the time in past discoveries went here. AI helps in two ways. First, we don’t have to run every experiment. For many proteins, AlphaFold 3 can predict how they bind other molecules, and models are starting to predict what happens when a gene is switched off. Where the predictions are good, we only need to test a part of them. Second, robotic labs can run the remaining experiments side by side, at a scale no human team could. Predictions like these need enough relevant data to learn from. Protein structure has decades of it, while data on perturbing cells are much thinner, and a model can be wrong about a cell type it has never seen. AI also can’t help when the samples don’t exist or the data are never shared.</p>
+  <p><strong>Waiting: some speed-up, with a floor.</strong> Nothing can make an organism develop or age faster, so each round of waiting stays as long as it was. What AI can cut is the number of rounds. If a model can predict which drug is most likely to work, we may get there in two rounds where we used to need five. An early signal that predicts the outcome can shorten some of those rounds too. But a prediction still has to be checked against what actually happens, so at least one full round in the real world remains.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里找到、之前被人漏掉的规律，虽然其中很多还有待验证。这个循环每转一圈，模型在这件事上也会更强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
-  <p><strong>技术：加速有限，但回报最大。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 能帮着设计，蛋白质设计已经做出了过去没有的结合蛋白和传感器。但每个设计都还得在物理世界里造出来、测一遍，而最难的往往是证明新工具测到的确实是我们想测的东西。所以这里的进展是一轮一轮、比较慢的。不过一种新工具就可能打开一整个领域，最大的收获也许就在这里。我也挺乐观，觉得模型和机器人实验室会学会设计和验证新工具。</p>
-  <p><strong>规模：大幅加速。</strong> 过去的发现，很多时间耗在这里。AI 没法让单个实验变快，细胞长多快、小鼠老多快，都不会因为 AI 改变。它帮的是挑哪些实验做，以及能同时做多少。模型可以挑出一次就能排除好几种解释的测量，在一个系统里学到的规律，也能在另一个系统里省掉不少实验。自动化实验室能以任何人工团队都做不到的规模去跑 assay、调 assay。但如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
-  <p><strong>周期：不能加速，有时能绕开。</strong> 没有办法让生物发育或衰老得更快。我们可以让很多等待同时进行，有时也能绕过去：找到一个能提前预示结果的信号，等待就变成了技术问题；或者用模型预测结果，它就变成了洞见问题。但有些结果没有可靠的早期信号，而且任何预测最后都得拿真实发生的结果来检验。遇到这种情况，就只能等。</p>
+  <p><strong>技术：很可能大幅加速。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 已经能帮着设计，蛋白质设计就做出了过去没有的结合蛋白和传感器。一直以来，慢的是把每个设计造出来、测一遍，全靠人一轮一轮地做。如果机器人也能做这些，设计、制造、测试就能连成一个不停的循环，还能同时试很多设计。四种阻碍里，这一种最依赖 physical AI 的成熟，因为今天的自动化实验室大多还只能跑固定的流程。证明新工具测到的确实是我们想测的东西，也还是会很难，往往要用另一种独立的方法来核对。不过回报可以非常大：一种新工具就可能打开一整个领域。</p>
+  <p><strong>规模：大幅加速。</strong> 过去的发现，很多时间耗在这里。AI 能从两方面帮忙。一是不用每个实验都做。AlphaFold 3 能预测很多蛋白质怎样和别的分子结合，也有模型开始预测关掉一个基因之后会发生什么。预测得准的地方，只要挑一部分去验证就够了。二是剩下的实验可以交给自动化实验室同时做，规模是任何人工团队都达不到的。这样的预测要有足够多的相关数据才学得会。蛋白质结构积累了几十年的数据，细胞扰动的数据就少得多，碰到没见过的细胞类型，模型可能会错。另外，如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
+  <p><strong>周期：有所加速，但有下限。</strong> 没有办法让生物发育或衰老得更快，所以每一轮要等多久，还是多久。AI 能减少的是轮数。如果模型能预测哪种药最可能有效，过去要试五轮的，也许两轮就够了。要是能找到提前预示结果的信号，其中有些轮次还能缩短。但预测终究要拿真实发生的结果来检验，所以至少还得在真实世界里完整地等上一轮。</p>
 </div>
 
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>For any one question, how far we have left depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument or decades of follow-up, we are not, however smart the model.</p>
+  <p>For any one question, how far we have left depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument, that depends on how soon AI can build and test one. If it needs decades of follow-up, we are still far away, however smart the model.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，或者几十年的随访，那模型再聪明也还很远。</p>
+  <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，就要看 AI 多快能把它造出来、测好；如果需要几十年的随访，那模型再聪明也还很远。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -345,9 +345,9 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>The speed-up may also feed on itself. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better. And if one long, expensive step can be cut from thousands of studies, a whole field benefits. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>How far we are depends on how much of biology turns out to need new technology, and how much comes down to waiting.</strong></p>
+  <p>The speed-up may also feed on itself. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better. And if one long, expensive step can be cut from thousands of studies, a whole field benefits. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>AI can speed up all four blockers, but waiting has a floor: at least one full test in the living world. In the end, how far we are comes down to how many rounds we still have to wait for, and how long each one takes.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种加速还可能自己放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要能在成千上万项研究里省掉一项费时费力的步骤，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>我们还有多远，要看生物学里有多少问题需要新技术，又有多少只能等。</strong></p>
+  <p>这种加速还可能自己放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要能在成千上万项研究里省掉一项费时费力的步骤，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>四种阻碍 AI 都能加速，但周期有个下限：至少要在真实的生物世界里完整地验证一次。说到底，我们还有多远，要看还得等多少轮，每一轮又有多长。</strong></p>
 </div>

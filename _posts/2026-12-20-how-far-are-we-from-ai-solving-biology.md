@@ -222,8 +222,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig3/" title="Information and intelligence: a loop that grows" loading="lazy" style="aspect-ratio: 960 / 500"></iframe>
-  <figcaption><span class="lang-en" lang="en">Intelligence learns from information and gathers more of it from the world. Each turn reaches a little further.</span><span class="lang-zh" lang="zh-Hans">智能从信息中学习，又从世界里获取更多信息。每转一圈，都伸得更远一点。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig3/" title="Information and intelligence" loading="lazy" style="aspect-ratio: 960 / 430"></iframe>
+  <figcaption><span class="lang-en" lang="en">Intelligence can go over the information we have many times while an embryo develops once. New information has to come from the living world, at the world’s own pace.</span><span class="lang-zh" lang="zh-Hans">胚胎发育一次的工夫，智能已经能把手里的信息反复读很多遍。新的信息只能从真实的生物世界里来，快慢由世界决定。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -245,8 +245,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig4/" title="The four blockers" loading="lazy" style="aspect-ratio: 960 / 400"></iframe>
-  <figcaption><span class="lang-en" lang="en">Two reasons a question stays open, and the four blockers behind them.</span><span class="lang-zh" lang="zh-Hans">一个问题解不开的两种原因，以及背后的四种阻碍。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig4/" title="The four blockers" loading="lazy" style="aspect-ratio: 960 / 366"></iframe>
+  <figcaption><span class="lang-en" lang="en">The same butterfly, held back by each of the four blockers.</span><span class="lang-zh" lang="zh-Hans">同一只蝴蝶，分别遇到四种阻碍时的样子。</span></figcaption>
 </figure>
 
 <h3 id="not-enough-intelligence"><span class="lang-en">Not enough intelligence</span><span class="lang-zh" lang="zh-Hans">智能不够</span></h3>
@@ -311,20 +311,20 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig5/" title="How AI changes each blocker" loading="lazy" style="aspect-ratio: 960 / 325"></iframe>
-  <figcaption><span class="lang-en" lang="en">What AI can do about each blocker, and how much it speeds up getting the information. Press Play to see each change.</span><span class="lang-zh" lang="zh-Hans">AI 对每一种阻碍能做什么，以及能让获取信息快多少。点击 Play 查看每一处变化。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig5/" title="The same amount of time, today and with AI" loading="lazy" style="aspect-ratio: 960 / 716"></iframe>
+  <figcaption><span class="lang-en" lang="en">What we can get done in the same amount of time, today and with AI. The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">同样长的时间，现在能做到什么，有了 AI 又能做到什么。图为示意。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
   <p><strong>Insight: a large speed-up.</strong> No researcher can read everything in a field, but a model can read the papers, sequences, images and measurements together and connect clues nobody would think to put side by side. There are early signs. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> collects patterns that models found in existing records and people had missed, though many still need testing. With each turn of the loop, models also get better at this, so this is probably where change comes fastest. The open question is how much is still hidden in the data we already have.</p>
-  <p><strong>Technology: a modest speed-up, but the largest payoff.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can help design these, and protein design already produces binders and sensors that didn’t exist before. But every design still has to be built and tested in the physical world, and the hard part is often proving that the new tool measures what we think it does. So progress here comes in slow rounds. Still, one new tool can open up a whole field, so this may be where the largest gains are.</p>
+  <p><strong>Technology: a modest speed-up, but the largest payoff.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can help design these, and protein design already produces binders and sensors that didn’t exist before. But every design still has to be built and tested in the physical world, and the hard part is often proving that the new tool measures what we think it does. So progress here comes in slow rounds. Still, one new tool can open up a whole field, so this may be where the largest gains are, and I’m optimistic that models and robotic labs will learn to design and validate new tools.</p>
   <p><strong>Scale: a large speed-up.</strong> Much of the time in past discoveries went here. AI won’t make any single experiment faster, since cells still grow and mice still age at their own pace. It helps with which experiments we run and how many we run side by side. A model can pick a measurement that rules out several explanations at once, and a rule learned in one system can save experiments in another. Robotic labs can run and adapt assays at a scale no human team could. But AI can’t help when the samples don’t exist or the data are never shared.</p>
   <p><strong>Waiting: no speed-up, sometimes a way around.</strong> Nothing can make an organism develop or age faster. We can run many waits in parallel, and sometimes we can get around one. We might find an early signal that predicts the outcome, which turns the wait into a technology problem, or predict the outcome with a model, which turns it into an insight problem. But some outcomes have no reliable early signal, and every prediction still has to be checked against what actually happens. In those cases we just have to wait.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 收集了模型从已有记录里找到、之前被人漏掉的规律，虽然其中很多还有待验证。这个循环每转一圈，模型在这件事上也会更强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
-  <p><strong>技术：加速有限，但回报最大。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 能帮着设计，蛋白质设计已经做出了过去没有的结合蛋白和传感器。但每个设计都还得在物理世界里造出来、测一遍，而最难的往往是证明新工具测到的确实是我们想测的东西。所以这里的进展是一轮一轮、比较慢的。不过一种新工具就可能打开一整个领域，最大的收获也许就在这里。</p>
+  <p><strong>技术：加速有限，但回报最大。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 能帮着设计，蛋白质设计已经做出了过去没有的结合蛋白和传感器。但每个设计都还得在物理世界里造出来、测一遍，而最难的往往是证明新工具测到的确实是我们想测的东西。所以这里的进展是一轮一轮、比较慢的。不过一种新工具就可能打开一整个领域，最大的收获也许就在这里。我也挺乐观，觉得模型和机器人实验室会学会设计和验证新工具。</p>
   <p><strong>规模：大幅加速。</strong> 过去的发现，很多时间耗在这里。AI 没法让单个实验变快，细胞长多快、小鼠老多快，都不会因为 AI 改变。它帮的是挑哪些实验做，以及能同时做多少。模型可以挑出一次就能排除好几种解释的测量，在一个系统里学到的规律，也能在另一个系统里省掉不少实验。自动化实验室能以任何人工团队都做不到的规模去跑 assay、调 assay。但如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
   <p><strong>周期：不能加速，有时能绕开。</strong> 没有办法让生物发育或衰老得更快。我们可以让很多等待同时进行，有时也能绕过去：找到一个能提前预示结果的信号，等待就变成了技术问题；或者用模型预测结果，它就变成了洞见问题。但有些结果没有可靠的早期信号，而且任何预测最后都得拿真实发生的结果来检验。遇到这种情况，就只能等。</p>
 </div>
@@ -332,13 +332,22 @@ _styles: |
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>So which parts of biology can AI solve, and which can’t it? If the information is already in our records, or we can get it with the tools we have, AI can speed things up a lot, and that is where much of the waiting in past discoveries was. If we need new tools, AI helps more slowly, though I’m optimistic that models and robotic labs will learn to design and validate them. If we are waiting for something to happen in the world, AI can sometimes find a way around the wait, but it can’t shorten it.</p>
   <p>For any one question, how far we have left depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument or decades of follow-up, we are not, however smart the model.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，或者几十年的随访，那模型再聪明也还很远。</p>
+</div>
+
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig6/" title="One question, today and with AI" loading="lazy" style="aspect-ratio: 960 / 536"></iframe>
+  <figcaption><span class="lang-en" lang="en">One question from start to finish. The length of each block is schematic, not measured.</span><span class="lang-zh" lang="zh-Hans">一个问题从头走到尾。每一段的长短只是示意，不是实测数据。</span></figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
   <p>The speed-up may also feed on itself. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better. And if one long, expensive step can be cut from thousands of studies, a whole field benefits. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>How far we are depends on how much of biology turns out to need new technology, and how much comes down to waiting.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>那么，生物学里哪些部分 AI 能解决，哪些解决不了？如果信息已经在记录里，或者用现有工具就能拿到，AI 能大大加速，而过去很多等待正是在这里。如果需要新工具，AI 帮得慢一些，不过我挺乐观，觉得模型和机器人实验室会学会设计和验证它们。如果是在等世界里的事情发生，AI 有时能绕过去，但没法缩短它。</p>
-  <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，或者几十年的随访，那模型再聪明也还很远。</p>
   <p>这种加速还可能自己放大。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好。而且，只要能在成千上万项研究里省掉一项费时费力的步骤，整个领域都会受益。所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>我们还有多远，要看生物学里有多少问题需要新技术，又有多少只能等。</strong></p>
 </div>

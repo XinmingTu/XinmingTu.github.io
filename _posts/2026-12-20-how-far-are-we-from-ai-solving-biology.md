@@ -304,26 +304,15 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p>By AI I mean systems that can both think and act, and the two are at different stages. On the thinking side, models are already good at compressing records and reasoning over them, and they may one day improve themselves (recursive self-improvement, or RSI). The acting side, often called physical AI, is younger: robots are only starting to run experiments in the lab. So I expect the speed-up to come in two steps. AI that thinks leaves us with less to do. AI that also acts can take on what remains, and do many things at once.</p>
-  <p>Both sides are already moving. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. On the acting side, OpenAI’s GPT-Ada practised a piano piece on a real robot. A researcher gave it feedback, and between takes it tried out hand movements in simulation. In one passage it went from missing 12 of 59 notes to playing all 59 in under 20 minutes<d-cite key="openai2026voyager"></d-cite>. The figure below shows what one model generation changed on four other tests. The largest jump was in controlling robot arms, while judging which mutations matter hardly moved. Stronger models are also on the way: Anthropic says it already has one it hasn’t released, though it has reported no biology results for it<d-cite key="anthropic2026risk"></d-cite>.</p>
-  <p>All of this is early. A simulation is easier than a real lab, and a piano is a long way from a wet lab. They don’t tell us when robots will run experiments on their own, but they are why I take acting seriously in what follows.</p>
-</div>
-
-<div class="lang-zh" lang="zh-Hans">
-  <p>这里说的 AI，既能思考，也能动手，只是两者走到的阶段不一样。思考这一面，模型压缩记录和推理的能力已经很强，将来还可能自己改进自己（recursive self-improvement，RSI）。动手这一面，也就是常说的 physical AI，还早一些，机器人才刚开始在实验室里做实验。所以我觉得，加速会分两步来。AI 会想，要做的事就变少了；等 AI 也会动手，剩下的事可以交给它，很多件同时做。</p>
-  <p>这两面都已经在往前走。在一项设计 RNA 的任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那一个，不过这些人每人最多只花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>动手这一面，OpenAI 的 GPT-Ada 在真实的机器人上练了一首钢琴曲：研究人员给它反馈，它在两遍之间先到仿真里试不同的手部动作。其中有一段，59 个音原来会漏掉 12 个，练了不到 20 分钟就全部弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>下图是另外四项测试，看模型更新一代能带来多大变化。进步最大的是操控机械臂，而判断哪些突变影响更大，几乎没怎么变。更强的模型也在路上：Anthropic 说内部已经有一个还没发布的，只是还没有公布它在生物上的结果<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
-  <p>这些都还很早期。仿真比真实的实验室容易，弹钢琴离做湿实验也还很远。它们说明不了机器人什么时候能独立做实验，但足以让我在下面认真考虑“动手”这一面。</p>
-</div>
-
-<figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig7/" title="One model generation, four tests" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
-  <figcaption><span class="lang-en" lang="en">Scores of two consecutive Claude models, from Anthropic’s system card<d-cite key="anthropic2026opus56"></d-cite>. The shaded bars are 95% intervals, read off the card’s charts. They overlap for mutations, so that difference may be noise. The tests differ in difficulty, so compare the two models within a row, not one row with another.</span><span class="lang-zh" lang="zh-Hans">前后两代 Claude 模型的得分，数据来自 Anthropic 的 system card<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>浅色条是 95% 区间，从原文的图上量出。突变那一项的区间有重叠，差别可能只是噪声。各项测试难度不同，适合在同一行里比较两代模型，不适合跨行比较。</span></figcaption>
-</figure>
-
-<div class="lang-en" lang="en">
+  <p>Both sides are improving fast. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours. In a single model generation, its score at controlling two robot arms in simulation went from 39% to 82%, and at cloning DNA on a simulated lab bench from 34% to 56%<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada practised a piano piece with feedback from a researcher, and in one passage went from missing 12 of 59 notes to playing all 59 in under 20 minutes<d-cite key="openai2026voyager"></d-cite>. Anthropic also says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
+  <p>Progress is uneven: on judging which mutations matter, the same new model hardly improved. A simulation or a piano is also a long way from a wet lab, so none of this tells us when robots will run experiments on their own. But with improvement this fast, it is reasonable to expect AI that both thinks and acts, and to ask what it would change.</p>
   <p>Together they can help with all four blockers, but how much depends on the blocker. Cheaper intelligence and more robots let us work on many more questions at once, but how long a single question takes still depends on what it runs into. So for each blocker, I ask what thinking can do and what acting adds.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
+  <p>这里说的 AI，既能思考，也能动手，只是两者走到的阶段不一样。思考这一面，模型压缩记录和推理的能力已经很强，将来还可能自己改进自己（recursive self-improvement，RSI）。动手这一面，也就是常说的 physical AI，还早一些，机器人才刚开始在实验室里做实验。所以我觉得，加速会分两步来。AI 会想，要做的事就变少了；等 AI 也会动手，剩下的事可以交给它，很多件同时做。</p>
+  <p>这两面都进步得很快。在一项设计 RNA 的任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那一个，不过这些人每人最多只花两三个小时。模型只更新了一代，在仿真里操控两只机械臂的得分就从 39% 涨到 82%，在仿真实验台上克隆 DNA 的得分从 34% 涨到 56%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实的机器人上，OpenAI 的 GPT-Ada 照着研究人员的反馈练一首钢琴曲，其中有一段，59 个音原来会漏掉 12 个，练了不到 20 分钟就全部弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没有发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
+  <p>进步并不均匀：判断哪些突变影响更大，这个新模型就几乎没有提高。仿真和弹钢琴离做湿实验也还很远，所以还说不准机器人什么时候能独立做实验。但进步这么快，我们有理由预期 AI 会既能思考也能动手，也值得问一问，到那时能改变什么。</p>
   <p>两者合起来，对四种阻碍都有帮助，但能帮多少，要看是哪一种。智能便宜了，机器人多了，能同时研究的问题会多得多；但单个问题要多久，还是看它撞上了什么。所以对每种阻碍，我都问两件事：AI 会想，能帮上什么；AI 也会动手，又能多帮多少。</p>
 </div>
 

@@ -76,6 +76,7 @@ _styles: |
     font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
   }
   d-article [lang="zh-Hans"] p { line-height: 1.8; }
+  .bio-cite { white-space: nowrap; } /* keeps Chinese punctuation on the citation's line */
   d-article .bio-quote[lang="zh-Hans"] { font-style: normal; }
   @font-face {
     font-family: "Inter"; font-weight: 400 600; font-display: swap;
@@ -182,8 +183,8 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>1953 年，Watson 和 Crick 提出了双螺旋结构<d-cite key="watson1953"></d-cite>。从数据到最后的 discovery 只花了几个月，但背后积攒的数据花了几十年才集齐，其中也包括一些技术上的突破：先得有办法检验基因到底是什么物质<d-cite key="avery1944,hershey1952"></d-cite>，再花好几年去纯化，还得有分离碱基的新方法<d-cite key="vischer1948"></d-cite>，以及更清楚的 DNA 纤维 X 射线照片<d-cite key="franklin1953"></d-cite>。</p>
-  <p>现在 AI 越来越强、越来越便宜，很多人说它很快就能解决生物学，治好大多数疾病<d-cite key="amodei2024"></d-cite>。回答这个问题之前，我想先问：我们到底还有多远？双螺旋的例子说明，一个 discovery 要等的不只是想明白。所以真正要搞清楚的是，中间挡着哪些阻碍（blocker），每一种 AI 又能加速多少。</p>
+  <p>1953 年，Watson 和 Crick 提出了双螺旋结构<span class="bio-cite"><d-cite key="watson1953"></d-cite>。</span>从数据到最后的 discovery 只花了几个月，但背后积攒的数据花了几十年才集齐，其中也包括一些技术上的突破：先得有办法检验基因到底是什么物质<span class="bio-cite"><d-cite key="avery1944,hershey1952"></d-cite>，</span>再花好几年去纯化，还得有分离碱基的新方法<span class="bio-cite"><d-cite key="vischer1948"></d-cite>，</span>以及更清楚的 DNA 纤维 X 射线照片<span class="bio-cite"><d-cite key="franklin1953"></d-cite>。</span></p>
+  <p>现在 AI 越来越强、越来越便宜，很多人说它很快就能解决生物学，治好大多数疾病<span class="bio-cite"><d-cite key="amodei2024"></d-cite>。</span>回答这个问题之前，我想先问：我们到底还有多远？双螺旋的例子说明，一个 discovery 要等的不只是想明白。所以真正要搞清楚的是，中间挡着哪些阻碍（blocker），每一种 AI 又能加速多少。</p>
   <p>我先用一个信息和智能互相推动的框架，解释这些阻碍为什么会存在；由它分出四种阻碍，再拿过去的发现来对照。然后逐个看 AI 能改变多少，最后回到我们还有多远。</p>
 </div>
 </div>
@@ -258,7 +259,7 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是<strong>洞见</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了<d-cite key="ishino1987"></d-cite>。等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对<d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>。</p>
+  <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是<strong>洞见</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了<span class="bio-cite"><d-cite key="ishino1987"></d-cite>。</span>等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对<span class="bio-cite"><d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>。</span></p>
   <p>这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它本来就在已有记录里，我们没看出来。</p>
 </div>
 
@@ -273,9 +274,9 @@ _styles: |
 
 <div class="lang-zh" lang="zh-Hans">
   <p>这种情况里，已有的记录读得再透，也得不出答案，信息得从世界里拿。我们手里的还不够，原因有三种。这里说的“测量”，也包括改变某个条件再看结果。</p>
-  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成。Chargaff 的碱基比例要等纸层析技术<d-cite key="vischer1948,chargaff1950"></d-cite>，亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位<d-cite key="botstein1980"></d-cite>。所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
-  <p><strong>规模。</strong> 现有技术就能拿到这些信息，我们也知道怎么测，但测得还不够多，只在很少几个系统里测过。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血<d-cite key="gusella1983"></d-cite>。在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
-  <p><strong>周期。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染<d-cite key="koutsky2002"></d-cite>，但要看到宫颈癌减少，还得等接种的女孩长大<d-cite key="lei2020"></d-cite>。</p>
+  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成。Chargaff 的碱基比例要等纸层析技术<span class="bio-cite"><d-cite key="vischer1948,chargaff1950"></d-cite>，</span>亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位<span class="bio-cite"><d-cite key="botstein1980"></d-cite>。</span>所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
+  <p><strong>规模。</strong> 现有技术就能拿到这些信息，我们也知道怎么测，但测得还不够多，只在很少几个系统里测过。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血<span class="bio-cite"><d-cite key="gusella1983"></d-cite>。</span>在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
+  <p><strong>周期。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染<span class="bio-cite"><d-cite key="koutsky2002"></d-cite>，</span>但要看到宫颈癌减少，还得等接种的女孩长大<span class="bio-cite"><d-cite key="lei2020"></d-cite>。</span></p>
 </div>
 
 <div class="lang-en" lang="en">
@@ -309,13 +310,13 @@ _styles: |
 
 <div class="lang-zh" lang="zh-Hans">
   <p>这里说的 AI，既能思考，也能动手，只是两者走到的阶段不一样。思考这一面，模型压缩记录和推理的能力已经很强，将来还可能自己改进自己（recursive self-improvement，RSI）。动手这一面，也就是常说的 physical AI，还早一些，机器人才刚开始在实验室里做实验。所以我觉得，加速会分两步来。AI 会想，要做的事就变少了；等 AI 也会动手，剩下的事可以交给它，很多件同时做。</p>
-  <p>这两面都已经在往前走。在一项设计 RNA 的任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那一个，不过这些人每人最多只花两三个小时<d-cite key="anthropic2026opus56"></d-cite>。动手这一面，OpenAI 的 GPT-Ada 在真实的机器人上练了一首钢琴曲：研究人员给它反馈，它在两遍之间先到仿真里试不同的手部动作。其中有一段，59 个音原来会漏掉 12 个，练了不到 20 分钟就全部弹对了<d-cite key="openai2026voyager"></d-cite>。下图是另外四项测试，看模型更新一代能带来多大变化。进步最大的是操控机械臂，而判断哪些突变影响更大，几乎没怎么变。更强的模型也在路上：Anthropic 说内部已经有一个还没发布的，只是还没有公布它在生物上的结果<d-cite key="anthropic2026risk"></d-cite>。</p>
+  <p>这两面都已经在往前走。在一项设计 RNA 的任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那一个，不过这些人每人最多只花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>动手这一面，OpenAI 的 GPT-Ada 在真实的机器人上练了一首钢琴曲：研究人员给它反馈，它在两遍之间先到仿真里试不同的手部动作。其中有一段，59 个音原来会漏掉 12 个，练了不到 20 分钟就全部弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>下图是另外四项测试，看模型更新一代能带来多大变化。进步最大的是操控机械臂，而判断哪些突变影响更大，几乎没怎么变。更强的模型也在路上：Anthropic 说内部已经有一个还没发布的，只是还没有公布它在生物上的结果<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
   <p>这些都还很早期。仿真比真实的实验室容易，弹钢琴离做湿实验也还很远。它们说明不了机器人什么时候能独立做实验，但足以让我在下面认真考虑“动手”这一面。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig7/" title="One model generation, four tests" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
-  <figcaption><span class="lang-en" lang="en">Scores of two consecutive Claude models, from Anthropic’s system card<d-cite key="anthropic2026opus56"></d-cite>. The shaded bars are 95% intervals, read off the card’s charts. They overlap for mutations, so that difference may be noise. The tests differ in difficulty, so compare the two models within a row, not one row with another.</span><span class="lang-zh" lang="zh-Hans">前后两代 Claude 模型的得分，数据来自 Anthropic 的 system card<d-cite key="anthropic2026opus56"></d-cite>。浅色条是 95% 区间，从原文的图上量出。突变那一项的区间有重叠，差别可能只是噪声。各项测试难度不同，适合在同一行里比较两代模型，不适合跨行比较。</span></figcaption>
+  <figcaption><span class="lang-en" lang="en">Scores of two consecutive Claude models, from Anthropic’s system card<d-cite key="anthropic2026opus56"></d-cite>. The shaded bars are 95% intervals, read off the card’s charts. They overlap for mutations, so that difference may be noise. The tests differ in difficulty, so compare the two models within a row, not one row with another.</span><span class="lang-zh" lang="zh-Hans">前后两代 Claude 模型的得分，数据来自 Anthropic 的 system card<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>浅色条是 95% 区间，从原文的图上量出。突变那一项的区间有重叠，差别可能只是噪声。各项测试难度不同，适合在同一行里比较两代模型，不适合跨行比较。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -339,9 +340,9 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条模型从已有记录里找到、之前被人漏掉的规律，目前有四条得到了实验的初步支持<d-cite key="anthropic2026conjectures"></d-cite>。这件事不需要机器人，模型又一直在变强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
-  <p><strong>技术：等 AI 会动手，很可能大幅加速。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 已经能帮着设计，蛋白质设计就做出了过去没有的结合蛋白和传感器<d-cite key="pacesa2025,quijano2021"></d-cite>。设计得更好，就能少试几次，但每个设计还是得靠人造出来、测一遍，慢就慢在这里。如果机器人也能做这些，设计、制造、测试就能连成一个不停的循环，还能同时试很多设计。四种阻碍里，这一种最依赖 physical AI 的成熟，因为今天的自动化实验室大多还只能跑固定的流程。证明新工具测到的确实是我们想测的东西，也还是会很难，往往要用另一种独立的方法来核对。不过回报可以非常大：一种新工具就可能打开一整个领域。</p>
-  <p><strong>规模：分两步，大幅加速。</strong> 过去的发现，很多时间耗在这里。第一步，AI 会想，就不用每个实验都做。AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<d-cite key="abramson2024"></d-cite>，也有模型开始预测关掉一个基因之后会发生什么。预测得准的地方，只要挑一部分去验证就够了。在一项小研究里，Anthropic 的一个内部模型和一位没学过药物化学的科学家一起设计酶抑制剂，合成并测试了 20 个，有一半有效；已发表的由专家主导的筛选，命中率一般在 13% 左右<d-cite key="anthropic2026opus56"></d-cite>。这项研究没有专家组作对照，所以只能粗略参考。第二步，AI 也会动手，剩下的实验就可以交给自动化实验室同时做，规模是任何人工团队都达不到的。不过，模型要有足够多的相关数据，才能学会预测。蛋白质结构积累了几十年的数据，细胞扰动的数据就少得多，碰到没见过的细胞类型，模型可能会错。另外，如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
+  <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条模型从已有记录里找到、之前被人漏掉的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>这件事不需要机器人，模型又一直在变强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
+  <p><strong>技术：等 AI 会动手，很可能大幅加速。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 已经能帮着设计，蛋白质设计就做出了过去没有的结合蛋白和传感器<span class="bio-cite"><d-cite key="pacesa2025,quijano2021"></d-cite>。</span>设计得更好，就能少试几次，但每个设计还是得靠人造出来、测一遍，慢就慢在这里。如果机器人也能做这些，设计、制造、测试就能连成一个不停的循环，还能同时试很多设计。四种阻碍里，这一种最依赖 physical AI 的成熟，因为今天的自动化实验室大多还只能跑固定的流程。证明新工具测到的确实是我们想测的东西，也还是会很难，往往要用另一种独立的方法来核对。不过回报可以非常大：一种新工具就可能打开一整个领域。</p>
+  <p><strong>规模：分两步，大幅加速。</strong> 过去的发现，很多时间耗在这里。第一步，AI 会想，就不用每个实验都做。AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>，</span>也有模型开始预测关掉一个基因之后会发生什么。预测得准的地方，只要挑一部分去验证就够了。在一项小研究里，Anthropic 的一个内部模型和一位没学过药物化学的科学家一起设计酶抑制剂，合成并测试了 20 个，有一半有效；已发表的由专家主导的筛选，命中率一般在 13% 左右<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>这项研究没有专家组作对照，所以只能粗略参考。第二步，AI 也会动手，剩下的实验就可以交给自动化实验室同时做，规模是任何人工团队都达不到的。不过，模型要有足够多的相关数据，才能学会预测。蛋白质结构积累了几十年的数据，细胞扰动的数据就少得多，碰到没见过的细胞类型，模型可能会错。另外，如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
   <p><strong>周期：有所加速，但有下限。</strong> 没有办法让生物发育或衰老得更快，所以每一轮要等多久，还是多久。AI 能减少的是轮数。如果模型能预测哪种药最可能有效，很多注定会失败的轮次就不用等了，只是目前我还没看到明确的证据。要是能找到提前预示结果的信号，其中有些轮次还能缩短。但预测终究要拿真实发生的结果来检验，所以至少还得在真实世界里完整地等上一轮，机器人也没法让这一轮变短。</p>
 </div>
 

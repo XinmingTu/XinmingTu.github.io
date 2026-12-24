@@ -316,8 +316,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig1/" title="What four discoveries had to get past" loading="lazy" style="aspect-ratio: 832 / 524"></iframe>
-  <figcaption><span class="lang-en" lang="en">Four discoveries and the blockers each one had to get past. On each card, the obstacle is at the top and what got past it is at the bottom. The helix is drawn from PDB 1BNA, and the cancer curves are schematic.</span><span class="lang-zh" lang="zh-Hans">四项发现，以及每一项先后遇到的阻碍。每张卡片上面写当时卡在哪，下面写后来靠什么过去。双螺旋根据 PDB 1BNA 绘制，宫颈癌曲线为示意。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig1/" title="What four discoveries had to get past" loading="lazy" style="aspect-ratio: 832 / 598"></iframe>
+  <figcaption><span class="lang-en" lang="en">Four discoveries and the blockers each one had to get past. Each card names the blocker and shows what got past it. The X-ray pattern is computed from a model of B-DNA, the helix is drawn from PDB 1BNA, and the cancer curves are schematic.</span><span class="lang-zh" lang="zh-Hans">四项发现，以及每一项先后遇到的阻碍。每张卡片上面写当时卡在哪，下面画的是后来靠什么过去。X 射线衍射图样由 B 型 DNA 的模型计算得出，双螺旋根据 PDB 1BNA 绘制，宫颈癌曲线为示意。</span></figcaption>
 </figure>
 
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>

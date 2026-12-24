@@ -199,9 +199,10 @@ _styles: |
     color: var(--bio-body); font-size: 0.82rem; line-height: 1.5; text-align: left; vertical-align: top;
   }
   d-article details.bio-times th { color: var(--bio-muted); font-weight: 500; }
-  d-article details.bio-times td:first-child { width: 15%; color: var(--bio-ink); font-weight: 600; }
-  d-article details.bio-times td:nth-child(2) { width: 32%; }
-  d-article details.bio-times td:nth-child(3) { width: 20%; }
+  d-article details.bio-times td:first-child { color: var(--bio-ink); font-weight: 600; }
+  d-article details.bio-proc td:first-child { width: 31%; }
+  d-article details.bio-proc td:nth-child(2) { width: 31%; }
+  d-article details.bio-proc td:nth-child(3) { width: 38%; }
   d-article details.bio-drug td:first-child { width: 20%; }
   d-article details.bio-drug td:nth-child(2) { width: 16%; }
   d-article details.bio-drug td:nth-child(3) { width: 33%; }
@@ -378,19 +379,24 @@ _styles: |
   <p><strong>Technology: likely a large speed-up, once physical intelligence matures.</strong> This year, Claude models designed proteins to bind chosen targets, with no human input on the designs. Of the 15 targets with usable results, 14 got a working binder<d-cite key="claude2026binder"></d-cite>. Building and testing are still mostly done by hand. If robots take that over, many designs can go through the cycle in parallel. For a new measuring tool, proving that it measures the right thing will stay hard.</p>
   <p><strong>Scale: a large speed-up, in two steps.</strong> First, prediction replaces some experiments, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Second, robots run the rest in parallel. This year, GPT-5 working with Ginkgo’s automated lab tested 36,000 recipes for making a protein outside cells in six months, and cut the cost by 40% compared with the best published recipe<d-cite key="smith2026cfps"></d-cite>. Neither step helps when samples don’t exist or data are never shared.</p>
   <p><strong>Waiting: some speed-up, with a floor.</strong> Finding patients and preparing a trial can be faster. The biology mostly can’t. For a daily pill against a chronic condition that isn’t life-threatening, <a href="https://www.fda.gov/media/71180/download">regulators look for</a> safety data from 100 or more patients treated for a full year, because some side effects only appear with time. More hospitals can treat more patients at once, but they can’t make one patient’s year pass faster. AI could still raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in an approval<d-cite key="wong2019"></d-cite>. Double that, and each approval takes about half as many attempts on average, even if every trial lasts just as long. We don’t yet know whether AI can do that: in a recent audit, AI-derived drugs showed no clear advantage in phase 2<d-cite key="tancev2026"></d-cite>. And predictions still need evidence, which often means waiting for real-world results.</p>
-  <details class="bio-times">
-    <summary>How long does biology take, from molecules to generations?</summary>
+  <details class="bio-times bio-proc">
+    <summary>How long does biology take, and why?</summary>
     <table>
-      <thead><tr><th>Level</th><th>Example</th><th>Time</th><th>Why</th></tr></thead>
+      <thead><tr><th>Process</th><th>Time</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Molecule</td><td data-label="Example"><span>A cell copies an average human gene into RNA</span></td><td data-label="Time"><span><a href="https://www.nigms.nih.gov/biobeat/2025/01/proteins-by-the-numbers">About 10 minutes</a></span></td><td data-label="Why"><span>DNA is read one letter at a time</span></td></tr>
-        <tr><td>Cell</td><td data-label="Example"><span>A fast-growing human cell completes one cycle</span></td><td data-label="Time"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">About 1 day</a></span></td><td data-label="Why"><span>It grows and copies all its DNA first</span></td></tr>
-        <tr><td>Tissue</td><td data-label="Example"><span>A brain organoid reaches stages seen after birth</span></td><td data-label="Time"><span>250–300 days<d-cite key="gordon2021"></d-cite></span></td><td data-label="Why"><span>It keeps roughly the pace of a real brain</span></td></tr>
-        <tr><td>Animal</td><td data-label="Example"><span>Nine in ten mice of a lab strain have died</span></td><td data-label="Time"><span><a href="https://informatics.jax.org/greenbook/chapters/chapter26.shtml">1.3–3 years</a></span></td><td data-label="Why"><span>Ageing builds up gradually; strains differ</span></td></tr>
-        <tr><td>Disease</td><td data-label="Example"><span>Abnormal cervical cells become cancer</span></td><td data-label="Time"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">Usually 15–20 years</a></span></td><td data-label="Why"><span>Lasting HPV infection, then slow progression</span></td></tr>
-        <tr><td>Generations</td><td data-label="Example"><span>From parent to child, in one Greenland population</span></td><td data-label="Time"><span>About 29 years<d-cite key="matsumura2008"></d-cite></span></td><td data-label="Why"><span>The parents’ average age when a child is born</span></td></tr>
+        <tr><td>A human gene makes its protein</td><td data-label="Time"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">Minutes to about 1 hour</a></span></td><td data-label="Why"><span>The gene is transcribed, the RNA processed, then translated</span></td></tr>
+        <tr><td>CRISPR-Cas9 edits DNA in dividing cells</td><td data-label="Time"><span>Edits appear within <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5730411/">hours</a>, plateau in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12623481/">a few days</a></span></td><td data-label="Why"><span>Cutting, then the cell’s own repair</span></td></tr>
+        <tr><td>Half of the old protein is broken down</td><td data-label="Time"><span><a href="https://doi.org/10.1038/nature10098">About 2 days*</a></span></td><td data-label="Why"><span>Each protein breaks down at its own pace</span></td></tr>
+        <tr><td>A fast-growing human cell divides</td><td data-label="Time"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">About 1 day</a></span></td><td data-label="Why"><span>Growing, and copying all its DNA</span></td></tr>
+        <tr><td>One edited cell grows into a cell line</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6741428/">3–6 weeks</a></span></td><td data-label="Why"><span>About 20 doublings to reach a million cells</span></td></tr>
+        <tr><td>CAR-T made outside the body (Yescarta)</td><td data-label="Time"><span><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b70606e-b99c-4272-a0f1-b5523cce0c59">About 26 days from cell collection to infusion, then 7–14 to peak</a></span></td><td data-label="Why"><span>Cells are made and shipped, then multiply in the body</span></td></tr>
+        <tr><td>CAR-T made inside the body (JY231)</td><td data-label="Time"><span><a href="https://doi.org/10.1186/s13045-026-01883-7">14–20 days from vector infusion to peak†</a></span></td><td data-label="Why"><span>No cells to make outside, but they still multiply</span></td></tr>
+        <tr><td>A new generation of mice</td><td data-label="Time"><span><a href="https://resources.jax.org/husbandry/strategies-for-creating-complex-breeding-schemes">10–12 weeks</a></span></td><td data-label="Why"><span>Mating, pregnancy, then growing to maturity</span></td></tr>
+        <tr><td>ER-positive breast cancer comes back late</td><td data-label="Time"><span><a href="https://doi.org/10.1056/NEJMoa1701830">5–20 years after diagnosis, in some patients</a></span></td><td data-label="Why"><span>Risk remains even after 5 disease-free years</span></td></tr>
+        <tr><td>One human generation</td><td data-label="Time"><span>About 29 years<d-cite key="matsumura2008"></d-cite></span></td><td data-label="Why"><span>Parents’ average age when a child is born</span></td></tr>
       </tbody>
     </table>
+    <p>Typical values and examples, not hard limits, and they don’t add up to one timeline. New tools can remove a wait: a 2026 study used a small molecule to destroy <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13039271/">over 75% of one tagged protein in 15 minutes</a>. *Median in dividing mouse cells; some proteins last far longer. †Three patients, measured by CAR gene levels; too few to compare speed with Yescarta.</p>
   </details>
   <details class="bio-times bio-drug">
     <summary>Developing one drug: what can be shortened, and what still takes time?</summary>
@@ -415,19 +421,24 @@ _styles: |
   <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 今年，Claude 模型为指定的靶点设计能结合它们的蛋白，设计过程没有人参与；在 15 个拿到可用数据的靶点里，有 14 个得到了能结合的蛋白<span class="bio-cite"><d-cite key="claude2026binder"></d-cite>。</span>制造和测试现在大多还靠人工。如果机器人能接手，很多设计就可以并行地走完整个循环。不过，如果造的是新的测量工具，要证明它测得对，还是会很难。</p>
   <p><strong>规模：分两步，大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。今年，GPT-5 和 Ginkgo 的自动化实验室合作，六个月测了 3.6 万种在细胞外合成蛋白的配方，成本比已发表的最好配方低 40%<span class="bio-cite"><d-cite key="smith2026cfps"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
   <p><strong>周期：有所加速，但有下限。</strong> 招募病人、准备试验可以更快，生物过程大多快不了。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a>100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。不过，AI 还有可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，平均每获批一个项目需要的尝试次数也会减少一半左右。AI 能不能做到，现在还不清楚：最近一项核查发现，AI 参与发现的药在二期没有明显优势<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测仍然需要证据支持，往往还是得等真实世界的结果。</p>
-  <details class="bio-times">
-    <summary>从分子到世代，生物过程要多久？</summary>
+  <details class="bio-times bio-proc">
+    <summary>生物过程要多久，为什么？</summary>
     <table>
-      <thead><tr><th>层次</th><th>例子</th><th>时间</th><th>为什么</th></tr></thead>
+      <thead><tr><th>过程</th><th>时间</th><th>为什么</th></tr></thead>
       <tbody>
-        <tr><td>分子</td><td data-label="例子"><span>细胞把一个平均长度的人类基因转录成 RNA</span></td><td data-label="时间"><span><a href="https://www.nigms.nih.gov/biobeat/2025/01/proteins-by-the-numbers">约 10 分钟</a></span></td><td data-label="为什么"><span>DNA 要一个碱基一个碱基地读</span></td></tr>
-        <tr><td>细胞</td><td data-label="例子"><span>快速增殖的人体细胞走完一个细胞周期</span></td><td data-label="时间"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">约 1 天</a></span></td><td data-label="为什么"><span>先要长大，并复制全部 DNA</span></td></tr>
-        <tr><td>组织</td><td data-label="例子"><span>脑类器官发育到相当于出生后的阶段</span></td><td data-label="时间"><span>250–300 天<span class="bio-cite"><d-cite key="gordon2021"></d-cite></span></span></td><td data-label="为什么"><span>和真实大脑的发育节奏差不多</span></td></tr>
-        <tr><td>动物</td><td data-label="例子"><span>一个品系的实验小鼠死去九成</span></td><td data-label="时间"><span><a href="https://informatics.jax.org/greenbook/chapters/chapter26.shtml">1.3–3 年</a></span></td><td data-label="为什么"><span>衰老逐渐累积，不同品系差别大</span></td></tr>
-        <tr><td>疾病</td><td data-label="例子"><span>宫颈异常细胞变成癌</span></td><td data-label="时间"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">通常 15–20 年</a></span></td><td data-label="为什么"><span>HPV 持续感染，病变慢慢发展</span></td></tr>
-        <tr><td>世代</td><td data-label="例子"><span>从父母到子女（格陵兰的一个族群）</span></td><td data-label="时间"><span>约 29 年<span class="bio-cite"><d-cite key="matsumura2008"></d-cite></span></span></td><td data-label="为什么"><span>孩子出生时父母的平均年龄</span></td></tr>
+        <tr><td>人的基因表达出蛋白</td><td data-label="时间"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">几分钟到 1 小时左右</a></span></td><td data-label="为什么"><span>要转录、加工 RNA，再翻译</span></td></tr>
+        <tr><td>CRISPR-Cas9 在分裂的细胞里编辑 DNA</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5730411/">几小时</a>内出现编辑，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12623481/">几天</a>内趋于稳定</span></td><td data-label="为什么"><span>先切开，再等细胞自己修复</span></td></tr>
+        <tr><td>旧蛋白降解掉一半</td><td data-label="时间"><span><a href="https://doi.org/10.1038/nature10098">约 2 天*</a></span></td><td data-label="为什么"><span>每种蛋白有自己的降解速度</span></td></tr>
+        <tr><td>快速增殖的人体细胞分裂一次</td><td data-label="时间"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">约 1 天</a></span></td><td data-label="为什么"><span>细胞要长大，还要复制全部 DNA</span></td></tr>
+        <tr><td>一个编辑过的细胞长成细胞系</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6741428/">3–6 周</a></span></td><td data-label="为什么"><span>约翻倍 20 次，才到一百万个细胞</span></td></tr>
+        <tr><td>体外制备的 CAR-T（Yescarta）</td><td data-label="时间"><span><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b70606e-b99c-4272-a0f1-b5523cce0c59">从采集细胞到回输约 26 天，再过 7–14 天达到峰值</a></span></td><td data-label="为什么"><span>先制备、运输，再在体内扩增</span></td></tr>
+        <tr><td>体内生成的 CAR-T（in vivo，JY231）</td><td data-label="时间"><span><a href="https://doi.org/10.1186/s13045-026-01883-7">输注病毒载体后 14–20 天达到峰值†</a></span></td><td data-label="为什么"><span>不用在体外制备细胞，但细胞还是要扩增</span></td></tr>
+        <tr><td>繁殖一代小鼠</td><td data-label="时间"><span><a href="https://resources.jax.org/husbandry/strategies-for-creating-complex-breeding-schemes">10–12 周</a></span></td><td data-label="为什么"><span>交配、怀孕，再长到性成熟</span></td></tr>
+        <tr><td>ER 阳性乳腺癌多年后复发</td><td data-label="时间"><span><a href="https://doi.org/10.1056/NEJMoa1701830">确诊后 5–20 年（部分病人）</a></span></td><td data-label="为什么"><span>就算 5 年没有复发，风险也还在</span></td></tr>
+        <tr><td>人类的一代</td><td data-label="时间"><span>约 29 年<span class="bio-cite"><d-cite key="matsumura2008"></d-cite></span></span></td><td data-label="为什么"><span>孩子出生时父母的平均年龄</span></td></tr>
       </tbody>
     </table>
+    <p>这些是典型值和例子，不是硬性界限，也不能加成一条时间线。新工具可以省掉某一步等待：2026 年的一项研究用小分子降解一种带标签的蛋白，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13039271/">15 分钟内就降解了超过 75%</a>。*分裂中的小鼠细胞里的中位数，有些蛋白要久得多。†只有 3 名病人，测的是 CAR 基因的水平，还不能拿来和 Yescarta 比快慢。</p>
   </details>
   <details class="bio-times bio-drug">
     <summary>开发一种药，哪些能缩短，哪些还得等？</summary>

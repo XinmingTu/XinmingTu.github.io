@@ -93,7 +93,9 @@ _styles: |
   d-article .bio-lede p { margin: 0; }
   d-article .bio-lede p + p { margin-top: 0.8em; }
   d-article .bio-quote {
-    font-size: 1.27rem; font-style: italic; line-height: 1.5; margin: 1.25rem 0 2rem;
+    font-size: 1.2rem; font-style: italic; line-height: 1.55; margin: 1.6rem 0 1.8rem;
+    padding: 1.3rem 1.6rem; border-radius: 10px; text-wrap: pretty;
+    background: var(--bio-accent-soft); color: var(--bio-ink);
   }
   d-article [lang="zh-Hans"] p { line-height: 1.8; }
   .bio-cite { white-space: nowrap; } /* keeps Chinese punctuation on the citation's line */
@@ -211,24 +213,24 @@ _styles: |
 <h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>To see where research gets stuck, it helps to be clear about what science actually does. I’ll use two words for it: information and intelligence.</p>
+  <p>To see where research gets stuck, it helps to be clear about what natural science actually does. I’ll use two words for it: information and intelligence.</p>
   <p>Information is any record about the world: measurements, experimental results, sequences, images, papers. It sits outside us, on paper or in a database, and does nothing by itself.</p>
   <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. I don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
   <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>要看清研究卡在哪里，得先把科学到底在做什么说清楚。这篇文章用两个词来讲这件事：信息和智能。</p>
+  <p>要看清研究卡在哪里，得先把自然科学到底在做什么说清楚。这篇文章用两个词来讲这件事：信息和智能。</p>
   <p>信息就是关于世界的记录，比如测量数据、实验结果、序列、图像和论文。这些记录在我们外面，躺在硬盘或纸面上，自己不会做什么。</p>
   <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩本身也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型学进去了，能拿它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
-<p class="bio-quote lang-en" lang="en">Science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
-<p class="bio-quote lang-zh" lang="zh-Hans">科学，就是从世界获取信息，把它压缩成知识，再用这些知识去获取更多信息的过程。</p>
+<p class="bio-quote lang-en" lang="en">Natural science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">自然科学，就是从世界获取信息，把它压缩成知识，再用这些知识去获取更多信息的过程。</p>
 
 <div class="lang-en" lang="en">
-  <p>The knowledge in that quote is part of what I call intelligence.</p>
+  <p>The knowledge in that sentence is part of what I call intelligence.</p>
   <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
   <p><strong>Intelligence helps us make sense of information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
   <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what to try next and how. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>

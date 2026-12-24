@@ -10,6 +10,21 @@ preview: true
 sitemap: false
 bilingual: true
 bibliography: 2026-12-20-ai-solving-biology.bib
+toc:
+  - name: "Information and Intelligence"
+    name_zh: "信息与智能"
+  - name: "What Are the Blockers?"
+    name_zh: "有哪些阻碍？"
+    subsections:
+      - name: "Not enough intelligence"
+        name_zh: "智能不够"
+      - name: "Not enough information"
+        name_zh: "信息不够"
+  - name: "What Can AI Change?"
+    name_zh: "AI 能改变什么？"
+  - name: "So, How Far Are We?"
+    name_zh: "所以，我们还有多远？"
+
 authors:
   - name: Xinming Tu
     url: "https://xinmingtu.cn"
@@ -39,6 +54,11 @@ _styles: |
     html body d-article {
       grid-template-columns: [screen-start] minmax(16px, 1fr) [page-start middle-start text-start] repeat(8, minmax(0, 63.5px)) [text-end middle-end page-end] minmax(16px, 1fr) [screen-end];
       column-gap: 16px;
+    }
+    d-article d-contents {
+      grid-column: text; grid-row: auto; justify-self: stretch; display: block;
+      width: auto; padding: 1rem; margin: 0 0 1.5rem;
+      border: 1px solid var(--global-divider-color);
     }
   }
   @media (min-width: 1180px) {

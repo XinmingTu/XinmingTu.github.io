@@ -186,6 +186,35 @@ _styles: |
   d-article figure.bio-history figcaption a:hover { color: var(--bio-accent-text) !important; }
   .bio-history .bio-event span, .bio-history .bio-detail { color: var(--bio-body); }
   .bio-history figcaption > span { color: var(--bio-muted); }
+  /* Fold-out tables, closed by default. On phones each row becomes a block with its own labels. */
+  d-article details.bio-times {
+    margin: 1rem 0; padding: 0; border: 1px solid var(--bio-line); border-radius: 10px; min-width: 0; background: none;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  d-article details.bio-times summary { margin: 0; padding: 0.75rem 1rem; cursor: pointer; color: var(--bio-ink); font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
+  d-article details.bio-times summary:hover { color: var(--bio-accent-text); }
+  d-article details.bio-times table { display: table; width: 100%; margin: 0; border-collapse: collapse; }
+  d-article details.bio-times :is(th, td) {
+    padding: 0.6rem 0.7rem; border: 0; border-top: 1px solid var(--bio-line); background: none;
+    color: var(--bio-body); font-size: 0.82rem; line-height: 1.5; text-align: left; vertical-align: top;
+  }
+  d-article details.bio-times th { color: var(--bio-muted); font-weight: 500; }
+  d-article details.bio-times td:first-child { width: 40%; color: var(--bio-ink); font-weight: 600; }
+  d-article details.bio-drug td:first-child { width: 28%; }
+  d-article details.bio-drug td:nth-child(2) { width: 15%; }
+  d-article details.bio-drug td:nth-child(4) { width: 24%; }
+  d-article details.bio-times :is(th, td):first-child { padding-left: 1rem; }
+  d-article details.bio-times tbody tr:first-child td { padding-top: 0.6rem; }
+  d-article details.bio-times p { font-family: inherit; margin: 0; padding: 0.7rem 1rem; border-top: 1px solid var(--bio-line); color: var(--bio-muted); font-size: 0.78rem; line-height: 1.5; }
+  d-article details.bio-times + p { margin-top: 1.4rem; }
+  @media (max-width: 600px) {
+    d-article details.bio-times thead { display: none; }
+    d-article details.bio-times :is(table, tbody, tr) { display: block; width: 100%; }
+    d-article details.bio-times tr { padding: 0.7rem 1rem; border-top: 1px solid var(--bio-line); }
+    d-article details.bio-times tr td:nth-child(n) { display: flex; gap: 0.75rem; width: auto; padding: 0.12rem 0; border: 0; }
+    d-article details.bio-times tbody tr:first-child td { padding-top: 0.12rem; }
+    d-article details.bio-times td[data-label]::before { content: attr(data-label); flex: 0 0 6.2rem; color: var(--bio-muted); font-size: 0.74rem; }
+  }
   /* The figures are pages in assets/ai-solving-biology/, shown in iframes so their CSS and JS stay apart from the theme.
      Each follows the site theme and sets its iframe's height (embed.js); aspect-ratio reserves the space until then. */
   html body d-article h3 { margin: 1.7rem 0 0.7rem; color: var(--bio-ink); font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
@@ -323,19 +352,17 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>Two kinds of intelligence matter here. <strong>Digital intelligence</strong> works with information that has already been recorded. It compresses those records into principles and uses them to reason and predict, so it can only go as far as the records allow. <strong>Physical intelligence</strong> is the intelligence needed to interact with the physical world: sensing what is happening, handling real things, and adjusting along the way. In biology, we need it to build tools and run experiments, and that is how we get new information.</p>
-  <p>Physical intelligence takes more than a robot arm. Most automated labs today run fixed protocols; the hard part is noticing when an experiment goes wrong, adapting, and doing things nobody has done before. The two kinds are closely tied. Better digital intelligence helps us build better physical intelligence: the models that learned from our records are now learning to control robots. And it takes both to get new information well, from choosing what to ask to running the experiment that answers it.</p>
-  <p>Digital intelligence is much further along. As we discussed in earlier posts, recent Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and the local 3D geometry of protein structures<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Progress is uneven, though: at judging which mutations matter, Opus 5.6 improved only a little over the model before it, from 50% to 55%<d-cite key="anthropic2026opus56"></d-cite>. Anthropic also says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
-  <p>Physical intelligence is just getting started, but it is moving fast too. In a single model generation, Claude’s score went from 39% to 82% at controlling two robot arms in simulation, and from 34% to 56% at cloning DNA on a simulated lab bench<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada practised a piano piece with feedback from a researcher, and in one passage went from missing 12 of 59 notes to playing all 59 in under 20 minutes<d-cite key="openai2026voyager"></d-cite>. This is still just practice. A simulation only contains the biology we put into it, and a piano is a long way from a wet lab, so I can’t say when robots will run experiments on their own. At this pace, though, I expect we will get there, and it is worth asking what the two together would change.</p>
-  <p>Together they can help with all four blockers, but how much depends on the blocker. We will be able to work on many more questions at once, but how long a single question takes still depends on where it gets stuck. So for each blocker, I look at what digital intelligence can do now and what physical intelligence would add.</p>
+  <p><strong>Digital intelligence</strong> works with what has already been recorded: it compresses records into principles, then reasons and predicts. <strong>Physical intelligence</strong> interacts with the physical world: sensing, handling real things, and adjusting along the way. Biology needs it to build tools and run experiments, which is how we get new information.</p>
+  <p>Digital intelligence is much further along. As we discussed in earlier posts, Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and local 3D protein geometry<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Anthropic says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
+  <p>Physical intelligence is just getting started, but it is moving fast. In one model generation, Claude went from 39% to 82% at controlling two robot arms in simulation<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada went from missing 12 of 59 notes in a piano passage to playing them all, after under 20 minutes of practice with a researcher’s feedback<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. I can’t say when robots will run them on their own, but at this pace I expect they will.</p>
+  <p>What would the two change together? Digital intelligence cuts the number of rounds of experiments. Physical intelligence runs many experiments in parallel and shortens the hands-on work. The time biology itself takes hardly changes.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这里有两种智能。<strong>Digital intelligence</strong> 用的是已经记录下来的信息，把它压缩成规律，再拿来推理和预测，所以它能走多远，取决于记录里有什么。<strong>Physical intelligence</strong> 是和物理世界交互所需要的智能：感知正在发生什么，操作真实的东西，再根据情况随时调整。在生物学里，造工具、做实验都要靠它，新的信息也是这样拿到的。</p>
-  <p>要有 physical intelligence，单有一只机械臂远远不够。今天的自动化实验室大多只能跑固定流程，难的是看出实验不对劲、及时调整，还能做以前没人做过的实验。这两种智能是连在一起的。Digital intelligence 越强，越能帮我们造出更好的 physical intelligence：从记录里学出来的模型，现在也开始学着操控机器人了。而要更好地拿到新的信息，两种都少不了，从想清楚该问什么，到把实验做出来。</p>
-  <p>Digital intelligence 走得远得多。我们之前的文章讨论过，最近的 Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质结构的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>不过进步并不均匀，比如判断哪些突变影响更大，Opus 5.6 只比上一代提高了一点，从 50% 到 55%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
-  <p>Physical intelligence 才刚起步，但进步也很快。只隔了一代模型，Claude 在仿真里操控两只机械臂的得分就从 39% 涨到 82%，在仿真实验台上克隆 DNA 的得分从 34% 涨到 56%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 照着研究人员的反馈练一首钢琴曲，其中一段有 59 个音，原本会漏掉 12 个，练了不到 20 分钟就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>这些都还只是练习。仿真里只有我们已经写进去的生物学，弹钢琴离湿实验也还很远，所以我说不准机器人什么时候能独立做实验。但照这个速度，我觉得这一天会来，所以值得先想想，两种智能合在一起会改变什么。</p>
-  <p>两种智能合起来，对四种阻碍都有帮助，但能帮多少，要看是哪一种。能同时研究的问题会多得多，但单个问题要花多久，还是看它卡在哪里。所以下面每种阻碍我都看两点：digital intelligence 现在能帮多少，physical intelligence 又能多帮多少。</p>
+  <p><strong>Digital intelligence</strong> 用的是已经记录下来的信息：把它压缩成规律，再拿来推理和预测。<strong>Physical intelligence</strong> 是和物理世界交互所需要的智能：感知、操作真实的东西，再随时调整。在生物学里，造工具、做实验都要靠它，新的信息也是这样来的。</p>
+  <p>Digital intelligence 走得远得多。我们之前的文章讨论过，Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
+  <p>Physical intelligence 才刚起步，但进步很快。只隔一代模型，Claude 在仿真里操控两只机械臂的得分就从 39% 涨到 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，原本会漏掉 12 个，照着研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我说不准机器人什么时候能独立完成，但照这个速度，我觉得这一天会来。</p>
+  <p>两种智能合在一起，会改变什么？Digital intelligence 减少实验的轮数。Physical intelligence 让很多实验并行，也缩短动手操作的时间。生物过程本身的时间，基本不会变。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -344,27 +371,89 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p><strong>Insight: a large speed-up.</strong> No researcher can read everything in a field, but a model can read the papers, sequences, images and measurements together and connect clues nobody would think to put side by side. There are early signs. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> lists several hundred patterns that models found in existing records and people had missed. So far, four of them have preliminary support from lab experiments<d-cite key="anthropic2026conjectures"></d-cite>. This needs only digital intelligence, and models keep getting better at it, so it is probably where change comes fastest. The open question is how much is still hidden in the data we already have.</p>
-  <p><strong>Technology: likely a large speed-up, once physical intelligence matures.</strong> Some problems in biology come down to needing a new way to see or change something, such as a probe, a sensor or an instrument. AI can already help design these, and protein design has produced binders and sensors that didn’t exist before<d-cite key="pacesa2025,quijano2021"></d-cite>. Better designs mean fewer tries, but each one still has to be built and tested by hand, and that is the slow part. If robots can do that too, design, building and testing become one continuous cycle, with many designs tried at once. Of the four, this one depends most on physical intelligence. Proving that a new tool measures what we think it does will also stay hard, because it often takes a second, independent method. The payoff can be very large, though: one new tool can open up a whole field.</p>
-  <p><strong>Scale: a large speed-up, in two steps.</strong> Much of the time in past discoveries went here. First, digital intelligence means we don’t have to run every experiment. For many proteins, AlphaFold 3 can predict how they bind other molecules<d-cite key="abramson2024"></d-cite>, and models are starting to predict what happens when a gene is switched off. Where the predictions are good, we only need to test a part of them. In one small study, an internal Anthropic model designed enzyme inhibitors with a scientist who had no training in medicinal chemistry. Of the 20 compounds made and tested, half worked, while published screens led by experts typically get about 13%<d-cite key="anthropic2026opus56"></d-cite>. The study had no expert group to compare with, so this is only a rough guide. Second, as physical intelligence matures, robotic labs can run the remaining experiments side by side, at a scale no human team could. The predictions need enough relevant data to learn from, though. Protein structure has decades of it, while data on perturbing cells are much thinner, and a model can be wrong about a cell type it has never seen. AI also can’t help when the samples don’t exist or the data are never shared.</p>
-  <p><strong>Waiting: some speed-up, with a floor.</strong> Nothing can make an organism develop or age faster, so each round of waiting stays as long as it was. What AI can cut is the number of rounds. If a model can predict which drug is most likely to work, we can skip many of the rounds that would have failed, though I haven’t seen clear evidence of this yet. An early signal that predicts the outcome can shorten some of those rounds too. But a prediction still has to be checked against what actually happens, so at least one full round in the real world remains, and robots can’t make it any shorter.</p>
+  <p><strong>Insight: a large speed-up.</strong> The answer may already sit in existing records, and models can search them on a scale no person can. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> lists several hundred patterns people had missed; four so far have preliminary support from lab experiments<d-cite key="anthropic2026conjectures"></d-cite>. The open question is how much is still hidden in the data we have.</p>
+  <p><strong>Technology: likely a large speed-up, once physical intelligence matures.</strong> Better design already means fewer attempts. In 2022, designing a protein to bind a chosen target meant testing 15,000 to 100,000 designs per site<d-cite key="cao2022"></d-cite>. A year later, the AI model RFdiffusion needed fewer than 100 per target<d-cite key="watson2023"></d-cite>. Building and testing are still mostly done by hand. If robots take that over, many designs can go through the cycle in parallel. Proving that a new tool measures the right thing will stay hard.</p>
+  <p><strong>Scale: a large speed-up, in two steps.</strong> First, prediction replaces some experiments, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Second, robots run the rest in parallel. In 2022, an AI-guided robot tried 143 ways of growing retinal cells in 111 days, and the best scored 88% higher than the starting protocol<d-cite key="kanda2022"></d-cite>. Neither step helps when samples don’t exist or data are never shared.</p>
+  <p><strong>Waiting: some speed-up, with a floor.</strong> Finding patients and preparing a trial can be faster. The biology mostly can’t. But AI can still raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in an approval<d-cite key="wong2019"></d-cite>. Double that, and each new drug takes about half as many attempts, even if every trial lasts just as long. We aren’t there yet: in a recent audit, AI-derived drugs did no better than average in phase 2<d-cite key="tancev2026"></d-cite>. And a prediction still has to be checked in the real world, so at least one full round remains.</p>
+  <details class="bio-times">
+    <summary>How long does biology take?</summary>
+    <table>
+      <thead><tr><th>Process</th><th>Time</th><th>A way round?</th></tr></thead>
+      <tbody>
+        <tr><td>Edited cells grow into a cell line</td><td data-label="Time"><span>3–6 weeks<d-cite key="giuliano2019"></d-cite></span></td><td data-label="A way round?"><span>2–3 weeks with a faster protocol<d-cite key="ran2013"></d-cite></span></td></tr>
+        <tr><td>A knockout mouse line</td><td data-label="Time"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">3–7 months</a></span></td><td data-label="A way round?"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">CRISPR cut it from over a year</a></span></td></tr>
+        <tr><td>One generation of wheat</td><td data-label="Time"><span>4–6 months<d-cite key="watson2018"></d-cite></span></td><td data-label="A way round?"><span>About 2 months with longer light<d-cite key="watson2018"></d-cite></span></td></tr>
+        <tr><td>A brain organoid matures</td><td data-label="Time"><span>250–300 days<d-cite key="gordon2021"></d-cite></span></td><td data-label="A way round?"><span>Not yet for whole organoids</span></td></tr>
+        <tr><td>A mouse’s life</td><td data-label="Time"><span><a href="https://www.informatics.jax.org/mgihome/other/mouse_facts1.shtml">1.3–3 years</a></span></td><td data-label="A way round?"><span>Use killifish: 4–6 months<d-cite key="harel2016"></d-cite></span></td></tr>
+        <tr><td>Abnormal cervical cells become cancer</td><td data-label="Time"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 years</a></span></td><td data-label="A way round?"><span>Track HPV infection instead<d-cite key="koutsky2002"></d-cite></span></td></tr>
+        <tr><td>Amyloid build-up leads to dementia</td><td data-label="Time"><span>About 17 years<d-cite key="villemagne2013"></d-cite></span></td><td data-label="A way round?"><span>Blood tests allow earlier trials<d-cite key="milaaloma2022"></d-cite></span></td></tr>
+      </tbody>
+    </table>
+  </details>
+  <details class="bio-times bio-drug">
+    <summary>Developing one drug: what can be shortened?</summary>
+    <table>
+      <thead><tr><th>Stage</th><th>Usual time</th><th>Must wait for</th><th>Could be cut</th></tr></thead>
+      <tbody>
+        <tr><td>Find a molecule</td><td data-label="Usual time"><span>4.5 years</span></td><td data-label="Must wait for"><span>Cells and animals to respond</span></td><td data-label="Could be cut"><span>Most of it</span></td></tr>
+        <tr><td>Animal safety tests</td><td data-label="Usual time"><span>1 year</span></td><td data-label="Must wait for"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">Weeks to months of dosing</a></span></td><td data-label="Could be cut"><span>Some</span></td></tr>
+        <tr><td>Phase 1: safety</td><td data-label="Usual time"><span>1.5 years</span></td><td data-label="Must wait for"><span>Side effects to show up</span></td><td data-label="Could be cut"><span>Recruiting</span></td></tr>
+        <tr><td>Phase 2: first signs it works</td><td data-label="Usual time"><span>2.5 years</span></td><td data-label="Must wait for"><span>The drug to act</span></td><td data-label="Could be cut"><span>Recruiting, failed attempts</span></td></tr>
+        <tr><td>Phase 3: proof it works</td><td data-label="Usual time"><span>2.5 years</span></td><td data-label="Must wait for"><span><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf">24 weeks</a> for blood sugar, about 3 years for heart disease<d-cite key="zinman2015"></d-cite>*</span></td><td data-label="Could be cut"><span>Recruiting</span></td></tr>
+        <tr><td>Review and launch</td><td data-label="Usual time"><span>1.5 years</span></td><td data-label="Must wait for"><span>Nothing biological</span></td><td data-label="Could be cut"><span>Up to the rules</span></td></tr>
+      </tbody>
+    </table>
+    <p>Times are planning figures from a 2010 industry model<d-cite key="paul2010"></d-cite>; real programs vary a lot. The last column is my own judgment. *One diabetes drug.</p>
+  </details>
+  <p>One paper works through a 36-month project: 24 months of thinking and analysis, 9 of hands-on work, and 3 of waiting on biology<d-cite key="hebenstreit2025"></d-cite>. If the first became 100 times faster and the second 25 times, 3.6 months would be left, and 3 of them would be waiting. The speed-ups are the authors’ assumed upper limits, not a forecast.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>洞见：大幅加速。</strong> 没有哪个研究者能读完一个领域的全部记录，但模型可以把论文、序列、图像和测量数据放在一起读，把没人会放在一起看的线索连起来。已经能看到一些苗头：<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条模型从已有记录里找到、之前被人漏掉的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>这件事只靠 digital intelligence 就行，模型又一直在变强，所以这里的变化可能来得最快。说不准的是，我们手里已有的数据里到底还藏着多少东西。</p>
-  <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 有些生物学问题，最后要靠一种新的观测或干预手段才能解决，比如一种探针、传感器或者仪器。AI 已经能帮着设计，蛋白质设计就做出了过去没有的结合蛋白和传感器<span class="bio-cite"><d-cite key="pacesa2025,quijano2021"></d-cite>。</span>设计得更好，就能少试几次，但每个设计还是得靠人造出来、测一遍，慢就慢在这里。如果机器人也能做这些，设计、制造、测试就能连成一个不停的循环，还能同时试很多设计。四种阻碍里，这一种最依赖 physical intelligence。证明新工具测到的确实是我们想测的东西，也还是会很难，往往要用另一种独立的方法来核对。不过回报可以非常大：一种新工具就可能打开一整个领域。</p>
-  <p><strong>规模：分两步，大幅加速。</strong> 过去的发现，很多时间耗在这里。第一步，有了 digital intelligence，就不用每个实验都做。AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>，</span>也有模型开始预测关掉一个基因之后会发生什么。预测得准的地方，只要挑一部分去验证就够了。在一项小研究里，Anthropic 的一个内部模型和一位没学过药物化学的科学家一起设计酶抑制剂，合成并测试了 20 个，有一半有效；已发表的由专家主导的筛选，命中率一般在 13% 左右<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>这项研究没有专家组作对照，所以只能粗略参考。第二步，等 physical intelligence 也成熟了，剩下的实验就可以交给自动化实验室同时做，规模是任何人工团队都达不到的。不过，模型要有足够多的相关数据，才能学会预测。蛋白质结构积累了几十年的数据，细胞扰动的数据就少得多，碰到没见过的细胞类型，模型可能会错。另外，如果样本根本不存在，或者数据从不公开，AI 也帮不上。</p>
-  <p><strong>周期：有所加速，但有下限。</strong> 没有办法让生物发育或衰老得更快，所以每一轮要等多久，还是多久。AI 能减少的是轮数。如果模型能预测哪种药最可能有效，很多注定会失败的轮次就不用等了，只是目前我还没看到明确的证据。要是能找到提前预示结果的信号，其中有些轮次还能缩短。但预测终究要拿真实发生的结果来检验，所以至少还得在真实世界里完整地等上一轮，机器人也没法让这一轮变短。</p>
+  <p><strong>洞见：大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。</p>
+  <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 设计变准，已经让尝试的次数大大减少。2022 年，要设计一个能结合指定靶点的蛋白，每个位点得测 1.5 万到 10 万个设计<span class="bio-cite"><d-cite key="cao2022"></d-cite>；</span>一年后，用 AI 模型 RFdiffusion，每个靶点只要测不到 100 个<span class="bio-cite"><d-cite key="watson2023"></d-cite>。</span>制造和测试现在大多还靠人工。如果机器人能接手，很多设计就可以并行地走完整个循环。不过，要证明新工具测得对，还是会很难。</p>
+  <p><strong>规模：分两步，大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。2022 年，一台由 AI 指挥的机器人用 111 天试了 143 种培养视网膜细胞的条件，最好的得分比原来的方案高出 88%<span class="bio-cite"><d-cite key="kanda2022"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
+  <p><strong>周期：有所加速，但有下限。</strong> 招募病人、准备试验可以更快，生物过程大多快不了。但 AI 还可以提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，做成一种新药需要的尝试次数也会减少一半左右。现在还没走到这一步：最近一项核查发现，AI 参与发现的药在二期的成功率并没有超过行业平均<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测再准，也要到真实世界里检验，所以至少得完整地等上一轮。</p>
+  <details class="bio-times">
+    <summary>生物过程要多久？</summary>
+    <table>
+      <thead><tr><th>过程</th><th>时间</th><th>能绕开吗？</th></tr></thead>
+      <tbody>
+        <tr><td>编辑过的细胞长成细胞系</td><td data-label="时间"><span>3–6 周<span class="bio-cite"><d-cite key="giuliano2019"></d-cite></span></span></td><td data-label="能绕开吗？"><span>更快的流程：2–3 周<span class="bio-cite"><d-cite key="ran2013"></d-cite></span></span></td></tr>
+        <tr><td>建立基因敲除小鼠品系</td><td data-label="时间"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">3–7 个月</a></span></td><td data-label="能绕开吗？"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">以前要一年以上，CRISPR 缩短了它</a></span></td></tr>
+        <tr><td>小麦繁殖一代</td><td data-label="时间"><span>4–6 个月<span class="bio-cite"><d-cite key="watson2018"></d-cite></span></span></td><td data-label="能绕开吗？"><span>延长光照：约 2 个月<span class="bio-cite"><d-cite key="watson2018"></d-cite></span></span></td></tr>
+        <tr><td>脑类器官成熟</td><td data-label="时间"><span>250–300 天<span class="bio-cite"><d-cite key="gordon2021"></d-cite></span></span></td><td data-label="能绕开吗？"><span>整个类器官还不行</span></td></tr>
+        <tr><td>小鼠的一生</td><td data-label="时间"><span><a href="https://www.informatics.jax.org/mgihome/other/mouse_facts1.shtml">1.3–3 年</a></span></td><td data-label="能绕开吗？"><span>改用鳉鱼：4–6 个月<span class="bio-cite"><d-cite key="harel2016"></d-cite></span></span></td></tr>
+        <tr><td>宫颈异常细胞变成癌</td><td data-label="时间"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 年</a></span></td><td data-label="能绕开吗？"><span>改看 HPV 感染<span class="bio-cite"><d-cite key="koutsky2002"></d-cite></span></span></td></tr>
+        <tr><td>淀粉样蛋白积累到痴呆</td><td data-label="时间"><span>约 17 年<span class="bio-cite"><d-cite key="villemagne2013"></d-cite></span></span></td><td data-label="能绕开吗？"><span>验血可以让试验更早开始<span class="bio-cite"><d-cite key="milaaloma2022"></d-cite></span></span></td></tr>
+      </tbody>
+    </table>
+  </details>
+  <details class="bio-times bio-drug">
+    <summary>开发一种药，哪些能缩短？</summary>
+    <table>
+      <thead><tr><th>阶段</th><th>一般要多久</th><th>必须等</th><th>可以缩短</th></tr></thead>
+      <tbody>
+        <tr><td>找到分子</td><td data-label="一般要多久"><span>4.5 年</span></td><td data-label="必须等"><span>细胞和动物的反应</span></td><td data-label="可以缩短"><span>大部分</span></td></tr>
+        <tr><td>动物安全性试验</td><td data-label="一般要多久"><span>1 年</span></td><td data-label="必须等"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">几周到几个月的给药</a></span></td><td data-label="可以缩短"><span>一部分</span></td></tr>
+        <tr><td>一期：安全性</td><td data-label="一般要多久"><span>1.5 年</span></td><td data-label="必须等"><span>副作用显现</span></td><td data-label="可以缩短"><span>招募</span></td></tr>
+        <tr><td>二期：初步疗效</td><td data-label="一般要多久"><span>2.5 年</span></td><td data-label="必须等"><span>药物起效</span></td><td data-label="可以缩短"><span>招募、失败的尝试</span></td></tr>
+        <tr><td>三期：确证疗效</td><td data-label="一般要多久"><span>2.5 年</span></td><td data-label="必须等"><span>血糖 <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf">24 周</a>，心血管约 3 年<span class="bio-cite"><d-cite key="zinman2015"></d-cite></span>*</span></td><td data-label="可以缩短"><span>招募</span></td></tr>
+        <tr><td>审评和上市</td><td data-label="一般要多久"><span>1.5 年</span></td><td data-label="必须等"><span>没有生物过程</span></td><td data-label="可以缩短"><span>看规定</span></td></tr>
+      </tbody>
+    </table>
+    <p>时间来自 2010 年的一个行业模型<span class="bio-cite"><d-cite key="paul2010"></d-cite>，</span>实际项目差别很大。最后一列是我自己的判断。*以一种糖尿病药为例。</p>
+  </details>
+  <p>有篇论文算过一个 36 个月的课题：思考和分析 24 个月，动手做实验 9 个月，等生物过程 3 个月<span class="bio-cite"><d-cite key="hebenstreit2025"></d-cite>。</span>如果前两部分分别快 100 倍和 25 倍，就只剩 3.6 个月，其中 3 个月是在等。这两个倍数是作者假设的上限，不是预测。</p>
 </div>
 
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>For any one question, how far we have left depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument, that depends on how soon AI can build and test one. If it needs decades of follow-up, we are still far away, however smart the model.</p>
+  <p>For any one question, how far we have to go depends on its slowest blocker. If the answer is hidden in existing data, we may already be close. If it needs a new instrument, that depends on how soon AI can build one, and on how hard it is to check what it measures. If it needs decades of follow-up, we are still far away, however smart the model.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>具体到一个问题，还有多远要看它最慢的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，就要看 AI 多快能把它造出来、测好；如果需要几十年的随访，那模型再聪明也还很远。</p>
+  <p>具体到一个问题，还有多远要看拖得最久的那个阻碍。答案如果藏在已有数据里，也许已经很近了；如果需要一台新仪器，就要看 AI 多快能把它造出来，还要看验证它有多难；如果需要几十年的随访，那模型再聪明也还很远。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -373,11 +462,11 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>Digital intelligence is already easing the insight blocker, and it cuts some of the work in the others. As reading and reasoning over records get faster and cheaper, I expect the bottleneck in biology to shift toward getting new, reliable information from the living world. How fast that side moves depends on how soon physical intelligence matures.</p>
+  <p>Digital intelligence is starting to ease the insight blocker, and it already cuts some of the work in technology and scale. As reading and reasoning over records get faster and cheaper, I expect the bottleneck in biology to shift toward getting new, reliable information from the living world. How fast that side moves depends on how soon physical intelligence matures.</p>
   <p>The two also feed each other. The more experiments robots run, the more the models have to learn from. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better<d-cite key="tu2026ctw"></d-cite>. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>Digital intelligence helps us understand what we have already recorded, and helps us build physical intelligence. Together they can get new information from the world much faster. Once both are strong, what is left is mostly the time life itself takes: to develop, to age, to get sick, and to recover.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>Digital intelligence 已经在帮我们突破洞见这一关，也让其他几关要做的事变少。读懂记录、拿它推理会越来越快、越来越便宜，所以我觉得，生物学的瓶颈会慢慢移到另一头：从真实的生命世界里拿到新的、可靠的信息。这一头能推进多快，要看 physical intelligence 多久能成熟。</p>
-  <p>两种智能还会互相推动。机器人做的实验越多，模型能学的就越多。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好<span class="bio-cite"><d-cite key="tu2026ctw"></d-cite>。</span>所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数问题早得多。<strong>Digital intelligence 帮我们读懂已有的记录，也帮我们造出更好的 physical intelligence。两者结合起来，就能更快地从世界得到新的信息。等它们都足够强，剩下的主要就是生命自己需要的时间：发育、衰老、生病和恢复。</strong></p>
+  <p>Digital intelligence 开始帮我们突破洞见这一关，也已经让技术和规模这两关要做的事少了一些。读懂记录、拿它推理会越来越快、越来越便宜，所以我觉得，生物学的瓶颈会慢慢移到另一头：从真实的生命世界里拿到新的、可靠的信息。这一头能推进多快，要看 physical intelligence 多久能成熟。</p>
+  <p>两种智能还会互相推动。机器人做的实验越多，模型能学的就越多。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好<span class="bio-cite"><d-cite key="tu2026ctw"></d-cite>。</span>所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数未解的问题早得多。<strong>Digital intelligence 帮我们读懂已有的记录，也帮我们造出更好的 physical intelligence。两者结合起来，就能更快地从世界得到新的信息。等它们都足够强，剩下的主要就是生命自己需要的时间：发育、衰老、生病和恢复。</strong></p>
 </div>

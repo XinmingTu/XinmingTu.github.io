@@ -199,10 +199,11 @@ _styles: |
     color: var(--bio-body); font-size: 0.82rem; line-height: 1.5; text-align: left; vertical-align: top;
   }
   d-article details.bio-times th { color: var(--bio-muted); font-weight: 500; }
-  d-article details.bio-times td:first-child { width: 40%; color: var(--bio-ink); font-weight: 600; }
-  d-article details.bio-drug td:first-child { width: 28%; }
+  d-article details.bio-times td:first-child { width: 22%; color: var(--bio-ink); font-weight: 600; }
+  d-article details.bio-drug td:first-child { width: 23%; }
   d-article details.bio-drug td:nth-child(2) { width: 15%; }
-  d-article details.bio-drug td:nth-child(4) { width: 24%; }
+  d-article details.bio-drug td:nth-child(4) { width: 35%; }
+  d-article details.bio-drug tbody tr:last-child td:nth-child(n) { color: var(--bio-ink); font-weight: 600; }
   d-article details.bio-times :is(th, td):first-child { padding-left: 1rem; }
   d-article details.bio-times tbody tr:first-child td { padding-top: 0.6rem; }
   d-article details.bio-times p { font-family: inherit; margin: 0; padding: 0.7rem 1rem; border-top: 1px solid var(--bio-line); color: var(--bio-muted); font-size: 0.78rem; line-height: 1.5; }
@@ -371,77 +372,79 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p><strong>Insight: a large speed-up.</strong> The answer may already sit in existing records, and models can search them on a scale no person can. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> lists several hundred patterns people had missed; four so far have preliminary support from lab experiments<d-cite key="anthropic2026conjectures"></d-cite>. The open question is how much is still hidden in the data we have.</p>
-  <p><strong>Technology: likely a large speed-up, once physical intelligence matures.</strong> Better design already means fewer attempts. In 2022, designing a protein to bind a chosen target meant testing 15,000 to 100,000 designs per site<d-cite key="cao2022"></d-cite>. A year later, the AI model RFdiffusion needed fewer than 100 per target<d-cite key="watson2023"></d-cite>. Building and testing are still mostly done by hand. If robots take that over, many designs can go through the cycle in parallel. Proving that a new tool measures the right thing will stay hard.</p>
-  <p><strong>Scale: a large speed-up, in two steps.</strong> First, prediction replaces some experiments, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Second, robots run the rest in parallel. In 2022, an AI-guided robot tried 143 ways of growing retinal cells in 111 days, and the best scored 88% higher than the starting protocol<d-cite key="kanda2022"></d-cite>. Neither step helps when samples don’t exist or data are never shared.</p>
-  <p><strong>Waiting: some speed-up, with a floor.</strong> Finding patients and preparing a trial can be faster. The biology mostly can’t. But AI can still raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in an approval<d-cite key="wong2019"></d-cite>. Double that, and each new drug takes about half as many attempts, even if every trial lasts just as long. We aren’t there yet: in a recent audit, AI-derived drugs did no better than average in phase 2<d-cite key="tancev2026"></d-cite>. And a prediction still has to be checked in the real world, so at least one full round remains.</p>
+  <p><strong>Insight: a large speed-up.</strong> The answer may already sit in existing records, and models can search them on a scale no person can. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> lists several hundred possible patterns people had missed; four so far have preliminary support from lab experiments<d-cite key="anthropic2026conjectures"></d-cite>. The open question is how much is still hidden in the data we have.</p>
+  <p><strong>Technology: likely a large speed-up, once physical intelligence matures.</strong> This year, Claude models designed proteins to bind chosen targets, with no human input on the designs. Of the 15 targets with usable results, 14 got a working binder<d-cite key="claude2026binder"></d-cite>. Building and testing are still mostly done by hand. If robots take that over, many designs can go through the cycle in parallel. For a new measuring tool, proving that it measures the right thing will stay hard.</p>
+  <p><strong>Scale: a large speed-up, in two steps.</strong> First, prediction replaces some experiments, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Second, robots run the rest in parallel. This year, GPT-5 working with Ginkgo’s automated lab tested 36,000 recipes for making a protein outside cells in six months, and cut the cost by 40% compared with the best published recipe<d-cite key="smith2026cfps"></d-cite>. Neither step helps when samples don’t exist or data are never shared.</p>
+  <p><strong>Waiting: some speed-up, with a floor.</strong> Finding patients and preparing a trial can be faster. The biology mostly can’t: for a pill taken every day for years, I estimate a floor of about 1.5 to 2 years. But AI can still raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in an approval<d-cite key="wong2019"></d-cite>. Double that, and each new drug takes about half as many attempts, even if every trial lasts just as long. We aren’t there yet: in a recent audit, AI-derived drugs did no better than average in phase 2<d-cite key="tancev2026"></d-cite>. And a prediction still has to be checked in the real world, so at least one full round remains.</p>
   <details class="bio-times">
-    <summary>How long does biology take?</summary>
+    <summary>How long does biology take, from molecules to generations?</summary>
     <table>
-      <thead><tr><th>Process</th><th>Time</th><th>A way round?</th></tr></thead>
+      <thead><tr><th>Level</th><th>Example</th><th>Time</th></tr></thead>
       <tbody>
-        <tr><td>Edited cells grow into a cell line</td><td data-label="Time"><span>3–6 weeks<d-cite key="giuliano2019"></d-cite></span></td><td data-label="A way round?"><span>2–3 weeks with a faster protocol<d-cite key="ran2013"></d-cite></span></td></tr>
-        <tr><td>A knockout mouse line</td><td data-label="Time"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">3–7 months</a></span></td><td data-label="A way round?"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">CRISPR cut it from over a year</a></span></td></tr>
-        <tr><td>One generation of wheat</td><td data-label="Time"><span>4–6 months<d-cite key="watson2018"></d-cite></span></td><td data-label="A way round?"><span>About 2 months with longer light<d-cite key="watson2018"></d-cite></span></td></tr>
-        <tr><td>A brain organoid matures</td><td data-label="Time"><span>250–300 days<d-cite key="gordon2021"></d-cite></span></td><td data-label="A way round?"><span>Not yet for whole organoids</span></td></tr>
-        <tr><td>A mouse’s life</td><td data-label="Time"><span><a href="https://www.informatics.jax.org/mgihome/other/mouse_facts1.shtml">1.3–3 years</a></span></td><td data-label="A way round?"><span>Use killifish: 4–6 months<d-cite key="harel2016"></d-cite></span></td></tr>
-        <tr><td>Abnormal cervical cells become cancer</td><td data-label="Time"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 years</a></span></td><td data-label="A way round?"><span>Track HPV infection instead<d-cite key="koutsky2002"></d-cite></span></td></tr>
-        <tr><td>Amyloid build-up leads to dementia</td><td data-label="Time"><span>About 17 years<d-cite key="villemagne2013"></d-cite></span></td><td data-label="A way round?"><span>Blood tests allow earlier trials<d-cite key="milaaloma2022"></d-cite></span></td></tr>
+        <tr><td>Molecule</td><td data-label="Example"><span>A cell copies a gene into RNA</span></td><td data-label="Time"><span><a href="https://www.nigms.nih.gov/node/145486">About 10 minutes</a></span></td></tr>
+        <tr><td>Cell</td><td data-label="Example"><span>A human cell divides</span></td><td data-label="Time"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">About 1 day</a></span></td></tr>
+        <tr><td>Tissue</td><td data-label="Example"><span>A broken arm heals</span></td><td data-label="Time"><span><a href="https://www.nhs.uk/conditions/broken-arm-or-wrist/">6–12 weeks</a></span></td></tr>
+        <tr><td>Organ</td><td data-label="Example"><span>A lab-grown brain organoid matures</span></td><td data-label="Time"><span>250–300 days<d-cite key="gordon2021"></d-cite></span></td></tr>
+        <tr><td>Whole body</td><td data-label="Example"><span>A baby develops in the womb</span></td><td data-label="Time"><span><a href="https://www.nichd.nih.gov/health/topics/pregnancy">About 40 weeks</a></span></td></tr>
+        <tr><td>Disease</td><td data-label="Example"><span>Abnormal cervical cells become cancer</span></td><td data-label="Time"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 years</a></span></td></tr>
+        <tr><td>Generations</td><td data-label="Example"><span>From parent to child</span></td><td data-label="Time"><span>27–32 years<d-cite key="matsumura2008"></d-cite></span></td></tr>
       </tbody>
     </table>
   </details>
   <details class="bio-times bio-drug">
-    <summary>Developing one drug: what can be shortened?</summary>
+    <summary>Developing one drug: what can be cut, and what can’t?</summary>
     <table>
-      <thead><tr><th>Stage</th><th>Usual time</th><th>Must wait for</th><th>Could be cut</th></tr></thead>
+      <thead><tr><th>Stage</th><th>Usual</th><th>Can be cut</th><th>Cannot be cut</th></tr></thead>
       <tbody>
-        <tr><td>Find a molecule</td><td data-label="Usual time"><span>4.5 years</span></td><td data-label="Must wait for"><span>Cells and animals to respond</span></td><td data-label="Could be cut"><span>Most of it</span></td></tr>
-        <tr><td>Animal safety tests</td><td data-label="Usual time"><span>1 year</span></td><td data-label="Must wait for"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">Weeks to months of dosing</a></span></td><td data-label="Could be cut"><span>Some</span></td></tr>
-        <tr><td>Phase 1: safety</td><td data-label="Usual time"><span>1.5 years</span></td><td data-label="Must wait for"><span>Side effects to show up</span></td><td data-label="Could be cut"><span>Recruiting</span></td></tr>
-        <tr><td>Phase 2: first signs it works</td><td data-label="Usual time"><span>2.5 years</span></td><td data-label="Must wait for"><span>The drug to act</span></td><td data-label="Could be cut"><span>Recruiting, failed attempts</span></td></tr>
-        <tr><td>Phase 3: proof it works</td><td data-label="Usual time"><span>2.5 years</span></td><td data-label="Must wait for"><span><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf">24 weeks</a> for blood sugar, about 3 years for heart disease<d-cite key="zinman2015"></d-cite>*</span></td><td data-label="Could be cut"><span>Recruiting</span></td></tr>
-        <tr><td>Review and launch</td><td data-label="Usual time"><span>1.5 years</span></td><td data-label="Must wait for"><span>Nothing biological</span></td><td data-label="Could be cut"><span>Up to the rules</span></td></tr>
+        <tr><td>Find a molecule</td><td data-label="Usual"><span>4.5 years</span></td><td data-label="Can be cut"><span>Design, synthesis, screening</span></td><td data-label="Cannot be cut"><span>No fixed minimum</span></td></tr>
+        <tr><td>Animal safety</td><td data-label="Usual"><span>1 year</span></td><td data-label="Can be cut"><span>Preparation, analysis</span></td><td data-label="Cannot be cut"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">6–9 months of dosing*</a></span></td></tr>
+        <tr><td>Phase 1: safety</td><td data-label="Usual"><span>1.5 years</span></td><td data-label="Can be cut"><span>Recruiting, trial setup</span></td><td data-label="Cannot be cut"><span><a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d233a645-805b-45be-ae20-534367bc15ff">1–2 weeks for the drug to level off in the blood</a></span></td></tr>
+        <tr><td>Phase 2: does it work?</td><td data-label="Usual"><span>2.5 years</span></td><td data-label="Can be cut"><span>Recruiting, finding the dose</span></td><td data-label="Cannot be cut"><span><a href="https://www.fda.gov/media/71363/download">4–12 weeks for blood pressure to respond</a></span></td></tr>
+        <tr><td>Phase 3: proof</td><td data-label="Usual"><span>2.5 years</span></td><td data-label="Can be cut"><span>Recruiting, data work</span></td><td data-label="Cannot be cut"><span><a href="https://database.ich.org/sites/default/files/E1_Guideline.pdf">6–12 months to see long-term safety</a></span></td></tr>
+        <tr><td>Review and launch</td><td data-label="Usual"><span>1.5 years</span></td><td data-label="Can be cut"><span>Paperwork, review</span></td><td data-label="Cannot be cut"><span>No biology to wait for</span></td></tr>
+        <tr><td>Total</td><td data-label="Usual"><span>13.5 years</span></td><td data-label="Can be cut"><span>Most of it</span></td><td data-label="Cannot be cut"><span>About 1.5–2 years</span></td></tr>
       </tbody>
     </table>
-    <p>Times are planning figures from a 2010 industry model<d-cite key="paul2010"></d-cite>; real programs vary a lot. The last column is my own judgment. *One diabetes drug.</p>
+    <p>Example: a daily blood pressure pill that works the first time. Usual times come from a 2010 industry model<d-cite key="paul2010"></d-cite>. The 1.5–2 years is my own estimate, with stages overlapping. Proving fewer heart attacks and deaths takes longer: about 3 years in one trial<d-cite key="zinman2015"></d-cite>. Short treatments can be faster: Paxlovid, a five-day course, went from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9052793/">first synthesis</a> to <a href="https://www.fda.gov/news-events/press-announcements/coronavirus-covid-19-update-fda-authorizes-first-oral-antiviral-treatment-covid-19">emergency authorization</a> in 17 months. *Two weeks of animal data can start a short first trial, but the full 6–9 months must be in before people take the drug long term. That is why the total is more than a year.</p>
   </details>
   <p>One paper works through a 36-month project: 24 months of thinking and analysis, 9 of hands-on work, and 3 of waiting on biology<d-cite key="hebenstreit2025"></d-cite>. If the first became 100 times faster and the second 25 times, 3.6 months would be left, and 3 of them would be waiting. The speed-ups are the authors’ assumed upper limits, not a forecast.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>洞见：大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。</p>
-  <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 设计变准，已经让尝试的次数大大减少。2022 年，要设计一个能结合指定靶点的蛋白，每个位点得测 1.5 万到 10 万个设计<span class="bio-cite"><d-cite key="cao2022"></d-cite>；</span>一年后，用 AI 模型 RFdiffusion，每个靶点只要测不到 100 个<span class="bio-cite"><d-cite key="watson2023"></d-cite>。</span>制造和测试现在大多还靠人工。如果机器人能接手，很多设计就可以并行地走完整个循环。不过，要证明新工具测得对，还是会很难。</p>
-  <p><strong>规模：分两步，大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。2022 年，一台由 AI 指挥的机器人用 111 天试了 143 种培养视网膜细胞的条件，最好的得分比原来的方案高出 88%<span class="bio-cite"><d-cite key="kanda2022"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
-  <p><strong>周期：有所加速，但有下限。</strong> 招募病人、准备试验可以更快，生物过程大多快不了。但 AI 还可以提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，做成一种新药需要的尝试次数也会减少一半左右。现在还没走到这一步：最近一项核查发现，AI 参与发现的药在二期的成功率并没有超过行业平均<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测再准，也要到真实世界里检验，所以至少得完整地等上一轮。</p>
+  <p><strong>洞见：大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的、可能存在的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。</p>
+  <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 今年，Claude 模型为指定的靶点设计能结合它们的蛋白，设计过程没有人参与；在 15 个拿到可用数据的靶点里，有 14 个得到了能结合的蛋白<span class="bio-cite"><d-cite key="claude2026binder"></d-cite>。</span>制造和测试现在大多还靠人工。如果机器人能接手，很多设计就可以并行地走完整个循环。不过，如果造的是新的测量工具，要证明它测得对，还是会很难。</p>
+  <p><strong>规模：分两步，大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。今年，GPT-5 和 Ginkgo 的自动化实验室合作，六个月测了 3.6 万种在细胞外合成蛋白的配方，成本比已发表的最好配方低 40%<span class="bio-cite"><d-cite key="smith2026cfps"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
+  <p><strong>周期：有所加速，但有下限。</strong> 招募病人、准备试验可以更快，生物过程大多快不了：一种要长年每天吃的药，我估计最快也要 1.5 到 2 年。但 AI 还可以提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，做成一种新药需要的尝试次数也会减少一半左右。现在还没走到这一步：最近一项核查发现，AI 参与发现的药在二期的成功率并没有超过行业平均<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测再准，也要到真实世界里检验，所以至少得完整地等上一轮。</p>
   <details class="bio-times">
-    <summary>生物过程要多久？</summary>
+    <summary>从分子到世代，生物过程要多久？</summary>
     <table>
-      <thead><tr><th>过程</th><th>时间</th><th>能绕开吗？</th></tr></thead>
+      <thead><tr><th>层次</th><th>例子</th><th>时间</th></tr></thead>
       <tbody>
-        <tr><td>编辑过的细胞长成细胞系</td><td data-label="时间"><span>3–6 周<span class="bio-cite"><d-cite key="giuliano2019"></d-cite></span></span></td><td data-label="能绕开吗？"><span>更快的流程：2–3 周<span class="bio-cite"><d-cite key="ran2013"></d-cite></span></span></td></tr>
-        <tr><td>建立基因敲除小鼠品系</td><td data-label="时间"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">3–7 个月</a></span></td><td data-label="能绕开吗？"><span><a href="https://health.uconn.edu/mouse-genome-modification/services/derivation-of-embryonic-stem-cell-lines-from-mutant-mouse-lines">以前要一年以上，CRISPR 缩短了它</a></span></td></tr>
-        <tr><td>小麦繁殖一代</td><td data-label="时间"><span>4–6 个月<span class="bio-cite"><d-cite key="watson2018"></d-cite></span></span></td><td data-label="能绕开吗？"><span>延长光照：约 2 个月<span class="bio-cite"><d-cite key="watson2018"></d-cite></span></span></td></tr>
-        <tr><td>脑类器官成熟</td><td data-label="时间"><span>250–300 天<span class="bio-cite"><d-cite key="gordon2021"></d-cite></span></span></td><td data-label="能绕开吗？"><span>整个类器官还不行</span></td></tr>
-        <tr><td>小鼠的一生</td><td data-label="时间"><span><a href="https://www.informatics.jax.org/mgihome/other/mouse_facts1.shtml">1.3–3 年</a></span></td><td data-label="能绕开吗？"><span>改用鳉鱼：4–6 个月<span class="bio-cite"><d-cite key="harel2016"></d-cite></span></span></td></tr>
-        <tr><td>宫颈异常细胞变成癌</td><td data-label="时间"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 年</a></span></td><td data-label="能绕开吗？"><span>改看 HPV 感染<span class="bio-cite"><d-cite key="koutsky2002"></d-cite></span></span></td></tr>
-        <tr><td>淀粉样蛋白积累到痴呆</td><td data-label="时间"><span>约 17 年<span class="bio-cite"><d-cite key="villemagne2013"></d-cite></span></span></td><td data-label="能绕开吗？"><span>验血可以让试验更早开始<span class="bio-cite"><d-cite key="milaaloma2022"></d-cite></span></span></td></tr>
+        <tr><td>分子</td><td data-label="例子"><span>细胞把一个基因转录成 RNA</span></td><td data-label="时间"><span><a href="https://www.nigms.nih.gov/node/145486">约 10 分钟</a></span></td></tr>
+        <tr><td>细胞</td><td data-label="例子"><span>人的细胞分裂一次</span></td><td data-label="时间"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">约 1 天</a></span></td></tr>
+        <tr><td>组织</td><td data-label="例子"><span>手臂骨折恢复</span></td><td data-label="时间"><span><a href="https://www.nhs.uk/conditions/broken-arm-or-wrist/">6–12 周</a></span></td></tr>
+        <tr><td>器官</td><td data-label="例子"><span>实验室培养的脑类器官成熟</span></td><td data-label="时间"><span>250–300 天<span class="bio-cite"><d-cite key="gordon2021"></d-cite></span></span></td></tr>
+        <tr><td>个体</td><td data-label="例子"><span>胎儿在子宫里发育</span></td><td data-label="时间"><span><a href="https://www.nichd.nih.gov/health/topics/pregnancy">约 40 周</a></span></td></tr>
+        <tr><td>疾病</td><td data-label="例子"><span>宫颈异常细胞变成癌</span></td><td data-label="时间"><span><a href="https://www.who.int/news-room/fact-sheets/detail/cervical-cancer">15–20 年</a></span></td></tr>
+        <tr><td>世代</td><td data-label="例子"><span>从父母到子女</span></td><td data-label="时间"><span>27–32 年<span class="bio-cite"><d-cite key="matsumura2008"></d-cite></span></span></td></tr>
       </tbody>
     </table>
   </details>
   <details class="bio-times bio-drug">
-    <summary>开发一种药，哪些能缩短？</summary>
+    <summary>开发一种药，哪些能缩短，哪些不能？</summary>
     <table>
-      <thead><tr><th>阶段</th><th>一般要多久</th><th>必须等</th><th>可以缩短</th></tr></thead>
+      <thead><tr><th>阶段</th><th>一般</th><th>可以缩短</th><th>不能缩短</th></tr></thead>
       <tbody>
-        <tr><td>找到分子</td><td data-label="一般要多久"><span>4.5 年</span></td><td data-label="必须等"><span>细胞和动物的反应</span></td><td data-label="可以缩短"><span>大部分</span></td></tr>
-        <tr><td>动物安全性试验</td><td data-label="一般要多久"><span>1 年</span></td><td data-label="必须等"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">几周到几个月的给药</a></span></td><td data-label="可以缩短"><span>一部分</span></td></tr>
-        <tr><td>一期：安全性</td><td data-label="一般要多久"><span>1.5 年</span></td><td data-label="必须等"><span>副作用显现</span></td><td data-label="可以缩短"><span>招募</span></td></tr>
-        <tr><td>二期：初步疗效</td><td data-label="一般要多久"><span>2.5 年</span></td><td data-label="必须等"><span>药物起效</span></td><td data-label="可以缩短"><span>招募、失败的尝试</span></td></tr>
-        <tr><td>三期：确证疗效</td><td data-label="一般要多久"><span>2.5 年</span></td><td data-label="必须等"><span>血糖 <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf">24 周</a>，心血管约 3 年<span class="bio-cite"><d-cite key="zinman2015"></d-cite></span>*</span></td><td data-label="可以缩短"><span>招募</span></td></tr>
-        <tr><td>审评和上市</td><td data-label="一般要多久"><span>1.5 年</span></td><td data-label="必须等"><span>没有生物过程</span></td><td data-label="可以缩短"><span>看规定</span></td></tr>
+        <tr><td>找到分子</td><td data-label="一般"><span>4.5 年</span></td><td data-label="可以缩短"><span>设计、合成、筛选</span></td><td data-label="不能缩短"><span>没有固定下限</span></td></tr>
+        <tr><td>动物安全性</td><td data-label="一般"><span>1 年</span></td><td data-label="可以缩短"><span>准备、分析</span></td><td data-label="不能缩短"><span><a href="https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf">给药 6–9 个月*</a></span></td></tr>
+        <tr><td>一期：安全性</td><td data-label="一般"><span>1.5 年</span></td><td data-label="可以缩短"><span>招募、试验准备</span></td><td data-label="不能缩短"><span><a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d233a645-805b-45be-ae20-534367bc15ff">1–2 周，等血药浓度稳定</a></span></td></tr>
+        <tr><td>二期：有没有效</td><td data-label="一般"><span>2.5 年</span></td><td data-label="可以缩短"><span>招募、摸索剂量</span></td><td data-label="不能缩短"><span><a href="https://www.fda.gov/media/71363/download">4–12 周，等血压变化</a></span></td></tr>
+        <tr><td>三期：确证</td><td data-label="一般"><span>2.5 年</span></td><td data-label="可以缩短"><span>招募、数据整理</span></td><td data-label="不能缩短"><span><a href="https://database.ich.org/sites/default/files/E1_Guideline.pdf">6–12 个月，看长期安全性</a></span></td></tr>
+        <tr><td>审评和上市</td><td data-label="一般"><span>1.5 年</span></td><td data-label="可以缩短"><span>材料、审评</span></td><td data-label="不能缩短"><span>没有生物过程要等</span></td></tr>
+        <tr><td>合计</td><td data-label="一般"><span>13.5 年</span></td><td data-label="可以缩短"><span>大部分</span></td><td data-label="不能缩短"><span>约 1.5–2 年</span></td></tr>
       </tbody>
     </table>
-    <p>时间来自 2010 年的一个行业模型<span class="bio-cite"><d-cite key="paul2010"></d-cite>，</span>实际项目差别很大。最后一列是我自己的判断。*以一种糖尿病药为例。</p>
+    <p>以一种每天吃、一次就研发成功的降压药为例。一般时间来自 2010 年的一个行业模型<span class="bio-cite"><d-cite key="paul2010"></d-cite>。</span>1.5–2 年是我自己的估计，各阶段有重叠。如果要证明能减少心梗和死亡，就要更久，有个试验用了约 3 年<span class="bio-cite"><d-cite key="zinman2015"></d-cite>。</span>疗程短的药可以更快：只吃五天的 Paxlovid，从<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9052793/">首次合成</a>到<a href="https://www.fda.gov/news-events/press-announcements/coronavirus-covid-19-update-fda-authorizes-first-oral-antiviral-treatment-covid-19">紧急授权</a>用了 17 个月。*动物做满两周，就可以开始短期的首次人体试验；但要让人长期吃，得先等 6–9 个月的动物数据出齐，所以合计不止一年。</p>
   </details>
   <p>有篇论文算过一个 36 个月的课题：思考和分析 24 个月，动手做实验 9 个月，等生物过程 3 个月<span class="bio-cite"><d-cite key="hebenstreit2025"></d-cite>。</span>如果前两部分分别快 100 倍和 25 倍，就只剩 3.6 个月，其中 3 个月是在等。这两个倍数是作者假设的上限，不是预测。</p>
 </div>

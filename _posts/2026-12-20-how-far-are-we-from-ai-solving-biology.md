@@ -246,31 +246,29 @@ _styles: |
 <h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>Let me start with what natural science actually does. I’ll use two words for it: information and intelligence.</p>
-  <p>Information theory measures information by how much uncertainty it removes<d-cite key="shannon1948"></d-cite>. Here, I use the word more broadly to mean the data we have about the world: measurements, experimental results, sequences, images and papers.</p>
-  <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. I don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
+  <p>Let’s start with what natural science actually does. We’ll use two words: information and intelligence.</p>
+  <p>Information theory measures information by how much uncertainty it removes<d-cite key="shannon1948"></d-cite>. Here we use the word more broadly to mean the data we have about the world: measurements, experimental results, sequences, images and papers.</p>
+  <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. We don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
   <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>先从自然科学在做什么说起。我用两个词来概括：信息和智能。</p>
+  <p>先从自然科学在做什么说起。我们用两个词概括：信息和智能。</p>
   <p>在信息论里，信息的多少由它消除了多少不确定性来衡量<span class="bio-cite"><d-cite key="shannon1948"></d-cite>。</span>本文取更宽泛的含义，用“信息”指我们已经获得的关于世界的数据，包括测量数据、实验结果、序列、图像和论文。</p>
-  <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩的能力也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
+  <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。这里我们不把知识和智能拆开，因为没有知识，就无从推理。压缩的能力也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
-<p class="bio-quote lang-en" lang="en">Natural science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
-<p class="bio-quote lang-zh" lang="zh-Hans">自然科学，就是从世界获取信息，把它压缩成知识，再用这些知识去获取更多信息的过程。</p>
+<p class="bio-quote lang-en" lang="en">Natural science is the process of acquiring information about the world, compressing it into intelligence, and using that intelligence to acquire and compress more information.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">自然科学，就是从世界获取信息，把它压缩成智能，再用智能去获取和压缩更多信息的过程。</p>
 
 <div class="lang-en" lang="en">
-  <p>The knowledge in that sentence is part of what I call intelligence.</p>
   <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
   <p><strong>Intelligence helps us compress information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
   <p><strong>Intelligence helps us measure and intervene.</strong> The better we understand a problem, the easier it is to see what to measure next, or where to intervene. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>上面这句话里的知识，就是这里说的智能的一部分。</p>
   <p><strong>智能来自信息。</strong> 单个实验通常只回答当时提出的那个具体问题。把足够多的实验结果放到一起，人或者模型就能从中找出一条在别处也能用的规律。</p>
   <p><strong>智能帮助我们压缩信息。</strong> 同样一份记录，不同的人读完看到的可能完全不一样。有人能从中提炼出几条规律，解释大部分现象，从而预测还没见过的情况。</p>
   <p><strong>智能帮助我们测量和干预。</strong> 对问题理解得越深，就越容易看出下一步该测量什么、在哪里干预，有时还能看出需要发明什么新工具。这样得到的新数据，又会让下一轮的智能更强。</p>
@@ -296,7 +294,7 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>用这两个词来看，一个问题一直解不开，要么是智能不够，要么是信息不够。智能不够，对应一种阻碍：洞见。信息不够，对应三种：技术、规模和周期。</p>
+  <p>用这两个词来看，一个问题一直解不开，要么是智能不够，要么是信息不够。智能不够，对应一种阻碍：insight。信息不够，对应三种：技术、规模和周期。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -312,7 +310,7 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是<strong>洞见</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了<span class="bio-cite"><d-cite key="ishino1987"></d-cite>。</span>等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对<span class="bio-cite"><d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>。</span></p>
+  <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是 <strong>insight</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了<span class="bio-cite"><d-cite key="ishino1987"></d-cite>。</span>等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对<span class="bio-cite"><d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>。</span></p>
   <p>这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它本来就在已有记录里，我们没看出来。</p>
 </div>
 
@@ -358,14 +356,14 @@ _styles: |
 <div class="lang-en" lang="en">
   <p><strong>Digital intelligence</strong> works with what has already been recorded: it compresses records into principles, then reasons and predicts. <strong>Physical intelligence</strong> interacts with the physical world: sensing, handling real things, and adjusting along the way. Biology needs it to build tools and run experiments, which is how we get new information.</p>
   <p>Digital intelligence is much further along. As we discussed in earlier posts, Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and local 3D protein geometry<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Anthropic says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
-  <p>Physical intelligence is just getting started, but it is moving fast. In one model generation, Claude went from 39% to 82% at controlling two robot arms in simulation<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada went from missing 12 of 59 notes in a piano passage to playing them all, after under 20 minutes of practice with a researcher’s feedback<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. I can’t say when robots will run them on their own, but at this pace I expect they will.</p>
+  <p>Physical intelligence is just getting started, but it is moving fast. In one model generation, Claude went from 39% to 82% at controlling two robot arms in simulation<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada went from missing 12 of 59 notes in a piano passage to playing them all, after under 20 minutes of practice with a researcher’s feedback<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. We can’t say when robots will run them on their own, but at this pace we expect they will.</p>
   <p>What would the two change together? Digital intelligence cuts the number of rounds of experiments. Physical intelligence runs many experiments in parallel and shortens the hands-on work. The time biology itself takes hardly changes.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p><strong>Digital intelligence</strong> 用的是已经记录下来的信息：把它压缩成规律，再拿来推理和预测。<strong>Physical intelligence</strong> 是和物理世界交互所需要的智能：感知、操作真实的东西，再随时调整。在生物学里，造工具、做实验都要靠它，新的信息也是这样来的。</p>
   <p>Digital intelligence 走得远得多。我们之前的文章讨论过，Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
-  <p>Physical intelligence 才刚起步，但进步很快。只隔一代模型，Claude 在仿真里操控两只机械臂的得分就从 39% 涨到 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，原本会漏掉 12 个，照着研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我说不准机器人什么时候能独立完成，但照这个速度，我觉得这一天会来。</p>
+  <p>Physical intelligence 才刚起步，但进步很快。只隔一代模型，Claude 在仿真里操控两只机械臂的得分就从 39% 涨到 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，原本会漏掉 12 个，照着研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我们说不准机器人什么时候能独立完成，但照这个速度，我们认为这一天会来。</p>
   <p>两种智能合在一起，会改变什么？Digital intelligence 减少实验的轮数。Physical intelligence 让很多实验并行，也缩短动手操作的时间。生物过程本身的时间，基本不会变。</p>
 </div>
 
@@ -416,7 +414,7 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>洞见：大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的、可能存在的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。</p>
+  <p><strong>Insight：大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的、可能存在的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。</p>
   <p><strong>技术：等 physical intelligence 成熟，很可能大幅加速。</strong> 今年，Claude 模型为指定的靶点设计能结合它们的蛋白，设计过程没有人参与；在 15 个拿到可用数据的靶点里，有 14 个得到了能结合的蛋白<span class="bio-cite"><d-cite key="claude2026binder"></d-cite>。</span>制造和测试现在大多还靠人工。如果机器人能接手，很多设计就可以并行地走完整个循环。不过，如果造的是新的测量工具，要证明它测得对，还是会很难。</p>
   <p><strong>规模：分两步，大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。今年，GPT-5 和 Ginkgo 的自动化实验室合作，六个月测了 3.6 万种在细胞外合成蛋白的配方，成本比已发表的最好配方低 40%<span class="bio-cite"><d-cite key="smith2026cfps"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
   <p><strong>周期：有所加速，但有下限。</strong> 招募病人、准备试验可以更快，生物过程大多快不了。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a>100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。不过，AI 还有可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，平均每获批一个项目需要的尝试次数也会减少一半左右。AI 能不能做到，现在还不清楚：最近一项核查发现，AI 参与发现的药在二期没有明显优势<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测仍然需要证据支持，往往还是得等真实世界的结果。</p>
@@ -472,11 +470,11 @@ _styles: |
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>Digital intelligence is starting to ease the insight blocker, and it already cuts some of the work in technology and scale. As reading and reasoning over records get faster and cheaper, I expect the bottleneck in biology to shift toward getting new, reliable information from the living world. How fast that side moves depends on how soon physical intelligence matures.</p>
-  <p>The two also feed each other. The more experiments robots run, the more the models have to learn from. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better<d-cite key="tu2026ctw"></d-cite>. So I expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>Digital intelligence helps us understand what we have already recorded, and helps us build physical intelligence. Together they can get new information from the world much faster. Once both are strong, what is left is mostly the time life itself takes: to develop, to age, to get sick, and to recover.</strong></p>
+  <p>Digital intelligence is starting to ease the insight blocker, and it already cuts some of the work in technology and scale. As reading and reasoning over records get faster and cheaper, we expect the bottleneck in biology to shift toward getting new, reliable information from the living world. How fast that side moves depends on how soon physical intelligence matures.</p>
+  <p>The two also feed each other. The more experiments robots run, the more the models have to learn from. If we choose the next experiments for what they will teach the model, each round can make the next round’s choices better<d-cite key="tu2026ctw"></d-cite>. So we expect AI to speed up biology a lot well before it can solve most open problems on its own. <strong>Digital intelligence helps us understand what we have already recorded, and helps us build physical intelligence. Together they can get new information from the world much faster. Once both are strong, what is left is mostly the time life itself takes: to develop, to age, to get sick, and to recover.</strong></p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>Digital intelligence 开始帮我们突破洞见这一关，也已经让技术和规模这两关要做的事少了一些。读懂记录、拿它推理会越来越快、越来越便宜，所以我觉得，生物学的瓶颈会慢慢移到另一头：从真实的生命世界里拿到新的、可靠的信息。这一头能推进多快，要看 physical intelligence 多久能成熟。</p>
-  <p>两种智能还会互相推动。机器人做的实验越多，模型能学的就越多。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好<span class="bio-cite"><d-cite key="tu2026ctw"></d-cite>。</span>所以我觉得，AI 大幅加速生物学，会比它能独立解决大多数未解的问题早得多。<strong>Digital intelligence 帮我们读懂已有的记录，也帮我们造出更好的 physical intelligence。两者结合起来，就能更快地从世界得到新的信息。等它们都足够强，剩下的主要就是生命自己需要的时间：发育、衰老、生病和恢复。</strong></p>
+  <p>Digital intelligence 开始帮我们突破 insight 这一关，也已经让技术和规模这两关要做的事少了一些。读懂记录、拿它推理会越来越快、越来越便宜，所以我们认为，生物学的瓶颈会慢慢移到另一头：从真实的生命世界里拿到新的、可靠的信息。这一头能推进多快，要看 physical intelligence 多久能成熟。</p>
+  <p>两种智能还会互相推动。机器人做的实验越多，模型能学的就越多。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好<span class="bio-cite"><d-cite key="tu2026ctw"></d-cite>。</span>所以我们认为，AI 大幅加速生物学，会比它能独立解决大多数未解的问题早得多。<strong>Digital intelligence 帮我们读懂已有的记录，也帮我们造出更好的 physical intelligence。两者结合起来，就能更快地从世界得到新的信息。等它们都足够强，剩下的主要就是生命自己需要的时间：发育、衰老、生病和恢复。</strong></p>
 </div>

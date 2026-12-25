@@ -277,8 +277,8 @@ _styles: |
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 410"></iframe>
-  <figcaption><span class="lang-en" lang="en">DNA as an example. Measurements of it are information, and the double helix is the principle we compressed them into. Knowing that principle helps us choose the next measurement or intervention, and compress what comes back. The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">以 DNA 为例。对它的测量是信息，双螺旋是从这些信息里压缩出来的规律。有了这条规律，我们更清楚下一步该测量什么、在哪里干预，也更容易压缩新得到的信息。图为示意。</span></figcaption>
+  <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
+  <figcaption><span class="lang-en" lang="en">People and neural networks both compress information. The intelligence they gain helps us measure, intervene and compress new information (orange arrows). The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">人和神经网络都能压缩信息。由此得到的智能，又帮助我们测量、干预，并压缩新的信息（橙色箭头）。图为示意。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">

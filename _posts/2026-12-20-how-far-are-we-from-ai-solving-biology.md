@@ -413,7 +413,6 @@ _styles: |
     </table>
     <p>Example: a daily blood pressure pill. The 2010 estimates come from an industry model and add up to 13.5 years<d-cite key="paul2010"></d-cite>. The last column assumes recruiting, setup and analysis take no time, and counts only treatment and observation. Its numbers come from regulators’ guidelines and two trials of one drug, baxdrostat. They are examples, and no stage has a universal minimum. A short trial can show an early effect, but not whether it lasts or whether long-term use is safe. Rare or delayed side effects may only show up in larger or longer studies, or after approval. Long animal studies can continue during human trials, so the times don’t simply add up. Some questions take longer: some drugs need a <a href="https://www.fda.gov/media/152777/download">two-year cancer study in rats</a>, and a diabetes drug trial that found fewer cardiovascular deaths followed patients for about 3 years<d-cite key="zinman2015"></d-cite>. Some drugs move faster: during COVID-19, Paxlovid, a five-day course, went from the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9052793/">first synthesis</a> of its main ingredient to <a href="https://www.fda.gov/news-events/press-announcements/coronavirus-covid-19-update-fda-authorizes-first-oral-antiviral-treatment-covid-19">emergency authorization</a> in 17 months. *For at least 100 patients, counted across all studies, not only phase 3.</p>
   </details>
-  <p>One paper works through a 36-month project: 24 months of thinking and analysis, 9 of hands-on work, and 3 of waiting on biology<d-cite key="hebenstreit2025"></d-cite>. If the first became 100 times faster and the second 25 times, 3.6 months would be left, and 3 of them would be waiting. The speed-ups are the authors’ assumed upper limits, not a forecast.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
@@ -455,7 +454,6 @@ _styles: |
     </table>
     <p>以一种每天吃的降压药为例。2010 年的估计来自一个行业模型，加起来是 13.5 年<span class="bio-cite"><d-cite key="paul2010"></d-cite>。</span>最后一列假设招募、准备和分析都不花时间，只算用药和观察的时间。这些数字来自监管指南和同一种药（baxdrostat）的两项试验，只是实例，各阶段都没有统一的最短时间。短期试验能看出初步效果，但看不出效果能否持续，也看不出长期用药是否安全。罕见或者很久才出现的副作用，可能要到更大、更长的研究里，甚至上市以后才能发现。长期动物实验可以和人体试验同时进行，所以这些时间不能简单相加。有些问题要等更久：某些药需要做<a href="https://www.fda.gov/media/152777/download">两年的大鼠致癌试验</a>；一项糖尿病药的试验发现心血管死亡减少，随访了约 3 年<span class="bio-cite"><d-cite key="zinman2015"></d-cite>。</span>有些药可以更快：新冠疫情期间，只吃五天的 Paxlovid，从主要成分<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9052793/">首次合成</a>到<a href="https://www.fda.gov/news-events/press-announcements/coronavirus-covid-19-update-fda-authorizes-first-oral-antiviral-treatment-covid-19">紧急授权</a>用了 17 个月。*至少 100 名病人，所有研究合计，不只三期。</p>
   </details>
-  <p>有篇论文算过一个 36 个月的课题：思考和分析 24 个月，动手做实验 9 个月，等生物过程 3 个月<span class="bio-cite"><d-cite key="hebenstreit2025"></d-cite>。</span>如果前两部分分别快 100 倍和 25 倍，就只剩 3.6 个月，其中 3 个月是在等。这两个倍数是作者假设的上限，不是预测。</p>
 </div>
 
 <h2 data-part="04" id="so-how-far-are-we"><span class="lang-en">So, How Far Are We?</span><span class="lang-zh" lang="zh-Hans">所以，我们还有多远？</span></h2>

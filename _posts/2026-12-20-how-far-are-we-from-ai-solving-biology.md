@@ -232,31 +232,31 @@ _styles: |
 
 <div class="bio-lede">
 <div class="lang-en" lang="en">
-  <p>In 1953, Watson and Crick proposed the double helix<d-cite key="watson1953"></d-cite>. Going from the data to the structure took them only a few months. Collecting that data had taken decades. People first needed a way to test what genes were made of<d-cite key="avery1944,hershey1952"></d-cite>, then years of purification, a new way to separate bases<d-cite key="vischer1948"></d-cite>, and sharper X-ray pictures of DNA fibres<d-cite key="franklin1953"></d-cite>. Several of those steps needed new technology.</p>
-  <p>AI keeps getting stronger and cheaper, and many people now say it will soon solve biology and cure most diseases<d-cite key="amodei2024"></d-cite>. I am not sure what solving biology would even mean, since there will always be more to ask. I find a different question more useful: for biology to move much faster, which blockers have to go, and once AI removes one, what holds us back next? The double helix is a good reminder that a discovery waits on more than thinking.</p>
-  <p>To explain why these blockers exist, I start with a simple framework of how information and intelligence feed each other. From it come four blockers, which I check against past discoveries. Then I look at what AI can change about each one, and come back to how far we are.</p>
+  <p>AI keeps getting stronger and cheaper. Many people say it will soon solve biology and cure most diseases<d-cite key="amodei2024"></d-cite>.</p>
+  <p>Then I think of the double helix. In 1953, Watson and Crick went from the data to the structure in only a few months<d-cite key="watson1953"></d-cite>. Collecting that data had taken decades<d-cite key="chargaff1950,franklin1953"></d-cite>. If today’s AI had existed then, how much of those decades would it have saved?</p>
+  <p>“Solving biology” is hard to define, because there will always be more to ask. I find a different question more useful: for biology to move much faster, which blockers have to go? And once AI removes one, what holds us back next?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>1953 年，Watson 和 Crick 提出了双螺旋结构<span class="bio-cite"><d-cite key="watson1953"></d-cite>。</span>从数据到最后的 discovery 只花了几个月，但背后积攒的数据花了几十年才集齐，其中也包括一些技术上的突破：先得有办法检验基因到底是什么物质<span class="bio-cite"><d-cite key="avery1944,hershey1952"></d-cite>，</span>再花好几年去纯化，还得有分离碱基的新方法<span class="bio-cite"><d-cite key="vischer1948"></d-cite>，</span>以及更清楚的 DNA 纤维 X 射线照片<span class="bio-cite"><d-cite key="franklin1953"></d-cite>。</span></p>
-  <p>现在 AI 越来越强、越来越便宜，很多人说它很快就能解决生物学，治好大多数疾病<span class="bio-cite"><d-cite key="amodei2024"></d-cite>。</span>什么叫“解决生物学”其实很难说清，因为新问题永远问不完。我更想问的是：要让生物学走得快得多，得突破哪些关键的阻碍（blocker）？AI 帮我们突破了一个，接下来卡住我们的又是什么？双螺旋的例子说明，一项发现要等的不只是想明白。</p>
-  <p>我先用一个信息和智能互相推动的框架，解释这些阻碍为什么会存在；由它分出四种阻碍，再拿过去的发现来对照。然后逐个看 AI 能改变多少，最后回到我们还有多远。</p>
+  <p>AI 越来越强，也越来越便宜。很多人说，它很快就能解决生物学，治好大多数疾病<span class="bio-cite"><d-cite key="amodei2024"></d-cite>。</span></p>
+  <p>但我会想到双螺旋。1953 年，Watson 和 Crick 从数据推导出结构，只用了几个月<span class="bio-cite"><d-cite key="watson1953"></d-cite>；</span>而收集这些数据，前后花了几十年<span class="bio-cite"><d-cite key="chargaff1950,franklin1953"></d-cite>。</span>如果当时就有今天的 AI，这几十年能省下多少？</p>
+  <p>什么叫“解决生物学”，其实很难说清，因为新问题永远问不完。我更想问的是：要让生物学大幅提速，必须消除哪些关键的阻碍？AI 消除了一个之后，接下来卡住我们的又是什么？</p>
 </div>
 </div>
 <h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>To see where research gets stuck, it helps to be clear about what natural science actually does. I’ll use two words for it: information and intelligence.</p>
-  <p>Information is any record about the world: measurements, experimental results, sequences, images, papers. It sits outside us, on paper or in a database, and does nothing by itself.</p>
+  <p>Let me start with what natural science actually does. I’ll use two words for it: information and intelligence.</p>
+  <p>Information is any record about the world: measurements, experimental results, sequences, images, papers. It sits on paper or in a database, and does nothing until a person or a model uses it.</p>
   <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. I don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
   <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>要看清研究卡在哪里，得先把自然科学到底在做什么说清楚。这篇文章用两个词来讲这件事：信息和智能。</p>
-  <p>信息就是关于世界的记录，比如测量数据、实验结果、序列、图像和论文。这些记录在我们外面，躺在硬盘或纸面上，自己不会做什么。</p>
-  <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩本身也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
-  <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型学进去了，能拿它来推断新的情况，它就成了智能的一部分。</p>
+  <p>先从自然科学在做什么说起。我用两个词来概括：信息和智能。</p>
+  <p>信息就是关于世界的记录，比如测量数据、实验结果、序列、图像和论文。它们存在硬盘里，或者印在纸上，要有人或者模型去用，才会发挥作用。</p>
+  <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩的能力也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
+  <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
 <p class="bio-quote lang-en" lang="en">Natural science is the process of acquiring information about the world, compressing it into knowledge, and using that knowledge to acquire more information.</p>
@@ -265,28 +265,28 @@ _styles: |
 <div class="lang-en" lang="en">
   <p>The knowledge in that sentence is part of what I call intelligence.</p>
   <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
-  <p><strong>Intelligence helps us make sense of information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
-  <p><strong>Intelligence helps us gather information.</strong> The better we understand a problem, the easier it is to see what to try next and how. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
+  <p><strong>Intelligence helps us compress information.</strong> Two people can read the same records and come away with different things. One of them may find a few principles that explain most of the observations, which lets us predict cases we haven’t seen.</p>
+  <p><strong>Intelligence helps us measure and intervene.</strong> The better we understand a problem, the easier it is to see what to measure next, or where to intervene. Sometimes it also tells us what tool to invent. What comes back makes the next round of intelligence stronger.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>上面这句话里的知识，就是这里说的智能的一部分。</p>
-  <p><strong>智能来自信息。</strong> 单个实验通常只回答当时提出的那个具体问题。把足够多的实验结果放到一起，人或者模型就能从中摸出一条在别处也能用的规律。</p>
-  <p><strong>智能帮助我们读懂信息。</strong> 同样一份记录，不同的人读完看到的可能完全不一样。有人能从中提炼出几条规律，把大部分现象解释通，从而预测还没见过的情况。</p>
-  <p><strong>智能帮助我们获得信息。</strong> 对问题理解得越深，就越容易看出下一步该做什么、怎么做，有时还能看出需要发明什么新工具。拿回来的新数据，又会让下一轮的智能更强。</p>
+  <p><strong>智能来自信息。</strong> 单个实验通常只回答当时提出的那个具体问题。把足够多的实验结果放到一起，人或者模型就能从中找出一条在别处也能用的规律。</p>
+  <p><strong>智能帮助我们压缩信息。</strong> 同样一份记录，不同的人读完看到的可能完全不一样。有人能从中提炼出几条规律，解释大部分现象，从而预测还没见过的情况。</p>
+  <p><strong>智能帮助我们测量和干预。</strong> 对问题理解得越深，就越容易看出下一步该测量什么、在哪里干预，有时还能看出需要发明什么新工具。这样得到的新数据，又会让下一轮的智能更强。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 410"></iframe>
-  <figcaption><span class="lang-en" lang="en">DNA as an example. Measurements of it are information, and the double helix is the principle we compressed them into. Knowing that principle helps us choose what to do next and make sense of what comes back. The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">以 DNA 为例。对它的测量是信息，双螺旋是从这些信息里压缩出来的规律。有了这条规律，我们更清楚下一步该做什么，也更容易读懂新拿到的结果。图为示意。</span></figcaption>
+  <figcaption><span class="lang-en" lang="en">DNA as an example. Measurements of it are information, and the double helix is the principle we compressed them into. Knowing that principle helps us choose the next measurement or intervention, and compress what comes back. The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">以 DNA 为例。对它的测量是信息，双螺旋是从这些信息里压缩出来的规律。有了这条规律，我们更清楚下一步该测量什么、在哪里干预，也更容易压缩新得到的信息。图为示意。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
-  <p>In natural science, new information has to come from the world, by measuring it or changing it. So what keeps this loop from turning faster?</p>
+  <p>In natural science, new information has to come from the world, by measuring it or intervening in it. So what keeps this loop from turning faster?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>在自然科学里，新的信息只能从世界里来，要去测量它，或者改变它再看结果。那是什么让这个循环转不快？</p>
+  <p>在自然科学里，新的信息只能从世界里来，要么测量，要么干预之后再看结果。那是什么让这个循环转不快？</p>
 </div>
 
 <h2 data-part="02" id="what-are-the-blockers"><span class="lang-en">What Are the Blockers?</span><span class="lang-zh" lang="zh-Hans">有哪些阻碍？</span></h2>
@@ -319,15 +319,15 @@ _styles: |
 <h3 id="not-enough-information"><span class="lang-en">Not enough information</span><span class="lang-zh" lang="zh-Hans">信息不够</span></h3>
 
 <div class="lang-en" lang="en">
-  <p>Here the records don’t hold the answer, however well we read them. The information has to come from the world, and there are three reasons we don’t have enough of it yet. Measuring here includes changing something and seeing what happens.</p>
-  <p><strong>Technology.</strong> We don’t have the technology to get the information yet. Either nothing can observe it, or we can see it without being able to change one factor on its own to find out what it does. For decades nobody could test what genes were made of. Chargaff’s base ratios had to wait for paper chromatography<d-cite key="vischer1948,chargaff1950"></d-cite>, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980<d-cite key="botstein1980"></d-cite>. We need technology both to measure and to intervene. In people, some of these limits are ethical.</p>
+  <p>Here the records don’t hold the answer, however well we read them. The information has to come from the world, by measuring it or by intervening and seeing what happens. There are three reasons we don’t have enough of it yet.</p>
+  <p><strong>Technology.</strong> We don’t have the technology to get the information yet. Either nothing can observe it, or we can see it without being able to change one factor on its own to find out what it does. For decades nobody could test what genes were made of<d-cite key="avery1944,hershey1952"></d-cite>. Chargaff’s base ratios had to wait for paper chromatography<d-cite key="vischer1948,chargaff1950"></d-cite>, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980<d-cite key="botstein1980"></d-cite>. We need technology both to measure and to intervene. In people, some of these limits are ethical.</p>
   <p><strong>Scale.</strong> We already know how to get the information with today’s technology, but we haven’t got enough of it yet. The measurement has been made in only a few systems. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela<d-cite key="gusella1983"></d-cite>. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
   <p><strong>Waiting.</strong> Some processes simply take time. A cell line takes days or weeks to grow. A mouse takes weeks to grow up and about two years to grow old. In the clinic, it can take months or years to see how patients respond to a treatment. A simple question separates this from technology. If we had perfect instruments today, could we get the information now? If not, we just have to wait. Trials showed that the HPV vaccine prevented infection<d-cite key="koutsky2002"></d-cite>, but we had to wait for vaccinated girls to grow up to see cervical cancers fall<d-cite key="lei2020"></d-cite>.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种情况里，已有的记录读得再透，也得不出答案，信息得从世界里拿。我们手里的还不够，原因有三种。这里说的“测量”，也包括改变某个条件再看结果。</p>
-  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成。Chargaff 的碱基比例要等纸层析技术<span class="bio-cite"><d-cite key="vischer1948,chargaff1950"></d-cite>，</span>亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位<span class="bio-cite"><d-cite key="botstein1980"></d-cite>。</span>所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
+  <p>这种情况里，已有的记录读得再透，也得不出答案，新的信息只能从世界里来，靠测量，或者靠干预之后再看结果。现在的信息还不够，原因有三种。</p>
+  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成<span class="bio-cite"><d-cite key="avery1944,hershey1952"></d-cite>。</span>Chargaff 的碱基比例要等纸层析技术<span class="bio-cite"><d-cite key="vischer1948,chargaff1950"></d-cite>，</span>亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位<span class="bio-cite"><d-cite key="botstein1980"></d-cite>。</span>所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
   <p><strong>规模。</strong> 现有技术就能拿到这些信息，我们也知道怎么测，但测得还不够多，只在很少几个系统里测过。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血<span class="bio-cite"><d-cite key="gusella1983"></d-cite>。</span>在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
   <p><strong>周期。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染<span class="bio-cite"><d-cite key="koutsky2002"></d-cite>，</span>但要看到宫颈癌减少，还得等接种的女孩长大<span class="bio-cite"><d-cite key="lei2020"></d-cite>。</span></p>
 </div>

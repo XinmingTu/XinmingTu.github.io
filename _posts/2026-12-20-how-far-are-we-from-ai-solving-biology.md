@@ -232,29 +232,29 @@ _styles: |
 
 <div class="bio-lede">
 <div class="lang-en" lang="en">
-  <p>AI keeps getting stronger and cheaper. Many people say it will soon solve biology and cure most diseases<d-cite key="amodei2024"></d-cite>.</p>
-  <p>Then I think of the double helix. In 1953, Watson and Crick went from the data to the structure in only a few months<d-cite key="watson1953"></d-cite>. Collecting that data had taken decades<d-cite key="chargaff1950,franklin1953"></d-cite>. If today’s AI had existed then, how much of those decades would it have saved?</p>
-  <p>“Solving biology” is hard to define, because there will always be more to ask. I find a different question more useful: for biology to move much faster, which blockers have to go? And once AI removes one, what holds us back next?</p>
+  <p>AI keeps getting stronger and cheaper. Many people say it will soon solve biology and cure most diseases<d-cite key="amodei2024"></d-cite>. But “solving biology” is hard to define, because new questions keep appearing. History gives us something more concrete: past discoveries show what the key blockers were.</p>
+  <p>Take the DNA double helix. In early 1953, Watson and Crick built the final model in a matter of weeks<d-cite key="watson1953"></d-cite>, but those weeks rested on four decades of technology and data. X-ray diffraction by crystals was discovered in 1912<d-cite key="friedrich1913"></d-cite>. In 1938, Astbury and Bell published an X-ray study of DNA, but the images were too blurry to resolve the structure<d-cite key="astbury1938"></d-cite>. Only in 1952 did Franklin and Gosling capture a clear image<d-cite key="franklin1953"></d-cite>. The other key clue was the ratio of the bases: in 1950, Chargaff reported roughly equal amounts of A and T, and of G and C<d-cite key="chargaff1950"></d-cite>. The method he used to separate them, paper chromatography, had only been introduced in 1944<d-cite key="consden1944"></d-cite>.</p>
+  <p>If today’s AI had existed then, how much shorter would those four decades have been? That depends on which blockers AI can remove, and on what limits progress once they are gone. Those are the questions this post addresses.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>AI 越来越强，也越来越便宜。很多人说，它很快就能解决生物学，治好大多数疾病<span class="bio-cite"><d-cite key="amodei2024"></d-cite>。</span></p>
-  <p>但我会想到双螺旋。1953 年，Watson 和 Crick 从数据推导出结构，只用了几个月<span class="bio-cite"><d-cite key="watson1953"></d-cite>；</span>而收集这些数据，前后花了几十年<span class="bio-cite"><d-cite key="chargaff1950,franklin1953"></d-cite>。</span>如果当时就有今天的 AI，这几十年能省下多少？</p>
-  <p>什么叫“解决生物学”，其实很难说清，因为新问题永远问不完。我更想问的是：要让生物学大幅提速，必须消除哪些关键的阻碍？AI 消除了一个之后，接下来卡住我们的又是什么？</p>
+  <p>AI 越来越强，也越来越便宜。很多人说，它很快就能“解决生物学”，治愈大多数疾病<span class="bio-cite"><d-cite key="amodei2024"></d-cite>。</span>但“解决生物学”本身就很难界定，因为新的问题会不断出现。更具体的切入点是历史：回看过去的重大发现，就能看清当时的关键阻碍在哪里。</p>
+  <p>以 DNA 双螺旋为例。1953 年初，Watson 和 Crick 搭出最终的模型，只用了几周<span class="bio-cite"><d-cite key="watson1953"></d-cite>，</span>背后却是四十年的技术和数据积累。1912 年，人们发现了晶体的 X 射线衍射<span class="bio-cite"><d-cite key="friedrich1913"></d-cite>；</span>1938 年，Astbury 和 Bell 发表了 DNA 的衍射研究，但图像太模糊，无法确定结构<span class="bio-cite"><d-cite key="astbury1938"></d-cite>；</span>直到 1952 年，Franklin 和 Gosling 才拍到清晰的衍射图<span class="bio-cite"><d-cite key="franklin1953"></d-cite>。</span>另一条关键线索是碱基的比例：1950 年，Chargaff 报告 A 与 T、G 与 C 的含量大致相等<span class="bio-cite"><d-cite key="chargaff1950"></d-cite>，</span>而他用来分离碱基的纸层析法，1944 年才出现<span class="bio-cite"><d-cite key="consden1944"></d-cite>。</span></p>
+  <p>如果当时就有今天的 AI，这四十年能缩短多少？这取决于 AI 能消除哪些阻碍，以及这些阻碍消除后，接下来的限制又是什么。这也是本文要讨论的问题。</p>
 </div>
 </div>
 <h2 data-part="01" id="information-and-intelligence"><span class="lang-en">Information and Intelligence</span><span class="lang-zh" lang="zh-Hans">信息与智能</span></h2>
 
 <div class="lang-en" lang="en">
   <p>Let me start with what natural science actually does. I’ll use two words for it: information and intelligence.</p>
-  <p>Information is any record about the world: measurements, experimental results, sequences, images, papers. It sits on paper or in a database, and does nothing until a person or a model uses it.</p>
+  <p>Information theory measures information by how much uncertainty it removes<d-cite key="shannon1948"></d-cite>. Here, I use the word more broadly to mean the data we have about the world: measurements, experimental results, sequences, images and papers.</p>
   <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. I don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
   <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>先从自然科学在做什么说起。我用两个词来概括：信息和智能。</p>
-  <p>信息就是关于世界的记录，比如测量数据、实验结果、序列、图像和论文。它们存在硬盘里，或者印在纸上，要有人或者模型去用，才会发挥作用。</p>
+  <p>在信息论里，信息的多少由它消除了多少不确定性来衡量<span class="bio-cite"><d-cite key="shannon1948"></d-cite>。</span>本文取更宽泛的含义，用“信息”指我们已经获得的关于世界的数据，包括测量数据、实验结果、序列、图像和论文。</p>
   <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。我这里不把知识和智能拆开，因为没有知识，也就没法推理。压缩的能力也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>

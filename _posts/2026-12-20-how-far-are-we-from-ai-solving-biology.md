@@ -357,7 +357,7 @@ _styles: |
   <p>We separate them because the two sides of science need different things. Making sense of the information we already have can be done on a computer. Getting new information means building tools and running experiments in the real world.</p>
   <p>Digital intelligence is what most people mean by AI today, and it is already very capable. As we discussed in earlier posts, Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and local 3D protein geometry<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Anthropic says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
   <p>Physical intelligence is at an earlier stage, but it is improving fast. At controlling two robot arms in simulation, Claude Opus 5.5, released in September 2026, scored 39%. Opus 5.6, released three months later, scored 82%<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada at first missed 12 of the 59 notes in a piano passage. After less than 20 minutes of practice with a researcher’s feedback, it played them all<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. We can’t say when robots will run them on their own, but at this pace we expect they will.</p>
-  <p>So for each blocker we ask two questions. How much time does digital intelligence save? And how much more does physical intelligence save on top of that? The figure below asks them about one question: which drug slows ageing?</p>
+  <p>So for each blocker we ask two questions. How much time does digital intelligence save? And how much more does physical intelligence save on top of that? The figure below sketches the answers for one example: finding a drug that slows ageing.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
@@ -365,11 +365,11 @@ _styles: |
   <p>之所以分成两种，是因为它们对应科学里两件不同的事。读懂已有的信息，在计算机上就能做；拿到新的信息，得在真实世界里造工具、做实验。</p>
   <p>现在大家说的 AI，多半指 digital intelligence，它已经非常强了。我们之前的文章讨论过，Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
   <p>Physical intelligence 起步更晚，但进步很快。在仿真里操控两只机械臂，2026 年 9 月发布的 Claude Opus 5.5 得分是 39%，三个月后发布的 Opus 5.6 就到了 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，一开始漏掉 12 个，根据研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我们说不准机器人什么时候能独立完成，但照这个速度，我们认为这一天会来。</p>
-  <p>所以，对每一种阻碍，我们都问两个问题：有了 digital intelligence，能快多少？再加上 physical intelligence，还能再快多少？下图用一个具体问题来看：哪种药能延缓衰老？</p>
+  <p>所以，对每一种阻碍，我们都问两个问题：有了 digital intelligence，能快多少？再加上 physical intelligence，还能再快多少？下图用找延缓衰老的药做例子，大概画出了答案。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig6/" title="One question, at three stages" loading="lazy" style="aspect-ratio: 960 / 562"></iframe>
+  <iframe src="/assets/ai-solving-biology/fig6/" title="Where does AI save time?" loading="lazy" style="aspect-ratio: 960 / 562"></iframe>
   <figcaption><span class="lang-en" lang="en">One question from start to finish: today, with digital intelligence, and with physical intelligence added. The dashed box marks uncertainty: how long a new technology takes is hard to predict. Block lengths are schematic, not measured.</span><span class="lang-zh" lang="zh-Hans">一个问题从头走到尾：现在、有了 digital intelligence、再加上 physical intelligence。虚线框表示不确定：新技术要多久才能做成，很难预测。每一段的长短只是示意，不是实测数据。</span></figcaption>
 </figure>
 

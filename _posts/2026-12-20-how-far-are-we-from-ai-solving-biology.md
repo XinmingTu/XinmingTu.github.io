@@ -268,8 +268,8 @@ _styles: |
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
-<p class="bio-quote lang-en" lang="en">Natural science itself is a loop: it uses information to improve intelligence, and then uses that intelligence to gather more information from the world.</p>
-<p class="bio-quote lang-zh" lang="zh-Hans">自然科学本身就是一个循环：用信息提升智能，再用智能从世界获取更多信息。</p>
+<p class="bio-quote lang-en" lang="en">Natural science itself is a loop: it uses information to improve intelligence, and then uses that intelligence to gather more information from the world. With each turn, we understand the world more deeply.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">自然科学本身就是一个循环：用信息提升智能，再用智能从世界获取更多信息。每转一圈，我们对世界的理解就更深一层。</p>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
@@ -380,19 +380,40 @@ _styles: |
   <p><strong>Technology: some speed-up from digital, likely a large one with physical added.</strong> Being stuck here means we have to develop a new way to measure or intervene. As optogenetics shows, that takes both a good idea and a lot of building and testing. Digital intelligence helps with the first part: it can find candidates such as light-sensitive proteins sooner and rule out weak designs. Physical intelligence is needed for the second. If robots can build and test many designs in parallel, we expect this part to become much faster. When a useful new principle will appear is still hard to predict.</p>
   <p><strong>Scale: some speed-up from digital, a large one with physical added.</strong> Being stuck here means we know how to measure, but have to do it many more times. Digital intelligence can replace some experiments with predictions, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Physical intelligence can run the rest in parallel. An automated lab can make the same measurement in different cells and tissues, with different drugs and doses, all at the same time.</p>
   <p><strong>Waiting: some speed-up from digital, almost none from physical.</strong> Being stuck here means the process itself takes time. For a daily pill against a chronic condition that isn’t life-threatening, <a href="https://www.fda.gov/media/71180/download">regulators look for</a> safety data from 100 or more patients treated for a full year, because some side effects only appear with time. More hospitals can treat more patients at once, but they can’t make one patient’s year pass faster. Digital intelligence can speed up what surrounds the wait, such as finding patients and preparing a trial. It may also raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in approval<d-cite key="wong2019"></d-cite>. Double that, and each approval takes about half as many attempts on average, even if every trial lasts just as long. We won’t know whether today’s AI can do that until clinical results come in, and those take time too.</p>
+</div>
+
+<div class="lang-zh" lang="zh-Hans">
+  <p><strong>Insight：只靠 digital 就能大幅加速。</strong> 卡在 insight 上，说明信息已经够了，不需要新的实验。数学是最清楚的例子，因为数学的进展不靠测量。最近几个月，在 AI 的帮助下，黎曼猜想和 BSD 猜想这两个千禧年难题都有了通过计算机验证的证明，不过数学家还在努力理解它们<span class="bio-cite"><d-cite key="howlett2026bsd,rubinstein2026grh,lean2026riemann,clay2026update"></d-cite>。</span>在生物学里，<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 也在做类似的尝试：让 AI agent 在公开的基因组数据里寻找被人漏掉的规律<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>我们还不清楚，已有的数据里还藏着多少东西。</p>
+  <p><strong>技术：digital 带来一些加速，加上 physical 很可能大幅加速。</strong> 卡在技术上，就得开发新的测量或干预方法。从光遗传学可以看到，这既要有好的想法，也要反复搭建和测试。Digital intelligence 能帮上前一半：更早找到像感光蛋白这样的候选，排除不好的设计。后一半要靠 physical intelligence。如果机器人能并行地做出很多设计、逐一测试，我们认为这一步会快很多。不过，有用的新原理什么时候出现，仍然很难预测。</p>
+  <p><strong>规模：digital 带来一些加速，加上 physical 大幅加速。</strong> 卡在规模上，是知道怎么测，但还得多测很多次。Digital intelligence 可以用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。剩下的实验可以靠 physical intelligence 并行完成：同一种测量，换不同的细胞、组织、药物和剂量，自动化实验室可以同时做。</p>
+  <p><strong>周期：digital 带来一些加速，physical 几乎帮不上。</strong> 卡在周期上，是因为过程本身就需要时间。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a> 100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。Digital intelligence 能加快等待前后的工作，比如招募病人、准备试验。它还可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，每获批一个项目，平均需要的尝试次数也会少一半左右。今天的 AI 能不能做到，要等临床结果出来才知道，而这同样需要时间。</p>
+</div>
+
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig8/" title="How long does biology take?" loading="lazy" style="aspect-ratio: 1200 / 452"></iframe>
+  <figcaption><span class="lang-en" lang="en">Typical times for twelve processes, from minutes to years. Sources are in the table below.</span><span class="lang-zh" lang="zh-Hans">十二个生物过程通常要多久，从几分钟到几十年。来源见下表。</span></figcaption>
+</figure>
+
+<div class="lang-en" lang="en">
   <details class="bio-times bio-proc">
     <summary>How long does biology take, and why?</summary>
     <table>
       <thead><tr><th>Process</th><th>Time</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>A human gene makes its protein</td><td data-label="Time"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">Minutes to about 1 hour</a></span></td><td data-label="Why"><span>The gene is transcribed, the RNA processed, then translated</span></td></tr>
+        <tr><td>A ribosome translates one protein</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3225288/">About 1 minute</a></span></td><td data-label="Why"><span>It adds 5.6 amino acids per second in mouse cells, so 400 take just over a minute</span></td></tr>
+        <tr><td>A human gene is transcribed</td><td data-label="Time"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">Minutes to about half an hour</a></span></td><td data-label="Why"><span>Longer genes take longer, and the RNA still needs processing</span></td></tr>
+        <tr><td>A human cell copies its genome</td><td data-label="Time"><span><a href="https://www.ncbi.nlm.nih.gov/books/NBK9876/">About 8 hours</a></span></td><td data-label="Why"><span>Billions of bases, copied from many starting points at once</span></td></tr>
+        <tr><td>A human mRNA lasts before it breaks down</td><td data-label="Time"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">About 10 hours</a></span></td><td data-label="Why"><span>Different mRNAs have different lifetimes</span></td></tr>
         <tr><td>CRISPR-Cas9 edits DNA in dividing cells</td><td data-label="Time"><span>Edits appear within <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5730411/">hours</a>, plateau in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12623481/">a few days</a></span></td><td data-label="Why"><span>Cutting, then the cell’s own repair</span></td></tr>
         <tr><td>Half of the old protein is broken down</td><td data-label="Time"><span><a href="https://doi.org/10.1038/nature10098">About 2 days*</a></span></td><td data-label="Why"><span>Each protein breaks down at its own pace</span></td></tr>
         <tr><td>A fast-growing human cell divides</td><td data-label="Time"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">About 1 day</a></span></td><td data-label="Why"><span>Growing, and copying all its DNA</span></td></tr>
+        <tr><td>Stem cells become beating heart cells in a dish</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3612968/">8–12 days</a></span></td><td data-label="Why"><span>They go through several stages, each needing its own signals</span></td></tr>
+        <tr><td>T cells peak after a yellow fever vaccine</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3838168/">About 2 weeks</a></span></td><td data-label="Why"><span>A few matching cells have to multiply many times</span></td></tr>
         <tr><td>One edited cell grows into a cell line</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6741428/">3–6 weeks</a></span></td><td data-label="Why"><span>About 20 doublings to reach a million cells</span></td></tr>
         <tr><td>CAR-T made outside the body (Yescarta)</td><td data-label="Time"><span><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b70606e-b99c-4272-a0f1-b5523cce0c59">About 26 days from cell collection to infusion, then 7–14 to peak</a></span></td><td data-label="Why"><span>Cells are made and shipped, then multiply in the body</span></td></tr>
         <tr><td>CAR-T made inside the body (JY231)</td><td data-label="Time"><span><a href="https://doi.org/10.1186/s13045-026-01883-7">14–20 days from vector infusion to peak†</a></span></td><td data-label="Why"><span>No cells to make outside, but they still multiply</span></td></tr>
         <tr><td>A new generation of mice</td><td data-label="Time"><span><a href="https://resources.jax.org/husbandry/strategies-for-creating-complex-breeding-schemes">10–12 weeks</a></span></td><td data-label="Why"><span>Mating, pregnancy, then growing to maturity</span></td></tr>
+        <tr><td>Human pregnancy</td><td data-label="Time"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/">About 9 months</a></span></td><td data-label="Why"><span>A whole body has to grow from a single cell</span></td></tr>
         <tr><td>ER-positive breast cancer comes back late</td><td data-label="Time"><span><a href="https://doi.org/10.1056/NEJMoa1701830">5–20 years after diagnosis, in some patients</a></span></td><td data-label="Why"><span>Risk remains even after 5 disease-free years</span></td></tr>
         <tr><td>One human generation</td><td data-label="Time"><span>About 29 years<d-cite key="matsumura2008"></d-cite></span></td><td data-label="Why"><span>Parents’ average age when a child is born</span></td></tr>
       </tbody>
@@ -417,23 +438,25 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>Insight：只靠 digital 就能大幅加速。</strong> 卡在 insight 上，说明信息已经够了，不需要新的实验。数学是最清楚的例子，因为数学的进展不靠测量。最近几个月，在 AI 的帮助下，黎曼猜想和 BSD 猜想这两个千禧年难题都有了通过计算机验证的证明，不过数学家还在努力理解它们<span class="bio-cite"><d-cite key="howlett2026bsd,rubinstein2026grh,lean2026riemann,clay2026update"></d-cite>。</span>在生物学里，<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 也在做类似的尝试：让 AI agent 在公开的基因组数据里寻找被人漏掉的规律<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>我们还不清楚，已有的数据里还藏着多少东西。</p>
-  <p><strong>技术：digital 带来一些加速，加上 physical 很可能大幅加速。</strong> 卡在技术上，就得开发新的测量或干预方法。从光遗传学可以看到，这既要有好的想法，也要反复搭建和测试。Digital intelligence 能帮上前一半：更早找到像感光蛋白这样的候选，排除不好的设计。后一半要靠 physical intelligence。如果机器人能并行地做出很多设计、逐一测试，我们认为这一步会快很多。不过，有用的新原理什么时候出现，仍然很难预测。</p>
-  <p><strong>规模：digital 带来一些加速，加上 physical 大幅加速。</strong> 卡在规模上，是知道怎么测，但还得多测很多次。Digital intelligence 可以用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。剩下的实验可以靠 physical intelligence 并行完成：同一种测量，换不同的细胞、组织、药物和剂量，自动化实验室可以同时做。</p>
-  <p><strong>周期：digital 带来一些加速，physical 几乎帮不上。</strong> 卡在周期上，是因为过程本身就需要时间。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a> 100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。Digital intelligence 能加快等待前后的工作，比如招募病人、准备试验。它还可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，每获批一个项目，平均需要的尝试次数也会少一半左右。今天的 AI 能不能做到，要等临床结果出来才知道，而这同样需要时间。</p>
   <details class="bio-times bio-proc">
     <summary>生物过程要多久，为什么？</summary>
     <table>
       <thead><tr><th>过程</th><th>时间</th><th>为什么</th></tr></thead>
       <tbody>
-        <tr><td>人的基因表达出蛋白</td><td data-label="时间"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">几分钟到 1 小时左右</a></span></td><td data-label="为什么"><span>要转录、加工 RNA，再翻译</span></td></tr>
+        <tr><td>核糖体翻译出一个蛋白</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3225288/">约 1 分钟</a></span></td><td data-label="为什么"><span>在小鼠细胞里，每秒接上 5.6 个氨基酸，400 个要一分多钟</span></td></tr>
+        <tr><td>人的一个基因完成转录</td><td data-label="时间"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">几分钟到半小时左右</a></span></td><td data-label="为什么"><span>基因越长耗时越久，RNA 还要加工</span></td></tr>
+        <tr><td>人体细胞复制整个基因组</td><td data-label="时间"><span><a href="https://www.ncbi.nlm.nih.gov/books/NBK9876/">约 8 小时</a></span></td><td data-label="为什么"><span>几十亿个碱基，从很多起点同时复制</span></td></tr>
+        <tr><td>人的 mRNA 从产生到降解</td><td data-label="时间"><span><a href="https://kirschner.med.harvard.edu/files/bionumbers/Uri%20AlonTable1282016.pdf">约 10 小时</a></span></td><td data-label="为什么"><span>不同 mRNA 的寿命不一样</span></td></tr>
         <tr><td>CRISPR-Cas9 在分裂的细胞里编辑 DNA</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5730411/">几小时</a>内出现编辑，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12623481/">几天</a>内趋于稳定</span></td><td data-label="为什么"><span>先切开，再等细胞自己修复</span></td></tr>
         <tr><td>旧蛋白降解掉一半</td><td data-label="时间"><span><a href="https://doi.org/10.1038/nature10098">约 2 天*</a></span></td><td data-label="为什么"><span>每种蛋白有自己的降解速度</span></td></tr>
         <tr><td>快速增殖的人体细胞分裂一次</td><td data-label="时间"><span><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114336">约 1 天</a></span></td><td data-label="为什么"><span>细胞要长大，还要复制全部 DNA</span></td></tr>
+        <tr><td>干细胞在培养皿里变成会跳动的心肌细胞</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3612968/">8–12 天</a></span></td><td data-label="为什么"><span>要经过几个阶段，每个阶段需要不同的信号</span></td></tr>
+        <tr><td>接种黄热病疫苗后 T 细胞达到高峰</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3838168/">约 2 周</a></span></td><td data-label="为什么"><span>能识别病毒的细胞起初很少，要扩增很多轮</span></td></tr>
         <tr><td>一个编辑过的细胞长成细胞系</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6741428/">3–6 周</a></span></td><td data-label="为什么"><span>约翻倍 20 次，才到一百万个细胞</span></td></tr>
         <tr><td>体外制备的 CAR-T（Yescarta）</td><td data-label="时间"><span><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b70606e-b99c-4272-a0f1-b5523cce0c59">从采集细胞到回输约 26 天，再过 7–14 天达到峰值</a></span></td><td data-label="为什么"><span>先制备、运输，再在体内扩增</span></td></tr>
         <tr><td>体内生成的 CAR-T（in vivo，JY231）</td><td data-label="时间"><span><a href="https://doi.org/10.1186/s13045-026-01883-7">输注病毒载体后 14–20 天达到峰值†</a></span></td><td data-label="为什么"><span>不用在体外制备细胞，但细胞还是要扩增</span></td></tr>
         <tr><td>繁殖一代小鼠</td><td data-label="时间"><span><a href="https://resources.jax.org/husbandry/strategies-for-creating-complex-breeding-schemes">10–12 周</a></span></td><td data-label="为什么"><span>交配、怀孕，再长到性成熟</span></td></tr>
+        <tr><td>人类怀孕</td><td data-label="时间"><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/">约 9 个月</a></span></td><td data-label="为什么"><span>要从一个细胞长成完整的身体</span></td></tr>
         <tr><td>ER 阳性乳腺癌多年后复发</td><td data-label="时间"><span><a href="https://doi.org/10.1056/NEJMoa1701830">确诊后 5–20 年（部分病人）</a></span></td><td data-label="为什么"><span>就算 5 年没有复发，风险也还在</span></td></tr>
         <tr><td>人类的一代</td><td data-label="时间"><span>约 29 年<span class="bio-cite"><d-cite key="matsumura2008"></d-cite></span></span></td><td data-label="为什么"><span>孩子出生时父母的平均年龄</span></td></tr>
       </tbody>

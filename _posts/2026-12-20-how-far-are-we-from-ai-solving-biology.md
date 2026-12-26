@@ -266,8 +266,8 @@ _styles: |
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
-<p class="bio-quote lang-en" lang="en">Natural science is the process of using intelligence to acquire new information about the world, and using that information to improve intelligence.</p>
-<p class="bio-quote lang-zh" lang="zh-Hans">自然科学是用智能从世界获取新信息，再用这些信息提升智能的过程。</p>
+<p class="bio-quote lang-en" lang="en">Natural science itself is a loop: it uses information to improve intelligence, and then uses that intelligence to gather more information from the world.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">自然科学本身就是一个循环：用信息提升智能，再用智能从世界获取更多信息。</p>
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>

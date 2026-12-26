@@ -28,6 +28,8 @@ toc:
 authors:
   - name: Xinming Tu
     url: "https://xinmingtu.cn"
+  - name: Yikai Luo
+    url: "https://amp.profiles.ucsf.edu/yikai.luo"
 
 _styles: |
   /* Match the typography and figure spacing in Compressing the World. */

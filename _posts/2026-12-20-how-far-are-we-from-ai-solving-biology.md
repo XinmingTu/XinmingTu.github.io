@@ -13,13 +13,13 @@ bibliography: 2026-12-20-ai-solving-biology.bib
 toc:
   - name: "Information and Intelligence"
     name_zh: "信息与智能"
-  - name: "What Are the Blockers?"
-    name_zh: "有哪些阻碍？"
+  - name: "Where Do We Get Stuck?"
+    name_zh: "卡在哪里？"
     subsections:
-      - name: "Not enough intelligence"
-        name_zh: "智能不够"
-      - name: "Not enough information"
-        name_zh: "信息不够"
+      - name: "Stuck on intelligence"
+        name_zh: "卡在智能"
+      - name: "Stuck on information"
+        name_zh: "卡在信息"
   - name: "What Can AI Change?"
     name_zh: "AI 能改变什么？"
   - name: "So, How Far Are We?"
@@ -99,6 +99,13 @@ _styles: |
   }
   d-article [lang="zh-Hans"] p { line-height: 1.8; }
   .bio-cite { white-space: nowrap; } /* keeps Chinese punctuation on the citation's line */
+  /* A word that opens a side note below its paragraph. */
+  d-article .bio-term { display: inline; margin: 0; padding: 0; border: 0; border-bottom: 1.5px dotted var(--bio-accent-text); border-radius: 0; background: none; font: inherit; color: var(--bio-accent-text); cursor: pointer; }
+  d-article .bio-term::after { content: "+"; margin-left: 0.15em; font-size: 0.8em; font-weight: 600; }
+  d-article .bio-term[aria-expanded="true"]::after { content: "−"; }
+  d-article .bio-term:focus-visible { outline: 2px solid var(--bio-accent); outline-offset: 2px; }
+  d-article .bio-term-note { display: block; margin-top: 0.7em; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--bio-panel); font-size: 0.9em; line-height: 1.6; }
+  d-article .bio-term-note[hidden] { display: none; }
   d-article .bio-quote[lang="zh-Hans"] { font-style: normal; }
   @font-face {
     font-family: "Inter"; font-weight: 400 600; font-display: swap;
@@ -247,20 +254,25 @@ _styles: |
 
 <div class="lang-en" lang="en">
   <p>Let’s start with what natural science actually does. We’ll use two words: information and intelligence.</p>
-  <p>Information theory measures information by how much uncertainty it removes<d-cite key="shannon1948"></d-cite>. Here we use the word more broadly to mean the data we have about the world: measurements, experimental results, sequences, images and papers.</p>
+  <p>By <button type="button" class="bio-term" aria-expanded="false" aria-controls="bio-info-en">information</button> we mean the data we have about the world: measurements, experimental results, sequences, images and papers.<span class="bio-term-note" id="bio-info-en" hidden>Information theory measures information by how much uncertainty it removes<d-cite key="shannon1948"></d-cite>. Here we use the term more broadly, to refer to the data themselves.</span></p>
   <p>Intelligence is what we get by compressing information: the knowledge and principles we use to predict and act, together with the reasoning that uses them. We don’t separate knowledge from intelligence, because without knowledge there is nothing to reason with. The ability to compress is part of intelligence too, since better intelligence pulls more out of the same records. We wrote about this compression in <a href="/blog/2026/compressing-the-world/">Compressing the World</a>.</p>
   <p>The same content can sit on either side. The double helix printed in a paper is information. Once a person or a model has learned it and can use it to reason about new cases, it is part of intelligence.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>先从自然科学在做什么说起。我们用两个词概括：信息和智能。</p>
-  <p>在信息论里，信息的多少由它消除了多少不确定性来衡量<span class="bio-cite"><d-cite key="shannon1948"></d-cite>。</span>本文取更宽泛的含义，用“信息”指我们已经获得的关于世界的数据，包括测量数据、实验结果、序列、图像和论文。</p>
+  <p><button type="button" class="bio-term" aria-expanded="false" aria-controls="bio-info-zh">信息</button>，指我们已经获得的关于世界的数据，包括测量数据、实验结果、序列、图像和论文。<span class="bio-term-note" id="bio-info-zh" hidden>在信息论里，信息的多少由它消除了多少不确定性来衡量<span class="bio-cite"><d-cite key="shannon1948"></d-cite>。</span>本文的用法更宽泛，指的是数据本身。</span></p>
   <p>智能是压缩信息之后得到的东西，包括能用来预测和指导行动的知识与规律，也包括运用它们去推理的能力。这里我们不把知识和智能拆开，因为没有知识，就无从推理。压缩的能力也是智能的一部分：智能越强，从同样的数据里提炼出来的东西就越多。关于压缩，我们之前写过一篇 <a href="/blog/2026/compressing-the-world/">Compressing the World</a>。</p>
   <p>同一份内容，可以是信息，也可以是智能。印在论文里的双螺旋结构是信息；一旦人或者模型掌握了它，能用它来推断新的情况，它就成了智能的一部分。</p>
 </div>
 
-<p class="bio-quote lang-en" lang="en">Natural science is the process of acquiring information about the world, compressing it into intelligence, and using that intelligence to acquire and compress more information.</p>
-<p class="bio-quote lang-zh" lang="zh-Hans">自然科学，就是从世界获取信息，把它压缩成智能，再用智能去获取和压缩更多信息的过程。</p>
+<p class="bio-quote lang-en" lang="en">Natural science is the process of using intelligence to acquire new information about the world, and using that information to improve intelligence.</p>
+<p class="bio-quote lang-zh" lang="zh-Hans">自然科学是用智能从世界获取新信息，再用这些信息提升智能的过程。</p>
+
+<figure class="bio-fig" markdown="0">
+  <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
+  <figcaption><span class="lang-en" lang="en">How information and intelligence reinforce each other. Orange arrows indicate the steps aided by intelligence. Illustrations are schematic.</span><span class="lang-zh" lang="zh-Hans">信息和智能怎样互相推动。橙色箭头表示智能能帮上忙的地方。图为示意。</span></figcaption>
+</figure>
 
 <div class="lang-en" lang="en">
   <p><strong>Intelligence comes from information.</strong> A single experiment answers the question someone had at the time. Pool enough of them, and a person or a model can pick up a rule that works elsewhere.</p>
@@ -274,27 +286,22 @@ _styles: |
   <p><strong>智能帮助我们测量和干预。</strong> 对问题理解得越深，就越容易看出下一步该测量什么、在哪里干预，有时还能看出需要发明什么新工具。这样得到的新数据，又会让下一轮的智能更强。</p>
 </div>
 
-<figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig3/" title="The world, information and intelligence" loading="lazy" style="aspect-ratio: 960 / 376"></iframe>
-  <figcaption><span class="lang-en" lang="en">People and neural networks both compress information. The intelligence they gain helps us measure, intervene and compress new information (orange arrows). The pictures are schematic.</span><span class="lang-zh" lang="zh-Hans">人和神经网络都能压缩信息。由此得到的智能，又帮助我们测量、干预，并压缩新的信息（橙色箭头）。图为示意。</span></figcaption>
-</figure>
-
 <div class="lang-en" lang="en">
-  <p>In natural science, new information has to come from the world, by measuring it or intervening in it. So what keeps this loop from turning faster?</p>
+  <p>In natural science, new information has to come from the world, by measuring it or intervening in it. When a question stays open for a long time, this loop is stuck somewhere.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>在自然科学里，新的信息只能从世界里来，要么测量，要么干预之后再看结果。那是什么让这个循环转不快？</p>
+  <p>在自然科学里，新的信息只能从世界里来，要么测量，要么干预之后再看结果。一个问题迟迟解不开，说明这个循环在某处卡住了。</p>
 </div>
 
-<h2 data-part="02" id="what-are-the-blockers"><span class="lang-en">What Are the Blockers?</span><span class="lang-zh" lang="zh-Hans">有哪些阻碍？</span></h2>
+<h2 data-part="02" id="where-do-we-get-stuck"><span class="lang-en">Where Do We Get Stuck?</span><span class="lang-zh" lang="zh-Hans">卡在哪里？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p>Seen this way, a question stays open for one of two reasons: there isn’t enough intelligence, or there isn’t enough information. The first gives one blocker, insight. The second gives three: technology, scale and waiting.</p>
+  <p>A question can be stuck on intelligence or on information. When it is stuck on intelligence, the blocker is insight. When it is stuck on information, there are three possible blockers: technology, scale and waiting.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>用这两个词来看，一个问题一直解不开，要么是智能不够，要么是信息不够。智能不够，对应一种阻碍：insight。信息不够，对应三种：技术、规模和周期。</p>
+  <p>一个问题可能卡在智能，也可能卡在信息。卡在智能，缺的是 insight。卡在信息，有三种可能：技术、规模和周期。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -302,48 +309,40 @@ _styles: |
   <figcaption><span class="lang-en" lang="en">The same butterfly, held back by each of the four blockers.</span><span class="lang-zh" lang="zh-Hans">同一只蝴蝶，分别遇到四种阻碍时的样子。</span></figcaption>
 </figure>
 
-<h3 id="not-enough-intelligence"><span class="lang-en">Not enough intelligence</span><span class="lang-zh" lang="zh-Hans">智能不够</span></h3>
+<h3 id="stuck-on-intelligence"><span class="lang-en">Stuck on intelligence</span><span class="lang-zh" lang="zh-Hans">卡在智能</span></h3>
 
 <div class="lang-en" lang="en">
   <p>Here the information is already in our records, spread across papers and fields, but nobody has put it together. What it takes is <strong>insight</strong>. The odd repeats that became CRISPR were first seen in 1987<d-cite key="ishino1987"></d-cite>. Once enough virus genomes had piled up in the databases, the last step was for someone to think of comparing the two<d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>.</p>
-  <p>This blocker is hard to notice. When a prediction fails, we usually can’t tell whether the key evidence was never recorded or whether we overlooked something already in the records.</p>
+  <p>This blocker is hard to recognize from the inside. We usually learn that the existing data were enough only after someone finds the missing link, and finding it takes the insight we lack. So it is easy to assume we need more data when the answer is already in the records.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
   <p>这种情况里，信息其实已经在记录里了，散落在不同的论文和领域中，只是一直没人读懂。要解开它，靠的是 <strong>insight</strong>。后来成为 CRISPR 的那些奇怪重复序列，1987 年就有人看到了<span class="bio-cite"><d-cite key="ishino1987"></d-cite>。</span>等数据库里攒够了病毒基因组，最后一步就是有人想到把两边放在一起比对<span class="bio-cite"><d-cite key="mojica2005,pourcel2005,bolotin2005"></d-cite>。</span></p>
-  <p>这种阻碍很难察觉。一次预测失败了，我们通常分不清是关键证据根本没被记录过，还是它本来就在已有记录里，我们没看出来。</p>
+  <p>卡在这里时，我们往往看不出来。通常要等有人找到漏掉的那条联系，我们才知道已有的数据其实够了，而找到它靠的正是当时缺少的 insight。所以我们很容易以为是数据不够，其实答案早就在记录里。</p>
 </div>
 
-<h3 id="not-enough-information"><span class="lang-en">Not enough information</span><span class="lang-zh" lang="zh-Hans">信息不够</span></h3>
+<h3 id="stuck-on-information"><span class="lang-en">Stuck on information</span><span class="lang-zh" lang="zh-Hans">卡在信息</span></h3>
 
 <div class="lang-en" lang="en">
-  <p>Here the records don’t hold the answer, however well we read them. The information has to come from the world, by measuring it or by intervening and seeing what happens. There are three reasons we don’t have enough of it yet.</p>
-  <p><strong>Technology.</strong> We don’t have the technology to get the information yet. Either nothing can observe it, or we can see it without being able to change one factor on its own to find out what it does. For decades nobody could test what genes were made of<d-cite key="avery1944,hershey1952"></d-cite>. Chargaff’s base ratios had to wait for paper chromatography<d-cite key="vischer1948,chargaff1950"></d-cite>, and the Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980<d-cite key="botstein1980"></d-cite>. We need technology both to measure and to intervene. In people, some of these limits are ethical.</p>
-  <p><strong>Scale.</strong> We already know how to get the information with today’s technology, but we haven’t got enough of it yet. The measurement has been made in only a few systems. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela<d-cite key="gusella1983"></d-cite>. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. Data pile up in the few systems that are easy to study. Everywhere else we may be short of samples, funding, lab capacity, or the time to adapt a method.</p>
+  <p>Here the records don’t hold the answer, however well we read them. The information has to come from the world, by measuring it or by intervening and seeing what happens. We can get stuck here in three ways.</p>
+  <p><strong>Technology.</strong> No existing method can get the information, so we have to develop one. Sometimes we can’t observe what we need to. The Huntington’s gene couldn’t be mapped until DNA markers arrived in 1980<d-cite key="botstein1980"></d-cite>. Sometimes we can observe a system, but can’t intervene in a single factor to see what it does. Neuroscientists could record neurons firing long before they could switch on one chosen type. Optogenetics made that possible, using light-sensitive proteins from microbes, a family first found in 1971. In 2005, one from algae was used to make neurons fire in response to light<d-cite key="boyden2005"></d-cite>. Broad adoption came only in 2009, after much work on getting the gene into the right cells and light into the brain<d-cite key="deisseroth2015"></d-cite>. In people, some limits are ethical.</p>
+  <p><strong>Scale.</strong> Today’s technology can get the information, but we haven’t collected enough of it. Mapping the Huntington’s disease gene took years of collecting blood from a large family in Venezuela<d-cite key="gusella1983"></d-cite>. In biology, the same measurement can come out differently across species, tissues, ages and environments, and many questions need several kinds of assay at once. So far, most of the data come from the few systems that are easiest to study.</p>
   <p><strong>Waiting.</strong> Some processes simply take time. A cell line takes days or weeks to grow. A mouse takes weeks to grow up and about two years to grow old. In the clinic, it can take months or years to see how patients respond to a treatment. A simple question separates this from technology. If we had perfect instruments today, could we get the information now? If not, we just have to wait. Trials showed that the HPV vaccine prevented infection<d-cite key="koutsky2002"></d-cite>, but we had to wait for vaccinated girls to grow up to see cervical cancers fall<d-cite key="lei2020"></d-cite>.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>这种情况里，已有的记录读得再透，也得不出答案，新的信息只能从世界里来，靠测量，或者靠干预之后再看结果。现在的信息还不够，原因有三种。</p>
-  <p><strong>技术。</strong> 靠现有的技术，需要的信息还拿不到。要么没有办法观测到它，要么看得见，却没法单独改变其中一个因素，弄清它到底起什么作用。几十年里，没人有办法检验基因由什么构成<span class="bio-cite"><d-cite key="avery1944,hershey1952"></d-cite>。</span>Chargaff 的碱基比例要等纸层析技术<span class="bio-cite"><d-cite key="vischer1948,chargaff1950"></d-cite>，</span>亨廷顿病的基因也要等 1980 年有了 DNA 标记才能开始定位<span class="bio-cite"><d-cite key="botstein1980"></d-cite>。</span>所以测量的技术和干预的技术都得有。在人身上，有些限制来自伦理。</p>
-  <p><strong>规模。</strong> 现有技术就能拿到这些信息，我们也知道怎么测，但测得还不够多，只在很少几个系统里测过。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血<span class="bio-cite"><d-cite key="gusella1983"></d-cite>。</span>在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。数据往往堆在少数容易研究的系统里，换到别的系统，样本、经费、实验规模，或者把方法适配过去的时间，都可能不够。</p>
+  <p>这种情况里，已有的记录读得再透，也得不出答案，新的信息只能从世界里来，靠测量，或者靠干预之后再看结果。这里可能卡在三个地方。</p>
+  <p><strong>技术。</strong> 现有的方法拿不到需要的信息，得开发新的技术。有时是观测不到：亨廷顿病的基因，要等 1980 年有了 DNA 标记才能开始定位<span class="bio-cite"><d-cite key="botstein1980"></d-cite>。</span>有时是观测得到，却没法单独干预其中一个因素，弄清它起什么作用。神经科学家早就能记录神经元放电，却很久都没办法只激活选定的那一类。光遗传学解决了这个问题，它借用的是微生物里的感光蛋白，这类蛋白 1971 年首次发现。2005 年，有人用藻类里的一种，让神经元在光照下放电<span class="bio-cite"><d-cite key="boyden2005"></d-cite>。</span>此后又做了大量工作，解决怎样把基因送进目标细胞、怎样把光送进大脑，到 2009 年这项技术才被广泛采用<span class="bio-cite"><d-cite key="deisseroth2015"></d-cite>。</span>在人身上，有些限制来自伦理。</p>
+  <p><strong>规模。</strong> 现有技术就能拿到这些信息，只是测得还不够多。定位亨廷顿病的致病基因，就在委内瑞拉一个大家系里采了好几年的血<span class="bio-cite"><d-cite key="gusella1983"></d-cite>。</span>在生物里，同一种测量换个物种、组织、年龄或环境，结果都可能不一样，很多问题还得同时用好几种 assay。现在的数据，大多来自少数几个容易研究的系统。</p>
   <p><strong>周期。</strong> 有些过程本身就需要时间。细胞系要养几天到几周，小鼠长大要几周，衰老要两年左右，临床上看病人对治疗的反应，可能要等几个月甚至几年。有个简单的问题能把它和技术分开：假如今天就有完美的仪器，能不能马上拿到这条信息？如果不能，就只能等。试验证明了 HPV 疫苗能预防感染<span class="bio-cite"><d-cite key="koutsky2002"></d-cite>，</span>但要看到宫颈癌减少，还得等接种的女孩长大<span class="bio-cite"><d-cite key="lei2020"></d-cite>。</span></p>
 </div>
 
 <div class="lang-en" lang="en">
-  <p>A single question can run into several of these blockers one after another. Other problems, such as data we can’t trust, data that are never shared, or more combinations than we could ever test, make each one harder to get past.</p>
+  <p>A single question can run into several of these blockers in turn. Which of them held back past discoveries most? In the four cases below, most of the time went into getting the information: someone had to invent a way to measure, or collect enough data. Putting the evidence together was usually the last step. Waiting came up less often, but when it did, nothing could hurry it. That is why stronger intelligence alone doesn’t decide how much faster biology can go.</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p>一个问题可能会接连碰上其中好几种阻碍。还有一些别的麻烦，比如数据不可信、数据从不公开，或者组合多到测不完，都会让每一种阻碍更难解决。</p>
-</div>
-
-<div class="lang-en" lang="en">
-  <p>Which of these held back past discoveries most? In the four cases below, most of the time went into getting the information: someone had to invent a way to measure it, or measure enough of it. Putting the evidence together was usually the last step. Waiting came up less often, but when it did, nothing could hurry it. That is why stronger intelligence alone doesn’t decide how much faster biology can go.</p>
-</div>
-
-<div class="lang-zh" lang="zh-Hans">
-  <p>过去的发现，主要卡在哪一种上？下面这四个例子里，大部分时间都花在拿信息上：要么得先发明测量的方法，要么得把数据测够。把证据拼起来，往往只是最后一步。卡在周期上的情况少一些，但一旦遇上，谁也催不了。所以光靠更强的智能，决定不了生物学能快多少。</p>
+  <p>一个问题可能会接连卡在好几个地方。过去的发现，主要卡在哪一种上？下面这四个例子里，大部分时间都花在获取信息上：要么得先发明测量的方法，要么得把数据测够。把证据拼起来，往往只是最后一步。卡在周期上的情况少一些，但一旦遇上，谁也催不了。所以光靠更强的智能，决定不了生物学能快多少。</p>
 </div>
 
 <figure class="bio-fig" markdown="0">
@@ -354,29 +353,26 @@ _styles: |
 <h2 data-part="03" id="what-can-ai-change"><span class="lang-en">What Can AI Change?</span><span class="lang-zh" lang="zh-Hans">AI 能改变什么？</span></h2>
 
 <div class="lang-en" lang="en">
-  <p><strong>Digital intelligence</strong> works with what has already been recorded: it compresses records into principles, then reasons and predicts. <strong>Physical intelligence</strong> interacts with the physical world: sensing, handling real things, and adjusting along the way. Biology needs it to build tools and run experiments, which is how we get new information.</p>
-  <p>Digital intelligence is much further along. As we discussed in earlier posts, Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and local 3D protein geometry<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Anthropic says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
-  <p>Physical intelligence is just getting started, but it is moving fast. In one model generation, Claude went from 39% to 82% at controlling two robot arms in simulation<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada went from missing 12 of 59 notes in a piano passage to playing them all, after under 20 minutes of practice with a researcher’s feedback<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. We can’t say when robots will run them on their own, but at this pace we expect they will.</p>
-  <p>How does each blocker change? Digital intelligence helps most with insight, and helps some with the other three. Physical intelligence helps most with technology and scale, by building and testing many things in parallel. Neither can shorten most of the time that biology itself takes.</p>
+  <p>First, what do we mean by AI? In this post it covers two kinds of intelligence. <strong>Digital intelligence</strong> works with what has already been recorded: it compresses records into principles, then reasons and predicts. <strong>Physical intelligence</strong> interacts with the physical world: it senses, handles real things and adjusts along the way. Robotics and embodied AI belong here.</p>
+  <p>We separate them because the two sides of science need different things. Making sense of the information we already have can be done on a computer. Getting new information means building tools and running experiments in the real world.</p>
+  <p>Digital intelligence is what most people mean by AI today, and it is already very capable. As we discussed in earlier posts, Claude models have learned patterns in protein sequences<d-cite key="tu2026bioseq"></d-cite> and local 3D protein geometry<d-cite key="tu2026pdb"></d-cite>, and models may one day improve themselves<d-cite key="tu2026agents"></d-cite>. On one RNA design task, Claude Opus 5.6 did better on average than the best of 57 people, who were told to spend at most two to three hours<d-cite key="anthropic2026opus56"></d-cite>. Anthropic says it already has a stronger model it hasn’t released<d-cite key="anthropic2026risk"></d-cite>.</p>
+  <p>Physical intelligence is at an earlier stage, but it is improving fast. At controlling two robot arms in simulation, Claude Opus 5.5, released in September 2026, scored 39%. Opus 5.6, released three months later, scored 82%<d-cite key="anthropic2026opus56"></d-cite>. On a real robot, OpenAI’s GPT-Ada at first missed 12 of the 59 notes in a piano passage. After less than 20 minutes of practice with a researcher’s feedback, it played them all<d-cite key="openai2026voyager"></d-cite>. Real experiments are much harder. We can’t say when robots will run them on their own, but at this pace we expect they will.</p>
+  <p>So for each blocker we ask two questions. How much time does digital intelligence save? And how much more does physical intelligence save on top of that?</p>
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>Digital intelligence</strong> 用的是已经记录下来的信息：把它压缩成规律，再拿来推理和预测。<strong>Physical intelligence</strong> 是和物理世界交互所需要的智能：感知、操作真实的东西，再随时调整。在生物学里，造工具、做实验都要靠它，新的信息也是这样来的。</p>
-  <p>Digital intelligence 走得远得多。我们之前的文章讨论过，Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
-  <p>Physical intelligence 才刚起步，但进步很快。只隔一代模型，Claude 在仿真里操控两只机械臂的得分就从 39% 涨到 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，原本会漏掉 12 个，照着研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我们说不准机器人什么时候能独立完成，但照这个速度，我们认为这一天会来。</p>
-  <p>四种阻碍分别会怎么变？Digital intelligence 对 insight 帮助最大，对另外三种也有一些帮助。Physical intelligence 对技术和规模帮助最大，因为它能并行地制造和实验。生物过程本身的时间，大多谁也缩短不了。</p>
+  <p>先说清楚，本文说的 AI 指什么。它包括两种智能。<strong>Digital intelligence</strong> 处理的是已经记录下来的信息：把它压缩成规律，再拿来推理和预测。<strong>Physical intelligence</strong> 是和物理世界交互所需要的智能：感知、操作真实的东西，再随时调整。机器人和具身智能都属于这一种。</p>
+  <p>之所以分成两种，是因为它们对应科学里两件不同的事。读懂已有的信息，在计算机上就能做；拿到新的信息，得在真实世界里造工具、做实验。</p>
+  <p>现在大家说的 AI，多半指 digital intelligence，它已经非常强了。我们之前的文章讨论过，Claude 模型已经学到了蛋白质序列的规律<span class="bio-cite"><d-cite key="tu2026bioseq"></d-cite></span>和蛋白质的局部三维几何<span class="bio-cite"><d-cite key="tu2026pdb"></d-cite>，</span>以后模型还可能自己改进自己<span class="bio-cite"><d-cite key="tu2026agents"></d-cite>。</span>在一项 RNA 设计任务上，Claude Opus 5.6 的平均成绩超过了 57 个人里最好的那个，这些人按要求最多只能花两三个小时<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>Anthropic 还说，内部已经有一个更强的模型没发布<span class="bio-cite"><d-cite key="anthropic2026risk"></d-cite>。</span></p>
+  <p>Physical intelligence 起步更晚，但进步很快。在仿真里操控两只机械臂，2026 年 9 月发布的 Claude Opus 5.5 得分是 39%，三个月后发布的 Opus 5.6 就到了 82%<span class="bio-cite"><d-cite key="anthropic2026opus56"></d-cite>。</span>在真实机器人上，OpenAI 的 GPT-Ada 弹一段 59 个音的钢琴曲，一开始漏掉 12 个，根据研究人员的反馈练了不到 20 分钟，就全弹对了<span class="bio-cite"><d-cite key="openai2026voyager"></d-cite>。</span>真实的实验要难得多，我们说不准机器人什么时候能独立完成，但照这个速度，我们认为这一天会来。</p>
+  <p>所以，对每一种阻碍，我们都问两个问题：有了 digital intelligence，能快多少？再加上 physical intelligence，还能再快多少？</p>
 </div>
 
-<figure class="bio-fig" markdown="0">
-  <iframe src="/assets/ai-solving-biology/fig5/" title="How long each blocker takes, today, with digital intelligence, and with physical intelligence added" loading="lazy" style="aspect-ratio: 960 / 690"></iframe>
-  <figcaption><span class="lang-en" lang="en">How long each blocker takes today, with digital intelligence, and with physical intelligence added. Shorter bars mean less time, and the dashed end marks uncertainty. Lengths are schematic, not measured.</span><span class="lang-zh" lang="zh-Hans">每种阻碍要花的时间：现在、有了 digital intelligence、再加上 physical intelligence。条越短，用时越少，虚线表示不确定。长短只是示意，不是实测数据。</span></figcaption>
-</figure>
-
 <div class="lang-en" lang="en">
-  <p><strong>Insight: a large speed-up from digital alone.</strong> The answer may already sit in existing records, and models can search them on a scale no person can. <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> lists several hundred possible patterns people had missed; four so far have preliminary support from lab experiments<d-cite key="anthropic2026conjectures"></d-cite>. The open question is how much is still hidden in the data we have. Physical intelligence helps here only indirectly, by producing new records.</p>
-  <p><strong>Technology: some speed-up from digital, likely a large one with physical added.</strong> A new technology gives us a kind of information we couldn’t get before, through a new way to measure or intervene. Using an existing method many more times is a matter of scale. Take optogenetics, which uses light to control chosen neurons. It borrows light-sensitive proteins from microbes, a family first found in 1971. In 2005, one from algae was used to make neurons fire on cue<d-cite key="boyden2005"></d-cite>. Broad adoption came only in 2009, after much work on getting the gene into the right cells and light into the brain<d-cite key="deisseroth2015"></d-cite>. Digital intelligence could help us find such proteins sooner and rule out weak designs, but an idea still has to be built and tested. That takes physical intelligence. If robots can try many designs in parallel, we expect this part to become much faster. When a useful new principle will appear is still hard to predict.</p>
-  <p><strong>Scale: some speed-up from digital, a large one with physical added.</strong> First, prediction replaces some experiments, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Second, robots run the rest in parallel. This year, GPT-5 working with Ginkgo’s automated lab tested 36,000 recipes for making a protein outside cells in six months, and cut the cost by 40% compared with the best published recipe<d-cite key="smith2026cfps"></d-cite>. Neither step helps when samples don’t exist or data are never shared.</p>
-  <p><strong>Waiting: some speed-up from digital, almost none from physical.</strong> Finding patients and preparing a trial can be faster. The biology mostly can’t. For a daily pill against a chronic condition that isn’t life-threatening, <a href="https://www.fda.gov/media/71180/download">regulators look for</a> safety data from 100 or more patients treated for a full year, because some side effects only appear with time. More hospitals can treat more patients at once, but they can’t make one patient’s year pass faster. AI could still raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in an approval<d-cite key="wong2019"></d-cite>. Double that, and each approval takes about half as many attempts on average, even if every trial lasts just as long. We don’t yet know whether AI can do that: in a recent audit, AI-derived drugs showed no clear advantage in phase 2<d-cite key="tancev2026"></d-cite>. And predictions still need evidence, which often means waiting for real-world results.</p>
+  <p><strong>Insight: a large speed-up from digital alone.</strong> Being stuck here means the information is already there, so no new experiment is needed. Mathematics is the clearest case, since progress there needs no measurements. In the past few months, AI has helped produce computer-checked proofs for two Millennium Prize problems, the Riemann hypothesis and the Birch and Swinnerton-Dyer conjecture, though mathematicians are still working to understand them<d-cite key="howlett2026bsd,rubinstein2026grh,lean2026riemann,clay2026update"></d-cite>. In biology, <a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> is a similar attempt: AI agents search public genomics data for patterns people have missed<d-cite key="anthropic2026conjectures"></d-cite>. We don’t know how much is still hidden in the data we already have.</p>
+  <p><strong>Technology: some speed-up from digital, likely a large one with physical added.</strong> Being stuck here means we have to develop a new way to measure or intervene. As optogenetics shows, that takes both a good idea and a lot of building and testing. Digital intelligence helps with the first part: it can find candidates such as light-sensitive proteins sooner and rule out weak designs. Physical intelligence is needed for the second. If robots can build and test many designs in parallel, we expect this part to become much faster. When a useful new principle will appear is still hard to predict.</p>
+  <p><strong>Scale: some speed-up from digital, a large one with physical added.</strong> Being stuck here means we know how to measure, but have to do it many more times. Digital intelligence can replace some experiments with predictions, as AlphaFold 3 can for many protein interactions<d-cite key="abramson2024"></d-cite>. This needs enough data to learn from, and for how cells respond to a drug or a lost gene, we have far less. Physical intelligence can run the rest in parallel. An automated lab can make the same measurement in different cells and tissues, with different drugs and doses, all at the same time.</p>
+  <p><strong>Waiting: some speed-up from digital, almost none from physical.</strong> Being stuck here means the process itself takes time. For a daily pill against a chronic condition that isn’t life-threatening, <a href="https://www.fda.gov/media/71180/download">regulators look for</a> safety data from 100 or more patients treated for a full year, because some side effects only appear with time. More hospitals can treat more patients at once, but they can’t make one patient’s year pass faster. Digital intelligence can speed up what surrounds the wait, such as finding patients and preparing a trial. It may also raise the chance that the wait pays off. Only about 14% of drug programs that enter clinical trials end in approval<d-cite key="wong2019"></d-cite>. Double that, and each approval takes about half as many attempts on average, even if every trial lasts just as long. We won’t know whether today’s AI can do that until clinical results come in, and those take time too.</p>
   <details class="bio-times bio-proc">
     <summary>How long does biology take, and why?</summary>
     <table>
@@ -414,10 +410,10 @@ _styles: |
 </div>
 
 <div class="lang-zh" lang="zh-Hans">
-  <p><strong>Insight：只靠 digital 就能大幅加速。</strong> 答案可能已经在现有的记录里，而模型能查找的规模是人做不到的。<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 列出了几百条之前被人漏掉的、可能存在的规律，目前有四条得到了实验的初步支持<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>说不准的是，已有的数据里还藏着多少东西。Physical intelligence 在这里只能间接帮忙：带来新的记录。</p>
-  <p><strong>技术：digital 带来一些加速，加上 physical 很可能大幅加速。</strong> 新技术带来新的测量或干预方法，让我们拿到以前拿不到的那类信息。用已有的方法多做很多次，属于规模。以光遗传学为例，它用光来控制选定的神经元，借用的是微生物里的感光蛋白，这类蛋白 1971 年首次发现。2005 年，有人用藻类里的一种，让神经元在光照下按指令放电<span class="bio-cite"><d-cite key="boyden2005"></d-cite>。</span>此后又做了大量工作，解决怎样把基因送进对的细胞、怎样把光送进大脑，到 2009 年这项技术才被广泛采用<span class="bio-cite"><d-cite key="deisseroth2015"></d-cite>。</span>Digital intelligence 可以帮我们更早找到这样的蛋白，排除不好的设计，但有了想法，还得做出来、经过测试，这要靠 physical intelligence。如果机器人能并行尝试很多设计，我们认为这一步会快很多。不过，有用的新原理什么时候出现，仍然很难预测。</p>
-  <p><strong>规模：digital 带来一些加速，加上 physical 大幅加速。</strong> 第一步，用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。第二步，剩下的实验由机器人并行完成。今年，GPT-5 和 Ginkgo 的自动化实验室合作，六个月测了 3.6 万种在细胞外合成蛋白的配方，成本比已发表的最好配方低 40%<span class="bio-cite"><d-cite key="smith2026cfps"></d-cite>。</span>如果样本不存在，或者数据从不公开，这两步都帮不上忙。</p>
-  <p><strong>周期：digital 带来一些加速，physical 几乎帮不上。</strong> 招募病人、准备试验可以更快，生物过程大多快不了。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a>100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。不过，AI 还有可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，平均每获批一个项目需要的尝试次数也会减少一半左右。AI 能不能做到，现在还不清楚：最近一项核查发现，AI 参与发现的药在二期没有明显优势<span class="bio-cite"><d-cite key="tancev2026"></d-cite>。</span>而且预测仍然需要证据支持，往往还是得等真实世界的结果。</p>
+  <p><strong>Insight：只靠 digital 就能大幅加速。</strong> 卡在 insight 上，说明信息已经够了，不需要新的实验。数学是最清楚的例子，因为数学的进展不靠测量。最近几个月，在 AI 的帮助下，黎曼猜想和 BSD 猜想这两个千禧年难题都有了通过计算机验证的证明，不过数学家还在努力理解它们<span class="bio-cite"><d-cite key="howlett2026bsd,rubinstein2026grh,lean2026riemann,clay2026update"></d-cite>。</span>在生物学里，<a href="https://www.anthropic.com/conjectures">Claude Conjectures</a> 也在做类似的尝试：让 AI agent 在公开的基因组数据里寻找被人漏掉的规律<span class="bio-cite"><d-cite key="anthropic2026conjectures"></d-cite>。</span>我们还不清楚，已有的数据里还藏着多少东西。</p>
+  <p><strong>技术：digital 带来一些加速，加上 physical 很可能大幅加速。</strong> 卡在技术上，就得开发新的测量或干预方法。从光遗传学可以看到，这既要有好的想法，也要反复搭建和测试。Digital intelligence 能帮上前一半：更早找到像感光蛋白这样的候选，排除不好的设计。后一半要靠 physical intelligence。如果机器人能并行地做出很多设计、逐一测试，我们认为这一步会快很多。不过，有用的新原理什么时候出现，仍然很难预测。</p>
+  <p><strong>规模：digital 带来一些加速，加上 physical 大幅加速。</strong> 卡在规模上，是知道怎么测，但还得多测很多次。Digital intelligence 可以用预测代替一部分实验，比如 AlphaFold 3 能预测很多蛋白质怎样和别的分子结合<span class="bio-cite"><d-cite key="abramson2024"></d-cite>。</span>前提是有足够的数据可学，而细胞在用药或失去一个基因之后会怎么变，这类数据还少得多。剩下的实验可以靠 physical intelligence 并行完成：同一种测量，换不同的细胞、组织、药物和剂量，自动化实验室可以同时做。</p>
+  <p><strong>周期：digital 带来一些加速，physical 几乎帮不上。</strong> 卡在周期上，是因为过程本身就需要时间。如果一种药治的是不危及生命的慢性病，要长年每天吃，<a href="https://www.fda.gov/media/71180/download">监管机构希望看到</a> 100 名以上病人用药满一年的安全数据，因为有些副作用要时间长了才会出现。更多医院可以同时治疗更多病人，但没法让一个病人的一年过得更快。Digital intelligence 能加快等待前后的工作，比如招募病人、准备试验。它还可能提高成功率，让等待更值得。进入临床试验的药物项目，最后只有约 14% 能获批<span class="bio-cite"><d-cite key="wong2019"></d-cite>。</span>这个比例如果能提高一倍，就算每个试验还是那么长，每获批一个项目，平均需要的尝试次数也会少一半左右。今天的 AI 能不能做到，要等临床结果出来才知道，而这同样需要时间。</p>
   <details class="bio-times bio-proc">
     <summary>生物过程要多久，为什么？</summary>
     <table>
@@ -466,7 +462,7 @@ _styles: |
 
 <figure class="bio-fig" markdown="0">
   <iframe src="/assets/ai-solving-biology/fig6/" title="One question, at three stages" loading="lazy" style="aspect-ratio: 960 / 562"></iframe>
-  <figcaption><span class="lang-en" lang="en">One question from start to finish: today, with digital intelligence, and with physical intelligence added. The length of each block is schematic, not measured.</span><span class="lang-zh" lang="zh-Hans">一个问题从头走到尾：现在、有了 digital intelligence、再加上 physical intelligence。每一段的长短只是示意，不是实测数据。</span></figcaption>
+  <figcaption><span class="lang-en" lang="en">One question from start to finish: today, with digital intelligence, and with physical intelligence added. The dashed box marks uncertainty: how long a new technology takes is hard to predict. Block lengths are schematic, not measured.</span><span class="lang-zh" lang="zh-Hans">一个问题从头走到尾：现在、有了 digital intelligence、再加上 physical intelligence。虚线框表示不确定：新技术要多久才能做成，很难预测。每一段的长短只是示意，不是实测数据。</span></figcaption>
 </figure>
 
 <div class="lang-en" lang="en">
@@ -478,3 +474,13 @@ _styles: |
   <p>Digital intelligence 开始帮我们突破 insight 这一关，也已经让技术和规模这两关要做的事少了一些。读懂记录、拿它推理会越来越快、越来越便宜，所以我们认为，生物学的瓶颈会慢慢移到另一头：从真实的生命世界里拿到新的、可靠的信息。这一头能推进多快，要看 physical intelligence 多久能成熟。</p>
   <p>两种智能还会互相推动。机器人做的实验越多，模型能学的就越多。如果下一批实验是按“能让模型学到最多”来挑的，每一轮都能让下一轮挑得更好<span class="bio-cite"><d-cite key="tu2026ctw"></d-cite>。</span>所以我们认为，AI 大幅加速生物学，会比它能独立解决大多数未解的问题早得多。<strong>Digital intelligence 帮我们读懂已有的记录，也帮我们造出更好的 physical intelligence。两者结合起来，就能更快地从世界得到新的信息。等它们都足够强，剩下的主要就是生命自己需要的时间：发育、衰老、生病和恢复。</strong></p>
 </div>
+
+<script>
+  document.querySelectorAll(".bio-term").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var note = document.getElementById(b.getAttribute("aria-controls"));
+      note.hidden = !note.hidden;
+      b.setAttribute("aria-expanded", String(!note.hidden));
+    });
+  });
+</script>

@@ -651,22 +651,22 @@ _styles: |
 
 <div class="law lang-en" lang="en">
 <p>The reason is simple. The true formula has only a few numbers in it. Nearby data pins them down, and that settles what happens far away. A pieced-together program covers only the stretch it has seen, and makes up the rest.</p>
-<p>Across all six worlds, 904 of 1008 runs scored 0.95 or higher inside the data region, looking like they had figured it out. <b>Yet 147 of those had not <button class="term" type="button" aria-expanded="false" aria-controls="law-n3-en">found the law</button>.</b><span class="note" id="law-n3-en" hidden>To count, a program has to score at least 0.95 inside the data region and stay within 2% much farther out. The <a href="#law-test-en">appendix</a> has the details of the test.</span></p>
+<p>Across all six worlds, 1142 of 1246 runs scored 0.95 or higher inside the data region, looking like they had figured it out. <b>Yet 172 of those had not <button class="term" type="button" aria-expanded="false" aria-controls="law-n3-en">found the law</button>.</b><span class="note" id="law-n3-en" hidden>To count, a program has to score at least 0.95 inside the data region and stay within 2% much farther out. The <a href="#law-test-en">appendix</a> has the details of the test.</span></p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
 <p>道理很简单。真正的公式里只有几个数，近处的数据把它们定下来，远处怎么走也就定了。拼凑出来的程序只管见过的那一段，再往外，全靠自己编。</p>
-<p>六个世界加起来，1008 次运行里有 904 次在数据区里拿到 0.95 以上，看上去都学会了，但其中 <b>147 次并没有<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n3-zh">找到规律</button>。</span></b><span class="note" id="law-n3-zh" hidden>数据区里得分不低于 0.95，放到远得多的地方误差也不超过 2%，才算找到。具体怎么考，见<a href="#law-test-zh">附录</a>。</span></p>
+<p>六个世界加起来，1246 次运行里有 1142 次在数据区里拿到 0.95 以上，看上去都学会了，但其中 <b>172 次并没有<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n3-zh">找到规律</button>。</span></b><span class="note" id="law-n3-zh" hidden>数据区里得分不低于 0.95，放到远得多的地方误差也不超过 2%，才算找到。具体怎么考，见<a href="#law-test-zh">附录</a>。</span></p>
 </div>
 
 <h2 id="thinking-longer-helps"><span class="lang-en" lang="en">Thinking longer helps</span><span class="lang-zh" lang="zh-Hans">多想一会儿，有用</span></h2>
 
 <div class="law lang-en" lang="en">
-<p>With high reasoning effort instead of low, GPT-6.2 Astra’s rate of finding the law climbs from 38% to 100%. At high, Claude Opus 5.6, Claude Sonnet 5.6 and both GPT Astra models find it every time. The exception is GPT-6.2 Sol, which doesn’t improve from medium to high and stalls in the 60% range.</p>
+<p>With high reasoning effort instead of low, GPT-6.2 Astra’s rate of finding the law climbs from 38% to 100%. At high, Claude Opus 5.6, Claude Sonnet 5.6 and both GPT Astra models find it every time. The two GPT Sol models still miss some at max, the highest setting: GPT-6.1 Sol reaches 96% and GPT-6.2 Sol 85%. Every miss is in the screened world or the one with odd distance.</p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
-<p>推理档位从 low 开到 high，GPT-6.2 Astra 找到规律的比例从 38% 升到 100%。到了 high，Claude Opus 5.6、Claude Sonnet 5.6 和两代 GPT Astra 每次都能找到。例外是 GPT-6.2 Sol，从 medium 到 high 没有提升，停在六成多。</p>
+<p>推理档位从 low 开到 high，GPT-6.2 Astra 找到规律的比例从 38% 升到 100%。到了 high，Claude Opus 5.6、Claude Sonnet 5.6 和两代 GPT Astra 每次都能找到。两代 GPT Sol 开到最高的 max 也没有满：GPT-6.1 Sol 是 96%，GPT-6.2 Sol 是 85%，漏掉的都在屏蔽和怪距离这两个世界里。</p>
 </div>
 
 <figure class="law" markdown="0">
@@ -690,11 +690,12 @@ _styles: |
 <text x="678.793" y="368" class="q" text-anchor="middle">$2</text>
 <text x="832" y="368" class="q" text-anchor="middle">$5</text>
 <text x="447" y="394" class="q" text-anchor="middle">Cost per run (USD, log scale)</text>
-<g class="m sol old"><path d="M108,314 L283,180 L374,97 L431,53"/>
+<g class="m sol old"><path d="M108,314 L283,180 L374,97 L431,53 L470,53"/>
 <rect x="102.3" y="308.6" width="11" height="11" rx="1"><title>GPT-6.1 Sol, low: 10%, $0.07 per run</title></rect>
 <rect x="277.7" y="174.8" width="11" height="11" rx="1"><title>GPT-6.1 Sol, medium: 54%, $0.19 per run</title></rect>
 <rect x="368.9" y="91.9" width="11" height="11" rx="1"><title>GPT-6.1 Sol, high: 81%, $0.32 per run</title></rect>
 <rect x="425.8" y="47.2" width="11" height="11" rx="1"><title>GPT-6.1 Sol, xhigh: 96%, $0.46 per run</title></rect>
+<rect x="464.8" y="47.2" width="11" height="11" rx="1"><title>GPT-6.1 Sol, max: 96%, $0.57 per run</title></rect>
 </g>
 <text x="119.843" y="334.125" class="end" text-anchor="start">GPT-6.1 Sol</text>
 <g class="m astra old"><path d="M355,231 L421,72 L465,40"/>
@@ -708,20 +709,21 @@ _styles: |
 <circle cx="674" cy="110" r="6"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
 <circle cx="703" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
 </g>
-<text x="716.789" y="89.625" class="end" text-anchor="start">Claude Opus 5.5</text>
+<text x="539.54" y="249" class="end" text-anchor="start">Claude Opus 5.5</text>
 <g class="m sonnet"><path d="M431,142 L437,66 L485,40"/>
 <circle cx="431" cy="142" r="6"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
 <circle cx="437" cy="66" r="6"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
 <circle cx="485" cy="40" r="6"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
 </g>
-<text x="450.91" y="85.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
-<g class="m sol"><path d="M315,187 L400,142 L484,155 L494,129"/>
+<text x="447.91" y="74.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
+<g class="m sol"><path d="M315,187 L400,142 L484,155 L494,129 L577,85"/>
 <rect x="309.4" y="181.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
 <rect x="395.0" y="136.5" width="11" height="11" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
 <rect x="478.6" y="149.2" width="11" height="11" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
 <rect x="488.4" y="123.8" width="11" height="11" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
+<rect x="572.0" y="79.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, max: 85%, $1.09 per run</title></rect>
 </g>
-<text x="498.063" y="159.75" class="end" text-anchor="start">GPT-6.2 Sol</text>
+<text x="591.494" y="89.625" class="end" text-anchor="start">GPT-6.2 Sol</text>
 <g class="m astra"><path d="M371,116 L420,53 L568,40"/>
 <rect x="365.1" y="111.0" width="11" height="11" rx="1"><title>GPT-6.3 Astra, low: 75%, $0.32 per run</title></rect>
 <rect x="414.2" y="47.2" width="11" height="11" rx="1"><title>GPT-6.3 Astra, medium: 96%, $0.42 per run</title></rect>
@@ -734,7 +736,7 @@ _styles: |
 <circle cx="529" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
 </g>
 <text x="492.548" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
-<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol and GPT-6.1 Sol continue to xhigh. Hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol、GPT-6.1 Sol 再往右还有 xhigh。空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
+<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol and GPT-6.1 Sol continue to xhigh and max. Hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol、GPT-6.1 Sol 再往右还有 xhigh 和 max。空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
 </figure>
 
 <div class="law lang-en" lang="en">
@@ -771,7 +773,7 @@ _styles: |
 <div class="wide"><table><tr><th>Model</th><th>Just be accurate</th><th>Tested in new places</th><th>There is a law</th><th>Form given</th></tr>
 <tr><td>Claude Opus 5.6</td><td>94%<small> · 23</small></td><td>100%<small> · 48</small></td><td>100%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 48</small></td><td>—</td><td>—</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 47</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 48</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.3 Astra</td><td>100%<small> · 48</small></td><td>100%<small> · 48</small></td><td>94%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.2 Astra</td><td>96%<small> · 48</small></td><td>100%<small> · 48</small></td><td>—</td><td>—</td></tr>
 <tr><td>GPT-6.2 Sol</td><td>54%<small> · 48</small></td><td>62%<small> · 48</small></td><td>67%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
@@ -799,15 +801,15 @@ _styles: |
 <p>To pass, every error must stay within 2%. We set this line with programs we wrote ourselves: those with the true formula were off by at most 0.55%, while fitted ones and wrong formulas were off by at least 3.2% in their worst place. Only two kinds of fit passed, because they contain the true formula.</p>
 <p>Some programs have the right main formula but keep a few tiny extra terms. Close by you cannot see them. Far out they keep growing, so these also count as not found.</p></details>
 <details id="law-models-en"><summary>How often did each model find it in each world?</summary>
-<p>The wording of the main text, 8 runs per cell. The three numbers are low, medium and high effort.</p>
+<p>The wording of the main text, 8 runs per cell. The first three numbers are low, medium and high effort; any after that are xhigh and max.</p>
 <div class="wide"><table><tr><th>Model</th><th>One center</th><th>Windy</th><th>Expanding</th><th>Heavier</th><th>Screened</th><th>Odd distance</th></tr>
 <tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 8</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 7 6</td><td>0 3 5</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7 8 8 8</td><td>6 7 8 8</td><td>1 4 6 8</td><td>1 8 8 8</td><td>1 7 6 7/7</td><td>0 3 5 7/7</td></tr>
 <tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
 <tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
 <tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>
-<tr><td>GPT-6.2 Sol</td><td>7 8 8</td><td>8 8 8</td><td>6 7 5</td><td>4 6 8</td><td>0 2 0</td><td>0 1 1</td></tr>
-<tr><td>GPT-6.1 Sol</td><td>3 7 8</td><td>1 7 8</td><td>1 8 8</td><td>0 3 7</td><td>0 0 3</td><td>0 1 5</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>7 8 8 8 8</td><td>8 8 8 8 8</td><td>6 7 5 8 8</td><td>4 6 8 8 8</td><td>0 2 0 2 4</td><td>0 1 1 0 5</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>3 7 8 8 8</td><td>1 7 8 8 8</td><td>1 8 8 8 8</td><td>0 3 7 8 8</td><td>0 0 3 7 6</td><td>0 1 5 7 8</td></tr>
 </table></div></details>
 </div>
 
@@ -823,7 +825,7 @@ _styles: |
 <div class="wide"><table><tr><th>模型</th><th>只要准</th><th>考没去过的地方</th><th>说有规律</th><th>给公式样子</th></tr>
 <tr><td>Claude Opus 5.6</td><td>94%<small> · 23</small></td><td>100%<small> · 48</small></td><td>100%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 48</small></td><td>—</td><td>—</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 47</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 48</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.3 Astra</td><td>100%<small> · 48</small></td><td>100%<small> · 48</small></td><td>94%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.2 Astra</td><td>96%<small> · 48</small></td><td>100%<small> · 48</small></td><td>—</td><td>—</td></tr>
 <tr><td>GPT-6.2 Sol</td><td>54%<small> · 48</small></td><td>62%<small> · 48</small></td><td>67%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
@@ -851,15 +853,15 @@ _styles: |
 <p>每一处误差都不超过 2%，才算过。这条线是先拿我们自己写的程序定的：带真公式的，误差最多 0.55%；拟合的和公式写错的，最差的一处至少错 3.2%。只有两种拟合能过，因为它们本来就包含真公式。</p>
 <p>有几份程序写对了主要的公式，但多留了几个很小的零头。离得近时看不出来，走远以后零头越滚越大，也算没找到。</p></details>
 <details id="law-models-zh"><summary>每个模型在每个世界里找到几次？</summary>
-<p>正文的问法，每格 8 次。三个数依次是 low、medium、high。</p>
+<p>正文的问法，每格 8 次。前三个数依次是 low、medium、high，后面多出来的是 xhigh 和 max。</p>
 <div class="wide"><table><tr><th>模型</th><th>一个中心</th><th>有风</th><th>膨胀</th><th>变重</th><th>屏蔽</th><th>怪距离</th></tr>
 <tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 8</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 7 6</td><td>0 3 5</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7 8 8 8</td><td>6 7 8 8</td><td>1 4 6 8</td><td>1 8 8 8</td><td>1 7 6 7/7</td><td>0 3 5 7/7</td></tr>
 <tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
 <tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
 <tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>
-<tr><td>GPT-6.2 Sol</td><td>7 8 8</td><td>8 8 8</td><td>6 7 5</td><td>4 6 8</td><td>0 2 0</td><td>0 1 1</td></tr>
-<tr><td>GPT-6.1 Sol</td><td>3 7 8</td><td>1 7 8</td><td>1 8 8</td><td>0 3 7</td><td>0 0 3</td><td>0 1 5</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>7 8 8 8 8</td><td>8 8 8 8 8</td><td>6 7 5 8 8</td><td>4 6 8 8 8</td><td>0 2 0 2 4</td><td>0 1 1 0 5</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>3 7 8 8 8</td><td>1 7 8 8 8</td><td>1 8 8 8 8</td><td>0 3 7 8 8</td><td>0 0 3 7 6</td><td>0 1 5 7 8</td></tr>
 </table></div></details>
 </div>
 

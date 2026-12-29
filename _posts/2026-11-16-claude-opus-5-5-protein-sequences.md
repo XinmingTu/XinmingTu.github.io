@@ -139,6 +139,8 @@ _styles: |
 </div>
 
 <div class="bp-update" markdown="1">
+**Update, 29 December 2026.** Writing the sequence in lowercase coarsens Claude's tokenization (0.92 to 0.74 tokens per residue), yet the gap barely moves (Fable 5.2 falls from +43 to +35): the knowledge is tied to the amino acids, not to reading them almost one token per letter.
+
 **Update, 20 November 2026.** Since the first version:
 
 - **Proteins published after the training cutoff.** With Leo Tianlai Chen, 56 proteins first made public in August 2026, with no earlier relative at 50% identity or more. The latest Claude models still predict them (<a class="bp-xref" href="#appendix-g">Appendix G</a>).

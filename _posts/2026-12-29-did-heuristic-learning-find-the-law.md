@@ -670,7 +670,7 @@ _styles: |
 </div>
 
 <figure class="law" markdown="0">
-<div class="top"><b>Thinking longer helps most models</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 402" role="img" aria-label="Share of runs that found the law against cost per run, for seven models at low, medium and high effort."><path d="M62,346 H832" class="axis"/>
+<div class="top"><b>Thinking longer helps most models</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 402" role="img" aria-label="Share of runs that found the law against cost per run, for seven models at low, medium and high effort, and some above high."><path d="M62,346 H832" class="axis"/>
 <text x="50" y="350" class="q" text-anchor="end">0%</text>
 <path d="M62,284.8 H832" class="grid"/>
 <text x="50" y="288.8" class="q" text-anchor="end">20%</text>
@@ -734,7 +734,7 @@ _styles: |
 <circle cx="529" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
 </g>
 <text x="492.548" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
-<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort; hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
+<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol and GPT-6.1 Sol continue to xhigh. Hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol、GPT-6.1 Sol 再往右还有 xhigh。空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
 </figure>
 
 <div class="law lang-en" lang="en">

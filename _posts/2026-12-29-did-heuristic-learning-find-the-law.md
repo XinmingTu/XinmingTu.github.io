@@ -89,10 +89,11 @@ _styles: |
   d-article .law .dot{fill:var(--c);stroke:var(--card);stroke-width:1.5}
   d-article .law .coral{--c:var(--coral)}
   d-article .law .grey{--c:var(--greym)}
-  d-article .law .m path{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linejoin:round}
-  d-article .law .m circle,d-article .law .m rect{fill:var(--c);stroke:var(--card);stroke-width:1.5}
-  d-article .law .m.old path{stroke-dasharray:6 5}
-  d-article .law .m.old circle{fill:var(--card);stroke:var(--c);stroke-width:2}
+  d-article .law .m path{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+  d-article .law .m circle,d-article .law .m rect{fill:var(--c);stroke:var(--card);stroke-width:1}
+  d-article .law .m.old path{stroke-width:1.3;stroke-dasharray:4 4}
+  d-article .law .m.old circle,d-article .law .m.old rect{fill:var(--card);stroke:var(--c);stroke-width:1.5}
+  d-article .law .was{font-size:13px;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
   d-article .law .opus{--c:var(--coral)}
   d-article .law .sonnet{--c:var(--pale)}
   d-article .law .astra{--c:var(--blue)}
@@ -670,57 +671,63 @@ _styles: |
 </div>
 
 <figure class="law" markdown="0">
-<div class="top"><b>Thinking longer helps</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 402" role="img" aria-label="Share of runs that found the law against cost per run, for five models at low, medium and high effort, and some above high."><path d="M62,346 H832" class="axis"/>
-<text x="50" y="350" class="q" text-anchor="end">0%</text>
-<path d="M62,284.8 H832" class="grid"/>
-<text x="50" y="288.8" class="q" text-anchor="end">20%</text>
-<path d="M62,223.6 H832" class="grid"/>
-<text x="50" y="227.6" class="q" text-anchor="end">40%</text>
-<path d="M62,162.4 H832" class="grid"/>
-<text x="50" y="166.4" class="q" text-anchor="end">60%</text>
-<path d="M62,101.2 H832" class="grid"/>
-<text x="50" y="105.2" class="q" text-anchor="end">80%</text>
+<div class="top"><b>Thinking longer helps</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 482" role="img" aria-label="Share of runs that found the law against cost per run, for six models at low, medium and high effort, and some above high."><path d="M62,426 H832" class="axis"/>
+<text x="50" y="430" class="q" text-anchor="end">0%</text>
+<path d="M62,348.8 H832" class="grid"/>
+<text x="50" y="352.8" class="q" text-anchor="end">20%</text>
+<path d="M62,271.6 H832" class="grid"/>
+<text x="50" y="275.6" class="q" text-anchor="end">40%</text>
+<path d="M62,194.4 H832" class="grid"/>
+<text x="50" y="198.4" class="q" text-anchor="end">60%</text>
+<path d="M62,117.2 H832" class="grid"/>
+<text x="50" y="121.2" class="q" text-anchor="end">80%</text>
 <path d="M62,40 H832" class="grid"/>
 <text x="50" y="44" class="q" text-anchor="end">100%</text>
-<text x="62" y="368" class="q" text-anchor="middle">$0.20</text>
-<text x="297.516" y="368" class="q" text-anchor="middle">$0.50</text>
-<text x="475.678" y="368" class="q" text-anchor="middle">$1</text>
-<text x="653.839" y="368" class="q" text-anchor="middle">$2</text>
-<text x="832" y="368" class="q" text-anchor="middle">$4</text>
-<text x="447" y="394" class="q" text-anchor="middle">Cost per run (USD, log scale)</text>
-<g class="m opus old"><path d="M418,244 L647,110 L691,85"/>
-<circle cx="418" cy="244" r="6"><title>Claude Opus 5.5, low: 33%, $0.80 per run</title></circle>
-<circle cx="647" cy="110" r="6"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
-<circle cx="691" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
+<text x="62" y="448" class="q" text-anchor="middle">$0.20</text>
+<text x="297.516" y="448" class="q" text-anchor="middle">$0.50</text>
+<text x="475.678" y="448" class="q" text-anchor="middle">$1</text>
+<text x="653.839" y="448" class="q" text-anchor="middle">$2</text>
+<text x="832" y="448" class="q" text-anchor="middle">$4</text>
+<text x="447" y="474" class="q" text-anchor="middle">Cost per run (USD, log scale)</text>
+<g class="m astra old"><path d="M156,281 L258,80 L325,40"/>
+<rect x="152.1" y="277.6" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Astra, low: 38%, $0.29 per run</title></rect>
+<rect x="254.6" y="76.5" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Astra, medium: 90%, $0.43 per run</title></rect>
+<rect x="320.9" y="36.3" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Astra, high: 100%, $0.56 per run</title></rect>
 </g>
-<text x="432.252" y="249" class="end" text-anchor="start">Claude Opus 5.5</text>
-<g class="m sonnet"><path d="M272,142 L282,66 L356,40"/>
-<circle cx="272" cy="142" r="6"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
-<circle cx="282" cy="66" r="6"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
-<circle cx="356" cy="40" r="6"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
+<text x="167.772" y="286.25" class="was" text-anchor="start">GPT-6.2 Astra</text>
+<g class="m opus old"><path d="M418,297 L647,128 L691,96"/>
+<circle cx="418" cy="297" r="4"><title>Claude Opus 5.5, low: 33%, $0.80 per run</title></circle>
+<circle cx="647" cy="128" r="4"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
+<circle cx="691" cy="96" r="4"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
 </g>
-<text x="295.006" y="76.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
-<g class="m sol"><path d="M94,187 L226,142 L354,155 L370,129 L498,85"/>
-<rect x="88.9" y="181.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
-<rect x="220.5" y="136.5" width="11" height="11" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
-<rect x="349.0" y="149.2" width="11" height="11" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
-<rect x="364.2" y="123.8" width="11" height="11" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
-<rect x="492.6" y="79.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, max: 85%, $1.09 per run</title></rect>
+<text x="430.252" y="302.333" class="was" text-anchor="start">Claude Opus 5.5</text>
+<g class="m sonnet"><path d="M272,169 L282,72 L356,40"/>
+<circle cx="272" cy="169" r="4"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
+<circle cx="282" cy="72" r="4"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
+<circle cx="356" cy="40" r="4"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
 </g>
-<text x="512.117" y="89.625" class="end" text-anchor="start">GPT-6.2 Sol</text>
-<g class="m astra"><path d="M180,116 L256,53 L484,40"/>
-<rect x="174.5" y="111.0" width="11" height="11" rx="1"><title>GPT-6.3 Astra, low: 75%, $0.32 per run</title></rect>
-<rect x="250.1" y="47.2" width="11" height="11" rx="1"><title>GPT-6.3 Astra, medium: 96%, $0.42 per run</title></rect>
-<rect x="478.4" y="34.5" width="11" height="11" rx="1"><title>GPT-6.3 Astra, high: 100%, $1.03 per run</title></rect>
+<text x="294.006" y="81.1667" class="end" text-anchor="start">Claude Sonnet 5.6</text>
+<g class="m sol"><path d="M94,225 L226,169 L354,185 L370,153 L498,96"/>
+<rect x="90.7" y="221.3" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
+<rect x="222.3" y="165.0" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
+<rect x="350.8" y="181.1" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
+<rect x="366.0" y="148.9" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
+<rect x="494.4" y="92.6" width="7.4" height="7.4" rx="1"><title>GPT-6.2 Sol, max: 85%, $1.09 per run</title></rect>
 </g>
-<text x="497.925" y="45" class="end" text-anchor="start">GPT-6.3 Astra</text>
-<g class="m opus"><path d="M338,46 L358,40 L423,40"/>
-<circle cx="338" cy="46" r="6"><title>Claude Opus 5.6, low: 98%, $0.59 per run</title></circle>
-<circle cx="358" cy="40" r="6"><title>Claude Opus 5.6, medium: 100%, $0.63 per run</title></circle>
-<circle cx="423" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
+<text x="510.117" y="101.292" class="end" text-anchor="start">GPT-6.2 Sol</text>
+<g class="m astra"><path d="M180,136 L256,56 L484,40"/>
+<rect x="176.3" y="132.8" width="7.4" height="7.4" rx="1"><title>GPT-6.3 Astra, low: 75%, $0.32 per run</title></rect>
+<rect x="251.9" y="52.4" width="7.4" height="7.4" rx="1"><title>GPT-6.3 Astra, medium: 96%, $0.42 per run</title></rect>
+<rect x="480.2" y="36.3" width="7.4" height="7.4" rx="1"><title>GPT-6.3 Astra, high: 100%, $1.03 per run</title></rect>
 </g>
-<text x="364.311" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
-<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol continues to xhigh and max. Each point is six worlds with 8 runs each. The hollow, dashed line is the previous Opus; two more models are in the <a href="#law-models-en">appendix</a>. Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol 再往右还有 xhigh 和 max。每个点是六个世界各跑 8 次。空心虚线是上一代的 Opus 5.5，<a href="#law-models-zh">另外两个模型见附录</a>。费用按 API 标价折算。</span></figcaption>
+<text x="495.925" y="45" class="end" text-anchor="start">GPT-6.3 Astra</text>
+<g class="m opus"><path d="M338,48 L358,40 L423,40"/>
+<circle cx="338" cy="48" r="4"><title>Claude Opus 5.6, low: 98%, $0.59 per run</title></circle>
+<circle cx="358" cy="40" r="4"><title>Claude Opus 5.6, medium: 100%, $0.63 per run</title></circle>
+<circle cx="423" cy="40" r="4"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
+</g>
+<text x="364.311" y="25" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
+<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol continues to xhigh and max. Each point is six worlds with 8 runs each. Hollow, dashed lines are earlier models; GPT-6.1 Sol is in the <a href="#law-models-en">appendix</a>. Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol 再往右还有 xhigh 和 max。每个点是六个世界各跑 8 次。空心虚线是上一代模型，<a href="#law-models-zh">GPT-6.1 Sol 见附录</a>。费用按 API 标价折算。</span></figcaption>
 </figure>
 
 <div class="law lang-en" lang="en">

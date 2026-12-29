@@ -92,7 +92,7 @@ _styles: |
   d-article .law .m path{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linejoin:round}
   d-article .law .m circle,d-article .law .m rect{fill:var(--c);stroke:var(--card);stroke-width:1.5}
   d-article .law .m.old path{stroke-dasharray:6 5}
-  d-article .law .m.old circle,d-article .law .m.old rect{fill:var(--card);stroke:var(--c);stroke-width:2}
+  d-article .law .m.old circle{fill:var(--card);stroke:var(--c);stroke-width:2}
   d-article .law .opus{--c:var(--coral)}
   d-article .law .sonnet{--c:var(--pale)}
   d-article .law .astra{--c:var(--blue)}
@@ -662,15 +662,15 @@ _styles: |
 <h2 id="thinking-longer-helps"><span class="lang-en" lang="en">Thinking longer helps</span><span class="lang-zh" lang="zh-Hans">多想一会儿，有用</span></h2>
 
 <div class="law lang-en" lang="en">
-<p>With high reasoning effort instead of low, GPT-6.2 Astra’s rate of finding the law climbs from 38% to 100%. At high, Claude Opus 5.6, Claude Sonnet 5.6 and both GPT Astra models find it every time. The two GPT Sol models still miss some at max, the highest setting: GPT-6.1 Sol reaches 96% and GPT-6.2 Sol 85%. Every miss is in the screened world or the one with odd distance.</p>
+<p>Going from low to high reasoning effort, GPT-6.3 Astra climbs from finding the law 75% of the time to 100%, and Claude Sonnet 5.6 from 67% to 100%. Claude Opus 5.6 is already at 98% on low, while the previous Opus 5.5 reaches only 85% on high, and costs more. GPT-6.2 Sol only gets to 85% even at max, the highest setting, and every miss there is in the screened world or the one with odd distance.</p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
-<p>推理档位从 low 开到 high，GPT-6.2 Astra 找到规律的比例从 38% 升到 100%。到了 high，Claude Opus 5.6、Claude Sonnet 5.6 和两代 GPT Astra 每次都能找到。两代 GPT Sol 开到最高的 max 也没有满：GPT-6.1 Sol 是 96%，GPT-6.2 Sol 是 85%，漏掉的都在屏蔽和怪距离这两个世界里。</p>
+<p>推理档位从 low 开到 high，GPT-6.3 Astra 找到规律的比例从 75% 升到 100%，Claude Sonnet 5.6 从 67% 升到 100%。Claude Opus 5.6 在 low 就有 98%，上一代的 Opus 5.5 开到 high 才 85%，还更贵。GPT-6.2 Sol 开到最高的 max，也只到 85%，漏掉的都在屏蔽和怪距离这两个世界里。</p>
 </div>
 
 <figure class="law" markdown="0">
-<div class="top"><b>Thinking longer helps most models</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 402" role="img" aria-label="Share of runs that found the law against cost per run, for seven models at low, medium and high effort, and some above high."><path d="M62,346 H832" class="axis"/>
+<div class="top"><b>Thinking longer helps</b><span>Runs that found the law, by cost per run</span></div><div class="scroll" tabindex="0"><svg viewBox="0 0 960 402" role="img" aria-label="Share of runs that found the law against cost per run, for five models at low, medium and high effort, and some above high."><path d="M62,346 H832" class="axis"/>
 <text x="50" y="350" class="q" text-anchor="end">0%</text>
 <path d="M62,284.8 H832" class="grid"/>
 <text x="50" y="288.8" class="q" text-anchor="end">20%</text>
@@ -682,61 +682,45 @@ _styles: |
 <text x="50" y="105.2" class="q" text-anchor="end">80%</text>
 <path d="M62,40 H832" class="grid"/>
 <text x="50" y="44" class="q" text-anchor="end">100%</text>
-<text x="62" y="368" class="q" text-anchor="middle">$0.05</text>
-<text x="177.897" y="368" class="q" text-anchor="middle">$0.10</text>
-<text x="293.793" y="368" class="q" text-anchor="middle">$0.20</text>
-<text x="447" y="368" class="q" text-anchor="middle">$0.50</text>
-<text x="562.897" y="368" class="q" text-anchor="middle">$1</text>
-<text x="678.793" y="368" class="q" text-anchor="middle">$2</text>
-<text x="832" y="368" class="q" text-anchor="middle">$5</text>
+<text x="62" y="368" class="q" text-anchor="middle">$0.20</text>
+<text x="297.516" y="368" class="q" text-anchor="middle">$0.50</text>
+<text x="475.678" y="368" class="q" text-anchor="middle">$1</text>
+<text x="653.839" y="368" class="q" text-anchor="middle">$2</text>
+<text x="832" y="368" class="q" text-anchor="middle">$4</text>
 <text x="447" y="394" class="q" text-anchor="middle">Cost per run (USD, log scale)</text>
-<g class="m sol old"><path d="M108,314 L283,180 L374,97 L431,53 L470,53"/>
-<rect x="102.3" y="308.6" width="11" height="11" rx="1"><title>GPT-6.1 Sol, low: 10%, $0.07 per run</title></rect>
-<rect x="277.7" y="174.8" width="11" height="11" rx="1"><title>GPT-6.1 Sol, medium: 54%, $0.19 per run</title></rect>
-<rect x="368.9" y="91.9" width="11" height="11" rx="1"><title>GPT-6.1 Sol, high: 81%, $0.32 per run</title></rect>
-<rect x="425.8" y="47.2" width="11" height="11" rx="1"><title>GPT-6.1 Sol, xhigh: 96%, $0.46 per run</title></rect>
-<rect x="464.8" y="47.2" width="11" height="11" rx="1"><title>GPT-6.1 Sol, max: 96%, $0.57 per run</title></rect>
+<g class="m opus old"><path d="M418,244 L647,110 L691,85"/>
+<circle cx="418" cy="244" r="6"><title>Claude Opus 5.5, low: 33%, $0.80 per run</title></circle>
+<circle cx="647" cy="110" r="6"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
+<circle cx="691" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
 </g>
-<text x="119.843" y="334.125" class="end" text-anchor="start">GPT-6.1 Sol</text>
-<g class="m astra old"><path d="M355,231 L421,72 L465,40"/>
-<rect x="349.3" y="225.8" width="11" height="11" rx="1"><title>GPT-6.2 Astra, low: 38%, $0.29 per run</title></rect>
-<rect x="416.0" y="66.4" width="11" height="11" rx="1"><title>GPT-6.2 Astra, medium: 90%, $0.43 per run</title></rect>
-<rect x="459.1" y="34.5" width="11" height="11" rx="1"><title>GPT-6.2 Astra, high: 100%, $0.56 per run</title></rect>
+<text x="432.252" y="249" class="end" text-anchor="start">Claude Opus 5.5</text>
+<g class="m sonnet"><path d="M272,142 L282,66 L356,40"/>
+<circle cx="272" cy="142" r="6"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
+<circle cx="282" cy="66" r="6"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
+<circle cx="356" cy="40" r="6"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
 </g>
-<text x="340.793" y="236.25" class="end" text-anchor="end">GPT-6.2 Astra</text>
-<g class="m opus old"><path d="M526,244 L674,110 L703,85"/>
-<circle cx="526" cy="244" r="6"><title>Claude Opus 5.5, low: 33%, $0.80 per run</title></circle>
-<circle cx="674" cy="110" r="6"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
-<circle cx="703" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
+<text x="295.006" y="76.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
+<g class="m sol"><path d="M94,187 L226,142 L354,155 L370,129 L498,85"/>
+<rect x="88.9" y="181.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
+<rect x="220.5" y="136.5" width="11" height="11" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
+<rect x="349.0" y="149.2" width="11" height="11" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
+<rect x="364.2" y="123.8" width="11" height="11" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
+<rect x="492.6" y="79.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, max: 85%, $1.09 per run</title></rect>
 </g>
-<text x="539.54" y="249" class="end" text-anchor="start">Claude Opus 5.5</text>
-<g class="m sonnet"><path d="M431,142 L437,66 L485,40"/>
-<circle cx="431" cy="142" r="6"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
-<circle cx="437" cy="66" r="6"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
-<circle cx="485" cy="40" r="6"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
+<text x="512.117" y="89.625" class="end" text-anchor="start">GPT-6.2 Sol</text>
+<g class="m astra"><path d="M180,116 L256,53 L484,40"/>
+<rect x="174.5" y="111.0" width="11" height="11" rx="1"><title>GPT-6.3 Astra, low: 75%, $0.32 per run</title></rect>
+<rect x="250.1" y="47.2" width="11" height="11" rx="1"><title>GPT-6.3 Astra, medium: 96%, $0.42 per run</title></rect>
+<rect x="478.4" y="34.5" width="11" height="11" rx="1"><title>GPT-6.3 Astra, high: 100%, $1.03 per run</title></rect>
 </g>
-<text x="447.91" y="74.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
-<g class="m sol"><path d="M315,187 L400,142 L484,155 L494,129 L577,85"/>
-<rect x="309.4" y="181.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
-<rect x="395.0" y="136.5" width="11" height="11" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
-<rect x="478.6" y="149.2" width="11" height="11" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
-<rect x="488.4" y="123.8" width="11" height="11" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
-<rect x="572.0" y="79.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, max: 85%, $1.09 per run</title></rect>
+<text x="497.925" y="45" class="end" text-anchor="start">GPT-6.3 Astra</text>
+<g class="m opus"><path d="M338,46 L358,40 L423,40"/>
+<circle cx="338" cy="46" r="6"><title>Claude Opus 5.6, low: 98%, $0.59 per run</title></circle>
+<circle cx="358" cy="40" r="6"><title>Claude Opus 5.6, medium: 100%, $0.63 per run</title></circle>
+<circle cx="423" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
 </g>
-<text x="591.494" y="89.625" class="end" text-anchor="start">GPT-6.2 Sol</text>
-<g class="m astra"><path d="M371,116 L420,53 L568,40"/>
-<rect x="365.1" y="111.0" width="11" height="11" rx="1"><title>GPT-6.3 Astra, low: 75%, $0.32 per run</title></rect>
-<rect x="414.2" y="47.2" width="11" height="11" rx="1"><title>GPT-6.3 Astra, medium: 96%, $0.42 per run</title></rect>
-<rect x="562.8" y="34.5" width="11" height="11" rx="1"><title>GPT-6.3 Astra, high: 100%, $1.03 per run</title></rect>
-</g>
-<text x="582.261" y="45" class="end" text-anchor="start">GPT-6.3 Astra</text>
-<g class="m opus"><path d="M473,46 L487,40 L529,40"/>
-<circle cx="473" cy="46" r="6"><title>Claude Opus 5.6, low: 98%, $0.59 per run</title></circle>
-<circle cx="487" cy="40" r="6"><title>Claude Opus 5.6, medium: 100%, $0.63 per run</title></circle>
-<circle cx="529" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
-</g>
-<text x="492.548" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
-<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol and GPT-6.1 Sol continue to xhigh and max. Hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol、GPT-6.1 Sol 再往右还有 xhigh 和 max。空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
+<text x="364.311" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
+<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort. GPT-6.2 Sol continues to xhigh and max. Each point is six worlds with 8 runs each. The hollow, dashed line is the previous Opus; two more models are in the <a href="#law-models-en">appendix</a>. Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，GPT-6.2 Sol 再往右还有 xhigh 和 max。每个点是六个世界各跑 8 次。空心虚线是上一代的 Opus 5.5，<a href="#law-models-zh">另外两个模型见附录</a>。费用按 API 标价折算。</span></figcaption>
 </figure>
 
 <div class="law lang-en" lang="en">
@@ -802,14 +786,14 @@ _styles: |
 <p>Some programs have the right main formula but keep a few tiny extra terms. Close by you cannot see them. Far out they keep growing, so these also count as not found.</p></details>
 <details id="law-models-en"><summary>How often did each model find it in each world?</summary>
 <p>The wording of the main text, 8 runs per cell. The first three numbers are low, medium and high effort; any after that are xhigh and max.</p>
-<div class="wide"><table><tr><th>Model</th><th>One center</th><th>Windy</th><th>Expanding</th><th>Heavier</th><th>Screened</th><th>Odd distance</th></tr>
-<tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 8 8</td><td>6 7 8 8</td><td>1 4 6 8</td><td>1 8 8 8</td><td>1 7 6 7/7</td><td>0 3 5 7/7</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
-<tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
-<tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>
-<tr><td>GPT-6.2 Sol</td><td>7 8 8 8 8</td><td>8 8 8 8 8</td><td>6 7 5 8 8</td><td>4 6 8 8 8</td><td>0 2 0 2 4</td><td>0 1 1 0 5</td></tr>
-<tr><td>GPT-6.1 Sol</td><td>3 7 8 8 8</td><td>1 7 8 8 8</td><td>1 8 8 8 8</td><td>0 3 7 8 8</td><td>0 0 3 7 6</td><td>0 1 5 7 8</td></tr>
+<div class="wide"><table><tr><th>Model</th><th>One center</th><th>Windy</th><th>Expanding</th><th>Heavier</th><th>Screened</th><th>Odd distance</th><th>Overall, %</th></tr>
+<tr><td>Claude Opus 5.6</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>7&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>98&nbsp;100&nbsp;100</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7&nbsp;8&nbsp;8&nbsp;8</td><td>6&nbsp;7&nbsp;8&nbsp;8</td><td>1&nbsp;4&nbsp;6&nbsp;8</td><td>1&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;7&nbsp;6&nbsp;7/7</td><td>0&nbsp;3&nbsp;5&nbsp;7/7</td><td>33&nbsp;77&nbsp;85</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>4&nbsp;8&nbsp;8</td><td>5&nbsp;8&nbsp;8</td><td>7&nbsp;7&nbsp;8</td><td>0&nbsp;5&nbsp;8</td><td>67&nbsp;92&nbsp;100</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>6&nbsp;8&nbsp;8</td><td>4&nbsp;8&nbsp;8</td><td>2&nbsp;6&nbsp;8</td><td>75&nbsp;96&nbsp;100</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>8&nbsp;8&nbsp;8</td><td>5&nbsp;8&nbsp;8</td><td>2&nbsp;8&nbsp;8</td><td>0&nbsp;8&nbsp;8</td><td>0&nbsp;4&nbsp;8</td><td>3&nbsp;7&nbsp;8</td><td>38&nbsp;90&nbsp;100</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>7&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>6&nbsp;7&nbsp;5&nbsp;8&nbsp;8</td><td>4&nbsp;6&nbsp;8&nbsp;8&nbsp;8</td><td>0&nbsp;2&nbsp;0&nbsp;2&nbsp;4</td><td>0&nbsp;1&nbsp;1&nbsp;0&nbsp;5</td><td>52&nbsp;67&nbsp;62&nbsp;71&nbsp;85</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>3&nbsp;7&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;7&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>0&nbsp;3&nbsp;7&nbsp;8&nbsp;8</td><td>0&nbsp;0&nbsp;3&nbsp;7&nbsp;6</td><td>0&nbsp;1&nbsp;5&nbsp;7&nbsp;8</td><td>10&nbsp;54&nbsp;81&nbsp;96&nbsp;96</td></tr>
 </table></div></details>
 </div>
 
@@ -854,14 +838,14 @@ _styles: |
 <p>有几份程序写对了主要的公式，但多留了几个很小的零头。离得近时看不出来，走远以后零头越滚越大，也算没找到。</p></details>
 <details id="law-models-zh"><summary>每个模型在每个世界里找到几次？</summary>
 <p>正文的问法，每格 8 次。前三个数依次是 low、medium、high，后面多出来的是 xhigh 和 max。</p>
-<div class="wide"><table><tr><th>模型</th><th>一个中心</th><th>有风</th><th>膨胀</th><th>变重</th><th>屏蔽</th><th>怪距离</th></tr>
-<tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 8 8</td><td>6 7 8 8</td><td>1 4 6 8</td><td>1 8 8 8</td><td>1 7 6 7/7</td><td>0 3 5 7/7</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
-<tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
-<tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>
-<tr><td>GPT-6.2 Sol</td><td>7 8 8 8 8</td><td>8 8 8 8 8</td><td>6 7 5 8 8</td><td>4 6 8 8 8</td><td>0 2 0 2 4</td><td>0 1 1 0 5</td></tr>
-<tr><td>GPT-6.1 Sol</td><td>3 7 8 8 8</td><td>1 7 8 8 8</td><td>1 8 8 8 8</td><td>0 3 7 8 8</td><td>0 0 3 7 6</td><td>0 1 5 7 8</td></tr>
+<div class="wide"><table><tr><th>模型</th><th>一个中心</th><th>有风</th><th>膨胀</th><th>变重</th><th>屏蔽</th><th>怪距离</th><th>合计，%</th></tr>
+<tr><td>Claude Opus 5.6</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>7&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>98&nbsp;100&nbsp;100</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7&nbsp;8&nbsp;8&nbsp;8</td><td>6&nbsp;7&nbsp;8&nbsp;8</td><td>1&nbsp;4&nbsp;6&nbsp;8</td><td>1&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;7&nbsp;6&nbsp;7/7</td><td>0&nbsp;3&nbsp;5&nbsp;7/7</td><td>33&nbsp;77&nbsp;85</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>4&nbsp;8&nbsp;8</td><td>5&nbsp;8&nbsp;8</td><td>7&nbsp;7&nbsp;8</td><td>0&nbsp;5&nbsp;8</td><td>67&nbsp;92&nbsp;100</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8</td><td>6&nbsp;8&nbsp;8</td><td>4&nbsp;8&nbsp;8</td><td>2&nbsp;6&nbsp;8</td><td>75&nbsp;96&nbsp;100</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>8&nbsp;8&nbsp;8</td><td>5&nbsp;8&nbsp;8</td><td>2&nbsp;8&nbsp;8</td><td>0&nbsp;8&nbsp;8</td><td>0&nbsp;4&nbsp;8</td><td>3&nbsp;7&nbsp;8</td><td>38&nbsp;90&nbsp;100</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>7&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>8&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>6&nbsp;7&nbsp;5&nbsp;8&nbsp;8</td><td>4&nbsp;6&nbsp;8&nbsp;8&nbsp;8</td><td>0&nbsp;2&nbsp;0&nbsp;2&nbsp;4</td><td>0&nbsp;1&nbsp;1&nbsp;0&nbsp;5</td><td>52&nbsp;67&nbsp;62&nbsp;71&nbsp;85</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>3&nbsp;7&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;7&nbsp;8&nbsp;8&nbsp;8</td><td>1&nbsp;8&nbsp;8&nbsp;8&nbsp;8</td><td>0&nbsp;3&nbsp;7&nbsp;8&nbsp;8</td><td>0&nbsp;0&nbsp;3&nbsp;7&nbsp;6</td><td>0&nbsp;1&nbsp;5&nbsp;7&nbsp;8</td><td>10&nbsp;54&nbsp;81&nbsp;96&nbsp;96</td></tr>
 </table></div></details>
 </div>
 

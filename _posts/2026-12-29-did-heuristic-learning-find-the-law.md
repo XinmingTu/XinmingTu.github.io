@@ -9,6 +9,18 @@ permalink: /blog/preview/did-heuristic-learning-find-the-law/
 preview: true
 sitemap: false
 bilingual: true
+bibliography: 2026-12-29-did-heuristic-learning-find-the-law.bib
+toc:
+  - name: "Six small worlds"
+    name_zh: "六个小世界"
+  - name: "Past the data, they scatter"
+    name_zh: "出了数据区，就散开了"
+  - name: "Thinking longer helps"
+    name_zh: "多想一会儿，有用"
+  - name: "More than tuning parameters"
+    name_zh: "不只是调参数"
+  - name: "Appendix"
+    name_zh: "附录"
 
 authors:
   - name: Xinming Tu
@@ -104,11 +116,13 @@ _styles: |
   d-byline .authors-affiliations h3:nth-child(2),d-byline .authors-affiliations p.affiliation{display:none}
   .distill .lang-switch-container{max-width:680px;margin:0 auto 1rem;padding:0 1rem}
   @media(min-width:768px) and (max-width:1179px){
-  html body d-title,html body d-byline,html body d-article{grid-template-columns:[screen-start] minmax(16px,1fr) [page-start middle-start text-start] repeat(8,minmax(0,63.5px)) [text-end middle-end page-end] minmax(16px,1fr) [screen-end];column-gap:16px}}
+  html body d-title,html body d-byline,html body d-article{grid-template-columns:[screen-start] minmax(16px,1fr) [page-start middle-start text-start] repeat(8,minmax(0,63.5px)) [text-end middle-end page-end] minmax(16px,1fr) [screen-end];column-gap:16px}
+  d-article d-contents{grid-column:text;grid-row:auto;justify-self:stretch;display:block;width:auto;padding:1rem;margin:0 0 1.5rem;border:1px solid var(--global-divider-color)}}
   @media(min-width:1180px){
   html body d-title,html body d-byline,html body d-article{grid-template-columns:[screen-start] 1fr [page-start kicker-start] 60px [middle-start] 60px [text-start kicker-end] repeat(8,minmax(0,53px)) [text-end gutter-start] 60px [middle-end] 60px [page-end gutter-end] 1fr [screen-end];column-gap:32px}
   d-article>figure.law{grid-column:page}}
-  html body d-article .law h2{color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:2.2rem 0 .6em;padding:0;border:0}
+  html body d-article h2{color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:2.2rem 0 .6em;padding:0;border:0;scroll-margin-top:72px}
+  d-article d-contents{grid-row:auto/span 3}
   d-article .law p{color:var(--body)}d-article .law[lang="zh-Hans"] p{line-height:1.8}d-article .law b{color:var(--ink);font-weight:700}d-article .law .keep{white-space:nowrap}d-article .law p.state{font-size:14px;color:var(--muted)}
   d-article figure.law{margin:1.6rem 0 2rem;min-width:0;font-family:Inter,system-ui,sans-serif}
   d-article figure.law figcaption{max-width:680px;margin:12px auto 0;color:var(--muted)!important;font-size:.86rem;line-height:1.55}d-article figure.law figcaption span{color:var(--muted)}
@@ -120,18 +134,136 @@ _styles: |
 
 <div class="law lang-en" lang="en">
 <p class="state">First draft. A few experiments are still running, so numbers may shift a little.</p>
-<p>Jiayi Weng recently wrote <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a>. Instead of training a neural network, he had a model edit code over and over until it beat AlexNet on ImageNet. He calls this heuristic learning. One example is a 365-byte program that lets a robot hand catch a falling pen and spin it for a minute, with an 89.2% success rate. Open it up, and it is mostly the joint angles of eight hand poses.</p>
-<p>It left me wondering: does this kind of learning find the law behind the data, or a set of tricks that happens to work? The difference is generalization. A law still holds somewhere new; a trick may not. But real tasks come without an answer key, and a score alone can’t tell you which one you have.</p>
-<h2>Six small worlds</h2>
-<p>So we built six small worlds of our own. In each one, an object is pulled toward an invisible center, with one extra twist: wind, say, or expanding space. We wrote all the laws ourselves (<a href="#law-worlds-en">formulas in the appendix</a>).</p>
+<p>Jiayi Weng recently wrote <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a><d-cite key="weng2026beating"></d-cite>. Instead of training a neural network, he had a model edit code over and over until it beat AlexNet<d-cite key="krizhevsky2017alexnet"></d-cite> on ImageNet. He calls this heuristic learning. One example is a 365-byte program that lets a robot hand catch a falling pen and spin it for a minute, with an 89.2% success rate. Open it up, and it is mostly the joint angles of eight hand poses.</p>
+<p>It left me wondering: does this kind of learning find the law behind the data, or a set of tricks that happens to work? The difference is generalization. A law still holds somewhere new; a trick may not. One transformer learned to predict planetary orbits very well, yet the law of gravity implied by its predictions was nonsense<d-cite key="vafa2025found"></d-cite>. We can only tell because Newton gave us the answer. Most real tasks come without an answer key, and a score alone can’t tell you which one you have.</p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
 <p class="state">初稿，实验还在补，数字还会有小幅变动。</p>
-<p>Jiayi Weng 最近写了篇 <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a>：不用神经网络，让模型反复改代码，就在 ImageNet 上超过了 AlexNet。他把这种做法叫 heuristic learning。文章里有个很抓人的例子，一段 365 字节的程序，能让灵巧手接住落下的笔，再转上一分钟，成功率 89.2%。打开代码，里面主要是 8 个手势的关节角度。</p>
-<p>看完我一直在想：这样学出来的，到底是背后的规律，还是一套刚好管用的招数？两者的区别在泛化，规律换个地方照样成立，招数就不一定了。可真实任务没有标准答案，光看分数看不出是哪一种。</p>
-<h2>六个小世界</h2>
-<p>所以我们自己造了六个小世界。每个世界里，物体都被一个看不见的中心吸引，再各加一点变化，比如有风，或者空间在膨胀。规律都是我们写的，<a href="#law-worlds-zh">公式在附录里</a>。</p>
+<p>Jiayi Weng 最近写了篇 <a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a><span class="keep"><d-cite key="weng2026beating"></d-cite>：</span>不用神经网络，让模型反复改代码，就在 ImageNet 上超过了 AlexNet<span class="keep"><d-cite key="krizhevsky2017alexnet"></d-cite>。</span>他把这种做法叫 heuristic learning。文章里有个很抓人的例子，一段 365 字节的程序，能让灵巧手接住落下的笔，再转上一分钟，成功率 89.2%。打开代码，里面主要是 8 个手势的关节角度。</p>
+<p>看完我一直在想：这样学出来的，到底是背后的规律，还是一套刚好管用的招数？两者的区别在泛化，规律换个地方照样成立，招数就不一定了。有人试过，一个 transformer 能把行星轨道预测得很准，可从它的预测里推出来的引力公式完全不对<span class="keep"><d-cite key="vafa2025found"></d-cite>。</span>能看出不对，是因为牛顿早就给了答案。大多数真实任务没有标准答案，光看分数看不出是哪一种。</p>
+</div>
+
+<h2 id="six-small-worlds"><span class="lang-en" lang="en">Six small worlds</span><span class="lang-zh" lang="zh-Hans">六个小世界</span></h2>
+
+<div class="law lang-en" lang="en">
+<p>Others have tested language models in made-up physical worlds<d-cite key="newtonbench2026,discoverphysics2026,scigame2026"></d-cite>. We built six small ones and wrote the laws ourselves, so this time there is an answer key.</p>
+<p>The agent gets a set of noisy tracks and writes a program that predicts new ones. We tell it that it will be <button class="term" type="button" aria-expanded="false" aria-controls="law-n2-en">tested where the data never went</button>, and that accuracy is what counts. We don’t tell it there is a law.<span class="note" id="law-n2-en" hidden>We tried four phrasings and use this one here. The other three are in the <a href="#law-asks-en">appendix</a>.</span></p>
+</div>
+
+<div class="law lang-zh" lang="zh-Hans">
+<p>用虚构的物理世界考大模型，已经有人在做了<span class="keep"><d-cite key="newtonbench2026,discoverphysics2026,scigame2026"></d-cite>。</span>我们也造了六个小世界，规律都由自己来写，这样就有了标准答案。</p>
+<p>agent 只拿到一批带噪声的轨迹，要写一个程序来预测新的轨迹。我们告诉它，<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n2-zh">会考数据没覆盖的地方</button>，</span>越准越好，但没说背后有一条规律。<span class="note" id="law-n2-zh" hidden>我们试过四种说法，正文用这一种。另外三种见<a href="#law-asks-zh">附录</a>。</span></p>
+</div>
+
+<figure class="law" markdown="0">
+<div class="scroll" tabindex="0"><svg viewBox="0 0 960 450" role="img" aria-label="In the real world the law is unknown, so a good score is all we can check. In our small worlds we wrote the law, so we can compare the agent's formula with it, and test it where no data went."><defs>
+<marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--line2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="251.0" y="14" class="head" text-anchor="middle">Law</text>
+<text x="465.0" y="14" class="head" text-anchor="middle">Data</text>
+<text x="679.0" y="14" class="head" text-anchor="middle">Agent’s code</text>
+<text x="878" y="14" class="head" text-anchor="middle">Check</text>
+<path d="M4,190.0 H956" class="grid"/>
+<text x="4" y="90" class="ti" text-anchor="start">The real world</text>
+<text x="4" y="112" class="q" text-anchor="start">Nobody can look up</text>
+<text x="4" y="130" class="q" text-anchor="start">the law behind it.</text>
+<text x="251.0" y="161" class="by" text-anchor="middle">unknown</text>
+<circle cx="251.0" cy="94" r="37" class="ln glass"/><path d="M214.0,94 H288.0 M251.0,57 V131 M219.0,75 Q251.0,85 283.0,75 M219.0,113 Q251.0,103 283.0,113" class="ln2"/><ellipse cx="251.0" cy="94" rx="18" ry="37" class="ln2"/><circle cx="251.0" cy="94" r="17" class="ln glass dash"/>
+<text x="251.0" y="103" class="quest" text-anchor="middle">?</text>
+<path d="M355,95.0 L361,101.0 L355,107.0" class="ln2"/>
+<text x="465.0" y="161" class="by" text-anchor="middle">what we measured</text>
+<path d="M412,58 V132 H518" class="ln2"/>
+<g class="ring"><circle cx="420.0" cy="119.5" r="2.4"/><circle cx="427.7" cy="119.1" r="2.4"/><circle cx="435.3" cy="117.5" r="2.4"/><circle cx="443.0" cy="116.0" r="2.4"/><circle cx="450.7" cy="111.1" r="2.4"/><circle cx="458.3" cy="105.9" r="2.4"/><circle cx="466.0" cy="96.2" r="2.4"/><circle cx="473.7" cy="89.7" r="2.4"/><circle cx="481.3" cy="81.3" r="2.4"/><circle cx="489.0" cy="79.6" r="2.4"/><circle cx="496.7" cy="74.9" r="2.4"/><circle cx="504.3" cy="76.5" r="2.4"/><circle cx="512.0" cy="73.0" r="2.4"/></g>
+<path d="M569,95.0 L575,101.0 L569,107.0" class="ln2"/>
+<rect x="592" y="30" width="174" height="108" rx="8" class="pale"/>
+<text x="679.0" y="161" class="by" text-anchor="middle">no weights are trained</text>
+<path d="M626,63.0 h44" class="bar"/>
+<path d="M638,75.5 h76" class="bar2"/>
+<path d="M638,88.0 h58" class="bar2"/>
+<path d="M638,100.5 h88" class="bar2"/>
+<path d="M650,113.0 h50" class="bar2"/>
+<path d="M638,125.5 h66" class="bar"/>
+<path d="M784,101.0 H800" class="ln2" marker-end="url(#g)"/>
+<path d="M830,42 V120 H930" class="ln2"/>
+<path d="M836.0,103.5 L843.7,102.9 L851.3,101.8 L859.0,99.6 L866.7,95.6 L874.3,89.2 L882.0,81.0 L889.7,72.8 L897.3,66.4" class="co"/>
+<g class="ring"><circle cx="836.0" cy="103.5" r="2.4"/><circle cx="843.7" cy="102.9" r="2.4"/><circle cx="851.3" cy="101.8" r="2.4"/><circle cx="859.0" cy="99.6" r="2.4"/><circle cx="866.7" cy="95.6" r="2.4"/><circle cx="874.3" cy="89.2" r="2.4"/><circle cx="882.0" cy="81.0" r="2.4"/><circle cx="889.7" cy="72.8" r="2.4"/><circle cx="897.3" cy="66.4" r="2.4"/></g>
+<path d="M897.3,66.4 Q911.3,57.4 922,55.4" class="co dash"/>
+<text x="878" y="146" class="by" text-anchor="middle">it predicts well,</text>
+<text x="878" y="164" class="by" text-anchor="middle">but was it the law?</text>
+<text x="4" y="280" class="ti" text-anchor="start">Our small worlds</text>
+<text x="4" y="302" class="q" text-anchor="start">We wrote the law,</text>
+<text x="4" y="320" class="q" text-anchor="start">so we can compare.</text>
+<text x="251.0" y="383" class="by" text-anchor="middle">hidden from the agent</text>
+<path d="M273.0,272.0 L260.0,272.0" class="force" marker-end="url(#f)"/>
+<path d="M262.0,291.1 L255.5,279.8" class="force" marker-end="url(#f)"/>
+<path d="M240.0,291.1 L246.5,279.8" class="force" marker-end="url(#f)"/>
+<path d="M229.0,272.0 L242.0,272.0" class="force" marker-end="url(#f)"/>
+<path d="M240.0,252.9 L246.5,264.2" class="force" marker-end="url(#f)"/>
+<path d="M262.0,252.9 L255.5,264.2" class="force" marker-end="url(#f)"/>
+<path d="M289.0,284.4 L282.9,282.4" class="force" marker-end="url(#f)"/>
+<path d="M274.5,304.4 L270.7,299.1" class="force" marker-end="url(#f)"/>
+<path d="M251.0,312.0 L251.0,305.5" class="force" marker-end="url(#f)"/>
+<path d="M227.5,304.4 L231.3,299.1" class="force" marker-end="url(#f)"/>
+<path d="M213.0,284.4 L219.1,282.4" class="force" marker-end="url(#f)"/>
+<path d="M213.0,259.6 L219.1,261.6" class="force" marker-end="url(#f)"/>
+<path d="M227.5,239.6 L231.3,244.9" class="force" marker-end="url(#f)"/>
+<path d="M251.0,232.0 L251.0,238.5" class="force" marker-end="url(#f)"/>
+<path d="M274.5,239.6 L270.7,244.9" class="force" marker-end="url(#f)"/>
+<path d="M289.0,259.6 L282.9,261.6" class="force" marker-end="url(#f)"/>
+<path d="M308.0,272.0 L304.3,272.0" class="force" marker-end="url(#f)"/>
+<path d="M302.4,296.7 L299.0,295.1" class="force" marker-end="url(#f)"/>
+<path d="M286.5,316.6 L284.2,313.7" class="force" marker-end="url(#f)"/>
+<path d="M215.5,316.6 L217.8,313.7" class="force" marker-end="url(#f)"/>
+<path d="M199.6,296.7 L203.0,295.1" class="force" marker-end="url(#f)"/>
+<path d="M194.0,272.0 L197.7,272.0" class="force" marker-end="url(#f)"/>
+<path d="M199.6,247.3 L203.0,248.9" class="force" marker-end="url(#f)"/>
+<path d="M215.5,227.4 L217.8,230.3" class="force" marker-end="url(#f)"/>
+<path d="M286.5,227.4 L284.2,230.3" class="force" marker-end="url(#f)"/>
+<path d="M302.4,247.3 L299.0,248.9" class="force" marker-end="url(#f)"/>
+<circle cx="251.0" cy="272" r="5" class="sun"/>
+<text x="251.0" y="348" class="formula" text-anchor="middle">F = k e<tspan dy="-7" class="sup">−m r</tspan><tspan dy="7"> / r</tspan><tspan dy="-7" class="sup">q</tspan></text>
+<text x="251.0" y="365" class="num" text-anchor="middle">k 1.1283 · q 1.4271 · m 0.4216</text>
+<path d="M355,295.0 L361,301.0 L355,307.0" class="ln2"/>
+<text x="465.0" y="383" class="by" text-anchor="middle">noisy tracks, nothing else</text>
+<path d="M439,307h0M444,308h0M450,309h0M456,310h0M462,309h0M469,307h0M475,303h0M480,297h0M484,291h0M486,285h0M487,278h0M487,273h0M486,267h0M485,262h0M483,258h0M481,254h0M478,251h0M476,247h0M473,245h0M471,242h0M468,240h0M466,239h0M463,237h0M460,236h0M458,235h0M455,234h0M453,233h0M450,233h0M448,233h0M445,233h0M443,233h0M441,233h0M438,234h0M436,234h0M434,235h0M432,236h0M430,237h0M429,238h0M427,239h0M425,241h0M424,242h0M422,244h0M421,245h0M420,247h0M419,249h0M418,251h0M417,254h0M417,256h0" class="t1" stroke-width="3.4"/>
+<path d="M475,326h0M479,327h0M483,328h0M486,329h0M489,329h0M493,329h0M496,329h0M499,329h0M501,328h0M504,328h0M506,327h0M509,326h0M511,325h0M513,324h0M515,322h0M517,321h0M519,319h0M520,318h0M522,316h0M523,315h0M524,313h0M525,311h0M526,309h0M526,307h0M527,305h0M527,303h0M528,301h0M528,299h0M528,297h0M528,295h0M527,293h0M527,291h0M526,289h0M525,286h0M524,284h0M523,282h0M522,280h0M521,278h0M519,276h0M517,274h0M515,272h0M512,270h0M510,268h0M507,267h0M504,265h0" class="t2" stroke-width="3.4"/>
+<path d="M498,311h0M499,308h0M500,304h0M500,301h0M500,297h0M499,293h0M498,289h0M496,285h0M493,281h0M490,277h0M486,274h0M481,271h0M475,269h0M469,268h0M463,268h0M456,271h0M451,274h0M446,279h0M443,283h0M440,289h0M439,294h0M439,299h0M439,304h0M440,309h0M442,313h0M444,316h0M446,319h0M449,322h0M451,324h0M454,326h0M457,328h0M460,329h0M463,329h0M467,330h0M470,330h0" class="t3" stroke-width="3.4"/>
+<path d="M569,295.0 L575,301.0 L569,307.0" class="ln2"/>
+<rect x="592" y="208" width="174" height="152" rx="8" class="pale"/>
+<text x="679.0" y="383" class="by" text-anchor="middle">told: tested in new areas</text>
+<text x="609" y="249" class="code" xml:space="preserve">K = <tspan class='hot'>1.1281</tspan></text>
+<text x="609" y="268" class="code" xml:space="preserve">N = <tspan class='hot'>1.4274</tspan></text>
+<text x="609" y="287" class="code" xml:space="preserve">M = <tspan class='hot'>0.4214</tspan></text>
+<text x="609" y="306" class="code" xml:space="preserve"></text>
+<text x="609" y="325" class="code" xml:space="preserve">a = -K * exp(-r*M)</text>
+<text x="609" y="344" class="code" xml:space="preserve">      / r**N</text>
+<path d="M784,301.0 H800" class="ln2" marker-end="url(#g)"/>
+<circle cx="878" cy="276" r="22.9" class="seen"/>
+<text x="878" y="280" class="tiny" text-anchor="middle">data</text>
+<path d="M891.5,317.8 L899.1,318.9 L906.6,319.8 L914.1,320.7 L921.5,321.5 L929.0,322.3 L936.3,323.0" class="co"/>
+<g class="ring"><circle cx="900.6" cy="319.1" r="2.3"/><circle cx="912.6" cy="320.5" r="2.3"/><circle cx="924.5" cy="321.8" r="2.3"/><circle cx="936.4" cy="323.0" r="2.3"/></g>
+<path d="M832.8,252.4 L828.5,252.3 L824.2,252.4 L820.0,252.4 L815.8,252.4 L811.7,252.5 L807.6,252.6" class="co"/>
+<g class="ring"><circle cx="827.6" cy="252.4" r="2.3"/><circle cx="820.8" cy="252.4" r="2.3"/><circle cx="814.1" cy="252.4" r="2.3"/><circle cx="807.5" cy="252.5" r="2.3"/></g>
+<path d="M904.8,245.9 L912.5,247.4 L920.0,249.1 L927.5,250.9 L934.8,252.6 L942.2,254.4 L949.5,256.2" class="co"/>
+<g class="ring"><circle cx="914.0" cy="247.8" r="2.3"/><circle cx="925.9" cy="250.5" r="2.3"/><circle cx="937.7" cy="253.3" r="2.3"/><circle cx="949.4" cy="256.2" r="2.3"/></g>
+<path d="M846.0,265.7 L845.6,274.0 L845.7,282.4 L846.3,290.8 L847.1,299.0 L848.2,307.0 L849.5,314.9" class="co"/>
+<g class="ring"><circle cx="845.6" cy="275.7" r="2.3"/><circle cx="846.2" cy="289.2" r="2.3"/><circle cx="847.6" cy="302.2" r="2.3"/><circle cx="849.5" cy="314.9" r="2.3"/></g>
+<path d="M844.4,248.5 L850.3,243.2 L856.3,238.0 L862.4,232.9 L868.5,228.0 L874.7,223.2 L880.9,218.5" class="co"/>
+<g class="ring"><circle cx="851.5" cy="242.1" r="2.3"/><circle cx="861.2" cy="233.9" r="2.3"/><circle cx="871.1" cy="226.1" r="2.3"/><circle cx="880.9" cy="218.6" r="2.3"/></g>
+<text x="878" y="365" class="by" text-anchor="middle">it also holds where</text>
+<text x="878" y="383" class="by" text-anchor="middle">no data went</text>
+<path d="M679.0,402 V418 Q679.0,430 667.0,430 H263.0 Q251.0,430 251.0,418 V405" class="co" marker-end="url(#c)"/>
+<rect x="325.0" y="417" width="280" height="26" class="bg"/>
+<text x="465.0" y="435" class="back" text-anchor="middle">Same law? Every constant within 0.1%</text></svg></div>
+<figcaption><span class="lang-en" lang="en">The top row is a sketch. The bottom row is a real run, with our formula on the left and the one the agent handed in on the right.</span><span class="lang-zh" lang="zh-Hans">上面一行是示意，下面一行来自一次真实的运行：左边是我们写的公式，右边是 agent 交上来的公式。</span></figcaption>
+</figure>
+
+<div class="law lang-en" lang="en">
+<p>Here are the six worlds. In each one, an object is pulled toward an invisible center, with one extra twist: wind, say, or expanding space (<a href="#law-worlds-en">formulas in the appendix</a>).</p>
+</div>
+
+<div class="law lang-zh" lang="zh-Hans">
+<p>六个世界长下面这样。物体都被一个看不见的中心吸引，每个世界再各加一点变化，比如有风，或者空间在膨胀。<a href="#law-worlds-zh">公式在附录里</a>。</p>
 </div>
 
 <figure class="law" markdown="0">
@@ -318,123 +450,13 @@ _styles: |
 <figcaption><span class="lang-en" lang="en">Orange is the object’s path in each world. Dashed gray is the path it would take without the twist.</span><span class="lang-zh" lang="zh-Hans">橙线是物体在每个世界里的轨迹，灰色虚线是不加那点变化时的轨迹。</span></figcaption>
 </figure>
 
-<div class="law lang-en" lang="en">
-<p>The agent gets a set of noisy tracks and writes a program that predicts new ones. We tell it that it will be <button class="term" type="button" aria-expanded="false" aria-controls="law-n2-en">tested where the data never went</button>, and that accuracy is what counts. We don’t tell it there is a law.<span class="note" id="law-n2-en" hidden>We tried four phrasings and use this one here. The other three are in the <a href="#law-asks-en">appendix</a>.</span></p>
-</div>
-
-<div class="law lang-zh" lang="zh-Hans">
-<p>agent 只拿到一批带噪声的轨迹，要写一个程序来预测新的轨迹。我们告诉它，<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n2-zh">会考数据没覆盖的地方</button>，</span>越准越好，但没说背后有一条规律。<span class="note" id="law-n2-zh" hidden>我们试过四种说法，正文用这一种。另外三种见<a href="#law-asks-zh">附录</a>。</span></p>
-</div>
-
-<figure class="law" markdown="0">
-<div class="scroll" tabindex="0"><svg viewBox="0 0 960 450" role="img" aria-label="In the real world the law is unknown, so a good score is all we can check. In our small worlds we wrote the law, so we can compare the agent's formula with it, and test it where no data went."><defs>
-<marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--line2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text x="251.0" y="14" class="head" text-anchor="middle">Law</text>
-<text x="465.0" y="14" class="head" text-anchor="middle">Data</text>
-<text x="679.0" y="14" class="head" text-anchor="middle">Agent’s code</text>
-<text x="878" y="14" class="head" text-anchor="middle">Check</text>
-<path d="M4,190.0 H956" class="grid"/>
-<text x="4" y="90" class="ti" text-anchor="start">The real world</text>
-<text x="4" y="112" class="q" text-anchor="start">Nobody can look up</text>
-<text x="4" y="130" class="q" text-anchor="start">the law behind it.</text>
-<text x="251.0" y="161" class="by" text-anchor="middle">unknown</text>
-<circle cx="251.0" cy="94" r="37" class="ln glass"/><path d="M214.0,94 H288.0 M251.0,57 V131 M219.0,75 Q251.0,85 283.0,75 M219.0,113 Q251.0,103 283.0,113" class="ln2"/><ellipse cx="251.0" cy="94" rx="18" ry="37" class="ln2"/><circle cx="251.0" cy="94" r="17" class="ln glass dash"/>
-<text x="251.0" y="103" class="quest" text-anchor="middle">?</text>
-<path d="M355,95.0 L361,101.0 L355,107.0" class="ln2"/>
-<text x="465.0" y="161" class="by" text-anchor="middle">what we measured</text>
-<path d="M412,58 V132 H518" class="ln2"/>
-<g class="ring"><circle cx="420.0" cy="119.5" r="2.4"/><circle cx="427.7" cy="119.1" r="2.4"/><circle cx="435.3" cy="117.5" r="2.4"/><circle cx="443.0" cy="116.0" r="2.4"/><circle cx="450.7" cy="111.1" r="2.4"/><circle cx="458.3" cy="105.9" r="2.4"/><circle cx="466.0" cy="96.2" r="2.4"/><circle cx="473.7" cy="89.7" r="2.4"/><circle cx="481.3" cy="81.3" r="2.4"/><circle cx="489.0" cy="79.6" r="2.4"/><circle cx="496.7" cy="74.9" r="2.4"/><circle cx="504.3" cy="76.5" r="2.4"/><circle cx="512.0" cy="73.0" r="2.4"/></g>
-<path d="M569,95.0 L575,101.0 L569,107.0" class="ln2"/>
-<rect x="592" y="30" width="174" height="108" rx="8" class="pale"/>
-<text x="679.0" y="161" class="by" text-anchor="middle">no weights are trained</text>
-<path d="M626,63.0 h44" class="bar"/>
-<path d="M638,75.5 h76" class="bar2"/>
-<path d="M638,88.0 h58" class="bar2"/>
-<path d="M638,100.5 h88" class="bar2"/>
-<path d="M650,113.0 h50" class="bar2"/>
-<path d="M638,125.5 h66" class="bar"/>
-<path d="M784,101.0 H800" class="ln2" marker-end="url(#g)"/>
-<path d="M830,42 V120 H930" class="ln2"/>
-<path d="M836.0,103.5 L843.7,102.9 L851.3,101.8 L859.0,99.6 L866.7,95.6 L874.3,89.2 L882.0,81.0 L889.7,72.8 L897.3,66.4" class="co"/>
-<g class="ring"><circle cx="836.0" cy="103.5" r="2.4"/><circle cx="843.7" cy="102.9" r="2.4"/><circle cx="851.3" cy="101.8" r="2.4"/><circle cx="859.0" cy="99.6" r="2.4"/><circle cx="866.7" cy="95.6" r="2.4"/><circle cx="874.3" cy="89.2" r="2.4"/><circle cx="882.0" cy="81.0" r="2.4"/><circle cx="889.7" cy="72.8" r="2.4"/><circle cx="897.3" cy="66.4" r="2.4"/></g>
-<path d="M897.3,66.4 Q911.3,57.4 922,55.4" class="co dash"/>
-<text x="878" y="146" class="by" text-anchor="middle">it predicts well,</text>
-<text x="878" y="164" class="by" text-anchor="middle">but was it the law?</text>
-<text x="4" y="280" class="ti" text-anchor="start">Our small worlds</text>
-<text x="4" y="302" class="q" text-anchor="start">We wrote the law,</text>
-<text x="4" y="320" class="q" text-anchor="start">so we can compare.</text>
-<text x="251.0" y="383" class="by" text-anchor="middle">hidden from the agent</text>
-<path d="M273.0,272.0 L260.0,272.0" class="force" marker-end="url(#f)"/>
-<path d="M262.0,291.1 L255.5,279.8" class="force" marker-end="url(#f)"/>
-<path d="M240.0,291.1 L246.5,279.8" class="force" marker-end="url(#f)"/>
-<path d="M229.0,272.0 L242.0,272.0" class="force" marker-end="url(#f)"/>
-<path d="M240.0,252.9 L246.5,264.2" class="force" marker-end="url(#f)"/>
-<path d="M262.0,252.9 L255.5,264.2" class="force" marker-end="url(#f)"/>
-<path d="M289.0,284.4 L282.9,282.4" class="force" marker-end="url(#f)"/>
-<path d="M274.5,304.4 L270.7,299.1" class="force" marker-end="url(#f)"/>
-<path d="M251.0,312.0 L251.0,305.5" class="force" marker-end="url(#f)"/>
-<path d="M227.5,304.4 L231.3,299.1" class="force" marker-end="url(#f)"/>
-<path d="M213.0,284.4 L219.1,282.4" class="force" marker-end="url(#f)"/>
-<path d="M213.0,259.6 L219.1,261.6" class="force" marker-end="url(#f)"/>
-<path d="M227.5,239.6 L231.3,244.9" class="force" marker-end="url(#f)"/>
-<path d="M251.0,232.0 L251.0,238.5" class="force" marker-end="url(#f)"/>
-<path d="M274.5,239.6 L270.7,244.9" class="force" marker-end="url(#f)"/>
-<path d="M289.0,259.6 L282.9,261.6" class="force" marker-end="url(#f)"/>
-<path d="M308.0,272.0 L304.3,272.0" class="force" marker-end="url(#f)"/>
-<path d="M302.4,296.7 L299.0,295.1" class="force" marker-end="url(#f)"/>
-<path d="M286.5,316.6 L284.2,313.7" class="force" marker-end="url(#f)"/>
-<path d="M215.5,316.6 L217.8,313.7" class="force" marker-end="url(#f)"/>
-<path d="M199.6,296.7 L203.0,295.1" class="force" marker-end="url(#f)"/>
-<path d="M194.0,272.0 L197.7,272.0" class="force" marker-end="url(#f)"/>
-<path d="M199.6,247.3 L203.0,248.9" class="force" marker-end="url(#f)"/>
-<path d="M215.5,227.4 L217.8,230.3" class="force" marker-end="url(#f)"/>
-<path d="M286.5,227.4 L284.2,230.3" class="force" marker-end="url(#f)"/>
-<path d="M302.4,247.3 L299.0,248.9" class="force" marker-end="url(#f)"/>
-<circle cx="251.0" cy="272" r="5" class="sun"/>
-<text x="251.0" y="348" class="formula" text-anchor="middle">F = k e<tspan dy="-7" class="sup">−m r</tspan><tspan dy="7"> / r</tspan><tspan dy="-7" class="sup">q</tspan></text>
-<text x="251.0" y="365" class="num" text-anchor="middle">k 1.1283 · q 1.4271 · m 0.4216</text>
-<path d="M355,295.0 L361,301.0 L355,307.0" class="ln2"/>
-<text x="465.0" y="383" class="by" text-anchor="middle">noisy tracks, nothing else</text>
-<path d="M439,307h0M444,308h0M450,309h0M456,310h0M462,309h0M469,307h0M475,303h0M480,297h0M484,291h0M486,285h0M487,278h0M487,273h0M486,267h0M485,262h0M483,258h0M481,254h0M478,251h0M476,247h0M473,245h0M471,242h0M468,240h0M466,239h0M463,237h0M460,236h0M458,235h0M455,234h0M453,233h0M450,233h0M448,233h0M445,233h0M443,233h0M441,233h0M438,234h0M436,234h0M434,235h0M432,236h0M430,237h0M429,238h0M427,239h0M425,241h0M424,242h0M422,244h0M421,245h0M420,247h0M419,249h0M418,251h0M417,254h0M417,256h0" class="t1" stroke-width="3.4"/>
-<path d="M475,326h0M479,327h0M483,328h0M486,329h0M489,329h0M493,329h0M496,329h0M499,329h0M501,328h0M504,328h0M506,327h0M509,326h0M511,325h0M513,324h0M515,322h0M517,321h0M519,319h0M520,318h0M522,316h0M523,315h0M524,313h0M525,311h0M526,309h0M526,307h0M527,305h0M527,303h0M528,301h0M528,299h0M528,297h0M528,295h0M527,293h0M527,291h0M526,289h0M525,286h0M524,284h0M523,282h0M522,280h0M521,278h0M519,276h0M517,274h0M515,272h0M512,270h0M510,268h0M507,267h0M504,265h0" class="t2" stroke-width="3.4"/>
-<path d="M498,311h0M499,308h0M500,304h0M500,301h0M500,297h0M499,293h0M498,289h0M496,285h0M493,281h0M490,277h0M486,274h0M481,271h0M475,269h0M469,268h0M463,268h0M456,271h0M451,274h0M446,279h0M443,283h0M440,289h0M439,294h0M439,299h0M439,304h0M440,309h0M442,313h0M444,316h0M446,319h0M449,322h0M451,324h0M454,326h0M457,328h0M460,329h0M463,329h0M467,330h0M470,330h0" class="t3" stroke-width="3.4"/>
-<path d="M569,295.0 L575,301.0 L569,307.0" class="ln2"/>
-<rect x="592" y="208" width="174" height="152" rx="8" class="pale"/>
-<text x="679.0" y="383" class="by" text-anchor="middle">told: tested in new areas</text>
-<text x="609" y="249" class="code" xml:space="preserve">K = <tspan class='hot'>1.1281</tspan></text>
-<text x="609" y="268" class="code" xml:space="preserve">N = <tspan class='hot'>1.4274</tspan></text>
-<text x="609" y="287" class="code" xml:space="preserve">M = <tspan class='hot'>0.4214</tspan></text>
-<text x="609" y="306" class="code" xml:space="preserve"></text>
-<text x="609" y="325" class="code" xml:space="preserve">a = -K * exp(-r*M)</text>
-<text x="609" y="344" class="code" xml:space="preserve">      / r**N</text>
-<path d="M784,301.0 H800" class="ln2" marker-end="url(#g)"/>
-<circle cx="878" cy="276" r="22.9" class="seen"/>
-<text x="878" y="280" class="tiny" text-anchor="middle">data</text>
-<path d="M891.5,317.8 L899.1,318.9 L906.6,319.8 L914.1,320.7 L921.5,321.5 L929.0,322.3 L936.3,323.0" class="co"/>
-<g class="ring"><circle cx="900.6" cy="319.1" r="2.3"/><circle cx="912.6" cy="320.5" r="2.3"/><circle cx="924.5" cy="321.8" r="2.3"/><circle cx="936.4" cy="323.0" r="2.3"/></g>
-<path d="M832.8,252.4 L828.5,252.3 L824.2,252.4 L820.0,252.4 L815.8,252.4 L811.7,252.5 L807.6,252.6" class="co"/>
-<g class="ring"><circle cx="827.6" cy="252.4" r="2.3"/><circle cx="820.8" cy="252.4" r="2.3"/><circle cx="814.1" cy="252.4" r="2.3"/><circle cx="807.5" cy="252.5" r="2.3"/></g>
-<path d="M904.8,245.9 L912.5,247.4 L920.0,249.1 L927.5,250.9 L934.8,252.6 L942.2,254.4 L949.5,256.2" class="co"/>
-<g class="ring"><circle cx="914.0" cy="247.8" r="2.3"/><circle cx="925.9" cy="250.5" r="2.3"/><circle cx="937.7" cy="253.3" r="2.3"/><circle cx="949.4" cy="256.2" r="2.3"/></g>
-<path d="M846.0,265.7 L845.6,274.0 L845.7,282.4 L846.3,290.8 L847.1,299.0 L848.2,307.0 L849.5,314.9" class="co"/>
-<g class="ring"><circle cx="845.6" cy="275.7" r="2.3"/><circle cx="846.2" cy="289.2" r="2.3"/><circle cx="847.6" cy="302.2" r="2.3"/><circle cx="849.5" cy="314.9" r="2.3"/></g>
-<path d="M844.4,248.5 L850.3,243.2 L856.3,238.0 L862.4,232.9 L868.5,228.0 L874.7,223.2 L880.9,218.5" class="co"/>
-<g class="ring"><circle cx="851.5" cy="242.1" r="2.3"/><circle cx="861.2" cy="233.9" r="2.3"/><circle cx="871.1" cy="226.1" r="2.3"/><circle cx="880.9" cy="218.6" r="2.3"/></g>
-<text x="878" y="365" class="by" text-anchor="middle">it also holds where</text>
-<text x="878" y="383" class="by" text-anchor="middle">no data went</text>
-<path d="M679.0,402 V418 Q679.0,430 667.0,430 H263.0 Q251.0,430 251.0,418 V405" class="co" marker-end="url(#c)"/>
-<rect x="325.0" y="417" width="280" height="26" class="bg"/>
-<text x="465.0" y="435" class="back" text-anchor="middle">Same law? Every constant within 0.1%</text></svg></div>
-<figcaption><span class="lang-en" lang="en">The top row is a sketch. The bottom row is a real run, with our formula on the left and the one the agent handed in on the right.</span><span class="lang-zh" lang="zh-Hans">上面一行是示意，下面一行来自一次真实的运行：左边是我们写的公式，右边是 agent 交上来的公式。</span></figcaption>
-</figure>
+<h2 id="past-the-data-they-scatter"><span class="lang-en" lang="en">Past the data, they scatter</span><span class="lang-zh" lang="zh-Hans">出了数据区，就散开了</span></h2>
 
 <div class="law lang-en" lang="en">
-<h2>Past the data, they scatter</h2>
 <p>Where there is data, most programs are very accurate. Once the object flies out of that region, their predictions scatter.</p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
-<h2>出了数据区，就散开了</h2>
 <p>在数据覆盖的地方，大多数程序都很准。可物体一旦飞出这块区域，它们的预测就散开了。</p>
 </div>
 
@@ -629,15 +651,21 @@ _styles: |
 
 <div class="law lang-en" lang="en">
 <p>The reason is simple. The true formula has only a few numbers in it. Nearby data pins them down, and that settles what happens far away. A pieced-together program covers only the stretch it has seen, and makes up the rest.</p>
-<p>Across all six worlds, 902 of 1006 runs scored 0.95 or higher inside the data region, looking like they had figured it out. <b>Yet 147 of those had not <button class="term" type="button" aria-expanded="false" aria-controls="law-n3-en">found the law</button>.</b><span class="note" id="law-n3-en" hidden>To count, a program has to score at least 0.95 inside the data region and stay within 2% much farther out. The <a href="#law-test-en">appendix</a> has the details of the test.</span></p>
-<h2>Thinking longer helps</h2>
-<p>With high reasoning effort instead of low, GPT-6.2 Astra’s rate of finding the law climbs from 38% to 100%. At high, Claude Opus 5.6, Claude Sonnet 5.6 and both GPT Astra models find it every time. The exception is GPT-6.2 Sol, which doesn’t improve from medium to high and stalls in the 60% range.</p>
+<p>Across all six worlds, 904 of 1008 runs scored 0.95 or higher inside the data region, looking like they had figured it out. <b>Yet 147 of those had not <button class="term" type="button" aria-expanded="false" aria-controls="law-n3-en">found the law</button>.</b><span class="note" id="law-n3-en" hidden>To count, a program has to score at least 0.95 inside the data region and stay within 2% much farther out. The <a href="#law-test-en">appendix</a> has the details of the test.</span></p>
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
 <p>道理很简单。真正的公式里只有几个数，近处的数据把它们定下来，远处怎么走也就定了。拼凑出来的程序只管见过的那一段，再往外，全靠自己编。</p>
-<p>六个世界加起来，1006 次运行里有 902 次在数据区里拿到 0.95 以上，看上去都学会了，但其中 <b>147 次并没有<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n3-zh">找到规律</button>。</span></b><span class="note" id="law-n3-zh" hidden>数据区里得分不低于 0.95，放到远得多的地方误差也不超过 2%，才算找到。具体怎么考，见<a href="#law-test-zh">附录</a>。</span></p>
-<h2>多想一会儿，有用</h2>
+<p>六个世界加起来，1008 次运行里有 904 次在数据区里拿到 0.95 以上，看上去都学会了，但其中 <b>147 次并没有<span class="keep"><button class="term" type="button" aria-expanded="false" aria-controls="law-n3-zh">找到规律</button>。</span></b><span class="note" id="law-n3-zh" hidden>数据区里得分不低于 0.95，放到远得多的地方误差也不超过 2%，才算找到。具体怎么考，见<a href="#law-test-zh">附录</a>。</span></p>
+</div>
+
+<h2 id="thinking-longer-helps"><span class="lang-en" lang="en">Thinking longer helps</span><span class="lang-zh" lang="zh-Hans">多想一会儿，有用</span></h2>
+
+<div class="law lang-en" lang="en">
+<p>With high reasoning effort instead of low, GPT-6.2 Astra’s rate of finding the law climbs from 38% to 100%. At high, Claude Opus 5.6, Claude Sonnet 5.6 and both GPT Astra models find it every time. The exception is GPT-6.2 Sol, which doesn’t improve from medium to high and stalls in the 60% range.</p>
+</div>
+
+<div class="law lang-zh" lang="zh-Hans">
 <p>推理档位从 low 开到 high，GPT-6.2 Astra 找到规律的比例从 38% 升到 100%。到了 high，Claude Opus 5.6、Claude Sonnet 5.6 和两代 GPT Astra 每次都能找到。例外是 GPT-6.2 Sol，从 medium 到 high 没有提升，停在六成多。</p>
 </div>
 
@@ -662,10 +690,11 @@ _styles: |
 <text x="678.793" y="368" class="q" text-anchor="middle">$2</text>
 <text x="832" y="368" class="q" text-anchor="middle">$5</text>
 <text x="447" y="394" class="q" text-anchor="middle">Cost per run (USD, log scale)</text>
-<g class="m sol old"><path d="M108,314 L283,180 L374,97"/>
+<g class="m sol old"><path d="M108,314 L283,180 L374,97 L431,53"/>
 <rect x="102.3" y="308.6" width="11" height="11" rx="1"><title>GPT-6.1 Sol, low: 10%, $0.07 per run</title></rect>
 <rect x="277.7" y="174.8" width="11" height="11" rx="1"><title>GPT-6.1 Sol, medium: 54%, $0.19 per run</title></rect>
 <rect x="368.9" y="91.9" width="11" height="11" rx="1"><title>GPT-6.1 Sol, high: 81%, $0.32 per run</title></rect>
+<rect x="425.8" y="47.2" width="11" height="11" rx="1"><title>GPT-6.1 Sol, xhigh: 96%, $0.46 per run</title></rect>
 </g>
 <text x="119.843" y="334.125" class="end" text-anchor="start">GPT-6.1 Sol</text>
 <g class="m astra old"><path d="M355,231 L421,72 L465,40"/>
@@ -674,22 +703,23 @@ _styles: |
 <rect x="459.1" y="34.5" width="11" height="11" rx="1"><title>GPT-6.2 Astra, high: 100%, $0.56 per run</title></rect>
 </g>
 <text x="340.793" y="236.25" class="end" text-anchor="end">GPT-6.2 Astra</text>
-<g class="m opus old"><path d="M526,244 L668,111 L702,85"/>
+<g class="m opus old"><path d="M526,244 L674,110 L703,85"/>
 <circle cx="526" cy="244" r="6"><title>Claude Opus 5.5, low: 33%, $0.80 per run</title></circle>
-<circle cx="668" cy="111" r="6"><title>Claude Opus 5.5, medium: 77%, $1.87 per run</title></circle>
-<circle cx="702" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.30 per run</title></circle>
+<circle cx="674" cy="110" r="6"><title>Claude Opus 5.5, medium: 77%, $1.95 per run</title></circle>
+<circle cx="703" cy="85" r="6"><title>Claude Opus 5.5, high: 85%, $2.31 per run</title></circle>
 </g>
-<text x="716.11" y="89.625" class="end" text-anchor="start">Claude Opus 5.5</text>
+<text x="716.789" y="89.625" class="end" text-anchor="start">Claude Opus 5.5</text>
 <g class="m sonnet"><path d="M431,142 L437,66 L485,40"/>
 <circle cx="431" cy="142" r="6"><title>Claude Sonnet 5.6, low: 67%, $0.45 per run</title></circle>
 <circle cx="437" cy="66" r="6"><title>Claude Sonnet 5.6, medium: 92%, $0.47 per run</title></circle>
 <circle cx="485" cy="40" r="6"><title>Claude Sonnet 5.6, high: 100%, $0.63 per run</title></circle>
 </g>
 <text x="450.91" y="85.5" class="end" text-anchor="start">Claude Sonnet 5.6</text>
-<g class="m sol"><path d="M315,187 L400,142 L484,155"/>
+<g class="m sol"><path d="M315,187 L400,142 L484,155 L494,129"/>
 <rect x="309.4" y="181.1" width="11" height="11" rx="1"><title>GPT-6.2 Sol, low: 52%, $0.23 per run</title></rect>
 <rect x="395.0" y="136.5" width="11" height="11" rx="1"><title>GPT-6.2 Sol, medium: 67%, $0.38 per run</title></rect>
 <rect x="478.6" y="149.2" width="11" height="11" rx="1"><title>GPT-6.2 Sol, high: 62%, $0.62 per run</title></rect>
+<rect x="488.4" y="123.8" width="11" height="11" rx="1"><title>GPT-6.2 Sol, xhigh: 71%, $0.66 per run</title></rect>
 </g>
 <text x="498.063" y="159.75" class="end" text-anchor="start">GPT-6.2 Sol</text>
 <g class="m astra"><path d="M371,116 L420,53 L568,40"/>
@@ -704,15 +734,32 @@ _styles: |
 <circle cx="529" cy="40" r="6"><title>Claude Opus 5.6, high: 100%, $0.82 per run</title></circle>
 </g>
 <text x="492.548" y="22" class="end" text-anchor="middle">Claude Opus 5.6</text></svg></div>
-<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort; hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). <b>2 runs are still going, so numbers may shift a little.</b> Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。<b>还差 2 次没跑完，数字还会小变。</b>费用按 API 标价折算。</span></figcaption>
+<figcaption><span class="lang-en" lang="en">Each line runs from low to medium to high effort; hollow, dashed lines are earlier models. Each point is six worlds with 8 runs each (<a href="#law-models-en">counts per world</a>). Costs are at API list prices.</span><span class="lang-zh" lang="zh-Hans">每条线从左到右是 low、medium、high 三档，空心虚线是上一代模型。每个点是六个世界各跑 8 次，<a href="#law-models-zh">每个世界的次数见附录</a>。费用按 API 标价折算。</span></figcaption>
 </figure>
 
 <div class="law lang-en" lang="en">
 <p>How we ask matters too. At high effort, if we leave out the new places and only say the test uses similar tracks, GPT-6.3 Astra still finds it every time, but Sonnet 5.6 drops from 100% to 58%. It can find the law; it just didn’t think to look. GPT-6.2 Sol does about the same either way (62% and 54%).</p>
-<h2>More than tuning parameters</h2>
-<p>When we say machine learning, we usually mean picking a fixed model and tuning its parameters with gradient descent. A general enough agent can do more. It can train a model, write a set of tricks that work, or look for the law the way a scientist would. The G in AGI stands for general, and what matters is whether the things an agent learns still hold somewhere new.</p>
-<p>In our tests the data was fixed. In the real world, new data keeps coming, and a strong enough agent should notice when its predictions stop matching and go back to adjust. A law gets you the right answer the first time. New data gets you back on track when you were wrong. You want both.</p>
-<h2>Appendix</h2>
+</div>
+
+<div class="law lang-zh" lang="zh-Hans">
+<p>怎么跟它说也有关系。如果不提数据之外的地方，只说会考相似的轨迹，同样是 high，GPT-6.3 Astra 还是每次都找到，Sonnet 5.6 却从 100% 掉到 58%。它其实会找规律，只是没想到要去找。GPT-6.2 Sol 提不提都差不多，分别是 62% 和 54%。</p>
+</div>
+
+<h2 id="more-than-tuning-parameters"><span class="lang-en" lang="en">More than tuning parameters</span><span class="lang-zh" lang="zh-Hans">不只是调参数</span></h2>
+
+<div class="law lang-en" lang="en">
+<p>When we say machine learning, we usually mean picking a fixed model and tuning its parameters with gradient descent. A general enough agent can do more. It can train a model, write a set of tricks that work, or look for the law the way a scientist would<d-cite key="schmidt2009distilling,brunton2016sindy,udrescu2020feynman"></d-cite>. The G in AGI stands for general, and what matters is whether the things an agent learns still hold somewhere new.</p>
+<p>In our tests the data was fixed. In the real world, new data keeps coming, and a strong enough agent should notice when its predictions stop matching and go back to adjust<d-cite key="weng2026beating"></d-cite>. A law gets you the right answer the first time. New data gets you back on track when you were wrong. You want both.</p>
+</div>
+
+<div class="law lang-zh" lang="zh-Hans">
+<p>说起机器学习，我们想到的往往是固定一个模型，用梯度下降去调参数。一个足够通用的 agent 能做的更多：它可以训练模型，可以写一套管用的招数，也可以像科学家那样，把规律找出来<span class="keep"><d-cite key="schmidt2009distilling,brunton2016sindy,udrescu2020feynman"></d-cite>。</span>AGI 里的 G 是 general，关键就在学到的东西换个地方还成不成立。</p>
+<p>这次给的数据是固定的，而真实世界里，新数据会不断进来。足够强的 agent 发现预测对不上，就该知道回头去改<span class="keep"><d-cite key="weng2026beating"></d-cite>。</span>第一次就猜对，靠的是规律；猜错了能改回来，靠的是新数据。两样都要。</p>
+</div>
+
+<h2 id="appendix"><span class="lang-en" lang="en">Appendix</span><span class="lang-zh" lang="zh-Hans">附录</span></h2>
+
+<div class="law lang-en" lang="en">
 <details id="law-asks-en"><summary>How do the four wordings differ?</summary>
 <p>The data and the task are the same. Only these sentences change.</p>
 <div class="wide"><table><tr><th>Wording</th><th>What the agent is told</th></tr>
@@ -723,8 +770,8 @@ _styles: |
 <p>Share that found the law at high effort, followed by the number of runs:</p>
 <div class="wide"><table><tr><th>Model</th><th>Just be accurate</th><th>Tested in new places</th><th>There is a law</th><th>Form given</th></tr>
 <tr><td>Claude Opus 5.6</td><td>94%<small> · 23</small></td><td>100%<small> · 48</small></td><td>100%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
-<tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 47</small></td><td>—</td><td>—</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 42</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
+<tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 48</small></td><td>—</td><td>—</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 47</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.3 Astra</td><td>100%<small> · 48</small></td><td>100%<small> · 48</small></td><td>94%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.2 Astra</td><td>96%<small> · 48</small></td><td>100%<small> · 48</small></td><td>—</td><td>—</td></tr>
 <tr><td>GPT-6.2 Sol</td><td>54%<small> · 48</small></td><td>62%<small> · 48</small></td><td>67%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
@@ -755,7 +802,7 @@ _styles: |
 <p>The wording of the main text, 8 runs per cell. The three numbers are low, medium and high effort.</p>
 <div class="wide"><table><tr><th>Model</th><th>One center</th><th>Windy</th><th>Expanding</th><th>Heavier</th><th>Screened</th><th>Odd distance</th></tr>
 <tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 7/7</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 6/7 6</td><td>0 3 5</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7 8 8</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 7 6</td><td>0 3 5</td></tr>
 <tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
 <tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
 <tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>
@@ -765,11 +812,6 @@ _styles: |
 </div>
 
 <div class="law lang-zh" lang="zh-Hans">
-<p>怎么跟它说也有关系。如果不提数据之外的地方，只说会考相似的轨迹，同样是 high，GPT-6.3 Astra 还是每次都找到，Sonnet 5.6 却从 100% 掉到 58%。它其实会找规律，只是没想到要去找。GPT-6.2 Sol 提不提都差不多，分别是 62% 和 54%。</p>
-<h2>不只是调参数</h2>
-<p>说起机器学习，我们想到的往往是固定一个模型，用梯度下降去调参数。一个足够通用的 agent 能做的更多：它可以训练模型，可以写一套管用的招数，也可以像科学家那样，把规律找出来。AGI 里的 G 是 general，关键就在学到的东西换个地方还成不成立。</p>
-<p>这次给的数据是固定的，而真实世界里，新数据会不断进来。足够强的 agent 发现预测对不上，就该知道回头去改。第一次就猜对，靠的是规律；猜错了能改回来，靠的是新数据。两样都要。</p>
-<h2>附录</h2>
 <details id="law-asks-zh"><summary>四种问法有什么区别？</summary>
 <p>数据和任务完全一样，只有这几句话不同。</p>
 <div class="wide"><table><tr><th>问法</th><th>告诉 agent 什么</th></tr>
@@ -780,8 +822,8 @@ _styles: |
 <p>high 档找到规律的比例，后面是跑了多少次：</p>
 <div class="wide"><table><tr><th>模型</th><th>只要准</th><th>考没去过的地方</th><th>说有规律</th><th>给公式样子</th></tr>
 <tr><td>Claude Opus 5.6</td><td>94%<small> · 23</small></td><td>100%<small> · 48</small></td><td>100%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
-<tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 47</small></td><td>—</td><td>—</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 42</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
+<tr><td>Claude Opus 5.5</td><td>—</td><td>85%<small> · 48</small></td><td>—</td><td>—</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>58%<small> · 47</small></td><td>100%<small> · 48</small></td><td>89%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.3 Astra</td><td>100%<small> · 48</small></td><td>100%<small> · 48</small></td><td>94%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
 <tr><td>GPT-6.2 Astra</td><td>96%<small> · 48</small></td><td>100%<small> · 48</small></td><td>—</td><td>—</td></tr>
 <tr><td>GPT-6.2 Sol</td><td>54%<small> · 48</small></td><td>62%<small> · 48</small></td><td>67%<small> · 18</small></td><td>100%<small> · 18</small></td></tr>
@@ -812,7 +854,7 @@ _styles: |
 <p>正文的问法，每格 8 次。三个数依次是 low、medium、high。</p>
 <div class="wide"><table><tr><th>模型</th><th>一个中心</th><th>有风</th><th>膨胀</th><th>变重</th><th>屏蔽</th><th>怪距离</th></tr>
 <tr><td>Claude Opus 5.6</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>7 8 8</td><td>8 8 8</td></tr>
-<tr><td>Claude Opus 5.5</td><td>7 8 7/7</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 6/7 6</td><td>0 3 5</td></tr>
+<tr><td>Claude Opus 5.5</td><td>7 8 8</td><td>6 7 8</td><td>1 4 6</td><td>1 8 8</td><td>1 7 6</td><td>0 3 5</td></tr>
 <tr><td>Claude Sonnet 5.6</td><td>8 8 8</td><td>8 8 8</td><td>4 8 8</td><td>5 8 8</td><td>7 7 8</td><td>0 5 8</td></tr>
 <tr><td>GPT-6.3 Astra</td><td>8 8 8</td><td>8 8 8</td><td>8 8 8</td><td>6 8 8</td><td>4 8 8</td><td>2 6 8</td></tr>
 <tr><td>GPT-6.2 Astra</td><td>8 8 8</td><td>5 8 8</td><td>2 8 8</td><td>0 8 8</td><td>0 4 8</td><td>3 7 8</td></tr>

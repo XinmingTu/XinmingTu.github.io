@@ -7,7 +7,9 @@
     {% else %}
       {% assign read_time = entry.feed_content | reading_time_minutes %}
     {% endif %}
+    {% unless entry.redirect and entry.external_source == blank %}
     <span class="blog-list-reading-time" aria-label="Estimated reading time: {{ read_time }} minutes">{{ read_time }} min read</span>
+    {% endunless %}
   </div>
   <div class="blog-list-content">
     <h2>
